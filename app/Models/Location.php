@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
+
+class Location extends Model
+{
+    use HasFactory;
+    protected $fillable = [
+        'name',
+        'type',
+    ];
+
+    public function parent()
+    {
+        return $this->belongsTo(Location::class, "location_id");
+    }
+
+    public function children()
+    {
+        return $this->hasMany(Location::class);
+    }
+    public function vistables()
+    {
+        return $this->hasMany(Visitable::class);
+    }
+    public function getAllDoctors():Collection
+    {
+        $allDoctors = $this->vistables->whereNotNull('doctor');
+        // dd($allDoctors);
+        foreach($this->children as $child){
+            $allDoctors = $allDoctors->concat($child->getAllDoctors());
+        }
+        // dump($allDoctors);
+        return $allDoctors;
+    }
+    public function getAllCips():Collection
+    {
+        $allCips = $this->vistables->whereNotNull('cip');
+        // dd($allCips);
+        foreach($this->children as $child){
+            $allCips = $allCips->concat($child->getAllCips());
+        }
+        return $allCips;
+    }
+
+    public function getAllLocations():Collection
+    {
+        $allLocations=collect([$this]);
+        foreach($this->children as $child){
+            $allLocations = $allLocations->concat($child->getAllLocations());
+        }
+        return $allLocations;
+    }
+    public function getAllVisitables():Collection
+    {
+        $allVisitables = $this->vistables;
+        foreach($this->children as $child){
+            $allVisitables = $allVisitables->concat($child->getAllVisitables());
+        }
+        return $allVisitables;
+    }
+
+    public function plan()
+    {
+        return $this->morphMany(Plan::class, 'planable');
+    }
+}

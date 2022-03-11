@@ -1,0 +1,331 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+input:autofill {
+    background: inherit;
+  }
+body
+{
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    display: flex;
+}
+#LoginContrainer {
+	background: no-repeat url("../image/login_background.jpg") left/100%;
+    position: relative;
+	margin: 40px;
+	width: calc(100vw - 80px);
+	height: calc(100vh - 80px);
+	box-shadow: 0 0 10px #1D2C59;
+	border-radius: 10px;
+}
+.login_form {
+	background-color: #f2f2f2;
+	opacity: 0.8;
+	display: block;
+	margin-left: 25%;
+	height: inherit;
+	border-top-right-radius: 10px;
+	border-bottom-right-radius: 10px;
+}
+.form_section
+{
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: calc((100vw - 80px) * 3 / 4);
+	margin-left: calc((100vw - 80px) / 4);
+}
+.form_border
+{
+	width: 40%;
+	margin: auto;
+	padding: 20px 10px;
+}
+.login_logo
+{
+    margin: 10px auto;
+    height: 90px;
+    display: block;
+}
+
+.login-grid-container {
+    display: grid;
+    grid-template-columns: auto auto ;
+    color:#f2f2f2;
+  }
+
+.grid-item {
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    background-color: #1d2c59;
+  }
+
+.grid-item.disabled {
+	background-color:#07b2d9 ;
+	cursor: pointer;
+}
+
+form
+{
+	background-color: #1d2c59;
+	padding: 60px;
+    color:#f2f2f2;
+}
+input
+{
+    background-color: inherit;
+    color: inherit;
+    outline: none;
+    width: 100%;
+    padding: 2px 20px;
+    margin: 8px 0;
+    display: block;
+    border: none;
+    border-bottom: 1px solid #f2f2f2;
+    box-sizing: border-box;
+    margin-bottom: 17px;
+    line-height: 2em;
+}
+button:hover {
+	background: #2dd1f7;
+	color: #ffffff;
+	box-shadow: none;
+}
+button {
+    border: 1px solid #07b2d9;
+    color: #f2f2f2;
+    font-size: 1em;
+    padding: 8px 35px;
+    background: #07b2d9;
+    cursor: pointer;
+    display: block;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin: 6px auto;
+    box-shadow: inset 2px 2px 2px #62e1f7, inset 2px 2px 2px #06abfb;
+}
+
+
+label
+{
+    margin-top:5px;
+    font-weight: bold;
+}
+.psw{
+    margin-top: 18px;
+    display: block;
+}
+header
+{
+    background-color:#f2f2f2;
+    color: #07b2d9;
+    display: grid;
+    grid-template-columns: auto auto ;
+    padding: 0 3em;
+}
+  header section {
+    padding: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+  }
+  .dashboard_logo {
+	height: 90px;
+	padding: 20px;
+	align-self: center;
+}
+
+
+
+.sidebar {
+	background: #f2f2f2;
+	height: 100vh;
+	display: inline-flex;
+	flex-direction: column;
+	padding: 0 10px;
+	width: fit-content;
+}
+.sidebar a{
+    text-decoration: none;
+    padding: 10px;
+	color:  #1d2c59;
+    display: block;
+    text-align: left;
+    text-transform: capitalize;
+    border-bottom: 1px solid #1d2c59;
+    padding: 20px;
+    font-weight: bold;
+}
+.sidebar a:first-child {
+    border-top: 1px solid #1d2c59;
+  }
+
+
+.sidebar a:hover
+{
+    background-color:  #1d2c59;
+    color: #f2f2f2;
+}
+
+.dropdown
+{
+  text-decoration: none;
+  color:  #1d2c59;
+  text-align: left;
+  text-transform: capitalize;
+  padding: 20px;
+  font-weight: bold;
+  margin-top: auto;
+  position: relative;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  min-width: 210px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.42);
+  z-index: 1;
+  left: 100%;
+  bottom: 0;
+  font-size: 0.8em;
+}
+.dropdown-content a {
+  padding: 22px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+  text-transform: capitalize;
+  color: #fff;
+  border-bottom: 1px solid #fff;
+}
+.dropdown-content a:hover {
+  background-color: #ddd;
+  color:#1d2c59;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+  background-color:  #162440;
+  color: #f2f2f2;
+}
+.dropdown:hover {
+    background-color:  #1d2c59;
+    color: #f2f2f2;
+  }
+  .sidebar .active, .sidebar a.active:hover {
+	color: #f2f2f2;
+	background: #1d2c59;
+	display: flex;
+	border-top: 1px solid #1d2c59;
+}
+.sidebar a.active::after {
+	display: inline-block;
+	height: 1.5em;
+	width: .75em;
+	content: "";
+	margin-left: auto;
+	background: url(../image/caret-right-solid-hover.svg);
+}
+#MenuItems {
+	height: calc(100vh - 194px);
+	overflow-y: scroll;
+}
+#mainSection{
+    background-color: #1D2C59;
+    min-width: 80vw;
+    height: 100vh;
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.left_section {
+	padding: 10px 20px 20px;
+	/* background: #07b2d9; */
+    background-color: #192b60;
+	/* border: 1px solid #f2f2f2; */
+	border-radius: 5px;
+	margin-left: auto;
+	margin-right: auto;
+}
+.right_section {
+	text-align: left;
+	color:  #192b60;
+	background:#f2f2f2;
+    /* background-image: url(../image/bg.jpg) ; */
+	min-width: 20vw;
+	padding: 50px;
+	overflow-y: auto;
+	overflow-y: scroll;
+	align-self: stretch;
+}
+.right_section ul li {
+	margin-left: 3em;
+}
+.right_section label {
+	font-weight: bold;
+	margin-top: 10px;
+	display: block;
+}
+#calenderTable
+{
+    text-align: center;
+    border-collapse: collapse;
+    background-color: #192b60;
+    max-width: 41vw;
+}
+#calenderTable th
+{
+    background-color: #192b60;
+    color: #f2f2f2;
+    text-transform:capitalize;
+}
+#calenderTable td
+{
+    color: #f2f2f2;
+}
+#calenderTable tr
+{
+    background-color: #192b60;
+}
+/* #calenderTable tr:nth-child(odd) td:nth-child(odd){background-color: #d6e7f0;}
+#calenderTable tr:nth-child(even) td:nth-child(even){background-color: #d6e7f0;} */
+
+#calenderTable tr td .table_text:hover {
+    box-shadow: inset 0 0 5px #777;
+    /* border-radius: 50%; */
+}
+.holiday{
+    opacity: .3;
+    cursor: default;
+}
+#calenderTable td,th {
+    /* width: 50px;
+    height: 50px; */
+    cursor: pointer;
+    margin: 20px;
+    padding: 20px 15px;
+
+    }
+.table_text {
+    background-color: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+}
+.error {
+	display: block;
+	background: rgb(125,0,0);
+	margin-bottom: 2em;
+	text-shadow: 0px 0px 1px rgba(255,255,255, 1);
+	font-size: 0.7em;
+	padding: 1em .5em;
+}
+#loginForm {
+	overflow-y: scroll;
+	height: calc(100vh - 400px);
+}
+

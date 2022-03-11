@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
+
+class Report extends Model
+{
+    use HasFactory;
+
+    protected $with =["reportlocations","reportcallnotes","medicines"];
+
+    public function employee()
+    {
+        return $this->belongsTo(Employee::class, "employee_id");
+    }
+
+    public function visitable()
+    {
+        return $this->belongsTo(Visitable::class, "visitable_id");
+    }
+    public function reportlocations()
+    {
+        return $this->hasOne(Reportlocations::class,'id');
+    }
+    public function reportcallnotes()
+    {
+        return $this->hasOne(Reportcallnotes::class,'id');
+    }
+    public function medicines()
+    {
+        return $this->belongsToMany(Medicine::class);
+    }
+
+
+}

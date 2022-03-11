@@ -1,0 +1,92 @@
+.sidebar_icon{
+    height: 1.5em;
+    display: inline-block;
+    width: 2.5em;
+    vertical-align: middle;
+}
+
+#DoctorIcon {
+    background: url(../image/user-doctor-solid.svg) no-repeat;
+  }
+
+a:hover #DoctorIcon,a.active #DoctorIcon  {
+    background-image: url(../image/user-doctor-solid-hover.svg);
+}
+#CipIcon {
+    background: url(../image/user-tie-solid.svg) no-repeat;
+  }
+
+a:hover #CipIcon,a.active #CipIcon {
+    background-image: url(../image/user-tie-solid-hover.svg);
+}
+#PlanIcon {
+    background: url(../image/chart-pie-solid.svg) no-repeat;
+  }
+
+a:hover #PlanIcon,a.active #PlanIcon  {
+    background-image: url(../image/chart-pie-solid-hover.svg);
+}
+#ReportIcon {
+    background: url(../image/square-poll-horizontal-solid.svg) no-repeat;
+  }
+
+a:hover #ReportIcon ,a.active #ReportIcon {
+    background-image: url(../image/square-poll-horizontal-solid-hover.svg);
+}
+#SubordinatesIcon {
+    background: url(../image/users-solid.svg) no-repeat;
+  }
+
+a:hover #SubordinatesIcon,a.active #SubordinatesIcon  {
+    background-image: url(../image/users-solid-hover.svg);
+}
+#LocationIcon {
+    background: url(../image/location-dot-solid.svg) no-repeat;
+  }
+
+a:hover #LocationIcon,a.active #LocationIcon  {
+    background-image: url(../image/location-dot-solid-hover.svg);
+}
+#UserIcon {
+    background: url(../image/circle-user-solid.svg) no-repeat;
+  }
+
+.dropdown:hover #UserIcon ,a.active #UserIcon {
+    background-image: url(../image/circle-user-solid-hover.svg);
+}
+
+#ProfileIcon {
+    background: url(../image/user-solid-hover.svg) no-repeat;
+  }
+
+a:hover #ProfileIcon {
+    background-image: url(../image/user-solid.svg);
+}
+
+#ChangepasswordIcon {
+    background: url(../image/lock-solid.svg) no-repeat;
+  }
+
+a:hover #ChangepasswordIcon {
+    background-image: url(../image/lock-solid-hover.svg);
+}
+
+#LogoutIcon {
+    background: url(../image/arrow-right-from-bracket-solid.svg) no-repeat;
+  }
+
+a:hover #LogoutIcon {
+    background-image: url(../image/arrow-right-from-bracket-solid-hover.svg);
+}
+
+#ArrowIcon {
+    background: url(../image/caret-right-solid.svg) no-repeat;
+  }
+#MenuIcon
+{
+    background: url(../image/bars-solid.svg) no-repeat;
+    display: none;
+}
+
+
+

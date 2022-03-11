@@ -1,0 +1,124 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Mail\employeeMail;
+use App\Models\Deesignation;
+use App\Models\Employee;
+use App\Models\Location;
+use App\Models\Utility;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\ValidationException;
+
+class EmployeeApiController extends Controller
+{
+    public function showEmployee(Employee $employee=null)
+    {
+        if($employee==null)
+        {
+            return response()->json(['employees'=>Employee::all()],201);
+        }
+        return response()->json(['employees'=>$employee],201);
+    }
+
+    public function storeEmployee(Request $request ,Employee $employee=null)
+    {
+            $rules=[
+                'name' => 'required|string|max:255',
+                'imei' => 'required|digits_between:15,16|unique:employees,imei'.(isset($employee)?",".$employee->id:""),
+                'phone' => 'required|digits_between:10,15|unique:employees,phone'.(isset($employee)?",".$employee->id:""),
+                'email' => 'required|email|max:255|unique:employees,email'.(isset($employee)?",".$employee->id:""),
+                'doj'=> 'required|date',
+                'location_id'=> 'required|exists:locations,id|integer',
+                'designation_id'=> 'required|exists:deesignations,id|integer',
+                'manager_id'=> 'required|exists:employees,id|integer',
+                'status'=> 'nullable',
+                ];
+            // $employeemsg=[
+            //     'name.required' => 'Name is required',
+            //     'role.required' => 'Role is required'
+            // ];
+            // $values = $request->validate($rules, $employeemsg);
+            $values = $request->validate($rules);
+            if($employee==null)
+            {
+                $employee = new employee;
+                $details['pwd']=Utility::generatePassword();
+                $details['email']=$request->email;
+                Mail::to($request->email)->send(new employeeMail($details));
+                $employee->password=Hash::make($details['pwd']);
+                // $employee->password=Hash::make('1234');
+                if (Mail::failures()) {
+                    dd(Mail::failures());
+                    return response()->Fail('Sorry! Please try again latter');
+                }
+
+            }
+
+            $employee->name = $values["name"];
+            $employee->imei = $values["imei"];
+            $employee->phone = $values["phone"];
+            $employee->doj = $values["doj"];
+            $employee->email = $values["email"];
+            $employee->status = $values["status"]??1;
+            $employee->designation()->associate(Deesignation::find($values["designation_id"]));
+            $employee->manager()->associate(Employee::find($values["manager_id"]));
+            $employee->headQuarter()->associate(Location::find($values["location_id"]));
+            $employee->creator()->associate(Auth::user());
+            $employee->save();
+            $msg1='Mail Sent Successfully';
+            $msg='Great! employee Successfully Store ';
+            return response()->json(['message'=>$msg,'email'=>$msg1],201);
+
+
+    }
+
+    public function statusEmployee(Employee $employee)
+    {
+        $employee->status=($employee->status=='1')? '0':'1';
+        $employee->save();
+       return response()->json(['message'=>'Status Update Succesfully'],201);
+
+    }
+    public function login(Request $request)
+    {
+
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
+
+        $employee = Employee::where('email', $request->email)->first();
+        if (!$employee || !Hash::check($request->password, $employee->password)) {
+
+        // Sreturn response()->json(Hash::make($request->password));
+            throw ValidationException::withMessages([
+                'email' => ['The provided credentials are incorrect.'],
+            ]);
+        }
+
+        return response()->json([
+            'url' => route("employee.dashboard"),
+            'token' => $employee->createToken('mobile', ['role:employee'])->plainTextToken
+        ]);
+
+
+    }
+
+    public function dashboard(){
+        // return json_encode(Auth::user());
+        return view('employee.dashboard');
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::user()->tokens()->delete();
+        return[
+            'message'=>'Logged out'
+        ];
+    }
+
+}

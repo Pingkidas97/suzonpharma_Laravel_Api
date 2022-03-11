@@ -1,0 +1,193 @@
+<?php
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CipController;
+use App\Http\Controllers\DeesignationApiController;
+use App\Http\Controllers\DoctorController;
+use App\Http\Controllers\EmployeeApiController;
+use App\Http\Controllers\EmployeeRoleApiController;
+use App\Http\Controllers\LocationApiController;
+use App\Http\Controllers\MedicineController;
+use App\Http\Controllers\PlanController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\UserApiController;
+use App\Http\Controllers\VisitableController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| API Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register API routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| is assigned the "api" middleware group. Enjoy building your API!
+|
+*/
+
+// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+//     return $request->user();
+// });
+
+
+Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
+    Route::prefix("admin")->group(function(){
+        //  USER ROUTES
+        Route::prefix("user")->group(function(){
+            Route::get('/{user?}',[UserApiController::class,'showUser'])->name("admin.user.show");
+
+            //FOR STORING NEW USER AND UPDATING STORING USER
+            Route::post('/store/{user?}',[UserApiController::class,'storeUser'])->name("admin.user.store");
+            Route::get('/{user}/status',[UserApiController::class,'statusUser'])->name("admin.user.status");
+        });
+        Route::get("dashboard", [EmployeeApiController::class,'dashboard'])->name("admin.dashboard");
+
+
+        //LOCATION ROUTES
+        Route::prefix("location")->group(function(){
+            Route::get('/{location?}',[LocationApiController::class,'showLocation'])->name("admin.location.show");
+
+            //FOR STORING NEW LOCATION AND UPDATING STORING LOCATION
+            Route::post('/store/{location?}',[LocationApiController::class,'storeLocation'])->name("admin.location.store");
+        });
+
+        //EMPLOYEE ROLE ROUTES
+        Route::prefix("employeerole")->group(function(){
+            Route::get('/{employeerole?}',[EmployeeRoleApiController::class,'showEmployeerole'])->name("admin.employeerole.show");
+
+            //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
+            Route::post('/store/{employeerole?}',[EmployeeRoleApiController::class,'storeEmployeerole'])->name("admin.employeerole.store");
+        });
+
+        //DESIGNATION ROLE ROUTES
+        Route::prefix("designation")->group(function(){
+            Route::get('/{deesignation?}',[DeesignationApiController::class,'showDesignation'])->name("admin.deesignation.show");
+
+            //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
+            Route::post('/store/{deesignation?}',[DeesignationApiController::class,'storeDesignation'])->name("admin.deesignation.store");
+
+            Route::delete('/{deesignation}/delete',[DeesignationApiController::class,'destroyDesignation'])->name("admin.deesignation.destroy");
+
+        });
+
+        //  EMPLOYEE ROUTES
+        Route::prefix("employee")->group(function(){
+            Route::get('/{employee?}',[EmployeeApiController::class,'showEmployee'])->name("admin.employee.show");
+
+            //FOR STORING NEW USER AND UPDATING STORING USER
+            Route::post('/store/{employee?}',[EmployeeApiController::class,'storeEmployee'])->name("admin.employee.store");
+            Route::get('/{employee}/status',[EmployeeApiController::class,'statusEmployee'])->name("admin.employee.status");
+        });
+
+
+        //DOCTOR ROUTES
+        Route::prefix("doctor")->group(function(){
+            Route::get('/{doctor?}',[DoctorController::class,'showDoctor'])->name("admin.doctor.show");
+
+            //FOR STORING NEW USER AND UPDATING STORING USER
+            Route::post('/store/{doctor?}',[DoctorController::class,'storeDoctor'])->name("admin.doctor.store");
+            Route::get('/{visitable}/status',[VisitableController::class,'status'])->name("admin.doctor.status");
+        });
+
+        //CIP ROUTES
+        Route::prefix("cip")->group(function(){
+            Route::get('/{cip?}',[CipController::class,'showCip'])->name("admin.cip.show");
+
+            //FOR STORING NEW USER AND UPDATING STORING USER
+            Route::post('/store/{cip?}',[CipController::class,'storeCip'])->name("admin.cip.store");
+            Route::get('/{visitable}/status',[VisitableController::class,'status'])->name("admin.cip.status");
+        });
+
+        //MEDICINE ROUTES
+        Route::prefix("medicine")->group(function(){
+            Route::get('/{medicine?}',[MedicineController::class,'showMedicine'])->name("admin.medicine.show");
+
+            //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
+            Route::post('/store/{medicine?}',[MedicineController::class,'storeMedicine'])->name("admin.medicine.store");
+
+        });
+
+        //REPORT ROUTES
+        Route::prefix("report")->group(function(){
+            Route::get('/{employee?}',[ReportController::class,'showReport'])->name("admin.report.show");
+            Route::get('employee/{employee}/{date}',[ReportController::class,'showDateReport'])->name("admin.report.showDateReport");
+
+        });
+
+        //PLAN ROUTES
+        Route::prefix("plan")->group(function(){
+            Route::get('/{employee?}',[PlanController::class,'showPlan'])->name("admin.plan.show");
+            // Route::get('employee/{employee}/{date}',[ReportController::class,'showDateReport']);
+
+        });
+
+        //LOGOUT
+        Route::post('/logout',[UserApiController::class,'logout']);
+    });
+});
+
+
+
+Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
+
+    Route::prefix("employee")->group(function(){
+
+        // EMPLOYEE LOGOUT
+        Route::post('logout',[EmployeeApiController::class,'logout'])->name("employee.logout");
+        Route::get("dashboard", [EmployeeApiController::class,'dashboard'])->name("employee.dashboard");
+        //LOCATION ROUTES
+        Route::prefix("location")->group(function(){
+            Route::get('/{location?}',[LocationApiController::class,'showLocation'])->name("employee.location.show");
+        });
+
+
+        //DOCTOR ROUTES
+        Route::prefix("doctor")->group(function(){
+            Route::get('/{doctor?}',[DoctorController::class,'showDoctor'])->name("employee.doctor.show");
+
+            //FOR STORING NEW USER AND UPDATING STORING USER
+            Route::post('/store/{doctor?}',[DoctorController::class,'storeDoctor'])->name("employee.doctor.store");
+            Route::get('/{visitable}/status',[VisitableController::class,'status'])->name("employee.doctor.status");
+        });
+
+        //CIP ROUTES
+        Route::prefix("cip")->group(function(){
+            Route::get('/{cip?}',[CipController::class,'showCip'])->name("employee.cip.show");
+
+            //FOR STORING NEW USER AND UPDATING STORING USER
+            Route::post('/store/{cip?}',[CipController::class,'storeCip'])->name("employee.cip.store");
+            Route::get('/{visitable}/status',[VisitableController::class,'status'])->name("employee.cip.status");
+        });
+
+        //REPORT ROUTES
+        Route::prefix("report")->group(function(){
+            Route::get('/{employee?}',[ReportController::class,'showReport'])->name("employee.report.show");
+            Route::get('employee/{employee}/{date}',[ReportController::class,'showDateReport'])->name("employee.report.showDateReport");
+
+            //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
+            Route::post('/store/{report?}',[ReportController::class,'storeReport'])->name("employee.report.store");
+
+        });
+
+         //PLAN ROUTES
+         Route::prefix("plan")->group(function(){
+            Route::get('/{employee?}',[PlanController::class,'showPlan'])->name("employee.plan.show");
+            // Route::get('employee/{employee}/{date}',[ReportController::class,'showDateReport']);
+
+             //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
+             Route::post('/store/{plan?}',[PlanController::class,'storePlan'])->name("employee.plan.store");
+
+        });
+
+    });
+
+});
+
+
+
+
+//post api for login
+Route::post('admin/login',[UserApiController::class,"login"])->name("admin.login");
+//post api for login
+Route::post('employee/login',[EmployeeApiController::class,'login'])->name("employee.login");

@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Role extends Model
+{
+    use HasFactory;
+    protected $fillable = [
+        'role_name',
+        'manage_employee',
+        'view_reports',
+        'create_emp_role',
+        'create_admin_role',
+    ];
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function users()
+    {
+        return $this->hasMany(User::class);
+    }
+
+}

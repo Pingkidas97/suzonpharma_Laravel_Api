@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Collection;
+use Laravel\Sanctum\HasApiTokens;
+
+class Employee extends Model
+{
+    use HasApiTokens, HasFactory, Notifiable;
+
+    protected $fillable = [
+        'name',
+        'phone',
+        'email',
+        'password',
+        'doj',
+        'status',
+    ];
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, "user_id");
+    }
+
+    public function headQuarter()
+    {
+        return $this->belongsTo(Location::class, "location_id");
+    }
+
+    public function designation()
+    {
+        return $this->belongsTo(Deesignation::class, "designation_id");
+    }
+
+    public function manager(){
+        return $this->belongsTo(Employee::class,"manager_id");
+    }
+
+    public function subordinates(){
+        return $this->hasMany(Employee::class,"manager_id");
+    }
+
+    public function getAllDoctors():Collection{
+        $allDoctors = $this->headQuarter->getAllDoctors();
+        foreach($this->subordinates as $subordinate){
+            $allDoctors = $allDoctors->concat($subordinate->getAllDoctors);
+        }
+        return $allDoctors;
+    }
+
+    public function getAllLocations():Collection
+    {
+        $allLocations=$this->headQuarter->getAllLocations();
+        foreach($this->subordinates as $subordinate){
+            $allLocations = $allLocations->concat($subordinate->getAllLocations);
+        }
+        return $allLocations;
+
+    }
+
+    public function getAllCips():Collection{
+        $allCips = $this->headQuarter->getAllCips();
+        foreach($this->subordinates as $subordinate){
+            $allCips = $allCips->concat($subordinate->getAllCips);
+        }
+        return $allCips;
+    }
+
+    public function getAllEmployees():Collection
+    {
+        $allEmployees=collect([$this]);
+        foreach($this->subordinates as $subordinate){
+            $allEmployees = $allEmployees->concat($subordinate->getAllEmployees());
+        }
+        return $allEmployees;
+    }
+    public function getAllVisitables():Collection{
+        $allVisitables = $this->headQuarter->getAllVisitables();
+        foreach($this->subordinates as $subordinate){
+            $allVisitables = $allVisitables->concat($subordinate->getAllVisitables);
+        }
+        return $allVisitables;
+    }
+    public function reports()
+    {
+        return $this->hasMany(Report::class,'employee_id');
+    }
+
+    public function plans()
+    {
+        return $this->morphMany(Plan::class, 'planable');
+    }
+
+
+}
