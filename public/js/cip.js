@@ -35,8 +35,19 @@ function showCipTable(mainContent){
     }
     table.appendChild(tbody);
 
+    var header = createHtmlElement({tag:"header",className:'mainHeader'});
+    var div = createHtmlElement({tag:"div",innerText:'Dashboard > cip',className:'breadcrumbs'});
+
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Cip Details'});
+    header.appendChild(div);
+    header.appendChild(h1);
+
+    var main=document.getElementById("mainSection");
+    main.className='mainfortable';
     document.getElementById("mainSection").innerHTML='';
+    document.querySelector("#mainSection").appendChild(header);
     document.querySelector("#mainSection").appendChild(table);
+    document.querySelector("#mainSection").appendChild(cretePagination(mainContent));
 }
 
 function showCipFormData(mainContent)

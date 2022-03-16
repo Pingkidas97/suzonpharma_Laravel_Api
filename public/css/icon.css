@@ -47,6 +47,13 @@ a:hover #SubordinatesIcon,a.active #SubordinatesIcon  {
 a:hover #LocationIcon,a.active #LocationIcon  {
     background-image: url(../image/location-dot-solid-hover.svg);
 }
+#DashboardIcon {
+    background: url(../image/gauge-solid.svg) no-repeat;
+  }
+
+a:hover #DashboardIcon,a.active #DashboardIcon  {
+    background-image: url(../image/gauge-solid-hover.svg);
+}
 #UserIcon {
     background: url(../image/circle-user-solid.svg) no-repeat;
   }

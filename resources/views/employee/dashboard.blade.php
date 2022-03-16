@@ -12,7 +12,10 @@
         <span id="MenuIcon" class="sidebar_icon"></span>
         <img src="image/suzan_pharma_logo.png" alt="Suzan Pharma" class="dashboard_logo">
         <nav id="MenuItems">
-             <a id="DoctorSidebar" class="sidebar_item" data-url="{{ route('employee.doctor.show') }}">
+            <a id="DashboardSidebar" class="sidebar_item" data-url="">
+                <span id="DashboardIcon" class="sidebar_icon"></span>Dashboard
+            </a>
+            <a id="DoctorSidebar" class="sidebar_item" data-url="{{ route('employee.doctor.show') }}">
                 <span id="DoctorIcon" class="sidebar_icon"></span>Doctor
             </a>
             <a id="CipSidebar" class="sidebar_item" data-url="{{ route('employee.cip.show') }}">
