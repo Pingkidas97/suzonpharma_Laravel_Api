@@ -74,7 +74,7 @@ form
 	padding: 60px;
     color:#f2f2f2;
 }
-input
+input , select
 {
     background-color: inherit;
     color: inherit;
@@ -118,7 +118,7 @@ label
     margin-top: 18px;
     display: block;
 }
-header
+#FormHeader
 {
     background-color:#f2f2f2;
     color: #07b2d9;
@@ -126,7 +126,7 @@ header
     grid-template-columns: auto auto ;
     padding: 0 3em;
 }
-  header section {
+#FormHeader section {
     padding: 10px;
     font-weight: bold;
     text-transform: uppercase;
@@ -232,9 +232,10 @@ header
 #MenuItems {
 	height: calc(100vh - 194px);
 	overflow-y: scroll;
+    scrollbar-width: thin;
 }
 #mainSection{
-    background-color: #1D2C59;
+    background-color: #1A2D68;
     min-width: 80vw;
     height: 100vh;
     display: inline-flex;
@@ -323,9 +324,159 @@ header
 	text-shadow: 0px 0px 1px rgba(255,255,255, 1);
 	font-size: 0.7em;
 	padding: 1em .5em;
+    color: #f2f2f2;
 }
 #loginForm {
 	overflow-y: scroll;
 	height: calc(100vh - 400px);
 }
+.formDiv {
+	position: fixed;
+	left: 30px;
+	margin-top: 2em;
+	border-radius: 10px;
+	background: #f2f2f2;
+	color: #1D2C59;
+	right: 30px;
+	top: 30px;
+	bottom: 30px;
+	scrollbar-width: thin;
+    overflow-y: scroll;
+}
+.formDiv input , .formDiv select
+{
+    border-bottom: 1px solid #1D2C59;
+}
 
+#PopUpButton {
+	background: #1d2c59;
+	border: 0;
+	box-shadow: inset 2px 2px 5px rgba(455,255,255,0.5), inset 1px 1px 5px rgba(0,0,0,.5), 2px 2px 5px #000;
+	padding: 1em 2em;
+	grid-column: 1 / 3;
+}
+#PopUpButton:hover {
+	background: #1d2c59;
+	color: #ffffff;
+	box-shadow: none;
+}
+#FormHeader {
+	position: fixed;
+	text-transform: capitalize;
+	background-color: #1D2C59;
+	margin-bottom: 15px;
+	padding: 20px;
+	color: #f2f2f2;
+	border-top-right-radius: 10px;
+	border-top-left-radius: 10px;
+	z-index: 1;
+	top: 30px;
+	left: 30px;
+	right: 30px;
+}
+#PopUpForm {
+	position: fixed;
+	top: 0;
+	background: rgba(22, 22, 22, 0.6);
+	left: 0;
+	right: 0;
+	bottom: 0;
+}
+.grid{
+    display: grid;
+    grid-template-columns: auto auto ;
+    grid-column-gap: 50px;
+  }
+  .fieldset
+  {
+      border: 0;
+  }
+#PopUpClose{
+    width: 1em;
+    justify-self: right;
+    cursor: pointer;
+}
+
+#PopUpAlert{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    /* background-color: #07b2d980; */
+    z-index : 50;
+}
+#PopUpAlertMessage {
+	border-radius: 10px;
+	background: #07b2d9;
+	color: #f2f2f2;
+	margin: calc((100vh - 228.167px - 100px) / 2) auto 0;
+	padding: 20px 25px;
+	display: block;
+    font-size: 1.3em;
+	text-align: center;
+	max-width: fit-content;
+    animation: zoom 1s ease-out;
+}
+#PopUpAlertButton {
+	background: #1d2c59;
+	border: 0;
+    border-radius: 10px;
+	padding: 0.6em 1.5em;
+	grid-column: 1 / 3;
+    margin-top: 30px;
+}
+#PopUpAlertButton:hover {
+	background: #1d2c59;
+	color: #ffffff;
+	box-shadow: none;
+}
+
+@keyframes zoom {
+    from{
+        transform: scale(0.1,0.1);
+    }
+    to{
+        transform: scale(1.0,1.0);
+    }
+}
+.mainHeader {
+	color: #f2f2f2;
+	text-transform: capitalize;
+}
+#mainSection.mainfortable {
+	flex-direction: column;
+	align-items: stretch;
+    justify-content: flex-start;
+}
+.breadcrumbs {
+	background: #051851;
+	font-size: 0.9em;
+}
+.mainHeader *{
+	padding: 20px;
+}
+#Pagination {
+	background: #051851;
+	display: flex;
+	align-content: center;
+	justify-content: center;
+}
+.pagination_button {
+	padding: 5px;
+	background: #f2f2f2;
+	color: #1d2c59;
+	margin: 10px;
+	min-width: 70px;
+	text-align: center;
+	font-size: .8em;
+	border-radius: .25rem;
+	font-weight: 800;
+    cursor: default;
+}
+
+.pagination_button.clickable {
+    cursor: pointer;
+  }

@@ -18,47 +18,14 @@ class CipController extends Controller
         // dd($user);
         if($cip==null)
         {
-            if(get_class($user) == User::class)
-            {
-                $cips = Visitable::all()->whereNotNull('cip');
-            }else{
-                $cips=$user->getAllCips();
-            }
-            // dd($cips);
-            return response()->json(["cips"=>$cips->all(),"type"=>"cipList"],200);
+            return response()->json(["cips"=>$this->getCips($user)->all(),"type"=>"cipList","url"=>route("employee.cip.show")],200);
 
         }
         if(get_class($user) == User::class || $user->getAllCips()->pluck('id')->contains($cip->id))
         {
-            return response()->json(['cip'=>$cip,"type"=>"cip"],200);
+            return response()->json(["csrf"=>csrf_token(),'cip'=>$cip,"locations"=>$user->getAlllocations(),"type"=>"cip","url"=>route("employee.cip.show")],200);
         }
         throw new AuthorizationException("You are not authorised to view this cip");
-
-
-
-
-
-
-
-
-
-
-        // $user = Auth::user();
-        // if(get_class($user) == User::class)
-        // {
-        //     if($cip==null)
-        //     {
-        //         return response()->json(['cips'=>cip::all()],201);
-        //     }
-
-        //     return response()->json(['cips'=>$cip],201);
-        // }
-
-        // if($cip==null)
-        // {
-        //     return response()->json(['cips'=>$user->getAllCips()],201);
-        // }
-
     }
 
     public function storeCip(Request $request ,Cip $cip=null)
@@ -69,7 +36,6 @@ class CipController extends Controller
             'dob'=> 'required|date',
             'anniversary'=> 'required|date',
             'location_id'=> 'required|exists:locations,id|integer',
-            'status'=> 'nullable',
             'associated_hospital'=> 'required|string|max:255',
         ];
 
@@ -113,15 +79,23 @@ class CipController extends Controller
         $visitable->anniversary = $values["anniversary"];
         $visitable->location_id = $values["location_id"];
         $visitable->email = $values["email"];
-        $visitable->status = $values["status"];
         $visitable->save();
         // $cip->id = $visitable->id;
         $cip->associated_hospital = $values["associated_hospital"];
         $cip->visitable()->associate($visitable);
         $cip->save();
         $msg='Great! Cip Successfully Store ';
-        return response()->json(['message'=>$msg],201);
+        return response()->json(['message'=>$msg, "cips"=>$this->getCips($user),"type"=>"cipList","url"=>route("employee.cip.show")],201);
 
+    }
+
+
+    private function getCips($user){
+        if(get_class($user) == User::class)
+        {
+            return Visitable::all()->whereNotNull('cip');
+        }
+        return $user->getAllCips();
     }
 
 }

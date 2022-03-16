@@ -6,9 +6,6 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Suzan Pharma | Dashboard</title>
     <link rel="icon" type="image/x-icon" href="image/suzan_pharma_fabicon.png">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/icon.css">
-    <link rel="stylesheet" href="css/media450.css">
 </head>
 <body id="dashboardBody">
     <section  class="sidebar">
@@ -30,7 +27,7 @@
             <a id="SubordinatesSidebar" class="sidebar_item" data-url="{{ route('employee.plan.show') }}">
                 <span id="SubordinatesIcon" class="sidebar_icon"></span>Subordinates
             </a>
-            <a id="LocationSidebar" class="sidebar_item" data-url="{{ route('employee.doctor.show') }}">
+            <a id="LocationSidebar" class="sidebar_item" data-url="{{ route('employee.location.show') }}">
                 <span id="LocationIcon" class="sidebar_icon"></span>Location
             </a>
         </nav>

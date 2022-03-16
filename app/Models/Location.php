@@ -13,6 +13,7 @@ class Location extends Model
         'name',
         'type',
     ];
+    protected $with =["parent"];
 
     public function parent()
     {

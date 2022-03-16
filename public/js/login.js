@@ -29,41 +29,14 @@ function dashboardBody(body){
 
 }
 
-function formload(evt){
-    if(evt.target.status == 200){
-        response = JSON.parse(evt.target.response)
-        token =response.token;
-        console.log(response);
-        const myHeaders = new Headers();
-        myHeaders.append('Authorization','Bearer ' + token);
 
-        fetch(response.url, {
-        headers: myHeaders
-        })
-        .then(function(response) {
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            return response.text();
-            })
-        .then(dashboardBody);
-    }else if(evt.target.status == 422){
-        console.log(JSON.parse(evt.target.response));
-        let errors = JSON.parse(evt.target.response).errors;
-        for(error in errors){
-            let element = document.querySelector("*[name="+error+"]");
-            showError(element, errors[error]);
-            console.log(element);
-        }
-    }
-}
 
 
 function login(evt){
     document.querySelectorAll('.error').forEach((ele,i,arr)=>{
         ele.remove();
     });
-    let url = document.querySelector(".grid-item:not(.disabled)").dataset.url
+     let url = document.querySelector(".grid-item:not(.disabled)").dataset.url
     let formData=new FormData(loginForm);
     let xhr=new XMLHttpRequest();
     xhr.addEventListener('load',formload);

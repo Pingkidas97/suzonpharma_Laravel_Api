@@ -12,20 +12,51 @@ class LocationApiController extends Controller
     public function showlocation(Location $location=null)
     {
         $user = Auth::user();
-        if(get_class($user) == User::class)
-        {
-            if($location==null)
-            {
-                return response()->json(['locations'=>Location::all()],201);
-            }
-
-            return response()->json(['locations'=>$location],201);
-        }
-
         if($location==null)
         {
-            return response()->json(['locations'=>$user->getAlllocations()],201);
+            if(get_class($user) == User::class)
+            {
+                $locations = Location::all();
+            }else{
+                $locations=$user->getAlllocations();
+            }
+
+            return response()->json(["locations"=>$locations->all(),"type"=>"locationList","url"=>route("employee.location.show")],200);
+
         }
+        if(get_class($user) == User::class || $user->getAlllocations()->pluck('id')->contains($location->id))
+        {
+            return response()->json(['location'=>$location,"type"=>"location"],200);
+        }
+        throw new AuthorizationException("You are not authorised to view this location");
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // $user = Auth::user();
+        // if(get_class($user) == User::class)
+        // {
+        //     if($location==null)
+        //     {
+        //         return response()->json(['locations'=>Location::all()],201);
+        //     }
+
+        //     return response()->json(['locations'=>$location],201);
+        // }
+
+        // if($location==null)
+        // {
+        //     return response()->json(['locations'=>$user->getAlllocations()],201);
+        // }
 
 
 

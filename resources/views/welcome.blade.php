@@ -43,5 +43,7 @@
         <script src="js/doctor.js"></script>
         <script src="js/cip.js"></script>
         <script src="js/status.js"></script>
+        <script src="js/edit.js"></script>
+        <script src="js/location.js"></script>
     </body>
  </html>

@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -34,22 +35,34 @@ class Handler extends ExceptionHandler
      */
     public function register()
     {
+        $this->renderable(function(NotFoundHttpException $e, $request){
+            dd($e);
+            if($request->ajax() || $request->wantsJson()){
+                return response()->json([
+                        "success"=>false,
+                        "error"=>[
+                            "code"=>$e->getCode(),
+                            "message"=>$e->getMessage(),
+                        ],
+                    ], 400);
+                }
+            });
         $this->reportable(function (Throwable $e) {
             //
         });
     }
 
-    public function render($request, Throwable $e)
-    {
-        if($request->ajax() || $request->wantsJson()){
-            return response()->json([
-                "success"=>false,
-                "error"=>[
-                    "code"=>$e->getCode(),
-                    "message"=>$e->getMessage(),
-                ],
-            ], 400);
-        }
-        return parent::render($request, $e);
-    }
+    // public function render($request, Throwable $e)
+    // {
+    //     if($request->ajax() || $request->wantsJson()){
+    //         return response()->json([
+    //             "success"=>false,
+    //             "error"=>[
+    //                 "code"=>$e->getCode(),
+    //                 "message"=>$e->getMessage(),
+    //             ],
+    //         ], 400);
+    //     }
+    //     return parent::render($request, $e);
+    // }
 }
