@@ -27,7 +27,7 @@ class CreateEmployeesTable extends Migration
             $table->foreignId('designation_id')->constrained('deesignations');
             $table->bigInteger('user_id')->constrained('users');
             $table->bigInteger('manager_id',false,true)->nullable();
-            $table->foreign('manager_id')->references('id')->on('employees');
+            // $table->foreign('manager_id')->references('id')->on('employees');
 
             $table->timestamps();
         });

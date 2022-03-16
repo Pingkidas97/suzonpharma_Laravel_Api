@@ -20,7 +20,7 @@ class CreateUsersTable extends Migration
             $table->string('password');
             $table->tinyInteger('status',false,true)->default(1);
             $table->foreignId('role_id')->constrained('roles');
-            $table->bigInteger('created_by')->constrained('users')->nullable();
+            $table->bigInteger('created_by')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

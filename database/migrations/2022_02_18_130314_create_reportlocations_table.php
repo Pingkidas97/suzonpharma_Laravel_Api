@@ -18,6 +18,7 @@ class CreateReportlocationsTable extends Migration
             $table->foreign("id")->references("id")->on("reports");
             $table->decimal('lat');
             $table->decimal('long');
+            $table->decimal("accuracy");
             $table->timestamps();
         });
     }

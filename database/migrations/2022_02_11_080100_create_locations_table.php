@@ -18,7 +18,7 @@ class CreateLocationsTable extends Migration
             $table->string('name');
             $table->tinyInteger('type')->unsigned();
             $table->bigInteger('location_id',false,true)->nullable();
-            $table->foreign('location_id')->references('id')->on('locations');
+            // $table->foreign('location_id')->references('id')->on('locations');
 
             $table->timestamps();
         });
