@@ -23,13 +23,13 @@ class EmployeeSeeder extends Seeder
             'imei' => '45346548435454',
             'email'=>'pingki@dreamzinteractive.com',
             'phone' => '8958598878',
-            'doj'=> '22-02-2022',
+            'doj'=> '2022-02-22',
             'status'=>'1'
         ]);
         $user->headQuarter()->associate(Location::where ('name','default Location')->first());
 
         $user->designation()->associate(Deesignation::where ('name','default Designation')->first());
-        $user->password=Hash::make('1234');
+        $user->password=Hash::make('Password For Pingki');
         $user->save();
     }
 }
