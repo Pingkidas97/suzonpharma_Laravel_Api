@@ -1,7 +1,7 @@
 <?php
 
 namespace Database\Seeders;
-use App\Models\Designation;
+use App\Models\Deesignation;
 use Illuminate\Database\Seeder;
 
 class DesignationSeeder extends Seeder
@@ -13,7 +13,7 @@ class DesignationSeeder extends Seeder
      */
     public function run()
     {
-        Designation::create([
+        Deesignation::create([
             'name'=>'default Designation',
         ]);
     }
