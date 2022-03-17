@@ -2,13 +2,13 @@
 
 namespace Database\Seeders;
 
+use App\Models\Deesignation;
 use App\Models\Location;
-use App\Models\Designation;
 use App\Models\Employee;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
-class UserSeeder extends Seeder
+class EmployeeSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -26,9 +26,9 @@ class UserSeeder extends Seeder
             'doj'=> '22-02-2022',
             'status'=>'1'
         ]);
-        $user->headQuarter()->associate(Location ::where ('name','default Location')->first());
+        $user->headQuarter()->associate(Location::where ('name','default Location')->first());
 
-        $user->designation()->associate(Designation ::where ('name','default Designation')->first());
+        $user->designation()->associate(Deesignation::where ('name','default Designation')->first());
         $user->password=Hash::make('1234');
         $user->save();
     }
