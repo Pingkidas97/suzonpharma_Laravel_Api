@@ -135,7 +135,7 @@ class EmployeeApiController extends Controller
         //         array('name' => 'Plan111', 'url' =>route("employee.plan.show"), 'iconId' => 'PlanIcon');
         //     }
 
-         return response()->json(['length'=>$employeeListLength]);
+         return response()->json(['length'=>$employeeDashboard]);
         // return response()->json(['Reports'=>$user->getAllEmployees()],201);
         // return json_encode(Auth::user());
        // return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
