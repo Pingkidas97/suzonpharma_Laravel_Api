@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CipController;
+use App\Http\Controllers\CommonController;
 use App\Http\Controllers\DeesignationApiController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\EmployeeApiController;
@@ -162,8 +163,8 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
 
         //REPORT ROUTES
         Route::prefix("report")->group(function(){
-            Route::get('/{employee?}',[ReportController::class,'showReport'])->name("employee.report.show");
-            Route::get('employee/{employee}/{date}',[ReportController::class,'showDateReport'])->name("employee.report.showDateReport");
+            Route::get('/',[ReportController::class,'showReport'])->name("employee.report.show");
+            // Route::get('employee/{employee}/{date}',[ReportController::class,'showDateReport'])->name("employee.report.showDateReport");
 
             //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
             Route::post('/store/{report?}',[ReportController::class,'storeReport'])->name("employee.report.store");
@@ -185,7 +186,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
 });
 
 
-
+Route::get("/",[CommonController::class,"checkForLogin"])->name("commonUrl");
 
 //post api for login
 Route::post('admin/login',[UserApiController::class,"login"])->name("admin.login");

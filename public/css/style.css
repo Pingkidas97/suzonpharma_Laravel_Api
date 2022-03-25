@@ -387,6 +387,11 @@ label
     grid-template-columns: auto auto ;
     grid-column-gap: 50px;
   }
+.gridreport{
+    display: grid;
+    grid-template-columns:auto auto auto ;
+    grid-column-gap: 50px;
+  }
   .fieldset
   {
       border: 0;
@@ -455,8 +460,12 @@ label
 	background: #051851;
 	font-size: 0.9em;
 }
-.mainHeader *{
+.mainHeader > *{
 	padding: 20px;
+}
+.mainHeader .breadcrumbs .sidebar_item:hover{
+    cursor: pointer;
+    color:  #07b2d9;
 }
 #Pagination {
 	background: #051851;

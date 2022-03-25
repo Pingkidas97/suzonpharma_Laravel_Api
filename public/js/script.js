@@ -1,4 +1,7 @@
-var token='';
+// var token='';
+// document.cookie =token;
+var csrf='';
+var report_data_url='';
 let showError = (element, error)=>{
     let span = document.createElement("SPAN");
     span.className = "error";
@@ -25,21 +28,14 @@ function successAlert(message)
 function formload(evt){
     if(evt.target.status == 200){
         response = JSON.parse(evt.target.response)
-        token =response.token;
-        console.log(response);
-        const myHeaders = new Headers();
-        myHeaders.append('Authorization','Bearer ' + token);
-
-        fetch(response.url, {
-        headers: myHeaders
-        })
-        .then(function(response) {
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            return response.text();
-            })
-        .then(dashboardBody);
+        window.sessionStorage.setItem("api-token", response.token);
+        // token =response.token;
+        // document.cookie=encodeURIComponent(token);
+        // document.cookie=token;
+        // window.sessionStorage.setItem("csrf",response.csrf);
+        let element = createHtmlElement({tag:"a"});
+        element.dataset.url = response.url;
+        CallForshowTable(element);
     }else if(evt.target.status == 422){
         console.log(JSON.parse(evt.target.response));
         let errors = JSON.parse(evt.target.response).errors;
@@ -50,10 +46,15 @@ function formload(evt){
         }
     }
     else if(evt.target.status == 201){
-        // message = JSON.parse(evt.target.response).message;
         displayMainSection(JSON.parse(evt.target.response));
-        // successAlert(message);
-        // closePopUpForm()
+    }
+    else if(evt.target.status == 210){
+        window.sessionStorage.removeItem("api-token");
+        // token='';
+        // alert(token);
+        // document.cookie =token;
+        // alert(document.cookie );
+        window.location.reload();
     }
 }
 
@@ -61,7 +62,7 @@ function createTableBody(tabledata)
 {
     var tr = createHtmlElement({tag:"tr"});
     for (let index = 0; index < tabledata.length; index++) {
-        if(tabledata[index].nodeName!=undefined)
+         if(tabledata[index].nodeName!=undefined)
         {
             var td = createHtmlElement({tag:"td",appendChild:tabledata[index]});
         tr.appendChild(td);
@@ -91,6 +92,7 @@ function createHtmlElement(data)
    var htmlTag= document.createElement(data.tag);
    htmlTag.className=(data.className!= undefined) ? data.className : '';
    htmlTag.id=(data.id!= undefined) ? data.id : '';
+   htmlTag.for=(data.for!= undefined) ? data.for : '';
    htmlTag.innerText=(data.innerText!= undefined) ? data.innerText : '';
    (data.appendChild!= undefined) ? htmlTag.appendChild(data.appendChild) : '';
    htmlTag.value=(data.value!= undefined) ? data.value : '';
@@ -98,6 +100,7 @@ function createHtmlElement(data)
    htmlTag.src=(data.src!= undefined) ? data.src : '';
    htmlTag.style=(data.style!= undefined) ? data.style : '';
    htmlTag.name=(data.name!= undefined) ? data.name : '';
+   htmlTag.placeholder=(data.placeholder!= undefined) ? data.placeholder : '';
    data.selected != undefined?htmlTag.selected="selected":"";
    return htmlTag;
 }
@@ -139,7 +142,7 @@ function closePopUpForm()
 }
 function callForStoreForm(element)
 {
-    let storeDataForm = document.querySelector("#PopUpForm form");
+    let storeDataForm = document.querySelector("#PopUpForm form, #loginForm");
     let formData=new FormData(storeDataForm);
     var object = {};
     formData.forEach(function(value, key){
@@ -150,9 +153,11 @@ function callForStoreForm(element)
     xhr.addEventListener('load',formload);
     xhr.open("post", element.dataset.url);
     xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
-    xhr.setRequestHeader("Authorization","Bearer " + token);
+    if(window.sessionStorage.getItem("api-token") != undefined){
+        xhr.setRequestHeader("Authorization","Bearer " + window.sessionStorage.getItem("api-token"));
+    }
     xhr.setRequestHeader("Content-Type","application/json");
-    xhr.setRequestHeader("X-CSRF-TOKEN", element.dataset.csrf);
+    xhr.setRequestHeader("X-CSRF-TOKEN", window.sessionStorage.getItem("csrf"));
     xhr.send(json);
 }
 function storePopUpForm()
@@ -163,20 +168,29 @@ function storePopUpForm()
     });
 }
 function displayMainSection(mainContent){
+    console.log(mainContent);
     let type=mainContent.type;
+    if(mainContent.csrf != undefined){
+        window.sessionStorage.setItem("csrf", mainContent.csrf);
+    }
     switch(mainContent.type){
         case 'doctorList':
             showDoctorTable(mainContent);
             addEventTotoggle_button();
             editForm();
+            initialiseTableSearchBox();
             break;
         case 'cipList':
             showCipTable(mainContent);
             addEventTotoggle_button();
             editForm();
+            initialiseTableSearchBox();
             break;
         case 'locationList':
             showLocationTable(mainContent);
+            break;
+        case 'reportList':
+            showReportTable(mainContent);
             break;
         case 'doctor':
             showDoctorFormData(mainContent);
@@ -188,7 +202,24 @@ function displayMainSection(mainContent){
             closePopUpForm();
             storePopUpForm();
             break;
+        case "dashboard":
+            dashboardBody(mainContent.dashboard);
+            break;
+        case "login":
+            loginContainer(mainContent);
+            initialise();
+            break;
+        case "employee":
+            alert("fg");
+                dashboardBody(mainContent.dashboard);
+                break;
+
     }
+    if(mainContent.type!="login")
+    {
+        initialiseMenubar();
+    }
+
     if(mainContent.message != undefined){
         successAlert(mainContent.message);
         closePopUpForm();
@@ -199,12 +230,17 @@ function CallForshowTable(element)
 {
     const myHeaders = new Headers();
     myHeaders.append('Content-Type', 'application/json');
-    myHeaders.append('Authorization','Bearer ' + token);
+    myHeaders.append('Authorization','Bearer ' + window.sessionStorage.getItem("api-token"));
     myHeaders.append("X-Requested-With", "XMLHttpRequest");
+
     fetch(element.dataset.url,{headers: myHeaders}).then(function(response) {
         if (!response.ok) {
+            if(response.status == 401){
+                callCommonUrl();
+            }
             throw new Error(`HTTP error! status: ${response.status}`);
         }
+        window.sessionStorage.setItem("url", element.dataset.url);
         return response.json();
         })
     .then(displayMainSection);
@@ -220,14 +256,39 @@ function changeSidebar(evt)
     ele.classList.add('active');
     // let url = ele.dataset.url;
     CallForshowTable(ele);
-
+    // alert(token);
+    // document.cookie=token;
+    // alert(document.cookie );
+}
+function callForLogout(element)
+{
+    let xhr=new XMLHttpRequest();
+    xhr.addEventListener('load',formload);
+    xhr.open("post", element.currentTarget.dataset.url);
+    xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+    xhr.setRequestHeader("Authorization","Bearer " + window.sessionStorage.getItem("api-token"));
+    // xhr.setRequestHeader("Content-Type","application/json");
+    xhr.setRequestHeader("X-CSRF-TOKEN",window.sessionStorage.getItem("csrf"));
+    xhr.send();
 }
 
+initialiseTableSearchBox =()=>{
+    document.getElementById("tableSearchBox").focus();
+    document.querySelector('#tableSearchBox').addEventListener('keyup',evt=>{
+        element = evt.currentTarget;
+        value=element.value;
+        element.dataset.url = element.dataset.url + "?search="+element.value;
+        CallForshowTable(element);
+    });
+}
 initialiseMenubar =()=>{
         document.querySelectorAll('.sidebar_item').forEach((ele,i,arr)=>{
         ele.addEventListener('click',changeSidebar);
     });
-
+    document.querySelector('#logout').addEventListener('click',callForLogout);
+    document.querySelectorAll('.tableSelectBox').forEach((ele,i,arr)=>{
+        ele.addEventListener('change',callForReportUrl);
+    });
 }
 
 cretePagination = response =>{
@@ -273,3 +334,49 @@ cretePagination = response =>{
 let paginationClicked = event =>{
     CallForshowTable(event.currentTarget);
 };
+
+function callCommonUrl()
+{
+    const myHeaders = new Headers();
+    myHeaders.append('Content-Type', 'application/json');
+    // var ca = document.cookie.split(';');
+
+//    for (var i = 0; i < ca.length; i++) {
+//        token = ca[1];
+//        alert(token);
+//        }
+// if(ca.length=='2')
+// {
+    // for (var i = 0; i < ca.length; i++) {
+            //    token = ca[1];
+            //    alert(token);
+            //    }
+// }
+// alert(token);
+    // myHeaders.append('Authorization','Bearer ' + token);
+    myHeaders.append("X-Requested-With", "XMLHttpRequest");
+
+    fetch(url,{headers: myHeaders}).then(function(response) {
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        // window.sessionStorage.setItem("csrf",response.csrf);
+        return response.json();
+        })
+    .then(displayMainSection);
+}
+
+window.addEventListener('load', (event) => {
+    console.log(document.cookie);
+    if(window.sessionStorage.getItem("api-token") == undefined && window.sessionStorage.getItem("url") == undefined){
+        callCommonUrl();
+    }else{
+        let element = document.createElement("b");
+        element.dataset.url = window.sessionStorage.getItem("url");
+        CallForshowTable(element);
+    }
+
+
+//    callCommonUrl();
+
+});

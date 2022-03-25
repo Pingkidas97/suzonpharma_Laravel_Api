@@ -102,6 +102,7 @@ class EmployeeApiController extends Controller
 
         return response()->json([
             'url' => route("employee.dashboard"),
+            'csrf'=>csrf_token(),
             'token' => $employee->createToken('mobile', ['role:employee'])->plainTextToken
         ]);
 
@@ -109,16 +110,42 @@ class EmployeeApiController extends Controller
     }
 
     public function dashboard(){
+        $user = Auth::user();
+        $employeeList=$user->getAllEmployees();
+        $employeeListLength=count($employeeList);
+        $employeeDashboard= array();
+        dd($employeeDashboard);
+        $employeeDashboard[]= array('name' => 'Dashboard', 'url' => route("employee.dashboard"), 'iconId' => 'DashboardIcon');
+
+        $employeeDashboard[]= array('name' => 'Doctor', 'url' =>route("employee.doctor.show"), 'iconId' => 'DoctorIcon');
+
+        $employeeDashboard[]= array('name' => 'Cip', 'url' =>route("employee.cip.show"), 'iconId' => 'CipIcon');
+
+        $employeeDashboard[]=array('name' => 'View Report', 'url' =>route("employee.report.show"), 'iconId' => 'ReportIcon');
+
+        $employeeDashboard[]=array('name' => 'Location', 'url' =>route("employee.location.show"), 'iconId' => 'LocationIcon');
+
+        $employeeDashboard[]=array('name' => 'Plan', 'url' => route("employee.plan.show"), 'iconId' => 'PlanIcon');
+
+
+
+
+        // if($employeeListLength>1)
+        //     {$employeeDashboard[]=
+        //         array('name' => 'Plan111', 'url' =>route("employee.plan.show"), 'iconId' => 'PlanIcon');
+        //     }
+
+         return response()->json(['length'=>$employeeListLength]);
+        // return response()->json(['Reports'=>$user->getAllEmployees()],201);
         // return json_encode(Auth::user());
-        return view('employee.dashboard');
+       // return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
     }
 
     public function logout(Request $request)
     {
         Auth::user()->tokens()->delete();
-        return[
-            'message'=>'Logged out'
-        ];
+        return response()->json(['message'=>'Logged out'],210);
+
     }
 
 }

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{{-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -6,13 +6,13 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Suzan Pharma | Dashboard</title>
     <link rel="icon" type="image/x-icon" href="image/suzan_pharma_fabicon.png">
-</head>
+</head> --}}
 <body id="dashboardBody">
     <section  class="sidebar">
         <span id="MenuIcon" class="sidebar_icon"></span>
         <img src="image/suzan_pharma_logo.png" alt="Suzan Pharma" class="dashboard_logo">
         <nav id="MenuItems">
-            <a id="DashboardSidebar" class="sidebar_item" data-url="">
+            <a id="DashboardSidebar" class="sidebar_item active" data-url="{{route("employee.dashboard")}}">
                 <span id="DashboardIcon" class="sidebar_icon"></span>Dashboard
             </a>
             <a id="DoctorSidebar" class="sidebar_item" data-url="{{ route('employee.doctor.show') }}">
@@ -21,11 +21,11 @@
             <a id="CipSidebar" class="sidebar_item" data-url="{{ route('employee.cip.show') }}">
                 <span id="CipIcon" class="sidebar_icon"></span>Cip
             </a>
-            <a id="PlanSidebar" class="sidebar_item" data-url="{{ route('employee.report.show') }}">
+            <a id="PlanSidebar" class="sidebar_item" data-url="{{ route('employee.plan.show') }}">
                 <span id="PlanIcon" class="sidebar_icon"></span>Plan
             </a>
             <a id="ReportSidebar" class="sidebar_item" data-url="{{ route('employee.report.show') }}">
-                <span id="ReportIcon" class="sidebar_icon"></span>Report
+                <span id="ReportIcon" class="sidebar_icon"></span>View Report
             </a>
             <a id="SubordinatesSidebar" class="sidebar_item" data-url="{{ route('employee.plan.show') }}">
                 <span id="SubordinatesIcon" class="sidebar_icon"></span>Subordinates
@@ -39,9 +39,9 @@
             <span id="UserName"> Pingki das</span>
             <span id="ArrowIcon" class="sidebar_icon"></span>
             <nav class="dropdown-content">
-                <a><span id="ProfileIcon" class="sidebar_icon"></span>My Profile</a>
+                <a class="sidebar_item"  ><span id="ProfileIcon" class="sidebar_icon"></span>My Profile</a>
                 <a><span id="ChangepasswordIcon" class="sidebar_icon"></span>Change Password</a>
-                <a><span id="LogoutIcon" class="sidebar_icon"></span>LogOut</a>
+                <a id="logout" data-url="{{ route('employee.logout') }}"> <span id="LogoutIcon" class="sidebar_icon"></span>LogOut</a>
             </nav>
         </section>
     </section>
@@ -98,4 +98,4 @@
     </main>
     <script src="js/calender.js"></script>
 </body>
-</html>
+{{-- </html> --}}

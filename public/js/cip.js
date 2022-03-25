@@ -1,5 +1,4 @@
 function showCipTable(mainContent){
-    console.log(mainContent);
     var table = createHtmlElement({
         tag:"table",
         id:"CipTable",
@@ -15,8 +14,11 @@ function showCipTable(mainContent){
         //start status
         var outerDiv = createHtmlElement({tag:"div"});
         if(cip.status=='0')
-        {var div = createHtmlElement({tag:"div",className:'button_area off'});}
-        else{var div = createHtmlElement({tag:"div",className:'button_area'});}
+        {
+            var div = createHtmlElement({tag:"div",className:'button_area off'});
+        }else{
+            var div = createHtmlElement({tag:"div",className:'button_area'});
+        }
         div.dataset.url=mainContent.url+"/"+cip.id+"/status";
         var button_div =createHtmlElement({tag:"div",className:'button',id:'ball'});
         div.appendChild(button_div) ;
@@ -33,11 +35,24 @@ function showCipTable(mainContent){
 
         tbody.appendChild(tr);
     }
+    if(mainContent.cips.length==0)
+    {
+        var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+        td.setAttribute("colspan", 8);
+        var tr=createHtmlElement({tag:"tr"});
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+    }
+
     table.appendChild(tbody);
 
     var header = createHtmlElement({tag:"header",className:'mainHeader'});
-    var div = createHtmlElement({tag:"div",innerText:'Dashboard > cip',className:'breadcrumbs'});
-
+    var div = createHtmlElement({tag:"div",className:'breadcrumbs'});
+    var span = createHtmlElement({tag:"span",innerText:'Dashboard',className:'sidebar_item'});
+    span.dataset.url=mainContent.dashboardUrl;
+    div.appendChild(span);
+    var span = createHtmlElement({tag:"span",innerText:' > Cip',});
+    div.appendChild(span);
     var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Cip Details'});
     header.appendChild(div);
     header.appendChild(h1);
@@ -46,28 +61,42 @@ function showCipTable(mainContent){
     main.className='mainfortable';
     document.getElementById("mainSection").innerHTML='';
     document.querySelector("#mainSection").appendChild(header);
+    var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
+    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Cip'});
+    input.dataset.url=mainContent.url+"/store/";
+    input.dataset.locations = JSON.stringify(mainContent.locations) ;
+    input.dataset.csrf=mainContent.csrf;
+    input.addEventListener("click", (evt)=>{
+        showCipFormData({locations:JSON.parse(evt.currentTarget.dataset.locations),url:evt.currentTarget.dataset.url,csrf:evt.currentTarget.dataset.csrf});
+        closePopUpForm();
+        storePopUpForm();
+    });
+    div.appendChild(input);
+    var searchBox = createHtmlElement({tag:"input",id:'tableSearchBox',type:'text',placeholder:'Search Text ...',value:mainContent.search});
+    searchBox.dataset.url=mainContent.url;
+    div.appendChild(searchBox);
+    document.querySelector("#mainSection").appendChild(div);
+
     document.querySelector("#mainSection").appendChild(table);
     document.querySelector("#mainSection").appendChild(cretePagination(mainContent));
 }
 
 function showCipFormData(mainContent)
 {
-console.log(mainContent.cip.visitable);
-
 var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'});
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.cip.visitable.name,id:"Name",name:"name",type:"text",innerText:"Name"}));
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.cip.visitable.email,id:"Email",name:"email",type:"email",innerText:"Email Id"}));
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.cip.visitable.phone,id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.cip.visitable.dob,id:"Dob",name:"dob",type:"date",innerText:"Date Of Birth"}));
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.cip.visitable.anniversary,id:"Anniversary",name:"anniversary",type:"date",innerText:"Anniversary"}));
-    form.appendChild(createFieldSet({tag:"select",value:mainContent.cip.visitable.location_id,id:"Location",name:"location_id",type:"date",innerText:"Location",list:mainContent.locations}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.cip==undefined)?"":mainContent.cip.visitable.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.cip==undefined)?"":mainContent.cip.visitable.email),id:"Email",name:"email",type:"email",innerText:"Email Id"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.cip==undefined)?"":mainContent.cip.visitable.phone),id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.cip==undefined)?"":mainContent.cip.visitable.dob),id:"Dob",name:"dob",type:"date",innerText:"Date Of Birth"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.cip==undefined)?"":mainContent.cip.visitable.anniversary),id:"Anniversary",name:"anniversary",type:"date",innerText:"Anniversary"}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.cip==undefined)?"":mainContent.cip.visitable.location_id),id:"Location",name:"location_id",type:"date",innerText:"Location",list:mainContent.locations}));
 
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.cip.associated_hospital,id:"Associated_hospital",name:"associated_hospital",type:"text",innerText:"Associated Hospital"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.cip==undefined)?"":mainContent.cip.associated_hospital),id:"Associated_hospital",name:"associated_hospital",type:"text",innerText:"Associated Hospital"}));
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:'Update',});
-    input.dataset.url=mainContent.url+"/store/"+mainContent.cip.id;
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.cip==undefined)?"Save":'Update'),});
+    input.dataset.url=((mainContent.cip==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.cip.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
 
@@ -77,7 +106,7 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:'Edit  Details'});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.doctor==undefined)?"Add New Details":'Edit  Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);

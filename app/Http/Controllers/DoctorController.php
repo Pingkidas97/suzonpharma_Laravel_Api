@@ -16,18 +16,21 @@ class DoctorController extends Controller
     public function showDoctor(Request $request, Doctor $doctor=null)
     {
         $user = Auth::user();
-        // dd(get_class($user) == User::class);
         if($doctor==null)
         {
-            $responseArray = $this->getDoctors($user, $request->page);
+            $responseArray = $this->getDoctors($user, $request->page, $request->search);
             $responseArray["type"] = "doctorList";
             $responseArray["url"]=route("employee.doctor.show");
+            $responseArray["dashboardUrl"]=route("employee.dashboard");
+            $responseArray["search"]=$request->search;
+            $responseArray["locations"]=$user->getAlllocations();
+            $responseArray["csrf"]=csrf_token();
             return response()->json($responseArray,200);
 
         }
         if(get_class($user) == User::class || $user->getAllDoctors()->pluck('id')->contains($doctor->id))
         {
-            return response()->json(["csrf"=>csrf_token(),'doctor'=>$doctor, "locations"=>$user->getAlllocations(),"type"=>"doctor","url"=>route("employee.doctor.show")],200);
+            return response()->json(["csrf"=>csrf_token(),'doctor'=>$doctor, "locations"=>$user->getAlllocations(),"type"=>"doctor","dashboardUrl"=>route("employee.dashboard"),"url"=>route("employee.doctor.show")],200);
         }
         throw new AuthorizationException("You are not authorised to view this doctor");
     }
@@ -100,7 +103,7 @@ class DoctorController extends Controller
         $doctor->category = $values["category"];
         $doctor->visitable()->associate($visitable);
         $doctor->save();
-        $responseArray = $this->getDoctors($user, $request->page);
+        $responseArray = $this->getDoctors($user,$request->page,$request->search);
         $responseArray["type"] = "doctorList";
         $responseArray["url"]=route("employee.doctor.show");
         $responseArray["message"]='Great! Doctor Successfully Store ';
@@ -108,9 +111,9 @@ class DoctorController extends Controller
 
     }
 
-    private function getDoctors($user, $page){
+    private function getDoctors($user, $page, $search){
         if($page == null)$page = 1;
-        $count = 5;
+        $count = 7;
         $doctors = null;
         if(get_class($user) == User::class)
         {
@@ -118,8 +121,13 @@ class DoctorController extends Controller
         }else{
             $doctors = $user->getAllDoctors();
         }
+        if($search!=null){
+            $doctors = $doctors->filter(function($doc, $i)use($search){
+                return strpos($doc->name, $search)!==false||strpos($doc->email, $search)!==false||strpos($doc->phone, $search)!==false||strpos($doc->location->name, $search)!==false||strpos($doc->doctor->speciality, $search)!==false||strpos($doc->doctor->category, $search)!==false;
+            });
+        }
         $lastPage = ($doctors->count()%$count == 0)? intdiv($doctors->count(), $count):intdiv($doctors->count(), $count)+1;
-        return ["doctors"=>$doctors->values()->skip(($page-1)*$count)->take($count)->all(),"lastPage"=>$lastPage, "currentPage"=>intval($page)];
+        return ["doctors"=>($doctors->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($doctors->count() == 0)?0:intval($page)];
 
     }
 

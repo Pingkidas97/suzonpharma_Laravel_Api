@@ -1,6 +1,5 @@
 
 function showDoctorTable(mainContent){
-
     var table = createHtmlElement({
         tag:"table",
         id:"DoctorTable",
@@ -37,11 +36,24 @@ function showDoctorTable(mainContent){
 
         tbody.appendChild(tr);
     }
+    if(tbody.children.length == 0)
+    {
+        var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+        td.setAttribute("colspan", 9);
+        var tr=createHtmlElement({tag:"tr"});
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+    }
+
     table.appendChild(tbody);
 
     var header = createHtmlElement({tag:"header",className:'mainHeader'});
-    var div = createHtmlElement({tag:"div",innerText:'Dashboard > Doctor',className:'breadcrumbs'});
-
+    var div = createHtmlElement({tag:"div",className:'breadcrumbs'});
+    var span = createHtmlElement({tag:"span",innerText:'Dashboard',className:'sidebar_item'});
+    span.dataset.url=mainContent.dashboardUrl;
+    div.appendChild(span);
+    var span = createHtmlElement({tag:"span",innerText:' > Doctor',});
+    div.appendChild(span);
     var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Doctor Details'});
     header.appendChild(div);
     header.appendChild(h1);
@@ -50,6 +62,22 @@ function showDoctorTable(mainContent){
     main.className='mainfortable';
     document.getElementById("mainSection").innerHTML='';
     document.querySelector("#mainSection").appendChild(header);
+    var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
+    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Doctor'});
+    input.dataset.url=mainContent.url+"/store";
+    input.dataset.locations = JSON.stringify(mainContent.locations) ;
+    input.dataset.csrf=mainContent.csrf;
+    input.addEventListener("click", (evt)=>{
+        showDoctorFormData({locations:JSON.parse(evt.currentTarget.dataset.locations),url:evt.currentTarget.dataset.url,csrf:evt.currentTarget.dataset.csrf});
+        closePopUpForm();
+        storePopUpForm();
+    });
+    div.appendChild(input);
+    var searchBox = createHtmlElement({tag:"input",id:'tableSearchBox',type:'text',placeholder:'Search Text ...',value:mainContent.search});
+    searchBox.dataset.url=mainContent.url;
+    div.appendChild(searchBox);
+    document.querySelector("#mainSection").appendChild(div);
+
     document.querySelector("#mainSection").appendChild(table);
     document.querySelector("#mainSection").appendChild(cretePagination(mainContent));
 }
@@ -59,20 +87,20 @@ function showDoctorTable(mainContent){
 function showDoctorFormData(mainContent)
 {
     var form = createHtmlElement({tag:"form",id:"doctorForm",className:'grid formDiv'});
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.doctor.visitable.name,id:"Name",name:"name",type:"text",innerText:"Name"}));
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.doctor.visitable.email,id:"Email",name:"email",type:"email",innerText:"Email Id"}));
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.doctor.visitable.phone,id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.doctor.visitable.dob,id:"Dob",name:"dob",type:"date",innerText:"Date Of Birth"}));
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.doctor.visitable.anniversary,id:"Anniversary",name:"anniversary",type:"date",innerText:"Anniversary"}));
-    form.appendChild(createFieldSet({tag:"select",value:mainContent.doctor.visitable.location_id,id:"Location",name:"location_id",type:"date",innerText:"Location",list:mainContent.locations}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.email),id:"Email",name:"email",type:"email",innerText:"Email Id"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.phone),id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.dob),id:"Dob",name:"dob",type:"date",innerText:"Date Of Birth"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.anniversary),id:"Anniversary",name:"anniversary",type:"date",innerText:"Anniversary"}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.location_id),id:"Location",name:"location_id",type:"date",innerText:"Location",list:mainContent.locations}));
 
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.doctor.speciality,id:"Speciality",name:"speciality",type:"text",innerText:"Speciality"}));
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.doctor.category,id:"Category",name:"category",type:"text",innerText:"Category"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.speciality),id:"Speciality",name:"speciality",type:"text",innerText:"Speciality"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.category),id:"Category",name:"category",type:"text",innerText:"Category"}));
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:'Update',});
-    input.dataset.url=mainContent.url+"/store/"+mainContent.doctor.id;
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.doctor==undefined)?"Save":'Update'),});
+    input.dataset.url=((mainContent.doctor==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.doctor.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
 
@@ -82,7 +110,7 @@ function showDoctorFormData(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:'Edit  Details'});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.doctor==undefined)?"Add New Details":'Edit  Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);

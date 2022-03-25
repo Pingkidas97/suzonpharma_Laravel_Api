@@ -1,0 +1,145 @@
+function showReportTable(mainContent){
+    var table = createHtmlElement({
+        tag:"table",
+        id:"ReportTable",
+        className:'table',
+    });
+    var thead = createHtmlElement({tag:"thead"});
+    var tr=createTableHeader(['#','Doctor / Cip Name','Call Notes','Medicine'])
+    thead.appendChild(tr);
+    table.appendChild(thead);
+    var tbody = createHtmlElement({tag:"tbody"});
+    for (const i in mainContent.reports['reports']) {
+        let report = mainContent.reports['reports'][i];
+        let medicine='';
+        for (const j in report.medicines)
+        {
+            medicine=medicine+report.medicines[j].name;
+
+            if(j!=report.medicines.length-1)
+            {
+                medicine=medicine+',';
+            }
+        }
+        var tr=createTableBody([(parseInt(i)+1),report.visitable.name,report.reportcallnotes.callnotes,medicine]) ;
+
+        tbody.appendChild(tr);
+    }
+    if(tbody.children.length == 0)
+    {
+        var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+        td.setAttribute("colspan", 4);
+        var tr=createHtmlElement({tag:"tr"});
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+
+    var header = createHtmlElement({tag:"header",className:'mainHeader'});
+    var div = createHtmlElement({tag:"div",className:'breadcrumbs'});
+    var span = createHtmlElement({tag:"span",innerText:'Dashboard',className:'sidebar_item'});
+    span.dataset.url=mainContent.dashboardUrl;
+    div.appendChild(span);
+    var span = createHtmlElement({tag:"span",innerText:' > Report',});
+    div.appendChild(span);
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Report Details'});
+    header.appendChild(div);
+    header.appendChild(h1);
+
+    var main=document.getElementById("mainSection");
+    main.className='mainfortable';
+    document.getElementById("mainSection").innerHTML='';
+    document.querySelector("#mainSection").appendChild(header);
+    var div = createHtmlElement({tag:"div",className:'tableSearchArea gridreport'});
+    report_data_url=mainContent.url;
+    var fieldset =createHtmlElement({tag:"fieldset",className:"tableSelectHeading grid"});
+    var h3=createHtmlElement({tag:"h4",innerText:"Employee : "});
+    fieldset.appendChild(h3)
+    var employeeSelect =createHtmlElement({tag:"select",name:"employee",value:mainContent.employees.selected,className:"tableSelectBox"});
+    let employee=mainContent.employees.employees;
+            for (const key in employee) {
+                if (Object.hasOwnProperty.call(employee, key)) {
+                    let optionData = {tag:"option",value:key,innerText:employee[key]};
+                    if(key == mainContent.employees.selected){
+                        optionData.selected = "selected";
+                    }
+                    var option =createHtmlElement(optionData);
+                    employeeSelect.appendChild(option);
+                }
+            }
+    employeeSelect.dataset.url=mainContent.url;
+    fieldset.appendChild(employeeSelect);
+    div.appendChild(fieldset);
+
+
+    var fieldset =createHtmlElement({tag:"fieldset",className:"tableSelectHeading grid"});
+    var h3=createHtmlElement({tag:"h4",innerText:"Month-Year : "});
+    fieldset.appendChild(h3)
+    var monthYearSelect =createHtmlElement({tag:"select",name:"month_year",value:mainContent.reportMonthYears.selected,className:"tableSelectBox"});
+        let monthYear= mainContent.reportMonthYears.dates;
+        for (const key in monthYear) {
+            if (Object.hasOwnProperty.call(monthYear, key)) {
+                let optionData = {tag:"option",value:monthYear[key],innerText:monthYear[key]};
+                if(monthYear[key] == mainContent.reportMonthYears.selected){
+                    optionData.selected = "selected";
+                }
+                var option =createHtmlElement(optionData);
+                monthYearSelect.appendChild(option);
+            }
+        }
+    monthYearSelect.dataset.url=mainContent.url;
+    fieldset.appendChild(monthYearSelect);
+    div.appendChild(fieldset);
+
+
+    var fieldset =createHtmlElement({tag:"fieldset",className:"tableSelectHeading grid"});
+    var h3=createHtmlElement({tag:"h4",innerText:"Day : "});
+    fieldset.appendChild(h3)
+    var daySelect =createHtmlElement({tag:"select",name:"selected_date",value:mainContent.reportDates.selected,className:"tableSelectBox"});
+        let day=mainContent.reportDates.dates;
+        var flag=0;
+        for (const key in day) {
+            if (Object.hasOwnProperty.call(day, key)) {
+                let optionData = {tag:"option",value:day[key],innerText:day[key]};
+                if(day[key] == mainContent.reportDates.selected){
+                    optionData.selected = true;
+                    flag=1;
+                }
+                var option =createHtmlElement(optionData);
+                daySelect.appendChild(option);
+            }
+        }
+        if(flag==0)
+        {
+            let optionData = {tag:"option",value:mainContent.reportDates.selected,innerText:mainContent.reportDates.selected};
+            optionData.selected = true;
+            optionData.disabled = true;
+            var option =createHtmlElement(optionData);
+            daySelect.appendChild(option);
+        }
+    daySelect.dataset.url=mainContent.url;
+    fieldset.appendChild(daySelect);
+    div.appendChild(fieldset);
+    document.querySelector("#mainSection").appendChild(div);
+
+    document.querySelector("#mainSection").appendChild(table);
+    document.querySelector("#mainSection").appendChild(cretePagination(mainContent.reports));
+}
+function callForReportUrl(evt){
+   var employee= document.getElementsByName('employee')[0].value;
+   var month_year=document.getElementsByName('month_year')[0].value;
+   var selected_date=document.getElementsByName('selected_date')[0].value;
+   var url=report_data_url+'?employee='+employee+'&month_year='+month_year+'&selected_date='+selected_date;
+   const myHeaders = new Headers();
+    // myHeaders.append('Content-Type', 'application/json');
+    myHeaders.append('Authorization','Bearer ' + token);
+    myHeaders.append("X-Requested-With", "XMLHttpRequest");
+
+    fetch(url,{headers: myHeaders}).then(function(response) {
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+        })
+    .then(displayMainSection);
+}

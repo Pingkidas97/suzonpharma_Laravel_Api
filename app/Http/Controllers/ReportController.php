@@ -13,31 +13,128 @@ use phpDocumentor\Reflection\Types\Nullable;
 
 class ReportController extends Controller
 {
-    public function showReport(Employee $employee=null)
+    public function showReport(Request $request)
     {
         $user = Auth::user();
-        if(get_class($user) == (User::class))
+
+        if(isset($request->employee)){
+            $selectedEmployee = Employee::find($request->employee);
+        }
+        elseif(get_class(Auth::user()) == Employee::class){
+            $selectedEmployee = Auth::user();
+        }
+        $responseArray['employees'] = $this->getEmployees($selectedEmployee??Auth::user());
+        if(isset($selectedEmployee)){
+            $responseArray["reportMonthYears"] = $this->getReportMonthYears($selectedEmployee, $request->month_year);
+        }
+        if(isset($selectedEmployee)){
+            $responseArray["reportDates"] = $this->getReportDates($selectedEmployee, $responseArray["reportMonthYears"]["selected"], $request->selected_date);
+        }
+        if(isset($selectedEmployee)){
+            $responseArray["reports"] = $this->getReports($selectedEmployee, $responseArray["reportMonthYears"]["selected"], $responseArray["reportDates"]["selected"],$request->page);
+        }
+
+        $responseArray["type"] = "reportList";
+        // $responseArray["url"] =route("employee.report.show",["employee"=>$selectedEmployee, "month_year"=>$responseArray["reportMonthYears"]["selected"], "selected_date"=> $responseArray["reportDates"]["selected"]]);
+        $responseArray["url"] =route("employee.report.show");
+            return response()->json($responseArray,200);
+
+        if(get_class($user) == User::class || $user->getAllEmployees()->pluck('id')->contains($employee->id))
         {
-            if($employee==null)
-            {
-                return response()->json(['employees'=>Employee::all()],201);
+
+            return response()->json(["csrf"=>csrf_token(),'report'=>$employee->reports->pluck('report_date'), "locations"=>$user->getAlllocations(),"type"=>"report","dashboardUrl"=>route("employee.dashboard"),"url"=>route("employee.report.show")],200);
+        }
+        throw new AuthorizationException("You are not authorised to view this report");
+
+
+
+
+        // if(get_class($user) == (User::class))
+        // {
+        //     if($employee==null)
+        //     {
+        //         return response()->json(['employees'=>Employee::all()],201);
+        //     }
+        //     return response()->json(['Reports'=>$employee->reports->pluck('report_date')],201);
+        // }
+        // if($employee==null)
+        // {
+        //     return response()->json(['Reports'=>$user->getAllEmployees()],201);
+
+        // }
+        // if(!$user->getAllEmployees()->pluck('id')->contains($employee->id)){
+        //     return response()->json([
+        //         'message'=>"The given data was invalid.",
+        //         "errors"=>[
+        //             "Employee"=>"You cannot show this employee report",
+        //         ],],422);
+        // }
+
+        // return response()->json(['Reports'=>$employee->reports->pluck('report_date')],201);
+
+    }
+
+    private function getEmployees($user){
+        $employeesArray = [];
+        if(get_class($user) == User::class)
+        {
+            $employees = Employee::all();
+        }else{
+            $employees = $user->getAllEmployees();
+            $employeesArray["selected"] = $user->id;
+        }
+        foreach($employees as $employee){
+            $employeeArray[$employee->id]="$employee->name(".$employee->headQuarter->name.")";
+        }
+        $employeesArray["employees"] = $employeeArray;
+        //return response()->json(["employees"=>$employeeArray]);
+        return $employeesArray;
+
+    }
+    private function getReportMonthYears(Employee $user, $selectedDate = null){
+        $dates = $user->reports->pluck('report_date');
+        $report_dates["selected"] = $selectedDate??date("M-Y", strtotime($dates->max()));
+        $report_dates["dates"]=$dates->sort()->transform(function($val, $i){
+            return date("M-Y", strtotime($val));
+        })->unique()->values()->all();
+
+        return $report_dates;
+    }
+
+    private function getReportDates(Employee $employee, $selectedMonth, $selectedDate){
+        $dates = $employee->reports->pluck("report_date")->filter(
+            function($val, $i) use ($selectedMonth){
+                return date("M-Y", strtotime($val)) == $selectedMonth;
             }
-            return response()->json(['Reports'=>$employee->reports->pluck('report_date')],201);
-        }
-        if($employee==null)
-        {
-            return response()->json(['Reports'=>$user->getAllEmployees()],201);
+        );
+        $report_dates["selected"] = $selectedDate??date("d", strtotime($dates->max()));
+        $report_dates["dates"] = $dates->sort()->transform(
+            function($val, $i){
+                return date("d", strtotime($val));
+            }
+        )->unique()->values()->all();
+        return $report_dates;
+    }
 
-        }
-        if(!$user->getAllEmployees()->pluck('id')->contains($employee->id)){
-            return response()->json([
-                'message'=>"The given data was invalid.",
-                "errors"=>[
-                    "Employee"=>"You cannot show this employee report",
-                ],],422);
-        }
-
-        return response()->json(['Reports'=>$employee->reports->pluck('report_date')],201);
+    private function getReports(Employee $employee, $selectedMonth, $selectedDate, $page){
+        if($page == null)$page = 1;
+        $count = 7;
+        $date=date('Y-m-d',strtotime($selectedDate.'-'.$selectedMonth));
+        $reports = $employee->reports->load(["visitable"])->where("report_date",$date);
+        // return $reports;
+        // if(get_class($user) == User::class)
+        // {
+        //     $reports = Visitable::all()->whereNotNull('doctor');
+        // }else{
+        //     $reports = $user->getAllreports();
+        // }
+        // if($search!=null){
+        //     $reports = $reports->filter(function($doc, $i)use($search){
+        //         return strpos($doc->name, $search)!==false||strpos($doc->email, $search)!==false||strpos($doc->phone, $search)!==false||strpos($doc->location->name, $search)!==false||strpos($doc->doctor->speciality, $search)!==false||strpos($doc->doctor->category, $search)!==false;
+        //     });
+        // }
+        $lastPage = ($reports->count()%$count == 0)? intdiv($reports->count(), $count):intdiv($reports->count(), $count)+1;
+        return ["reports"=>($reports->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($reports->count() == 0)?0:intval($page)];
 
     }
     public function showDateReport(Employee $employee,$date)

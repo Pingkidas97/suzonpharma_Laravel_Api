@@ -4,6 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
         <title>Suzan Pharma | Login</title>
         <link rel="icon" type="image/x-icon" href="image/suzan_pharma_fabicon.png">
 
@@ -14,7 +15,7 @@
         <link rel="stylesheet" href="css/status.css">
     </head>
     <body >
-        <section id="LoginContrainer">
+        {{-- <section id="LoginContrainer">
             <section class="login_form">
             </section>
             <div class="form_section">
@@ -31,12 +32,14 @@
                         <label for="password">Password</label></label>
                         <input type="password" value="" id="password" name="password">
                         <button type="button" id="loginBtn">Login</button>
-                        <span class="psw" >Forgot password?</a></span><br>
+                        <span class="psw" >Forgot password?</span>
                     </form>
                 </section>
             </div>
-        </section>
-
+        </section> --}}
+        <script>
+            var url = "{{route("commonUrl")}}";
+        </script>
         <script src="js/script.js"></script>
         <script src="js/login.js"></script>
         <script src="js/calender.js"></script>
@@ -45,5 +48,6 @@
         <script src="js/status.js"></script>
         <script src="js/edit.js"></script>
         <script src="js/location.js"></script>
+        <script src="js/viewreport.js"></script>
     </body>
  </html>

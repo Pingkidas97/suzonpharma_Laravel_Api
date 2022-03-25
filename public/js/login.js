@@ -6,6 +6,7 @@ function chooseemployee(evt)
         button_area.classList.remove('disabled');
         button_area.nextElementSibling.classList.add('disabled');
         document.getElementById("showEmail").innerText='Employee Id';
+        document.getElementById("loginBtn").dataset.url=button_area.dataset.url;
     }
 }
 
@@ -16,6 +17,7 @@ function chooseadmin(evt)
         button_area.classList.remove('disabled');
         button_area.previousElementSibling.classList.add('disabled');
         document.getElementById("showEmail").innerText='Admin Id';
+        document.getElementById("loginBtn").dataset.url=button_area.dataset.url;
     }
 }
 
@@ -52,8 +54,65 @@ function login(evt){
 initialise = ()=>{
         document.querySelector('#employee').addEventListener('click',chooseemployee);
         document.querySelector('#admin').addEventListener('click',chooseadmin);
-        document.querySelector('#loginBtn').addEventListener('click',login);
+        // document.querySelector('#loginBtn').addEventListener('click',callForStoreForm);
+        document.querySelector("#loginBtn").addEventListener('click',function(evt){
+            // let url = evt.currentTarget.dataset.url;
+            callForStoreForm(evt.currentTarget);
+        });
     };
 
 
-window.addEventListener("load", initialise());
+// window.addEventListener("load", initialise());
+
+function loginContainer(mainContent)
+{
+    var LoginContrainer=createHtmlElement({tag:"section",id:"LoginContrainer"});
+        var login_form=createHtmlElement({tag:"section",className:"login_form",});
+        LoginContrainer.appendChild(login_form);
+
+        var form_section=createHtmlElement({tag:"div",className:"form_section"});
+
+            var login_logo=createHtmlElement({tag:"img",src:"image/suzan_pharma_logo.png",className:"login_logo"});
+            login_logo.alt="Suzan Pharma";
+            form_section.appendChild(login_logo);
+
+            var form_border=createHtmlElement({tag:"section",className:"form_border"});
+                var logingridcontainer=createHtmlElement({tag:"div",className:"login-grid-container"});
+                    var employee=createHtmlElement({tag:"div",id:"employee",className:"grid-item",innerText:"Employee"});
+                    employee.dataset.url=mainContent.employeeUrl;
+                    logingridcontainer.appendChild(employee);
+
+                    var admin=createHtmlElement({tag:"div",id:"admin",className:"grid-item disabled",innerText:"Admin"});
+                    admin.dataset.url=mainContent.adminUrl;
+                    logingridcontainer.appendChild(admin);
+                form_border.appendChild(logingridcontainer);
+
+                var loginForm=createHtmlElement({tag:"form",id:"loginForm"});
+
+                    // var csrf=createHtmlElement({tag:"input",type:"hidden", name:"_token",value:mainContent.csrf});
+                    // loginForm.appendChild(csrf);
+
+                    var showEmail=createHtmlElement({tag:"label",for:"email",id:"showEmail",innerText:"Employee Id"});
+                    loginForm.appendChild(showEmail);
+
+                    var email=createHtmlElement({tag:"input",type:"email",id:"email",name:"email",value:""});
+                    loginForm.appendChild(email);
+
+                    var showpassword=createHtmlElement({tag:"label",for:"password",innerText:"Password"});
+                    loginForm.appendChild(showpassword);
+
+                    var password=createHtmlElement({tag:"input",type:"password",id:"password",name:"password",value:""});
+                    loginForm.appendChild(password);
+
+                    var loginBtn=createHtmlElement({tag:"button",type:"button",id:"loginBtn",innerText:"Login"});
+                    loginBtn.dataset.url=mainContent.employeeUrl;
+                    // loginBtn.dataset.csrf = mainContent.csrf;
+                    loginForm.appendChild(loginBtn);
+
+                    var psw=createHtmlElement({tag:"span",className:"psw",innerText:"Forgot password?"});
+                loginForm.appendChild(psw);
+            form_border.appendChild(loginForm);
+        form_section.appendChild(form_border);
+    LoginContrainer.appendChild(form_section);
+    document.querySelector('body').appendChild(LoginContrainer);
+}

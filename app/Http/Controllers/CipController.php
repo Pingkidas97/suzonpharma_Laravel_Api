@@ -12,18 +12,23 @@ use Illuminate\Support\Facades\Auth;
 
 class CipController extends Controller
 {
-    public function showCip(Cip $cip=null)
+    public function showCip(Request $request, Cip $cip=null)
     {
         $user = Auth::user();
-        // dd($user);
         if($cip==null)
         {
-            return response()->json(["cips"=>$this->getCips($user)->all(),"type"=>"cipList","url"=>route("employee.cip.show")],200);
-
+            $responseArray = $this->getCips($user, $request->page, $request->search);
+            $responseArray["type"] = "cipList";
+            $responseArray["url"]=route("employee.cip.show");
+            $responseArray["dashboardUrl"]=route("employee.dashboard");
+            $responseArray["search"]=$request->search;
+            $responseArray["locations"]=$user->getAlllocations();
+            $responseArray["csrf"]=csrf_token();
+            return response()->json($responseArray,200);
         }
         if(get_class($user) == User::class || $user->getAllCips()->pluck('id')->contains($cip->id))
         {
-            return response()->json(["csrf"=>csrf_token(),'cip'=>$cip,"locations"=>$user->getAlllocations(),"type"=>"cip","url"=>route("employee.cip.show")],200);
+            return response()->json(["csrf"=>csrf_token(),'cip'=>$cip,"locations"=>$user->getAlllocations(),"type"=>"cip","dashboardUrl"=>route("employee.dashboard"),"url"=>route("employee.cip.show")],200);
         }
         throw new AuthorizationException("You are not authorised to view this cip");
     }
@@ -84,18 +89,33 @@ class CipController extends Controller
         $cip->associated_hospital = $values["associated_hospital"];
         $cip->visitable()->associate($visitable);
         $cip->save();
-        $msg='Great! Cip Successfully Store ';
-        return response()->json(['message'=>$msg, "cips"=>$this->getCips($user),"type"=>"cipList","url"=>route("employee.cip.show")],201);
+        $responseArray = $this->getCips($user,$request->page,$request->search);
+        $responseArray["type"] = "cipList";
+        $responseArray["url"]=route("employee.cip.show");
+        $responseArray["message"]='Great! Cip Successfully Store ';
+        return response()->json($responseArray,201);
 
     }
 
 
-    private function getCips($user){
+    private function getCips($user, $page, $search){
+        if($page == null)$page = 1;
+        $count = 7;
+        $cips = null;
         if(get_class($user) == User::class)
         {
-            return Visitable::all()->whereNotNull('cip');
+            $cips = Visitable::all()->whereNotNull('cip');
+        }else{
+            $cips = $user->getAllCips();
         }
-        return $user->getAllCips();
+        if($search!=null){
+            $cips = $cips->filter(function($cip, $i)use($search){
+                return strpos($cip->name, $search)!==false||strpos($cip->email, $search)!==false||strpos($cip->phone, $search)!==false||strpos($cip->location->name, $search)!==false||strpos($cip->cip->Associated_hospital, $search)!==false;
+            });
+        }
+        $lastPage = ($cips->count()%$count == 0)? intdiv($cips->count(), $count):intdiv($cips->count(), $count)+1;
+        $page = ($cips->count() == 0)?0:intval($page);
+        return ["cips"=>$cips->values()->skip(($page-1)*$count)->take($count)->all(),"lastPage"=>$lastPage, "currentPage"=>$page];
     }
 
 }

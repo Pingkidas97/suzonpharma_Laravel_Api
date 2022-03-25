@@ -32,3 +32,38 @@
     /* box-shadow: inset 0 0 5px #777; */
     background-color: #7ec9f8;
 }
+.tableSearchArea {
+	background-color: #051851;
+	padding: 15px;
+}
+#TableAddButton {
+	border-radius: 5px;
+	margin: 6px 0;
+	justify-self: start;
+	grid-column: 1 / 2;
+}
+#tableSearchBox {
+	background: #f2f2f2;
+	border-radius: 5px;
+	width: auto;
+	line-height: 2.25em;
+	justify-self: end;
+	align-self: center;
+	margin: 0;
+	grid-column: 2 / 3;
+}
+.tableSelectBox{
+    background: #f2f2f2;
+	border-radius: 5px;
+	width: 100%;
+	line-height: 2.50em;
+	justify-self: start;
+	align-self: center;
+	margin: auto;
+    text-transform: capitalize;
+    color: #000;
+}
+.tableSelectHeading{
+    border: 0;
+    color:#f2f2f2;
+}
