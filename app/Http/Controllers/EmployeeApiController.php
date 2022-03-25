@@ -127,7 +127,7 @@ class EmployeeApiController extends Controller
         $employeeDashboard[]=array('name' => 'Plan', 'url' => route("employee.plan.show"), 'iconId' => 'PlanIcon');
 
 
-        dd($employeeDashboard);
+        // dd($employeeDashboard);
 
 
         // if($employeeListLength>1)
