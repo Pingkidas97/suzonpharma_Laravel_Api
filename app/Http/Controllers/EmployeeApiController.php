@@ -114,7 +114,6 @@ class EmployeeApiController extends Controller
         $employeeList=$user->getAllEmployees();
         $employeeListLength=count($employeeList);
         $employeeDashboard= array();
-        dd($employeeDashboard);
         $employeeDashboard[]= array('name' => 'Dashboard', 'url' => route("employee.dashboard"), 'iconId' => 'DashboardIcon');
 
         $employeeDashboard[]= array('name' => 'Doctor', 'url' =>route("employee.doctor.show"), 'iconId' => 'DoctorIcon');
@@ -128,6 +127,7 @@ class EmployeeApiController extends Controller
         $employeeDashboard[]=array('name' => 'Plan', 'url' => route("employee.plan.show"), 'iconId' => 'PlanIcon');
 
 
+        dd($employeeDashboard);
 
 
         // if($employeeListLength>1)
