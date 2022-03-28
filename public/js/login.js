@@ -56,7 +56,6 @@ initialise = ()=>{
         document.querySelector('#admin').addEventListener('click',chooseadmin);
         // document.querySelector('#loginBtn').addEventListener('click',callForStoreForm);
         document.querySelector("#loginBtn").addEventListener('click',function(evt){
-            // let url = evt.currentTarget.dataset.url;
             callForStoreForm(evt.currentTarget);
         });
     };

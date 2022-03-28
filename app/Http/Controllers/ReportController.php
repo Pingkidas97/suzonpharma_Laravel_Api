@@ -35,6 +35,12 @@ class ReportController extends Controller
         }
 
         $responseArray["type"] = "reportList";
+        if(get_class($user) == User::class)
+        {
+            $responseArray["dashboardUrl"] = route("admin.dashboard");
+        }else{
+            $responseArray["dashboardUrl"] = route("employee.dashboard");
+        }
         // $responseArray["url"] =route("employee.report.show",["employee"=>$selectedEmployee, "month_year"=>$responseArray["reportMonthYears"]["selected"], "selected_date"=> $responseArray["reportDates"]["selected"]]);
         $responseArray["url"] =route("employee.report.show");
             return response()->json($responseArray,200);

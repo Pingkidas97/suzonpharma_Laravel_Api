@@ -137,6 +137,9 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
         // EMPLOYEE LOGOUT
         Route::post('logout',[EmployeeApiController::class,'logout'])->name("employee.logout");
         Route::get("dashboard", [EmployeeApiController::class,'dashboard'])->name("employee.dashboard");
+
+        Route::get("sidebar", [EmployeeApiController::class,'sidebar'])->name("employee.sidebar");
+        Route::get("subordinate", [EmployeeApiController::class,'subordinate'])->name("employee.subordinate");
         //LOCATION ROUTES
         Route::prefix("location")->group(function(){
             Route::get('/{location?}',[LocationApiController::class,'showLocation'])->name("employee.location.show");

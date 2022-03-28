@@ -44,8 +44,9 @@ class Employee extends Model
         return $this->hasMany(Employee::class,"manager_id");
     }
 
-    public function getAllDoctors():Collection{
-        $allDoctors = $this->headQuarter->getAllDoctors();
+    public function getAllDoctors(){
+        $allDoctors = collect();
+        $allDoctors = $allDoctors->concat($this->headQuarter->getAllDoctors());
         foreach($this->subordinates as $subordinate){
             $allDoctors = $allDoctors->concat($subordinate->getAllDoctors);
         }

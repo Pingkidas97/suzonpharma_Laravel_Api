@@ -7,6 +7,7 @@ use App\Models\Deesignation;
 use App\Models\Employee;
 use App\Models\Location;
 use App\Models\Utility;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -102,14 +103,18 @@ class EmployeeApiController extends Controller
 
         return response()->json([
             'url' => route("employee.dashboard"),
+            'sidebarUrl' => route("employee.sidebar"),
             'csrf'=>csrf_token(),
             'token' => $employee->createToken('mobile', ['role:employee'])->plainTextToken
         ]);
 
 
     }
-
-    public function dashboard(){
+    public function subordinate(){
+        $user = Auth::user();
+        return response()->json(['Reports'=>$user->getAllEmployees()],201);
+    }
+    public function sidebar(){
         $user = Auth::user();
         $employeeList=$user->getAllEmployees();
         $employeeListLength=count($employeeList);
@@ -127,18 +132,30 @@ class EmployeeApiController extends Controller
         $employeeDashboard[]=array('name' => 'Plan', 'url' => route("employee.plan.show"), 'iconId' => 'PlanIcon');
 
 
-        // dd($employeeDashboard);
+        if($employeeListLength>1)
+            {$employeeDashboard[]=
+                array('name' => 'Subordinates', 'url' =>route("employee.subordinate"), 'iconId' => 'SubordinatesIcon');
+            }
 
-
-        // if($employeeListLength>1)
-        //     {$employeeDashboard[]=
-        //         array('name' => 'Plan111', 'url' =>route("employee.plan.show"), 'iconId' => 'PlanIcon');
-        //     }
-
-         return response()->json(['length'=>$employeeDashboard]);
+        return response()->json(['sidebar'=>$employeeDashboard,"type"=>"sidebar","name"=>Auth::user()->name,"logoutUrl"=>route("employee.logout")]);
         // return response()->json(['Reports'=>$user->getAllEmployees()],201);
         // return json_encode(Auth::user());
-       // return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
+    //    return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
+    }
+    public function dashboard(){
+        $user = Auth::user();
+
+        $carbon=new Carbon();
+        $year=$carbon->year;
+        $month=$carbon->englishMonth;
+        $year=$carbon->year;
+        $day=$carbon->day;
+        $firstday=$carbon->subDays($day-1)->dayOfWeek;
+        $totalDay=$carbon->daysInMonth;
+        return response()->json(["type"=>"dashboard","carbon"=>$carbon,"year"=>$year,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay]);
+        // return response()->json(['Reports'=>$user->getAllEmployees()],201);
+        // return json_encode(Auth::user());
+    //    return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
     }
 
     public function logout(Request $request)

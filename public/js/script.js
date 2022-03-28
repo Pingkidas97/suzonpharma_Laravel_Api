@@ -27,14 +27,17 @@ function successAlert(message)
 }
 function formload(evt){
     if(evt.target.status == 200){
-        response = JSON.parse(evt.target.response)
+        response = JSON.parse(evt.target.response);
+        console.log(response);
         window.sessionStorage.setItem("api-token", response.token);
+        window.sessionStorage.setItem("url", response.url);
+        window.sessionStorage.setItem("sidebarUrl", response.sidebarUrl);
         // token =response.token;
         // document.cookie=encodeURIComponent(token);
         // document.cookie=token;
         // window.sessionStorage.setItem("csrf",response.csrf);
         let element = createHtmlElement({tag:"a"});
-        element.dataset.url = response.url;
+        element.dataset.url = response.sidebarUrl;
         CallForshowTable(element);
     }else if(evt.target.status == 422){
         console.log(JSON.parse(evt.target.response));
@@ -50,6 +53,7 @@ function formload(evt){
     }
     else if(evt.target.status == 210){
         window.sessionStorage.removeItem("api-token");
+        window.sessionStorage.removeItem("url");
         // token='';
         // alert(token);
         // document.cookie =token;
@@ -169,10 +173,14 @@ function storePopUpForm()
 }
 function displayMainSection(mainContent){
     console.log(mainContent);
-    let type=mainContent.type;
     if(mainContent.csrf != undefined){
         window.sessionStorage.setItem("csrf", mainContent.csrf);
     }
+
+    // if(mainContent.type!="login")
+    // {
+    //     sidebarContainer(mainContent);
+    // }
     switch(mainContent.type){
         case 'doctorList':
             showDoctorTable(mainContent);
@@ -202,15 +210,22 @@ function displayMainSection(mainContent){
             closePopUpForm();
             storePopUpForm();
             break;
+        case "sidebar":
+            sidebarContainer(mainContent);
+            let element = createHtmlElement({tag:"a"});
+            element.dataset.url = window.sessionStorage.getItem("url");
+            CallForshowTable(element);
+            break;
         case "dashboard":
-            dashboardBody(mainContent.dashboard);
+            dashboardContent(mainContent);
+            initialiseCalender(mainContent);
+            // dashboardBody(mainContent.dashboard);
             break;
         case "login":
             loginContainer(mainContent);
             initialise();
             break;
         case "employee":
-            alert("fg");
                 dashboardBody(mainContent.dashboard);
                 break;
 
@@ -232,15 +247,17 @@ function CallForshowTable(element)
     myHeaders.append('Content-Type', 'application/json');
     myHeaders.append('Authorization','Bearer ' + window.sessionStorage.getItem("api-token"));
     myHeaders.append("X-Requested-With", "XMLHttpRequest");
-
+    alert(element.dataset.url);
+    // alert(window.sessionStorage.getItem("api-token"));
     fetch(element.dataset.url,{headers: myHeaders}).then(function(response) {
+        console.log(response);
         if (!response.ok) {
             if(response.status == 401){
                 callCommonUrl();
             }
             throw new Error(`HTTP error! status: ${response.status}`);
         }
-        window.sessionStorage.setItem("url", element.dataset.url);
+        // window.sessionStorage.setItem("url", element.dataset.url);
         return response.json();
         })
     .then(displayMainSection);
@@ -252,7 +269,10 @@ function changeSidebar(evt)
     document.querySelectorAll(".sidebar_item.active").forEach((ele,i,arr)=>{
         ele.classList.remove("active");
     });
+
     let ele = evt.currentTarget;
+    window.sessionStorage.setItem("url", ele.dataset.url);
+
     ele.classList.add('active');
     // let url = ele.dataset.url;
     CallForshowTable(ele);
@@ -337,23 +357,9 @@ let paginationClicked = event =>{
 
 function callCommonUrl()
 {
+    alert("hi");
     const myHeaders = new Headers();
     myHeaders.append('Content-Type', 'application/json');
-    // var ca = document.cookie.split(';');
-
-//    for (var i = 0; i < ca.length; i++) {
-//        token = ca[1];
-//        alert(token);
-//        }
-// if(ca.length=='2')
-// {
-    // for (var i = 0; i < ca.length; i++) {
-            //    token = ca[1];
-            //    alert(token);
-            //    }
-// }
-// alert(token);
-    // myHeaders.append('Authorization','Bearer ' + token);
     myHeaders.append("X-Requested-With", "XMLHttpRequest");
 
     fetch(url,{headers: myHeaders}).then(function(response) {
@@ -367,16 +373,11 @@ function callCommonUrl()
 }
 
 window.addEventListener('load', (event) => {
-    console.log(document.cookie);
     if(window.sessionStorage.getItem("api-token") == undefined && window.sessionStorage.getItem("url") == undefined){
         callCommonUrl();
     }else{
         let element = document.createElement("b");
-        element.dataset.url = window.sessionStorage.getItem("url");
+        element.dataset.url = window.sessionStorage.getItem("sidebarUrl");
         CallForshowTable(element);
     }
-
-
-//    callCommonUrl();
-
 });

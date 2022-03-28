@@ -28,6 +28,7 @@ class DoctorController extends Controller
             return response()->json($responseArray,200);
 
         }
+        // dd($user, );
         if(get_class($user) == User::class || $user->getAllDoctors()->pluck('id')->contains($doctor->id))
         {
             return response()->json(["csrf"=>csrf_token(),'doctor'=>$doctor, "locations"=>$user->getAlllocations(),"type"=>"doctor","dashboardUrl"=>route("employee.dashboard"),"url"=>route("employee.doctor.show")],200);

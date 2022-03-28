@@ -18,6 +18,7 @@ class CommonController extends Controller
             {
                 return response()->json([
                     'url' => route("admin.dashboard"),
+                    'sidebarUrl' => route("admin.sidebar"),
                     'csrf'=>csrf_token(),
                     'type'=>'admin',
                     'token' => $user->createToken('mobile', ['role:admin'])->plainTextToken
@@ -27,6 +28,7 @@ class CommonController extends Controller
             {
                 return response()->json([
                     'url' => route("employee.dashboard"),
+                    'sidebarUrl' => route("employee.sidebar"),
                     'csrf'=>csrf_token(),
                     'type'=>'employee',
                     'token' => $user->createToken('mobile', ['role:employee'])->plainTextToken

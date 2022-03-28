@@ -236,7 +236,7 @@ label
 }
 #mainSection{
     background-color: #1A2D68;
-    min-width: 80vw;
+    min-width: 82vw;
     height: 100vh;
     display: inline-flex;
     justify-content: space-between;
@@ -294,27 +294,31 @@ label
 /* #calenderTable tr:nth-child(odd) td:nth-child(odd){background-color: #d6e7f0;}
 #calenderTable tr:nth-child(even) td:nth-child(even){background-color: #d6e7f0;} */
 
-#calenderTable tr td .table_text:hover {
+#calenderTable .table_text:hover{
     box-shadow: inset 0 0 5px #777;
     /* border-radius: 50%; */
+}
+#calenderTable .currentday{
+    color: #07b2d9;
+    box-shadow: inset 0 0 5px #777;
 }
 .holiday{
     opacity: .3;
     cursor: default;
 }
-#calenderTable td,th {
-    /* width: 50px;
-    height: 50px; */
+#calenderTable tbody td,th {
+    width: 50px;
+    height: 50px;
     cursor: pointer;
-    margin: 20px;
-    padding: 20px 15px;
+    /* margin: 20px;
+    padding: 20px 15px; */
 
     }
 .table_text {
-    background-color: rgba(255,255,255,0.05);
+    background-color: rgba(255, 255, 255, 0.035);
     border-radius: 50%;
     padding: 10px;
-    display: flex;
+    /* display: flex; */
     justify-content: center;
 }
 .error {

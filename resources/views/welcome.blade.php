@@ -39,6 +39,7 @@
         </section> --}}
         <script>
             var url = "{{route("commonUrl")}}";
+            var sidebarUrl='';
         </script>
         <script src="js/script.js"></script>
         <script src="js/login.js"></script>
@@ -49,5 +50,6 @@
         <script src="js/edit.js"></script>
         <script src="js/location.js"></script>
         <script src="js/viewreport.js"></script>
+        <script src="js/dashboard.js"></script>
     </body>
  </html>

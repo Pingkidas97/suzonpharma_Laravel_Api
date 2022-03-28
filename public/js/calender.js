@@ -1,25 +1,35 @@
-function initialiseCalender()
+function initialiseCalender(mainContent)
 {
-    var start=1;
-    var end=31;
-    var data='';
-    for (let index = start; index <= end; index++) {
-        if(index%7==1)
-        {
-            var data=data+'<tr><td><span class="table_text">'+index+'</span></td>';
+    var startdayposition=mainContent.firstday;
+    var totalNoDay=mainContent.totalDay;
+    var day=parseInt(mainContent.day);
+    console.log(day);
+    var showDate='';
+    do {
+        var tr=createHtmlElement({tag:"tr"});;
+        for (let index = 1; index <8; index++) {
+            var td=createHtmlElement({tag:"td"});
+            if (showDate=='' && startdayposition==index) {
+                showDate=1;
+            }
+            td.className='table_text';
+            if(day==showDate)
+            {
+                td.classList.add('currentday');
+            }
+            if(index=='7')
+            {
+                td.style="color:red;";
+            }
+            td.innerText=showDate;
+            tr.appendChild(td);
+            if (showDate!='' && showDate<=totalNoDay) {
+                showDate++;
+            }
+            if (showDate!='' && showDate>totalNoDay) {
+                showDate='';
+            }
         }
-        else if(index%7==0)
-        {
-            var data=data+'<td><span class="table_text">'+index+'</span></td></tr>';
-        }
-        else
-        {
-            var data=data+'<td><span class="table_text">'+index+'</span></td>';
-        }
-
-    }
-    document.getElementById("calender").innerHTML=data;
-
+        document.getElementById("calender").appendChild(tr);
+    } while (showDate!='');
 }
-
-//  window.addEventListener("load", initialiseCalender());
