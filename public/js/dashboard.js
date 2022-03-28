@@ -1,0 +1,89 @@
+function sidebarContainer(mainContent)
+{
+    var body=document.querySelector('body');
+    document.querySelector('body').innerHTML='';
+    body.id="dashboardBody";
+    var sidebar=createHtmlElement({tag:"section",className:"sidebar"});
+        var sidebar_icon=createHtmlElement({tag:"section",className:"sidebar_icon",id:"MenuIcon"});
+        sidebar.appendChild(sidebar_icon);
+
+        var dashboard_logo=createHtmlElement({tag:"img",src:"image/suzan_pharma_logo.png",className:"dashboard_logo"});
+        dashboard_logo.alt="Suzan Pharma";
+        sidebar.appendChild(dashboard_logo);
+
+        var MenuItems=createHtmlElement({tag:"nav",id:"MenuItems"});
+        var sidebarlist=mainContent.sidebar;
+            for (let index = 0; index < sidebarlist.length; index++) {
+                var element = sidebarlist[index];
+                var sidebarContent=createHtmlElement({tag:"a",className:"sidebar_item"});
+                    if(mainContent.type=="sidebar" && index=='0'){
+                        sidebarContent.className='active';
+                    }
+                    sidebarContent.dataset.url=element.url;
+                    var ContentIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:element.iconId});
+                    sidebarContent.appendChild(ContentIcon);
+                    sidebarContent.appendChild(document.createTextNode(element.name));
+                MenuItems.appendChild(sidebarContent);
+            }
+
+
+        sidebar.appendChild(MenuItems);
+
+        var dropdown=createHtmlElement({tag:"section",className:"dropdown"});
+            var UserIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"UserIcon"});
+            dropdown.appendChild(UserIcon);
+            var UserName=createHtmlElement({tag:"span",id:"UserName",innerText:mainContent.name});
+            dropdown.appendChild(UserName);
+            var ArrowIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"ArrowIcon"});
+            dropdown.appendChild(ArrowIcon);
+            var dropdown_content=createHtmlElement({tag:"nav",className:"dropdown-content"});
+                var My_Profile=createHtmlElement({tag:"a",className:"sidebar_item"});
+                My_Profile.dataset.url='';
+                    var ProfileIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"ProfileIcon"});
+                    My_Profile.appendChild(ProfileIcon);
+                    My_Profile.appendChild(document.createTextNode("My Profile"));
+                dropdown_content.appendChild(My_Profile);
+
+                var Change_Password=createHtmlElement({tag:"a",className:"sidebar_item"});
+                Change_Password.dataset.url='';
+                    var ChangepasswordIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"ChangepasswordIcon"});
+                    Change_Password.appendChild(ChangepasswordIcon);
+                    Change_Password.appendChild(document.createTextNode("Change Password"));
+                dropdown_content.appendChild(Change_Password);
+
+                var logout=createHtmlElement({tag:"a",className:"sidebar_item",id:"logout"});
+                    var LogoutIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"LogoutIcon"});
+                    logout.dataset.url=mainContent.logoutUrl;
+                    logout.appendChild(LogoutIcon);
+                    logout.appendChild(document.createTextNode("LogOut"));
+                dropdown_content.appendChild(logout);
+
+            dropdown.appendChild(dropdown_content);
+        sidebar.appendChild(dropdown);
+    document.querySelector('body').appendChild(sidebar);
+    var main=createHtmlElement({tag:"main",id:"mainSection"});
+    document.querySelector('body').appendChild(main);
+}
+function dashboardContent(mainContent){
+    var left_section=createHtmlElement({tag:"section",className:"left_section"});
+        var calenderTable=createHtmlElement({tag:"table",id:"calenderTable"});
+            var thead=createHtmlElement({tag:"thead"});
+                var tr=createHtmlElement({tag:"tr"});
+                    var th=createHtmlElement({tag:"th",innerText:mainContent.month+", "+mainContent.year});
+                    th.colSpan="7";
+                tr.appendChild(th);
+            thead.appendChild(tr);
+                 var tr=createTableHeader(['mon','tue','wed','thu','fri','sat','sun']);
+            thead.appendChild(tr);
+        calenderTable.appendChild(thead);
+        var tbody=createHtmlElement({tag:"tbody",id:"calender"});
+        calenderTable.appendChild(tbody);
+
+
+    left_section.appendChild(calenderTable);
+document.querySelector('#mainSection').appendChild(left_section);
+    var right_section=createHtmlElement({tag:"section",className:"right_section"});
+
+document.querySelector('#mainSection').appendChild(right_section);
+
+}
