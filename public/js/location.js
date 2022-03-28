@@ -25,8 +25,11 @@ function showLocationTable(mainContent){
                 var  hdq='Location';
                 break;
         }
-
-        var tr=createTableBody([(parseInt(i)+1),location['name'],hdq,location.parent.name]) ;
+        let parent = "";
+        if(location.parent!=null){
+            parent = location.parent.name;
+        }
+        var tr=createTableBody([(parseInt(i)+1),location['name'],hdq,parent]) ;
 
         tbody.appendChild(tr);
     }

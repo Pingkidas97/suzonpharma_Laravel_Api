@@ -15,8 +15,12 @@ function sidebarContainer(mainContent)
         var sidebarlist=mainContent.sidebar;
             for (let index = 0; index < sidebarlist.length; index++) {
                 var element = sidebarlist[index];
-                var sidebarContent=createHtmlElement({tag:"a",className:"sidebar_item"});
-                    if(mainContent.type=="sidebar" && index=='0'){
+                let eleId ="";
+                element.name.split(" ").forEach(itm => {
+                    eleId+=itm;
+                });
+                var sidebarContent=createHtmlElement({tag:"a",className:"sidebar_item",id:eleId});
+                    if(mainContent.type=="dashboard"){
                         sidebarContent.className='active';
                     }
                     sidebarContent.dataset.url=element.url;

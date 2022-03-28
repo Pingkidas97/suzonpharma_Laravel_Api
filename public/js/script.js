@@ -187,28 +187,35 @@ function displayMainSection(mainContent){
             addEventTotoggle_button();
             editForm();
             initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Doctor"));
             break;
         case 'cipList':
             showCipTable(mainContent);
             addEventTotoggle_button();
             editForm();
             initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Cip"));
             break;
         case 'locationList':
             showLocationTable(mainContent);
+            selectSidebar(document.querySelector("#Location"));
             break;
         case 'reportList':
             showReportTable(mainContent);
+            selectSidebar(document.querySelector("#ViewReport"));
+
             break;
         case 'doctor':
             showDoctorFormData(mainContent);
             closePopUpForm();
             storePopUpForm();
+            selectSidebar(document.querySelector("#Doctor"));
             break;
         case 'cip':
             showCipFormData(mainContent);
             closePopUpForm();
             storePopUpForm();
+            selectSidebar(document.querySelector("#Cip"));
             break;
         case "sidebar":
             sidebarContainer(mainContent);
@@ -219,15 +226,14 @@ function displayMainSection(mainContent){
         case "dashboard":
             dashboardContent(mainContent);
             initialiseCalender(mainContent);
+            selectSidebar(document.querySelector("#Dashboard"));
             // dashboardBody(mainContent.dashboard);
             break;
         case "login":
             loginContainer(mainContent);
             initialise();
             break;
-        case "employee":
-                dashboardBody(mainContent.dashboard);
-                break;
+
 
     }
     if(mainContent.type!="login")
@@ -266,20 +272,25 @@ function CallForshowTable(element)
 
 function changeSidebar(evt)
 {
-    document.querySelectorAll(".sidebar_item.active").forEach((ele,i,arr)=>{
-        ele.classList.remove("active");
-    });
 
     let ele = evt.currentTarget;
     window.sessionStorage.setItem("url", ele.dataset.url);
-
-    ele.classList.add('active');
+    // selectSidebar(ele);
+    // sidebarContent.className='active';
     // let url = ele.dataset.url;
     CallForshowTable(ele);
     // alert(token);
     // document.cookie=token;
     // alert(document.cookie );
 }
+
+selectSidebar = ele =>{
+    document.querySelectorAll(".sidebar_item.active").forEach((ele,i,arr)=>{
+        ele.classList.remove("active");
+    });
+    ele.classList.add('active');
+};
+
 function callForLogout(element)
 {
     let xhr=new XMLHttpRequest();
