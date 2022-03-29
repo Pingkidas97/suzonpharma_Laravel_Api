@@ -133,8 +133,8 @@ class UserApiController extends Controller
     }
     public function sidebar(){
         $adminDashboard= array();
-        $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon');
-        $adminDashboard[]=array('name' => 'Designation', 'url' =>route("admin.designation.show"), 'iconId' => 'LocationIcon');
+        // $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon');
+        // $adminDashboard[]=array('name' => 'Designation', 'url' =>route("admin.designation.show"), 'iconId' => 'LocationIcon');
 
         $adminDashboard[]= array('name' => 'Dashboard', 'url' => route("admin.dashboard"), 'iconId' => 'DashboardIcon');
 
