@@ -20,7 +20,7 @@ class Employee extends Model
         'doj',
         'status',
     ];
-
+    protected $with =["creator","headQuarter","designation","manager"];
     public function creator()
     {
         return $this->belongsTo(User::class, "user_id");

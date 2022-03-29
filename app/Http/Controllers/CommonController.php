@@ -21,7 +21,7 @@ class CommonController extends Controller
                     'sidebarUrl' => route("admin.sidebar"),
                     'csrf'=>csrf_token(),
                     'type'=>'admin',
-                    'token' => $user->createToken('mobile', ['role:admin'])->plainTextToken
+                    'token' => $user->createToken('mobile', ['role:user'])->plainTextToken
                 ]);
             }
             else

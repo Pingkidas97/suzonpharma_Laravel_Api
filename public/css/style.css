@@ -147,7 +147,8 @@ label
 	display: inline-flex;
 	flex-direction: column;
 	padding: 0 10px;
-	width: fit-content;
+	width: 15vw;
+    white-space:nowrap;
 }
 .sidebar a{
     text-decoration: none;
@@ -236,7 +237,7 @@ label
 }
 #mainSection{
     background-color: #1A2D68;
-    min-width: 82vw;
+    width: 85vw;
     height: 100vh;
     display: inline-flex;
     justify-content: space-between;
@@ -306,7 +307,7 @@ label
     opacity: .3;
     cursor: default;
 }
-#calenderTable tbody td,th {
+#calenderTable td,#calenderTable th {
     width: 50px;
     height: 50px;
     cursor: pointer;

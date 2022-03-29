@@ -16,7 +16,7 @@ class CreateEmployeesTable extends Migration
         Schema::create('employees', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('imei')->unique();
+            $table->string('imei')->unique()->nullable();
             $table->string('phone')->unique();
             $table->string('email')->unique();
             $table->string('password');

@@ -20,10 +20,20 @@ class DoctorController extends Controller
         {
             $responseArray = $this->getDoctors($user, $request->page, $request->search);
             $responseArray["type"] = "doctorList";
-            $responseArray["url"]=route("employee.doctor.show");
-            $responseArray["dashboardUrl"]=route("employee.dashboard");
+
+            if(get_class($user) == User::class)
+            {
+                $responseArray["locations"]=Location::all();
+                $responseArray["dashboardUrl"]=route("admin.dashboard").'admi111n';
+                $responseArray["url"]=route("admin.doctor.show");
+            }
+            else
+            {
+                $responseArray["locations"]=$user->getAlllocations();
+                $responseArray["dashboardUrl"]=route("employee.dashboard");
+                $responseArray["url"]=route("employee.doctor.show");
+            }
             $responseArray["search"]=$request->search;
-            $responseArray["locations"]=$user->getAlllocations();
             $responseArray["csrf"]=csrf_token();
             return response()->json($responseArray,200);
 
@@ -114,7 +124,7 @@ class DoctorController extends Controller
 
     private function getDoctors($user, $page, $search){
         if($page == null)$page = 1;
-        $count = 7;
+        $count = 6;
         $doctors = null;
         if(get_class($user) == User::class)
         {

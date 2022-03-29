@@ -19,10 +19,19 @@ class CipController extends Controller
         {
             $responseArray = $this->getCips($user, $request->page, $request->search);
             $responseArray["type"] = "cipList";
-            $responseArray["url"]=route("employee.cip.show");
-            $responseArray["dashboardUrl"]=route("employee.dashboard");
+            if(get_class($user) == User::class)
+            {
+                $responseArray["locations"]=Location::all();
+                $responseArray["dashboardUrl"]=route("admin.dashboard").'admi111n';
+                $responseArray["url"]=route("admin.cip.show");
+            }
+            else
+            {
+                $responseArray["locations"]=$user->getAlllocations();
+                $responseArray["dashboardUrl"]=route("employee.dashboard");
+                $responseArray["url"]=route("employee.cip.show");
+            }
             $responseArray["search"]=$request->search;
-            $responseArray["locations"]=$user->getAlllocations();
             $responseArray["csrf"]=csrf_token();
             return response()->json($responseArray,200);
         }
@@ -100,7 +109,7 @@ class CipController extends Controller
 
     private function getCips($user, $page, $search){
         if($page == null)$page = 1;
-        $count = 7;
+        $count = 6;
         $cips = null;
         if(get_class($user) == User::class)
         {

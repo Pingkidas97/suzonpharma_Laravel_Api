@@ -16,20 +16,33 @@ use Illuminate\Validation\ValidationException;
 
 class EmployeeApiController extends Controller
 {
-    public function showEmployee(Employee $employee=null)
+    public function showEmployee(Request $request,Employee $employee=null)
     {
         if($employee==null)
         {
-            return response()->json(['employees'=>Employee::all()],201);
+            $page=$request->page;
+            $search= $request->search;
+            if($page == null)$page = 1;
+            $count = 6;
+            $employees=Employee::all();
+            if($search!=null){
+                $employees = $employees->filter(function($emp, $i)use($search){
+                    // dump($emp, $emp->headQuarter, $emp->designation, $emp->creator);
+                    return strpos($emp->name, $search)!==false||strpos($emp->email, $search)!==false||strpos($emp->phone, $search)!==false||strpos($emp->headQuarter->name, $search)!==false||strpos($emp->designation->name, $search)!==false||strpos($emp->creator->name, $search)!==false;
+                });
+            }
+            $lastPage = ($employees->count()%$count == 0)? intdiv($employees->count(), $count):intdiv($employees->count(), $count)+1;
+            return response()->json(["employees"=>($employees->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($employees->count() == 0)?0:intval($page),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.employee.show"),"csrf"=>csrf_token(),"locations"=>Location::all(),"designations"=>Deesignation::all(),"managers"=>Employee::all(),"search"=> $request->search],201);
+
+            //return response()->json(['employees'=>Employee::all()],201);
         }
-        return response()->json(['employees'=>$employee],201);
+        return response()->json(['employees'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
     }
 
     public function storeEmployee(Request $request ,Employee $employee=null)
     {
             $rules=[
                 'name' => 'required|string|max:255',
-                'imei' => 'required|digits_between:15,16|unique:employees,imei'.(isset($employee)?",".$employee->id:""),
                 'phone' => 'required|digits_between:10,15|unique:employees,phone'.(isset($employee)?",".$employee->id:""),
                 'email' => 'required|email|max:255|unique:employees,email'.(isset($employee)?",".$employee->id:""),
                 'doj'=> 'required|date',
@@ -60,7 +73,6 @@ class EmployeeApiController extends Controller
             }
 
             $employee->name = $values["name"];
-            $employee->imei = $values["imei"];
             $employee->phone = $values["phone"];
             $employee->doj = $values["doj"];
             $employee->email = $values["email"];

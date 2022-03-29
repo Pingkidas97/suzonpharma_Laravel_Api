@@ -140,8 +140,12 @@ function closePopUpForm()
                     ele.remove();
                 });
             }
+
         });
     });
+    let element = createHtmlElement({tag:"a"});
+            element.dataset.url = window.sessionStorage.getItem("url");
+            CallForshowTable(element)
 
 }
 function callForStoreForm(element)
@@ -177,10 +181,6 @@ function displayMainSection(mainContent){
         window.sessionStorage.setItem("csrf", mainContent.csrf);
     }
 
-    // if(mainContent.type!="login")
-    // {
-    //     sidebarContainer(mainContent);
-    // }
     switch(mainContent.type){
         case 'doctorList':
             showDoctorTable(mainContent);
@@ -188,6 +188,13 @@ function displayMainSection(mainContent){
             editForm();
             initialiseTableSearchBox();
             selectSidebar(document.querySelector("#Doctor"));
+            break;
+        case 'employeeList':
+            showEmployeeTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Employee"));
             break;
         case 'cipList':
             showCipTable(mainContent);
@@ -211,6 +218,12 @@ function displayMainSection(mainContent){
             storePopUpForm();
             selectSidebar(document.querySelector("#Doctor"));
             break;
+        case 'employee':
+            showEmployeeFormData(mainContent);
+            closePopUpForm();
+            storePopUpForm();
+            selectSidebar(document.querySelector("#Employee"));
+            break;
         case 'cip':
             showCipFormData(mainContent);
             closePopUpForm();
@@ -228,6 +241,9 @@ function displayMainSection(mainContent){
             initialiseCalender(mainContent);
             selectSidebar(document.querySelector("#Dashboard"));
             // dashboardBody(mainContent.dashboard);
+            break;
+        case "admin_dashboard":
+            alert("admin_dashboard");
             break;
         case "login":
             loginContainer(mainContent);
@@ -253,7 +269,7 @@ function CallForshowTable(element)
     myHeaders.append('Content-Type', 'application/json');
     myHeaders.append('Authorization','Bearer ' + window.sessionStorage.getItem("api-token"));
     myHeaders.append("X-Requested-With", "XMLHttpRequest");
-    alert(element.dataset.url);
+    // alert(element.dataset.url);
     // alert(window.sessionStorage.getItem("api-token"));
     fetch(element.dataset.url,{headers: myHeaders}).then(function(response) {
         console.log(response);

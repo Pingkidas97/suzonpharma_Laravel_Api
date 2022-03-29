@@ -51,5 +51,6 @@
         <script src="js/location.js"></script>
         <script src="js/viewreport.js"></script>
         <script src="js/dashboard.js"></script>
+        <script src="js/employee.js"></script>
     </body>
  </html>

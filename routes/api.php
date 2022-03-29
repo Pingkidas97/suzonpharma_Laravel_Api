@@ -42,8 +42,6 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
             Route::post('/store/{user?}',[UserApiController::class,'storeUser'])->name("admin.user.store");
             Route::get('/{user}/status',[UserApiController::class,'statusUser'])->name("admin.user.status");
         });
-        Route::get("dashboard", [EmployeeApiController::class,'dashboard'])->name("admin.dashboard");
-
 
         //LOCATION ROUTES
         Route::prefix("location")->group(function(){
@@ -124,7 +122,10 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
         });
 
         //LOGOUT
-        Route::post('/logout',[UserApiController::class,'logout']);
+        Route::post('logout',[UserApiController::class,'logout'])->name("admin.logout");
+        Route::get("dashboard", [UserApiController::class,'dashboard'])->name("admin.dashboard");
+
+        Route::get("sidebar", [UserApiController::class,'sidebar'])->name("admin.sidebar");
     });
 });
 

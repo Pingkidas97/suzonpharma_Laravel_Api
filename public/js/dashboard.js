@@ -1,5 +1,6 @@
 function sidebarContainer(mainContent)
 {
+    document.querySelector('body').innerHTML='';
     var body=document.querySelector('body');
     document.querySelector('body').innerHTML='';
     body.id="dashboardBody";

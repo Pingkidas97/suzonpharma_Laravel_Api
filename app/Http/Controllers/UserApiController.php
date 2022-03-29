@@ -89,14 +89,33 @@ class UserApiController extends Controller
         // $token=$user->createToken('LaravelAuthApp')->plainTextToken;
         // return response()->json(['message'=>'login done','token'=>$token],201);
 
+        // $request->validate([
+        //     'email' => 'required|email',
+        //     'password' => 'required',
+        // ]);
+
+        // $user = User::where('email', $request->email)->first();
+
+        // if (!$user || !Hash::check($request->password, $user->password)) {
+        //     throw ValidationException::withMessages([
+        //         'email' => ['The provided credentials are incorrect.'],
+        //     ]);
+        // }
+
+        // return response()->json([
+        //     'url' => route("admin.dashboard"),
+        //     'token' => $user->createToken('mobile', ['role:user'])->plainTextToken
+        // ]);
+
         $request->validate([
             'email' => 'required|email',
             'password' => 'required',
         ]);
 
         $user = User::where('email', $request->email)->first();
-
         if (!$user || !Hash::check($request->password, $user->password)) {
+
+        // Sreturn response()->json(Hash::make($request->password));
             throw ValidationException::withMessages([
                 'email' => ['The provided credentials are incorrect.'],
             ]);
@@ -104,14 +123,52 @@ class UserApiController extends Controller
 
         return response()->json([
             'url' => route("admin.dashboard"),
+            'sidebarUrl' => route("admin.sidebar"),
+            'csrf'=>csrf_token(),
             'token' => $user->createToken('mobile', ['role:user'])->plainTextToken
         ]);
 
 
+
+    }
+    public function sidebar(){
+        $adminDashboard= array();
+        $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon');
+        $adminDashboard[]=array('name' => 'Designation', 'url' =>route("admin.designation.show"), 'iconId' => 'LocationIcon');
+
+        $adminDashboard[]= array('name' => 'Dashboard', 'url' => route("admin.dashboard"), 'iconId' => 'DashboardIcon');
+
+        $adminDashboard[]=array('name' => 'Employee', 'url' =>route("admin.employee.show"), 'iconId' => 'SubordinatesIcon');
+
+        $adminDashboard[]= array('name' => 'Doctor', 'url' =>route("admin.doctor.show"), 'iconId' => 'DoctorIcon');
+
+        $adminDashboard[]= array('name' => 'Cip', 'url' =>route("admin.cip.show"), 'iconId' => 'CipIcon');
+
+        $adminDashboard[]=array('name' => 'View Report', 'url' =>route("admin.report.show"), 'iconId' => 'ReportIcon');
+
+        $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon');
+
+        $adminDashboard[]=array('name' => 'Plan', 'url' => route("admin.plan.show"), 'iconId' => 'PlanIcon');
+
+
+
+        return response()->json(['sidebar'=>$adminDashboard,"type"=>"sidebar","name"=>Auth::user()->name,"logoutUrl"=>route("admin.logout")]);
+
     }
     public function dashboard(){
+        // $user = Auth::user();
+
+        // $carbon=new Carbon();
+        // $year=$carbon->year;
+        // $month=$carbon->englishMonth;
+        // $year=$carbon->year;
+        // $day=$carbon->day;
+        // $firstday=$carbon->subDays($day-1)->dayOfWeek;
+        // $totalDay=$carbon->daysInMonth;
+       // return response()->json(["type"=>"dashboard","carbon"=>$carbon,"year"=>$year,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay]);
+        return response()->json(['type'=>"admin_dashboard"],201);
         // return json_encode(Auth::user());
-        return view('admin.dashboard');
+    //    return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
     }
     public function logout(Request $request)
     {
