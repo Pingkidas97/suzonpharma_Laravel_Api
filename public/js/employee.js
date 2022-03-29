@@ -1,0 +1,136 @@
+
+function showEmployeeTable(mainContent){
+    var table = createHtmlElement({
+        tag:"table",
+        id:"EmployeeTable",
+        className:'table',
+    });
+    var thead = createHtmlElement({tag:"thead"});
+    var tr=createTableHeader(['#','Name','Email','Ph No.','D.O.J.','Location','Designation','Manager','Created By','Status','Action'])
+    thead.appendChild(tr);
+    table.appendChild(thead);
+    var tbody = createHtmlElement({tag:"tbody"});
+    for (const i in mainContent.employees) {
+        let employee = mainContent.employees[i];
+        //start status
+        var outerDiv = createHtmlElement({tag:"div"});
+        if(employee.status=='0')
+        {
+            var div = createHtmlElement({tag:"div",className:'button_area off'});
+        }else{
+            var div = createHtmlElement({tag:"div",className:'button_area'});
+        }
+        div.dataset.url=mainContent.url+"/"+employee.id+"/status";
+        var button_div =createHtmlElement({tag:"div",className:'button',id:'ball'});
+        div.appendChild(button_div) ;
+        outerDiv.appendChild(div);
+        var input =createHtmlElement({tag:"input",type:'hidden',value:employee.status,id:'ball'});
+        outerDiv.appendChild(input);
+        //end status
+
+        //start action
+        var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
+        img.dataset.url=mainContent.url+"/"+employee.id;
+        //end action
+        let manager = "";
+        if(employee.manager!=null){
+            manager = employee.manager.name;
+        }
+        var tr=createTableBody([(parseInt(i)+1),employee['name'],employee['email'],employee['phone'],employee['doj'],employee.head_quarter.name,employee.designation.name,manager,employee.creator.name,outerDiv,img]) ;
+
+        tbody.appendChild(tr);
+    }
+    if(tbody.children.length == 0)
+    {
+        var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+        td.setAttribute("colspan", 9);
+        var tr=createHtmlElement({tag:"tr"});
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+    }
+
+    table.appendChild(tbody);
+
+    var header = createHtmlElement({tag:"header",className:'mainHeader'});
+    var div = createHtmlElement({tag:"div",className:'breadcrumbs'});
+    var span = createHtmlElement({tag:"span",innerText:'Dashboard',className:'sidebar_item'});
+    span.dataset.url=mainContent.dashboardUrl;
+    div.appendChild(span);
+    var span = createHtmlElement({tag:"span",innerText:' > Employee',});
+    div.appendChild(span);
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Employee Details'});
+    header.appendChild(div);
+    header.appendChild(h1);
+
+    var main=document.getElementById("mainSection");
+    main.className='mainfortable';
+    document.getElementById("mainSection").innerHTML='';
+    document.querySelector("#mainSection").appendChild(header);
+    var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
+    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Employee'});
+    input.dataset.url=mainContent.url+"/store";
+    input.dataset.locations = JSON.stringify(mainContent.locations) ;
+    input.dataset.designations = JSON.stringify(mainContent.designations) ;
+    input.dataset.managers = JSON.stringify(mainContent.managers) ;
+    input.dataset.csrf=mainContent.csrf;
+    input.addEventListener("click", (evt)=>{
+        showEmployeeFormData({
+            locations:JSON.parse(evt.currentTarget.dataset.locations),
+            designations:JSON.parse(evt.currentTarget.dataset.designations),
+            managers:JSON.parse(evt.currentTarget.dataset.managers),
+            url:evt.currentTarget.dataset.url,
+            csrf:evt.currentTarget.dataset.csrf});
+        closePopUpForm();
+        storePopUpForm();
+    });
+    div.appendChild(input);
+    var searchBox = createHtmlElement({tag:"input",id:'tableSearchBox',type:'text',placeholder:'Search Text ...',value:mainContent.search});
+    searchBox.dataset.url=mainContent.url;
+    div.appendChild(searchBox);
+    document.querySelector("#mainSection").appendChild(div);
+
+    document.querySelector("#mainSection").appendChild(table);
+    document.querySelector("#mainSection").appendChild(cretePagination(mainContent));
+}
+
+
+
+function showEmployeeFormData(mainContent)
+{
+    var form = createHtmlElement({tag:"form",id:"doctorForm",className:'grid formDiv'});
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.email),id:"Email",name:"email",type:"email",innerText:"Email Id"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.phone),id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.doj),id:"Doj",name:"doj",type:"date",innerText:"Date Of Join"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.dol),id:"Anniversary",name:"dol",type:"date",innerText:"Date Of Leave"}));
+
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.location_id),id:"Location",name:"location_id",innerText:"Location",list:mainContent.locations}));
+
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.designation_id),id:"Designation",name:"designation_id",innerText:"Designation",list:mainContent.designations}));
+
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.manager_id),id:"Manager",name:"manager_id",innerText:"Manager",list:mainContent.managers}));
+
+
+
+
+
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
+    input.dataset.url=((mainContent.employee==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.employee.id);
+    input.dataset.csrf = mainContent.csrf;
+    form.appendChild(input);
+
+
+
+    var div =createHtmlElement({tag:"div",id:'PopUpForm'});
+
+    var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
+    var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.employee==undefined)?"Add New Details":'Edit  Details')});
+    header.appendChild(header1);
+    header.appendChild(img);
+    div.appendChild(header);
+
+    div.appendChild(form);
+    document.getElementsByTagName("body")[0].appendChild(div);
+}
+
