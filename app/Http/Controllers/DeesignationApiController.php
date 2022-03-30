@@ -7,13 +7,33 @@ use Illuminate\Http\Request;
 
 class DeesignationApiController extends Controller
 {
-    public function showDesignation(Deesignation $deesignation=null)
+    public function showDesignation(Request $request ,Deesignation $deesignation=null)
     {
+
         if($deesignation==null)
         {
-            return response()->json(['designations'=>Deesignation::all()],201);
+            $page=$request->page;
+            $search= $request->search;
+            if($page == null)$page = 1;
+            $count = 6;
+            $deesignations=Deesignation::all();
+            if($search!=null){
+                $deesignations = $deesignations->filter(function($emp, $i)use($search){
+                    // dump($emp, $emp->headQuarter, $emp->designation, $emp->creator);
+                    return strpos($emp->name, $search)!==false;
+                });
+            }
+            $lastPage = ($deesignations->count()%$count == 0)? intdiv($deesignations->count(), $count):intdiv($deesignations->count(), $count)+1;
+            return response()->json(["deesignations"=>($deesignations->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($deesignations->count() == 0)?0:intval($page),"type"=>"deesignationList","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.deesignation.show"),"csrf"=>csrf_token(),"search"=> $request->search],201);
         }
-        return response()->json(['designations'=>$deesignation],201);
+        return response()->json(['deesignation'=>$deesignation,"type"=>"deesignation","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.deesignation.show"),"csrf"=>csrf_token()],201);
+
+
+        // if($deesignation==null)
+        // {
+        //     return response()->json(['designations'=>Deesignation::all()],201);
+        // }
+        // return response()->json(['designations'=>$deesignation],201);
     }
 
     public function storeDesignation(Request $request ,Deesignation $deesignation=null)

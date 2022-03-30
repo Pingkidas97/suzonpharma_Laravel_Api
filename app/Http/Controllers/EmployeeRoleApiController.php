@@ -7,13 +7,25 @@ use Illuminate\Http\Request;
 
 class EmployeeRoleApiController extends Controller
 {
-    public function showEmployeerole(Employeerole $employeerole=null)
+    public function showEmployeerole(Request $request,Employeerole $employeerole=null)
     {
         if($employeerole==null)
         {
-            return response()->json(['employeeroles'=>Employeerole::all()],201);
+            $page=$request->page;
+            $search= $request->search;
+            if($page == null)$page = 1;
+            $count = 6;
+            $employeeroles=Employeerole::all();
+            if($search!=null){
+                $employeeroles = $employeeroles->filter(function($emp, $i)use($search){
+                    // dump($emp, $emp->headQuarter, $emp->designation, $emp->creator);
+                    return strpos($emp->name, $search)!==false;
+                });
+            }
+            $lastPage = ($employeeroles->count()%$count == 0)? intdiv($employeeroles->count(), $count):intdiv($employeeroles->count(), $count)+1;
+            return response()->json(["employeeroles"=>($employeeroles->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($employeeroles->count() == 0)?0:intval($page),"type"=>"employeeroleList","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.employeerole.show"),"csrf"=>csrf_token(),"search"=> $request->search],201);
         }
-        return response()->json(['employeeroles'=>$employeerole],201);
+        return response()->json(['employeerole'=>$employeerole,"type"=>"employeerole","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.employeerole.show"),"csrf"=>csrf_token()],201);
     }
 
     public function storeEmployeerole(Request $request ,Employeerole $employeerole=null)

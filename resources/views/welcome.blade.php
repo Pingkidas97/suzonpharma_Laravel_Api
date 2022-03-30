@@ -52,5 +52,8 @@
         <script src="js/viewreport.js"></script>
         <script src="js/dashboard.js"></script>
         <script src="js/employee.js"></script>
+        <script src="js/employeerole.js"></script>
+        <script src="js/deesignation.js"></script>
+        <script src="js/adminLocation.js"></script>
     </body>
  </html>

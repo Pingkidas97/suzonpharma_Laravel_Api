@@ -23,7 +23,7 @@
 {
     padding:12px;
     color: #1d2c59;
-    min-width: ;
+    text-transform: capitalize;
 }
 .table tbody tr
 {

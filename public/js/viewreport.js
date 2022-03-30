@@ -1,39 +1,5 @@
 function showReportTable(mainContent){
-    var table = createHtmlElement({
-        tag:"table",
-        id:"ReportTable",
-        className:'table',
-    });
-    var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Doctor / Cip Name','Call Notes','Medicine'])
-    thead.appendChild(tr);
-    table.appendChild(thead);
-    var tbody = createHtmlElement({tag:"tbody"});
-    for (const i in mainContent.reports['reports']) {
-        let report = mainContent.reports['reports'][i];
-        let medicine='';
-        for (const j in report.medicines)
-        {
-            medicine=medicine+report.medicines[j].name;
 
-            if(j!=report.medicines.length-1)
-            {
-                medicine=medicine+',';
-            }
-        }
-        var tr=createTableBody([(parseInt(i)+1),report.visitable.name,report.reportcallnotes.callnotes,medicine]) ;
-
-        tbody.appendChild(tr);
-    }
-    if(tbody.children.length == 0)
-    {
-        var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
-        td.setAttribute("colspan", 4);
-        var tr=createHtmlElement({tag:"tr"});
-        tr.appendChild(td);
-        tbody.appendChild(tr);
-    }
-    table.appendChild(tbody);
 
     var header = createHtmlElement({tag:"header",className:'mainHeader'});
     var div = createHtmlElement({tag:"div",className:'breadcrumbs'});
@@ -120,9 +86,48 @@ function showReportTable(mainContent){
     daySelect.dataset.url=mainContent.url;
     fieldset.appendChild(daySelect);
     div.appendChild(fieldset);
-    document.querySelector("#mainSection").appendChild(div);
+    if(mainContent.reports!=undefined)
+    {
+        document.querySelector("#mainSection").appendChild(div);
+        var table = createHtmlElement({
+            tag:"table",
+            id:"ReportTable",
+            className:'table',
+        });
+        var thead = createHtmlElement({tag:"thead"});
+        var tr=createTableHeader(['#','Doctor / Cip Name','Call Notes','Medicine'])
+        thead.appendChild(tr);
+        table.appendChild(thead);
+        var tbody = createHtmlElement({tag:"tbody"});
+        for (const i in mainContent.reports['reports']) {
+            let report = mainContent.reports['reports'][i];
+            let medicine='';
+            for (const j in report.medicines)
+            {
+                medicine=medicine+report.medicines[j].name;
 
-    document.querySelector("#mainSection").appendChild(table);
+                if(j!=report.medicines.length-1)
+                {
+                    medicine=medicine+',';
+                }
+            }
+            var tr=createTableBody([(parseInt(i)+1),report.visitable.name,report.reportcallnotes.callnotes,medicine]) ;
+
+            tbody.appendChild(tr);
+        }
+        if(tbody.children.length == 0)
+        {
+            var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+            td.setAttribute("colspan", 4);
+            var tr=createHtmlElement({tag:"tr"});
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+        }
+        table.appendChild(tbody);
+        document.querySelector("#mainSection").appendChild(table);
+    }
+
+
     document.querySelector("#mainSection").appendChild(cretePagination(mainContent.reports));
 }
 function callForReportUrl(evt){

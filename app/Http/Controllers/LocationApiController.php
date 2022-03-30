@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Location;
+use App\Models\User;
 use App\Models\Utility;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -15,9 +16,22 @@ class LocationApiController extends Controller
         if ($location == null)
         {
             $responseArray = $this->getLocations($user, $request->page, $request->search);
-            $responseArray["type"] = "locationList";
-            $responseArray["url"]=route("employee.location.show");
-            $responseArray["dashboardUrl"]=route("employee.dashboard");
+            if(get_class($user) == User::class)
+            {
+                foreach(Location::all() as $location){
+                    $location->url = route("admin.location.show",$location);
+                    $responseArray["parents"][] = $location;
+                }
+                $responseArray["dashboardUrl"]=route("admin.dashboard");
+                dd($responseArray["parents"]);
+                // $responseArray["url"]=route("admin.location.show");
+            }
+            else
+            {
+                $responseArray["parents"]=$user->getAlllocations();
+                $responseArray["dashboardUrl"]=route("employee.dashboard");
+                $responseArray["url"]=route("employee.location.show");
+            }
             $responseArray["search"]=$request->search;
             $responseArray["csrf"]=csrf_token();
             return response()->json($responseArray,200);
@@ -25,7 +39,7 @@ class LocationApiController extends Controller
 
         if (get_class($user) == User::class || $user->getAlllocations()->pluck('id')->contains($location->id))
         {
-            return response()->json(["csrf"=>csrf_token(),'location'=>$location,"type"=>"location","dashboardUrl"=>route("employee.dashboard"),"url"=>route("employee.location.show")],200);
+            return response()->json(["csrf"=>csrf_token(),'location'=>$location,"dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.location.show"),"type"=>"location"],200);
         }
         throw new AuthorizationException("You are not authorised to view this location");
 
@@ -86,14 +100,17 @@ class LocationApiController extends Controller
     }
 
     private function getLocations($user, $page, $search){
+        // dd(get_class($user),User::class);
         if($page == null)$page = 1;
         $count = 7;
         $locations = null;
         if(get_class($user) == User::class)
         {
             $locations = Location::all();
+            $type="adminLocationList";
         }else{
             $locations = $user->getAlllocations();
+            $type="locationList";
         }
         if($search!=null){
             $locations = $locations->filter(function($loc, $i)use($search){
@@ -101,7 +118,7 @@ class LocationApiController extends Controller
             });
         }
         $lastPage = ($locations->count()%$count == 0)? intdiv($locations->count(), $count):intdiv($locations->count(), $count)+1;
-        return ["locations"=>($locations->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($locations->count() == 0)?0:intval($page)];
+        return ["locations"=>($locations->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($locations->count() == 0)?0:intval($page),"type"=>$type];
 
     }
 }

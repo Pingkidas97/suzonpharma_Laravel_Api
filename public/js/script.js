@@ -203,6 +203,13 @@ function displayMainSection(mainContent){
             initialiseTableSearchBox();
             selectSidebar(document.querySelector("#Cip"));
             break;
+        case 'adminLocationList':
+            showAdminLocationTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Location"));
+            break;
         case 'locationList':
             showLocationTable(mainContent);
             selectSidebar(document.querySelector("#Location"));
@@ -210,7 +217,20 @@ function displayMainSection(mainContent){
         case 'reportList':
             showReportTable(mainContent);
             selectSidebar(document.querySelector("#ViewReport"));
-
+            break;
+        case 'employeeroleList':
+            showEmployeeroleTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Role"));
+            break;
+        case 'deesignationList':
+            showDeesignationTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Designation"));
             break;
         case 'doctor':
             showDoctorFormData(mainContent);
@@ -224,11 +244,29 @@ function displayMainSection(mainContent){
             storePopUpForm();
             selectSidebar(document.querySelector("#Employee"));
             break;
+        case 'employeerole':
+            showEmployeeroleFormData(mainContent);
+            closePopUpForm();
+            storePopUpForm();
+            selectSidebar(document.querySelector("#Role"));
+            break;
+        case 'deesignation':
+            showDesignationFormData(mainContent);
+            closePopUpForm();
+            storePopUpForm();
+            selectSidebar(document.querySelector("#Designation"));
+            break;
         case 'cip':
             showCipFormData(mainContent);
             closePopUpForm();
             storePopUpForm();
             selectSidebar(document.querySelector("#Cip"));
+            break;
+        case 'location':
+            showLocationFormData(mainContent);
+            closePopUpForm();
+            storePopUpForm();
+            selectSidebar(document.querySelector("#Location"));
             break;
         case "sidebar":
             sidebarContainer(mainContent);

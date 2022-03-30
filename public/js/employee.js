@@ -97,7 +97,7 @@ function showEmployeeTable(mainContent){
 
 function showEmployeeFormData(mainContent)
 {
-    var form = createHtmlElement({tag:"form",id:"doctorForm",className:'grid formDiv'});
+    var form = createHtmlElement({tag:"form",id:"employeeForm",className:'grid formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.email),id:"Email",name:"email",type:"email",innerText:"Email Id"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.phone),id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));

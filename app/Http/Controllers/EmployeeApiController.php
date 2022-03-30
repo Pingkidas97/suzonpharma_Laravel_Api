@@ -170,7 +170,7 @@ class EmployeeApiController extends Controller
     //    return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
     }
 
-    public function logout(Request $request)
+    public function logout()
     {
         Auth::user()->tokens()->delete();
         return response()->json(['message'=>'Logged out'],210);

@@ -2,7 +2,7 @@ function CallForEditForm(url)
 {
     const myHeaders = new Headers();
     myHeaders.append('Content-Type', 'application/json');
-    myHeaders.append('Authorization','Bearer ' + token);
+    myHeaders.append('Authorization','Bearer ' + window.sessionStorage.getItem("api-token"));
     myHeaders.append("X-Requested-With", "XMLHttpRequest");
     fetch(url,{headers: myHeaders}).then(function(response) {
         if (!response.ok) {
