@@ -1,3 +1,12 @@
+initializeTypeChange=()=>{
+    document.querySelector("#Type").addEventListener('change',function(evt){
+        let element = createHtmlElement({tag:"a"});
+            element.dataset.url = window.sessionStorage.getItem("url")+'/'+evt.currentTarget.value+'/parent';
+            CallForshowTable(element);
+        });
+
+}
+
 function showAdminLocationTable(mainContent){
     var table = createHtmlElement({
         tag:"table",
@@ -5,7 +14,7 @@ function showAdminLocationTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Type','Head Quater','Action']);
+    var tr=createTableHeader(['#','Name','Type','Parent Location','Action']);
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
@@ -31,7 +40,7 @@ function showAdminLocationTable(mainContent){
         }
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
-        img.dataset.url=mainContent.url+"/"+location.id;
+        img.dataset.url=location.url;
         //end action
         var tr=createTableBody([(parseInt(i)+1),location['name'],hdq,parent,img]) ;
 
@@ -64,7 +73,7 @@ function showAdminLocationTable(mainContent){
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Location'});
-    input.dataset.url=mainContent.url+"/store";
+    input.dataset.url=mainContent.storeurl;
     input.dataset.csrf=mainContent.csrf;
     // input.dataset.parent = JSON.stringify(mainContent.location.parent) ;
     input.addEventListener("click", (evt)=>{
@@ -89,16 +98,28 @@ function showLocationFormData(mainContent)
 {
     var form = createHtmlElement({tag:"form",id:"locationForm",className:'grid formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.location==undefined)?"":mainContent.location.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
-    // form.appendChild(createFieldSet({tag:"input",value:((mainContent.location==undefined)?"":mainContent.location.email),id:"Email",name:"email",type:"email",innerText:"Email Id"}));
-    // form.appendChild(createFieldSet({tag:"input",value:((mainContent.location==undefined)?"":mainContent.location.phone),id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
-    // form.appendChild(createFieldSet({tag:"input",value:((mainContent.location==undefined)?"":mainContent.location.doj),id:"Doj",name:"doj",type:"date",innerText:"Date Of Join"}));
-    // form.appendChild(createFieldSet({tag:"input",value:((mainContent.location==undefined)?"":mainContent.location.dol),id:"Anniversary",name:"dol",type:"date",innerText:"Date Of Leave"}));
 
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.location==undefined)?"":mainContent.location.location_id),id:"Location",name:"location_id",innerText:"Location",list:mainContent.locations}));
+    var type=[{'id':'1','name':"Region"},{'id':'2','name':'Area'},{'id':'3','name':'Head Quaters'},{'id':'4','name':'Location'}];
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.location==undefined)?"":mainContent.location.type),id:"Type",name:"type",innerText:"Location Type",list:type}));
 
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.location==undefined)?"":mainContent.location.designation_id),id:"Designation",name:"designation_id",innerText:"Designation",list:mainContent.designations}));
 
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.location==undefined)?"":mainContent.location.manager_id),id:"Manager",name:"manager_id",innerText:"Manager",list:mainContent.managers}));
+
+    var parent=mainContent.location;
+    if(mainContent.location!=undefined)
+    {
+        if(mainContent.location.location_id==null)
+        {
+            parent=undefined;
+        }
+        else
+
+        {
+            // var parent=[{'id':mainContent.location.location_id,'name':mainContent.location.parent.name}];
+            var parent=mainContent.parents;
+        }
+    }
+    form.appendChild(getParentOptions(parent, mainContent.location==undefined?null:mainContent.location.location_id));
+
 
 
 
@@ -122,4 +143,13 @@ function showLocationFormData(mainContent)
 
     div.appendChild(form);
     document.getElementsByTagName("body")[0].appendChild(div);
+
+
+}
+getParentOptions = (parent, location) =>{
+    return createFieldSet({tag:"select",value:((location==null)?"":location),id:"Parent",name:"location_id",innerText:"Parent Location",list:parent,fieldsetId:"ParentFieldSet"})
+}
+
+updateparent = responseJSON =>{
+    document.getElementById("ParentFieldSet").replaceWith(getParentOptions(responseJSON.parents, null));
 }

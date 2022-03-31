@@ -136,9 +136,9 @@ class UserApiController extends Controller
 
         $adminDashboard[]= array('name' => 'Dashboard', 'url' => route("admin.dashboard"), 'iconId' => 'DashboardIcon');
 
-        $adminDashboard[]=array('name' => 'Role', 'url' =>route("admin.employeerole.show"), 'iconId' => 'LocationIcon');
+        $adminDashboard[]=array('name' => 'Role', 'url' =>route("admin.employeerole.show"), 'iconId' => 'RoleIcon');
 
-        $adminDashboard[]=array('name' => 'Designation', 'url' =>route("admin.deesignation.show"), 'iconId' => 'LocationIcon');
+        $adminDashboard[]=array('name' => 'Designation', 'url' =>route("admin.deesignation.show"), 'iconId' => 'DesignationIcon');
 
         $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon');
 

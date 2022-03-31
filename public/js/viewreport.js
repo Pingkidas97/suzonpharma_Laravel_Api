@@ -1,5 +1,5 @@
 function showReportTable(mainContent){
-
+    console.log(mainContent);
 
     var header = createHtmlElement({tag:"header",className:'mainHeader'});
     var div = createHtmlElement({tag:"div",className:'breadcrumbs'});
@@ -16,6 +16,7 @@ function showReportTable(mainContent){
     main.className='mainfortable';
     document.getElementById("mainSection").innerHTML='';
     document.querySelector("#mainSection").appendChild(header);
+
     var div = createHtmlElement({tag:"div",className:'tableSearchArea gridreport'});
     report_data_url=mainContent.url;
     var fieldset =createHtmlElement({tag:"fieldset",className:"tableSelectHeading grid"});
@@ -41,8 +42,9 @@ function showReportTable(mainContent){
     var fieldset =createHtmlElement({tag:"fieldset",className:"tableSelectHeading grid"});
     var h3=createHtmlElement({tag:"h4",innerText:"Month-Year : "});
     fieldset.appendChild(h3)
-    var monthYearSelect =createHtmlElement({tag:"select",name:"month_year",value:mainContent.reportMonthYears.selected,className:"tableSelectBox"});
-        let monthYear= mainContent.reportMonthYears.dates;
+    var monthYearSelect =createHtmlElement({tag:"select",name:"month_year",value:((mainContent.reportMonthYears==undefined)?"":mainContent.reportMonthYears.selected),className:"tableSelectBox"});
+    if (mainContent.reportMonthYears!=undefined) {
+         let monthYear= mainContent.reportMonthYears.dates;
         for (const key in monthYear) {
             if (Object.hasOwnProperty.call(monthYear, key)) {
                 let optionData = {tag:"option",value:monthYear[key],innerText:monthYear[key]};
@@ -51,9 +53,16 @@ function showReportTable(mainContent){
                 }
                 var option =createHtmlElement(optionData);
                 monthYearSelect.appendChild(option);
+                monthYearSelect.dataset.url=mainContent.url;
             }
         }
-    monthYearSelect.dataset.url=mainContent.url;
+    }
+    else
+    {
+        monthYearSelect.appendChild(createHtmlElement({tag:"option",innerText:'Choose Employee First'}));
+    }
+
+
     fieldset.appendChild(monthYearSelect);
     div.appendChild(fieldset);
 
@@ -61,7 +70,8 @@ function showReportTable(mainContent){
     var fieldset =createHtmlElement({tag:"fieldset",className:"tableSelectHeading grid"});
     var h3=createHtmlElement({tag:"h4",innerText:"Day : "});
     fieldset.appendChild(h3)
-    var daySelect =createHtmlElement({tag:"select",name:"selected_date",value:mainContent.reportDates.selected,className:"tableSelectBox"});
+    var daySelect =createHtmlElement({tag:"select",name:"selected_date",value:((mainContent.reportDates==undefined)?"":mainContent.reportDates.selected),className:"tableSelectBox"});
+    if (mainContent.reportDates!=undefined) {
         let day=mainContent.reportDates.dates;
         var flag=0;
         for (const key in day) {
@@ -83,22 +93,28 @@ function showReportTable(mainContent){
             var option =createHtmlElement(optionData);
             daySelect.appendChild(option);
         }
-    daySelect.dataset.url=mainContent.url;
+        daySelect.dataset.url=mainContent.url;
+    }
+    else
+    {
+        daySelect.appendChild(createHtmlElement({tag:"option",innerText:'Choose Employee First'}));
+    }
     fieldset.appendChild(daySelect);
     div.appendChild(fieldset);
+    document.querySelector("#mainSection").appendChild(div);
+    var table = createHtmlElement({
+        tag:"table",
+        id:"ReportTable",
+        className:'table',
+    });
+    var thead = createHtmlElement({tag:"thead"});
+    var tr=createTableHeader(['#','Doctor / Cip Name','Call Notes','Medicine'])
+    thead.appendChild(tr);
+    table.appendChild(thead);
+    var tbody = createHtmlElement({tag:"tbody"});
+
     if(mainContent.reports!=undefined)
     {
-        document.querySelector("#mainSection").appendChild(div);
-        var table = createHtmlElement({
-            tag:"table",
-            id:"ReportTable",
-            className:'table',
-        });
-        var thead = createHtmlElement({tag:"thead"});
-        var tr=createTableHeader(['#','Doctor / Cip Name','Call Notes','Medicine'])
-        thead.appendChild(tr);
-        table.appendChild(thead);
-        var tbody = createHtmlElement({tag:"tbody"});
         for (const i in mainContent.reports['reports']) {
             let report = mainContent.reports['reports'][i];
             let medicine='';
@@ -115,6 +131,7 @@ function showReportTable(mainContent){
 
             tbody.appendChild(tr);
         }
+    }
         if(tbody.children.length == 0)
         {
             var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
@@ -125,10 +142,11 @@ function showReportTable(mainContent){
         }
         table.appendChild(tbody);
         document.querySelector("#mainSection").appendChild(table);
-    }
+        document.querySelector("#mainSection").appendChild(cretePagination((mainContent.reports==undefined)?"0":mainContent.reports));
 
 
-    document.querySelector("#mainSection").appendChild(cretePagination(mainContent.reports));
+
+
 }
 function callForReportUrl(evt){
    var employee= document.getElementsByName('employee')[0].value;
@@ -137,7 +155,7 @@ function callForReportUrl(evt){
    var url=report_data_url+'?employee='+employee+'&month_year='+month_year+'&selected_date='+selected_date;
    const myHeaders = new Headers();
     // myHeaders.append('Content-Type', 'application/json');
-    myHeaders.append('Authorization','Bearer ' + token);
+    myHeaders.append('Authorization','Bearer ' + window.sessionStorage.getItem("api-token"));
     myHeaders.append("X-Requested-With", "XMLHttpRequest");
 
     fetch(url,{headers: myHeaders}).then(function(response) {

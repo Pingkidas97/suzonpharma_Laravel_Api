@@ -55,5 +55,6 @@
         <script src="js/employeerole.js"></script>
         <script src="js/deesignation.js"></script>
         <script src="js/adminLocation.js"></script>
+        <script src="js/adminDashboard.js"></script>
     </body>
  </html>

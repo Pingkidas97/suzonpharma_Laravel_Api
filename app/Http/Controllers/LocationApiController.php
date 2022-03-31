@@ -18,19 +18,14 @@ class LocationApiController extends Controller
             $responseArray = $this->getLocations($user, $request->page, $request->search);
             if(get_class($user) == User::class)
             {
-                foreach(Location::all() as $location){
-                    $location->url = route("admin.location.show",$location);
-                    $responseArray["parents"][] = $location;
-                }
+
                 $responseArray["dashboardUrl"]=route("admin.dashboard");
-                dd($responseArray["parents"]);
-                // $responseArray["url"]=route("admin.location.show");
+                $responseArray["storeurl"]=route("admin.location.store");
+                $responseArray["url"]=route("admin.location.show");
             }
             else
             {
-                $responseArray["parents"]=$user->getAlllocations();
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
-                $responseArray["url"]=route("employee.location.show");
             }
             $responseArray["search"]=$request->search;
             $responseArray["csrf"]=csrf_token();
@@ -39,7 +34,7 @@ class LocationApiController extends Controller
 
         if (get_class($user) == User::class || $user->getAlllocations()->pluck('id')->contains($location->id))
         {
-            return response()->json(["csrf"=>csrf_token(),'location'=>$location,"dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.location.show"),"type"=>"location"],200);
+            return response()->json(["csrf"=>csrf_token(),'location'=>$location,"url"=>route("admin.location.show"),"type"=>"location",'parents'=>$this->parentLocations($location->type)],200);
         }
         throw new AuthorizationException("You are not authorised to view this location");
 
@@ -99,6 +94,26 @@ class LocationApiController extends Controller
         return response()->json($responseArray,201);
     }
 
+    public function getParentLocations(int $type)
+    {
+        return response()->json(["parents"=>$this->parentLocations($type),"type"=>"locationParents"],200);
+    }
+
+    private function parentLocations(int $type)
+    {
+        if($type!='1')
+        {
+            if($type=='4'){
+                return Location::orwhere('type', '=', '2')->orwhere('type', '=', '3')->get();
+            }
+            return Location::all()->where('type','=',$type-1);
+
+        }
+
+    return '';
+
+    }
+
     private function getLocations($user, $page, $search){
         // dd(get_class($user),User::class);
         if($page == null)$page = 1;
@@ -108,15 +123,20 @@ class LocationApiController extends Controller
         {
             $locations = Location::all();
             $type="adminLocationList";
-        }else{
+            foreach($locations as $location){
+                $location->url = route("admin.location.show",$location);
+            }
+         }else{
             $locations = $user->getAlllocations();
             $type="locationList";
+
         }
         if($search!=null){
             $locations = $locations->filter(function($loc, $i)use($search){
                 return strpos($loc->name, $search)!==false||strpos($loc->type, $search)!==false||strpos($loc->parent->name, $search)!==false;
             });
         }
+
         $lastPage = ($locations->count()%$count == 0)? intdiv($locations->count(), $count):intdiv($locations->count(), $count)+1;
         return ["locations"=>($locations->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($locations->count() == 0)?0:intval($page),"type"=>$type];
 

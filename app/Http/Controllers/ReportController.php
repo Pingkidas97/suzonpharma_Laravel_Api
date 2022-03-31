@@ -23,9 +23,13 @@ class ReportController extends Controller
         elseif(get_class(Auth::user()) == Employee::class){
             $selectedEmployee = Auth::user();
         }
+        // else
+        // {
+
+        // }
         $responseArray['employees'] = $this->getEmployees($selectedEmployee??Auth::user());
         if(isset($selectedEmployee)){
-            $responseArray["reportMonthYears"] = $this->getReportMonthYears($selectedEmployee, $request->month_year);
+            $responseArray["reportMonthYears"] = $this->getReportMonthYears($selectedEmployee, empty($request->month_year)?null:$request->month_year);
         }
         if(isset($selectedEmployee)){
             $responseArray["reportDates"] = $this->getReportDates($selectedEmployee, $responseArray["reportMonthYears"]["selected"], $request->selected_date);
@@ -37,12 +41,14 @@ class ReportController extends Controller
         $responseArray["type"] = "reportList";
         if(get_class($user) == User::class)
         {
+            $responseArray["url"] =route("admin.report.show");
             $responseArray["dashboardUrl"] = route("admin.dashboard");
         }else{
+            $responseArray["url"] =route("employee.report.show");
             $responseArray["dashboardUrl"] = route("employee.dashboard");
         }
         // $responseArray["url"] =route("employee.report.show",["employee"=>$selectedEmployee, "month_year"=>$responseArray["reportMonthYears"]["selected"], "selected_date"=> $responseArray["reportDates"]["selected"]]);
-        $responseArray["url"] =route("employee.report.show");
+
             return response()->json($responseArray,200);
 
         if(get_class($user) == User::class || $user->getAllEmployees()->pluck('id')->contains($employee->id))

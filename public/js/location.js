@@ -5,7 +5,7 @@ function showLocationTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Type','Head Quater'])
+    var tr=createTableHeader(['#','Name','Type','Parent Location'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});

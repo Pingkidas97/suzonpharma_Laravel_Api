@@ -41,7 +41,19 @@ class DoctorController extends Controller
         // dd($user, );
         if(get_class($user) == User::class || $user->getAllDoctors()->pluck('id')->contains($doctor->id))
         {
-            return response()->json(["csrf"=>csrf_token(),'doctor'=>$doctor, "locations"=>$user->getAlllocations(),"type"=>"doctor","dashboardUrl"=>route("employee.dashboard"),"url"=>route("employee.doctor.show")],200);
+            if(get_class($user) == User::class)
+            {
+                $locations=Location::all();
+                $dashboardUrl=route("admin.dashboard").'admi111n';
+                $url=route("admin.doctor.show");
+            }
+            else
+            {
+                $locations=$user->getAlllocations();
+                $dashboardUrl=route("employee.dashboard");
+                $url=route("employee.doctor.show");
+            }
+            return response()->json(["csrf"=>csrf_token(),'doctor'=>$doctor, "locations"=>$locations,"type"=>"doctor","dashboardUrl"=>$dashboardUrl,"url"=>$url],200);
         }
         throw new AuthorizationException("You are not authorised to view this doctor");
     }

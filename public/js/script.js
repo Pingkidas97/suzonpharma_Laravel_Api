@@ -28,24 +28,17 @@ function successAlert(message)
 function formload(evt){
     if(evt.target.status == 200){
         response = JSON.parse(evt.target.response);
-        console.log(response);
         window.sessionStorage.setItem("api-token", response.token);
         window.sessionStorage.setItem("url", response.url);
         window.sessionStorage.setItem("sidebarUrl", response.sidebarUrl);
-        // token =response.token;
-        // document.cookie=encodeURIComponent(token);
-        // document.cookie=token;
-        // window.sessionStorage.setItem("csrf",response.csrf);
         let element = createHtmlElement({tag:"a"});
         element.dataset.url = response.sidebarUrl;
         CallForshowTable(element);
     }else if(evt.target.status == 422){
-        console.log(JSON.parse(evt.target.response));
         let errors = JSON.parse(evt.target.response).errors;
         for(error in errors){
             let element = document.querySelector("*[name="+error+"]");
             showError(element, errors[error]);
-            console.log(element);
         }
     }
     else if(evt.target.status == 201){
@@ -54,10 +47,6 @@ function formload(evt){
     else if(evt.target.status == 210){
         window.sessionStorage.removeItem("api-token");
         window.sessionStorage.removeItem("url");
-        // token='';
-        // alert(token);
-        // document.cookie =token;
-        // alert(document.cookie );
         window.location.reload();
     }
 }
@@ -104,24 +93,39 @@ function createHtmlElement(data)
    htmlTag.src=(data.src!= undefined) ? data.src : '';
    htmlTag.style=(data.style!= undefined) ? data.style : '';
    htmlTag.name=(data.name!= undefined) ? data.name : '';
+   htmlTag.readonly=(data.readonly!= undefined) ? data.readonly : '';
    htmlTag.placeholder=(data.placeholder!= undefined) ? data.placeholder : '';
    data.selected != undefined?htmlTag.selected="selected":"";
    return htmlTag;
 }
 function createFieldSet(data){
-    let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
+    let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset',id:data.fieldsetId==undefined?"":data.fieldsetId});
     var label = createHtmlElement({tag:"label",for:data.id,innerText:data.innerText});
     var field =createHtmlElement({tag:data.tag,id:data.id,name:data.name,type:data.type,value:data.value});
     if(data.list!=undefined)
     {
-        data.list.forEach(element => {
-                let optionData = {tag:"option",value:element.id,innerText:element.name};
-                if(element.id == data.value){
+        // data.list.forEach(element => {
+        //         let optionData = {tag:"option",value:element.id,innerText:element.name};
+        //         if(element.id == data.value){
+        //             optionData.selected = "1";
+        //         }
+        //         var option =createHtmlElement(optionData);
+        //         field.appendChild(option);
+        // });
+
+        for (const key in data.list) {
+            if (Object.hasOwnProperty.call(data.list, key)) {
+                object=data.list;
+                const element = object[key];
+                let optionData = {tag:"option",value:object[key].id,innerText:object[key].name};
+                if(object[key].id == data.value){
                     optionData.selected = "1";
                 }
                 var option =createHtmlElement(optionData);
                 field.appendChild(option);
-        });
+
+            }
+        }
     }
 
     fieldset.appendChild(label);
@@ -264,6 +268,7 @@ function displayMainSection(mainContent){
             break;
         case 'location':
             showLocationFormData(mainContent);
+            initializeTypeChange();
             closePopUpForm();
             storePopUpForm();
             selectSidebar(document.querySelector("#Location"));
@@ -282,11 +287,17 @@ function displayMainSection(mainContent){
             break;
         case "admin_dashboard":
             alert("admin_dashboard");
+            admindashboard(mainContent);
             break;
         case "login":
             loginContainer(mainContent);
             initialise();
             break;
+        case "locationParents":
+            updateparent(mainContent);
+            break;
+
+
 
 
     }
@@ -307,10 +318,9 @@ function CallForshowTable(element)
     myHeaders.append('Content-Type', 'application/json');
     myHeaders.append('Authorization','Bearer ' + window.sessionStorage.getItem("api-token"));
     myHeaders.append("X-Requested-With", "XMLHttpRequest");
-    alert(element.dataset.url);
+    // alert(element.dataset.url);
     // alert(window.sessionStorage.getItem("api-token"));
     fetch(element.dataset.url,{headers: myHeaders}).then(function(response) {
-        console.log(response);
         if (!response.ok) {
             if(response.status == 401){
                 callCommonUrl();
@@ -422,7 +432,6 @@ let paginationClicked = event =>{
 
 function callCommonUrl()
 {
-    alert("hi");
     const myHeaders = new Headers();
     myHeaders.append('Content-Type', 'application/json');
     myHeaders.append("X-Requested-With", "XMLHttpRequest");

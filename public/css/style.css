@@ -147,7 +147,7 @@ label
 	display: inline-flex;
 	flex-direction: column;
 	padding: 0 10px;
-	width: 15vw;
+	width: 18vw;
     white-space:nowrap;
 }
 .sidebar a{
@@ -228,7 +228,7 @@ label
 	width: .75em;
 	content: "";
 	margin-left: auto;
-	background: url(../image/caret-right-solid-hover.svg);
+	background: url(../image/caret-right-solid-hover.svg) no-repeat;
 }
 #MenuItems {
 	height: calc(100vh - 194px);
@@ -237,7 +237,7 @@ label
 }
 #mainSection{
     background-color: #1A2D68;
-    width: 85vw;
+    width: 82vw;
     height: 100vh;
     display: inline-flex;
     justify-content: space-between;
@@ -494,3 +494,14 @@ label
 .pagination_button.clickable {
     cursor: pointer;
   }
+.adminDeshboard {
+	display: grid;
+	grid-template-columns: auto auto auto;
+	margin: 0 25px;
+}
+.adminDeshboardgrid {
+	width: 100px;
+	height: 50px;
+	border-radius: 50%;
+    color: rgb(181, 60, 60);
+}

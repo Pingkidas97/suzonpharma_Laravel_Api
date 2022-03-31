@@ -37,7 +37,15 @@ class CipController extends Controller
         }
         if(get_class($user) == User::class || $user->getAllCips()->pluck('id')->contains($cip->id))
         {
-            return response()->json(["csrf"=>csrf_token(),'cip'=>$cip,"locations"=>$user->getAlllocations(),"type"=>"cip","dashboardUrl"=>route("employee.dashboard"),"url"=>route("employee.cip.show")],200);
+            if(get_class($user) == User::class)
+            {
+                $locations=Location::all();
+            }
+            else
+            {
+                $locations=$user->getAlllocations();
+            }
+            return response()->json(["csrf"=>csrf_token(),'cip'=>$cip,"locations"=>$locations,"type"=>"cip","dashboardUrl"=>route("employee.dashboard"),"url"=>route("employee.cip.show")],200);
         }
         throw new AuthorizationException("You are not authorised to view this cip");
     }

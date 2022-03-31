@@ -54,6 +54,20 @@ a:hover #LocationIcon,a.active #LocationIcon  {
 a:hover #DashboardIcon,a.active #DashboardIcon  {
     background-image: url(../image/gauge-solid-hover.svg);
 }
+#RoleIcon {
+    background: url(../image/role.svg) no-repeat;
+  }
+
+a:hover #RoleIcon,a.active #RoleIcon  {
+    background-image: url(../image/role-hover.svg);
+}
+#DesignationIcon {
+    background: url(../image/designation.svg) no-repeat;
+  }
+
+a:hover #DesignationIcon,a.active #DesignationIcon  {
+    background-image: url(../image/designation-hover.svg);
+}
 #UserIcon {
     background: url(../image/circle-user-solid.svg) no-repeat;
   }
