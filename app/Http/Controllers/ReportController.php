@@ -136,12 +136,17 @@ class ReportController extends Controller
         if($dates->count() == 0){
             $dates = collect([Carbon::now()->format("Y-m-d")]);
         }
-        $report_dates["selected"] = $selectedDate??date("d", strtotime($dates->max()));
-        $report_dates["dates"] = $dates->sort()->transform(
+        $date = $dates->max();
+        $dates = $dates->sort()->transform(
             function($val, $i){
                 return date("d", strtotime($val));
             }
-        )->unique()->values()->all();
+        )->unique();
+        if($selectedDate == null || !$dates->contains($selectedDate)){
+            $selectedDate = date("d", strtotime($date));
+        }
+        $report_dates["selected"] = $selectedDate??date("d", strtotime($dates->max()));
+        $report_dates["dates"] = $dates->values()->all();
         return $report_dates;
     }
 
