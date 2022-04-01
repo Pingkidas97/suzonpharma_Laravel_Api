@@ -500,8 +500,24 @@ label
 	margin: 0 25px;
 }
 .adminDeshboardgrid {
-	width: 100px;
-	height: 50px;
-	border-radius: 50%;
-    color: rgb(181, 60, 60);
+	border-radius: 12px;
+	background:  #07b2d9;
+	margin: 18px;
+    color: #f2f2f2;
+}
+.dashboardText {
+	font-weight: bold;
+	align-self: center;
+	justify-self: end;
+	margin-right: 15px;
+    text-align: right;
+}
+.adminDeshboardfooter {
+	background-color: #f2f2f2;
+	color: #077ad9;
+	padding: 8px;
+	grid-column: 1 / 3;
+	border-bottom-left-radius: 12px;
+	border-bottom-right-radius: 12px;
+	text-align: center;
 }

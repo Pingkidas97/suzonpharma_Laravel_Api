@@ -25,7 +25,7 @@ function sidebarContainer(mainContent)
                         sidebarContent.className='active';
                     }
                     sidebarContent.dataset.url=element.url;
-                    var ContentIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:element.iconId});
+                    var ContentIcon=createHtmlElement({tag:"span",className:"sidebar_icon "+element.iconId});
                     sidebarContent.appendChild(ContentIcon);
                     sidebarContent.appendChild(document.createTextNode(element.name));
                 MenuItems.appendChild(sidebarContent);

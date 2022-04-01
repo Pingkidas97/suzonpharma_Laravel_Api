@@ -105,6 +105,7 @@ class ReportController extends Controller
     }
     private function getReportMonthYears(Employee $user, $selectedDate = null){
         $dates = $user->reports->pluck('report_date');
+        dd($selectedDate, $dates->max());
         $report_dates["selected"] = $selectedDate??date("M-Y", strtotime($dates->max()));
         $report_dates["dates"]=$dates->sort()->transform(function($val, $i){
             return date("M-Y", strtotime($val));

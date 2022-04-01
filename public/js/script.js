@@ -286,7 +286,7 @@ function displayMainSection(mainContent){
             // dashboardBody(mainContent.dashboard);
             break;
         case "admin_dashboard":
-            alert("admin_dashboard");
+            // alert("admin_dashboard");
             admindashboard(mainContent);
             break;
         case "login":
@@ -377,7 +377,7 @@ initialiseTableSearchBox =()=>{
     });
 }
 initialiseMenubar =()=>{
-        document.querySelectorAll('.sidebar_item').forEach((ele,i,arr)=>{
+        document.querySelectorAll('.sidebar_item, .adminDeshboardgrid').forEach((ele,i,arr)=>{
         ele.addEventListener('click',changeSidebar);
     });
     document.querySelector('#logout').addEventListener('click',callForLogout);

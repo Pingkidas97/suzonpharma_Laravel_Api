@@ -4,68 +4,76 @@
     width: 2.5em;
     vertical-align: middle;
 }
+.dashboard_icon{
+    height: 3.5em;
+    display: inline-block;
+    width: 4em;
+    vertical-align: middle;
+    margin: 20px;
+    color:#f2f2f2;
+}
 
-#DoctorIcon {
+.DoctorIcon {
     background: url(../image/user-doctor-solid.svg) no-repeat;
   }
 
-a:hover #DoctorIcon,a.active #DoctorIcon  {
+a:hover .DoctorIcon,a.active .DoctorIcon ,.dashboard_icon.DoctorIcon{
     background-image: url(../image/user-doctor-solid-hover.svg);
 }
-#CipIcon {
+.CipIcon {
     background: url(../image/user-tie-solid.svg) no-repeat;
   }
 
-a:hover #CipIcon,a.active #CipIcon {
+a:hover .CipIcon,a.active .CipIcon ,.dashboard_icon.CipIcon{
     background-image: url(../image/user-tie-solid-hover.svg);
 }
-#PlanIcon {
+.PlanIcon {
     background: url(../image/chart-pie-solid.svg) no-repeat;
   }
 
-a:hover #PlanIcon,a.active #PlanIcon  {
+a:hover .PlanIcon,a.active .PlanIcon  ,.dashboard_icon.PlanIcon{
     background-image: url(../image/chart-pie-solid-hover.svg);
 }
-#ReportIcon {
+.ReportIcon {
     background: url(../image/square-poll-horizontal-solid.svg) no-repeat;
   }
 
-a:hover #ReportIcon ,a.active #ReportIcon {
+a:hover .ReportIcon ,a.active .ReportIcon ,.dashboard_icon.ReportIcon{
     background-image: url(../image/square-poll-horizontal-solid-hover.svg);
 }
-#SubordinatesIcon {
+.SubordinatesIcon {
     background: url(../image/users-solid.svg) no-repeat;
   }
 
-a:hover #SubordinatesIcon,a.active #SubordinatesIcon  {
+a:hover .SubordinatesIcon,a.active .SubordinatesIcon  ,.dashboard_icon.SubordinatesIcon{
     background-image: url(../image/users-solid-hover.svg);
 }
-#LocationIcon {
+.LocationIcon {
     background: url(../image/location-dot-solid.svg) no-repeat;
   }
 
-a:hover #LocationIcon,a.active #LocationIcon  {
+a:hover .LocationIcon,a.active .LocationIcon  ,.dashboard_icon.LocationIcon{
     background-image: url(../image/location-dot-solid-hover.svg);
 }
-#DashboardIcon {
+.DashboardIcon {
     background: url(../image/gauge-solid.svg) no-repeat;
   }
 
-a:hover #DashboardIcon,a.active #DashboardIcon  {
+a:hover .DashboardIcon,a.active .DashboardIcon  ,.dashboard_icon.DashboardIcon{
     background-image: url(../image/gauge-solid-hover.svg);
 }
-#RoleIcon {
+.RoleIcon {
     background: url(../image/role.svg) no-repeat;
   }
 
-a:hover #RoleIcon,a.active #RoleIcon  {
+a:hover .RoleIcon,a.active .RoleIcon  ,.dashboard_icon.RoleIcon{
     background-image: url(../image/role-hover.svg);
 }
-#DesignationIcon {
+.DesignationIcon {
     background: url(../image/designation.svg) no-repeat;
   }
 
-a:hover #DesignationIcon,a.active #DesignationIcon  {
+a:hover .DesignationIcon,a.active .DesignationIcon  ,.dashboard_icon.DesignationIcon{
     background-image: url(../image/designation-hover.svg);
 }
 #UserIcon {
