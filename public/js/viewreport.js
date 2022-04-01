@@ -25,9 +25,9 @@ function showReportTable(mainContent){
     var employeeSelect =createHtmlElement({tag:"select",name:"employee",value:mainContent.employees.selected,className:"tableSelectBox"});
     let employee=mainContent.employees.employees;
             for (const key in employee) {
-                if (Object.hasOwnProperty.call(employee, key)) {
+                if (key != "selected") {
                     let optionData = {tag:"option",value:key,innerText:employee[key]};
-                    if(key == mainContent.employees.selected){
+                    if(employee.selected != null && key == employee.selected.id){
                         optionData.selected = "selected";
                     }
                     var option =createHtmlElement(optionData);

@@ -7,6 +7,8 @@ use App\Models\Report;
 use App\Models\Reportcallnotes;
 use App\Models\Reportlocations;
 use App\Models\User;
+use Carbon\Carbon;
+use DateTime;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use phpDocumentor\Reflection\Types\Nullable;
@@ -16,7 +18,7 @@ class ReportController extends Controller
     public function showReport(Request $request)
     {
         $user = Auth::user();
-
+        $selectedEmployee=null;
         if(isset($request->employee)){
             $selectedEmployee = Employee::find($request->employee);
         }
@@ -27,7 +29,7 @@ class ReportController extends Controller
         // {
 
         // }
-        $responseArray['employees'] = $this->getEmployees($selectedEmployee??Auth::user());
+        $responseArray['employees'] = $this->getEmployees(/*$selectedEmployee??*/Auth::user(),$selectedEmployee);
         if(isset($selectedEmployee)){
             $responseArray["reportMonthYears"] = $this->getReportMonthYears($selectedEmployee, empty($request->month_year)?null:$request->month_year);
         }
@@ -86,14 +88,15 @@ class ReportController extends Controller
 
     }
 
-    private function getEmployees($user){
+    private function getEmployees($user, $selectedEmployee){
         $employeesArray = [];
         if(get_class($user) == User::class)
         {
             $employees = Employee::all();
+            $employeeArray["selected"] = $selectedEmployee;
         }else{
             $employees = $user->getAllEmployees();
-            $employeesArray["selected"] = $user->id;
+            $employeeArray["selected"] = $selectedEmployee??$user->id;
         }
         foreach($employees as $employee){
             $employeeArray[$employee->id]="$employee->name(".$employee->headQuarter->name.")";
@@ -105,21 +108,34 @@ class ReportController extends Controller
     }
     private function getReportMonthYears(Employee $user, $selectedDate = null){
         $dates = $user->reports->pluck('report_date');
-        dd($selectedDate, $dates->max());
-        $report_dates["selected"] = $selectedDate??date("M-Y", strtotime($dates->max()));
-        $report_dates["dates"]=$dates->sort()->transform(function($val, $i){
+        if($dates->count() == 0){
+            $dates = collect([Carbon::now()->format('Y-m-d')]);
+        }
+        $date = $dates->max();
+        $dates = $dates->sort()->transform(function($val, $i){
             return date("M-Y", strtotime($val));
-        })->unique()->values()->all();
+        })->unique();
+        $report_dates["dates"]=$dates->values()->all();
+        if($selectedDate == null || !$dates->contains($selectedDate)){
+            $selectedDate = date("M-Y", strtotime($date));
+        }
+        $report_dates["selected"] = $selectedDate;
 
         return $report_dates;
     }
 
     private function getReportDates(Employee $employee, $selectedMonth, $selectedDate){
+        if($selectedMonth == null){
+            $selectedMonth = Carbon::now()->format("M-Y");
+        }
         $dates = $employee->reports->pluck("report_date")->filter(
             function($val, $i) use ($selectedMonth){
                 return date("M-Y", strtotime($val)) == $selectedMonth;
             }
         );
+        if($dates->count() == 0){
+            $dates = collect([Carbon::now()->format("Y-m-d")]);
+        }
         $report_dates["selected"] = $selectedDate??date("d", strtotime($dates->max()));
         $report_dates["dates"] = $dates->sort()->transform(
             function($val, $i){
