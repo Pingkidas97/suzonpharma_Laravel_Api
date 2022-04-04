@@ -110,7 +110,7 @@ class CipController extends Controller
         $cip->associated_hospital = $values["associated_hospital"];
         $cip->visitable()->associate($visitable);
         $cip->save();
-        // $responseArray = $this->getCips($user,$request->page,$request->search);
+        $responseArray = $this->getCips($user,$request->page,$request->search);
         $responseArray["type"] = "cipList";
         $responseArray["url"]=route("employee.cip.show");
         $responseArray["message"]='Great! Cip Successfully Store ';
