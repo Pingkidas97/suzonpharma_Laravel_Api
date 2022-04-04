@@ -11,7 +11,6 @@ function planContent(mainContent){
     header.appendChild(div);
     var main=document.getElementById("mainSection");
     main.className='mainfortable';
-    document.getElementById("mainSection").innerHTML='';
     document.querySelector("#mainSection").appendChild(header);
 
 
