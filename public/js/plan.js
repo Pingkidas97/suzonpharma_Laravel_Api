@@ -39,5 +39,63 @@ document.querySelector('#mainSection').appendChild(left_section);
 }
 function showPlanFormData(mainContent)
 {
- alert('jhgcj');
+    var form = createHtmlElement({tag:"form",id:"planForm",className:'formDiv'});
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.plan==undefined)?"":mainContent.plan.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
+
+    var table = createHtmlElement({
+        tag:"table",
+        id:"DoctorTable",
+        className:'table',
+    });
+    var thead = createHtmlElement({tag:"thead"});
+    var tr=createTableHeader(['#','Name','Type'])
+    thead.appendChild(tr);
+    table.appendChild(thead);
+    var tbody = createHtmlElement({tag:"tbody"});
+    for (const i in mainContent.locations) {
+        let location = mainContent.locations[i];
+
+        var tr=createTableBody([(parseInt(i)+1),location['name'],'Location']) ;
+
+        tbody.appendChild(tr);
+    }
+    for (const i in mainContent.employees) {
+        let employee = mainContent.employees[i];
+
+        var tr=createTableBody([(parseInt(i)+1),employee['name'],'Employee']) ;
+
+        tbody.appendChild(tr);
+    }
+    if(tbody.children.length == 0)
+    {
+        var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+        td.setAttribute("colspan", 9);
+        var tr=createHtmlElement({tag:"tr"});
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+    }
+
+    table.appendChild(tbody);
+
+    form.appendChild(table);
+
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plan==undefined)?"Save":'Update'),});
+    input.dataset.url=((mainContent.plan==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.plan.id);
+    input.dataset.csrf = mainContent.csrf;
+    form.appendChild(input);
+
+
+
+    var div =createHtmlElement({tag:"div",id:'PopUpForm'});
+
+    var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
+    var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.plan==undefined)?"Add New Details":'Edit  Details')});
+    header.appendChild(header1);
+    header.appendChild(img);
+    div.appendChild(header);
+
+    div.appendChild(form);
+    document.getElementsByTagName("body")[0].appendChild(div);
+}
 }
