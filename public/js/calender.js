@@ -26,8 +26,8 @@ function initialiseCalender(mainContent)
             {
                 td.dataset.url=mainContent.storeurl;
                 td.dataset.csrf=mainContent.csrf;
-                input.dataset.locations = JSON.stringify(mainContent.locations) ;
-                input.dataset.employees = JSON.stringify(mainContent.employees) ;
+                td.dataset.locations = JSON.stringify(mainContent.locations) ;
+                td.dataset.employees = JSON.stringify(mainContent.employees) ;
                 td.addEventListener("click", (evt)=>{
                     showPlanFormData({
                         url:evt.currentTarget.dataset.url,

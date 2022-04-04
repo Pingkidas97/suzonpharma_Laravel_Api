@@ -6,6 +6,8 @@ function planContent(mainContent){
     var span = createHtmlElement({tag:"span",innerText:'Dashboard',className:'sidebar_item'});
     span.dataset.url=mainContent.dashboardUrl;
     div.appendChild(span);
+    var span = createHtmlElement({tag:"span",innerText:' > Plan',});
+    div.appendChild(span);
     header.appendChild(div);
     var main=document.getElementById("mainSection");
     main.className='mainfortable';
