@@ -56,5 +56,6 @@
         <script src="js/deesignation.js"></script>
         <script src="js/adminLocation.js"></script>
         <script src="js/adminDashboard.js"></script>
+        <script src="js/plan.js"></script>
     </body>
  </html>

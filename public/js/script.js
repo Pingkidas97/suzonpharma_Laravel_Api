@@ -285,6 +285,11 @@ function displayMainSection(mainContent){
             selectSidebar(document.querySelector("#Dashboard"));
             // dashboardBody(mainContent.dashboard);
             break;
+        case "plan":
+            planContent(mainContent);
+            initialiseCalender(mainContent);
+            selectSidebar(document.querySelector("#Plan"));
+            break;
         case "admin_dashboard":
             // alert("admin_dashboard");
             admindashboard(mainContent);

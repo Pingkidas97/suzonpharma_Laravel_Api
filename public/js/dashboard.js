@@ -1,6 +1,6 @@
 function sidebarContainer(mainContent)
 {
-    document.querySelector('body').innerHTML='';
+
     var body=document.querySelector('body');
     document.querySelector('body').innerHTML='';
     body.id="dashboardBody";
@@ -86,6 +86,7 @@ function dashboardContent(mainContent){
 
 
     left_section.appendChild(calenderTable);
+    document.querySelector('#mainSection').innerHTML='';
 document.querySelector('#mainSection').appendChild(left_section);
     var right_section=createHtmlElement({tag:"section",className:"right_section"});
 

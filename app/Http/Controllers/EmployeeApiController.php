@@ -142,7 +142,7 @@ class EmployeeApiController extends Controller
 
         $employeeDashboard[]=array('name' => 'Location', 'url' =>route("employee.location.show"), 'iconId' => 'LocationIcon');
 
-        $employeeDashboard[]=array('name' => 'Plan', 'url' => route("employee.plan.show"), 'iconId' => 'PlanIcon');
+        $employeeDashboard[]=array('name' => 'Plan', 'url' => route("employee.plan.nextMonthPlan"), 'iconId' => 'PlanIcon');
 
 
         if($employeeListLength>1)
@@ -163,7 +163,7 @@ class EmployeeApiController extends Controller
         $month=$carbon->englishMonth;
         $year=$carbon->year;
         $day=$carbon->day;
-        $firstday=$carbon->subDays($day-1)->dayOfWeek;
+        $firstday=$carbon->subDays($day-1)->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
         return response()->json(["type"=>"dashboard","carbon"=>$carbon,"year"=>$year,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay]);
         // return response()->json(['Reports'=>$user->getAllEmployees()],201);

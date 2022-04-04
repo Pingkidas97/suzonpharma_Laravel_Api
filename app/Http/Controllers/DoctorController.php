@@ -88,7 +88,7 @@ class DoctorController extends Controller
                     ],],422);
             }
         }
-        if($parentLocation->type ==1)
+        if($parentLocation->type ==1 && $parentLocation->type==2)
         {
             return response()->json([
                 'message'=>"The given data was invalid.",

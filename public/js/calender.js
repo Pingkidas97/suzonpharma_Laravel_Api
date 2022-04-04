@@ -11,6 +11,7 @@ function initialiseCalender(mainContent)
             var td=createHtmlElement({tag:"td"});
             if (showDate=='' && startdayposition==index) {
                 showDate=1;
+                startdayposition = -1;
             }
             td.className='table_text';
             if(day==showDate)
@@ -20,6 +21,20 @@ function initialiseCalender(mainContent)
             if(index=='7')
             {
                 td.style="color:red;";
+            }
+            else if(mainContent.type=='plan' && showDate!='')
+            {
+                td.dataset.url=mainContent.storeurl;
+                td.dataset.csrf=mainContent.csrf;
+                // input.dataset.parent = JSON.stringify(mainContent.location.parent) ;
+                td.addEventListener("click", (evt)=>{
+                    showLocationFormData({
+                        url:evt.currentTarget.dataset.url,
+                        // managers:JSON.parse(evt.currentTarget.dataset.managers),
+                        csrf:evt.currentTarget.dataset.csrf});
+                    closePopUpForm();
+                    storePopUpForm();
+                });
             }
             td.innerText=showDate;
             tr.appendChild(td);

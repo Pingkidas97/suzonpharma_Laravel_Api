@@ -6,6 +6,7 @@ use App\Models\Employee;
 use App\Models\Location;
 use App\Models\Plan;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -105,5 +106,22 @@ class PlanController extends Controller
 
 
 
+    }
+
+
+    public function nextMonthPlan(){
+        $user = Auth::user();
+
+        $today=Carbon::today();
+        $carbon=$today->addMonth();
+        $year=$carbon->year;
+        $month=$carbon->englishMonth;
+        $day=$carbon->firstOfMonth()->day;
+        $firstday=$carbon->dayOfWeekIso;
+        $totalDay=$carbon->daysInMonth;
+        return response()->json(["type"=>"plan","carbon"=>$carbon,"year"=>$year,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,'employees'=>$user->getAllEmployees(),'locations'=>$user->getAllLocations()]);
+        // return response()->json(['Reports'=>$user->getAllEmployees()],201);
+        // return json_encode(Auth::user());
+    //    return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
     }
 }
