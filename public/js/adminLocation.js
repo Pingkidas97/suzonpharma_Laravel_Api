@@ -81,6 +81,7 @@ function showAdminLocationTable(mainContent){
             url:evt.currentTarget.dataset.url,
             // managers:JSON.parse(evt.currentTarget.dataset.managers),
             csrf:evt.currentTarget.dataset.csrf});
+        initializeTypeChange();
         closePopUpForm();
         storePopUpForm();
     });
