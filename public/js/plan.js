@@ -97,4 +97,4 @@ function showPlanFormData(mainContent)
     div.appendChild(form);
     document.getElementsByTagName("body")[0].appendChild(div);
 }
-}
+
