@@ -146,7 +146,7 @@ function showLocationFormData(mainContent)
 
 
 }
-getParentOptions = (parent, location) =>{
+getParentOptions = (parent, location) =>{;
     return createFieldSet({tag:"select",value:((location==null)?"":location),id:"Parent",name:"location_id",innerText:"Parent Location",list:parent,fieldsetId:"ParentFieldSet"})
 }
 

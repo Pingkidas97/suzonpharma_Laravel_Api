@@ -29,7 +29,9 @@ class DoctorController extends Controller
             }
             else
             {
-                $responseArray["locations"]=$user->getAlllocations();
+                $responseArray["locations"]=$user->getAlllocations()->filter(function ($value, $key) {
+                    return $value > 2;
+                });
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
                 $responseArray["url"]=route("employee.doctor.show");
             }
