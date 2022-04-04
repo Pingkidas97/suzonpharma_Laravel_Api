@@ -26,11 +26,13 @@ function initialiseCalender(mainContent)
             {
                 td.dataset.url=mainContent.storeurl;
                 td.dataset.csrf=mainContent.csrf;
-                // input.dataset.parent = JSON.stringify(mainContent.location.parent) ;
+                input.dataset.locations = JSON.stringify(mainContent.locations) ;
+                input.dataset.employees = JSON.stringify(mainContent.employees) ;
                 td.addEventListener("click", (evt)=>{
-                    showLocationFormData({
+                    showPlanFormData({
                         url:evt.currentTarget.dataset.url,
-                        // managers:JSON.parse(evt.currentTarget.dataset.managers),
+                        locations:JSON.parse(evt.currentTarget.dataset.locations),
+                        employees:JSON.parse(evt.currentTarget.dataset.employees),
                         csrf:evt.currentTarget.dataset.csrf});
                     closePopUpForm();
                     storePopUpForm();
@@ -48,3 +50,4 @@ function initialiseCalender(mainContent)
         document.getElementById("calender").appendChild(tr);
     } while (showDate!='');
 }
+
