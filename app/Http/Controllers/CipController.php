@@ -27,7 +27,9 @@ class CipController extends Controller
             }
             else
             {
-                $responseArray["locations"]=$user->getAlllocations();
+                $responseArray["locations"]=$user->getAlllocations()->filter(function ($value, $key) {
+                    return $value['type']> 2;
+                });
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
                 $responseArray["url"]=route("employee.cip.show");
             }
@@ -43,7 +45,9 @@ class CipController extends Controller
             }
             else
             {
-                $locations=$user->getAlllocations();
+                $locations=$user->getAlllocations()->filter(function ($value, $key) {
+                    return $value['type']> 2;
+                });
             }
             return response()->json(["csrf"=>csrf_token(),'cip'=>$cip,"locations"=>$locations,"type"=>"cip","dashboardUrl"=>route("employee.dashboard"),"url"=>route("employee.cip.show")],200);
         }
@@ -74,7 +78,7 @@ class CipController extends Controller
             }
         }
         $parentLocation = Location::find($values["location_id"]);
-        if($parentLocation->type ==1)
+        if($parentLocation->type ==1 && $parentLocation->type==2)
         {
             return response()->json([
                 'message'=>"The given data was invalid.",

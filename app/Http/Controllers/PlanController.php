@@ -119,7 +119,9 @@ class PlanController extends Controller
         $day=$carbon->firstOfMonth()->day;
         $firstday=$carbon->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
-        return response()->json(["type"=>"plan","carbon"=>$carbon,"year"=>$year,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,'employees'=>$user->getAllEmployees(),'locations'=>$user->getAllLocations()]);
+        return response()->json(["type"=>"plan","carbon"=>$carbon,"year"=>$year,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,'employees'=>$user->getAllEmployees(),'locations'=>$user->getAllLocations()->filter(function ($value, $key) {
+            return $value['type']> 2;
+        })]);
         // return response()->json(['Reports'=>$user->getAllEmployees()],201);
         // return json_encode(Auth::user());
     //    return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
