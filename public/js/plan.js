@@ -54,7 +54,7 @@ function showPlanFormData(mainContent)
     var tbody = createHtmlElement({tag:"tbody"});
     for (const i in mainContent.locations) {
         let location = mainContent.locations[i];
-        var checkbox=createHtmlElement({tag:"input",value:employee['id']+'_Location',name:"checked[]",type:"checkbox"})
+        var checkbox=createHtmlElement({tag:"input",value:location['id']+'_Location',name:"checked[]",type:"checkbox"})
         var tr=createTableBody([checkbox,location['name'],'Location']) ;
 
         tbody.appendChild(tr);
