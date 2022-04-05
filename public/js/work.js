@@ -10,8 +10,8 @@ function showWorkTable(mainContent){
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
-    for (const i in mainContent.deesignations) {
-        let work = mainContent.deesignations[i];
+    for (const i in mainContent.works) {
+        let work = mainContent.works[i];
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=mainContent.url+"/"+work.id;

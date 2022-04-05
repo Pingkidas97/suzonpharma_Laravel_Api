@@ -19,7 +19,6 @@ class WorkController extends Controller
             $works=Work::all();
             if($search!=null){
                 $works = $works->filter(function($emp, $i)use($search){
-                    // dump($emp, $emp->headQuarter, $emp->designation, $emp->creator);
                     return strpos($emp->name, $search)!==false;
                 });
             }
