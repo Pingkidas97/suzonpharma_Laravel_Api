@@ -269,7 +269,7 @@ function displayMainSection(mainContent){
             selectSidebar(document.querySelector("#Designation"));
             break;
         case 'work':
-            showDesignationFormData(mainContent);
+            showWorkFormData(mainContent);
             closePopUpForm();
             storePopUpForm();
             selectSidebar(document.querySelector("#WorkType"));

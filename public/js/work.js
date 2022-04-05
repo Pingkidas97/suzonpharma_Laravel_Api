@@ -52,7 +52,7 @@ function showWorkTable(mainContent){
     input.dataset.url=mainContent.url+"/store";
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
-        showDesignationFormData({
+        showWorkFormData({
             url:evt.currentTarget.dataset.url,
             csrf:evt.currentTarget.dataset.csrf});
         closePopUpForm();
@@ -70,7 +70,7 @@ function showWorkTable(mainContent){
 
 
 
-function showDesignationFormData(mainContent)
+function showWorkFormData(mainContent)
 {
     var form = createHtmlElement({tag:"form",id:"workForm",className:'formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.work==undefined)?"":mainContent.work.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
