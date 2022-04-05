@@ -1,5 +1,5 @@
 
-function showDeesignationTable(mainContent){
+function showWorkTable(mainContent){
     document.querySelector("#mainSection").innerHTML='';
     var table = createHtmlElement({
         tag:"table",
