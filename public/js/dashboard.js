@@ -81,8 +81,9 @@ function dashboardContent(mainContent){
     main.className='mainfortable';
     document.getElementById("mainSection").innerHTML='';
     document.querySelector("#mainSection").appendChild(header);
+    var maindiv = createHtmlElement({tag:"div",style:'display:flex;height:100%;'});
 
-    var left_section=createHtmlElement({tag:"section",className:"left_section"});
+        var left_section=createHtmlElement({tag:"section",className:"left_section"});
         var calenderTable=createHtmlElement({tag:"table",id:"calenderTable"});
             var thead=createHtmlElement({tag:"thead"});
                 var tr=createHtmlElement({tag:"tr"});
@@ -90,17 +91,20 @@ function dashboardContent(mainContent){
                     th.colSpan="7";
                 tr.appendChild(th);
             thead.appendChild(tr);
-                 var tr=createTableHeader(['mon','tue','wed','thu','fri','sat','sun']);
+                var tr=createTableHeader(['mon','tue','wed','thu','fri','sat','sun']);
             thead.appendChild(tr);
         calenderTable.appendChild(thead);
         var tbody=createHtmlElement({tag:"tbody",id:"calender"});
         calenderTable.appendChild(tbody);
 
 
-    left_section.appendChild(calenderTable);
-document.querySelector('#mainSection').appendChild(left_section);
-    var right_section=createHtmlElement({tag:"section",className:"right_section"});
+        left_section.appendChild(calenderTable);
+        maindiv.appendChild(left_section);
+        var right_section=createHtmlElement({tag:"section",className:"right_section"});
 
-document.querySelector('#mainSection').appendChild(right_section);
+        maindiv.appendChild(right_section);
+
+    document.querySelector("#mainSection").appendChild(maindiv);
+
 
 }
