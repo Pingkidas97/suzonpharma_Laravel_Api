@@ -523,10 +523,4 @@ label
 	border-bottom-right-radius: 12px;
 	text-align: center;
 }
-#PlanFormTable .table {
-	width: 60%;
-	margin: 30px auto;
-}
-#planForm .formDiv {
-	text-align: center;
-}
+

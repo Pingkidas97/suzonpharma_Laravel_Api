@@ -38,7 +38,7 @@ document.querySelector('#mainSection').appendChild(left_section);
 }
 function showPlanFormData(mainContent)
 {
-    var form = createHtmlElement({tag:"form",id:"planForm",className:'formDiv'});
+    var form = createHtmlElement({tag:"form",id:"planForm",className:'formDiv',style:'text-align: center;'});
     form.appendChild(createHtmlElement({tag:"label",innerText:'Date : '+mainContent.showdate}));
     form.appendChild(createHtmlElement({tag:"input",value:mainContent.date,id:"plan_date",name:"plan_date",type:"hidden"}));
 
@@ -46,6 +46,7 @@ function showPlanFormData(mainContent)
         tag:"table",
         id:"PlanFormTable",
         className:'table',
+        style:'width: 60%;margin: 30px auto;'
     });
     var thead = createHtmlElement({tag:"thead"});
     var tr=createTableHeader(['','Name','Type'])
