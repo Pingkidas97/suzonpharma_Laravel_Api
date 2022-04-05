@@ -57,5 +57,6 @@
         <script src="js/adminLocation.js"></script>
         <script src="js/adminDashboard.js"></script>
         <script src="js/plan.js"></script>
+        <script src="js/work.js"></script>
     </body>
  </html>

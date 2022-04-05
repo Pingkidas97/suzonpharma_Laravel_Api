@@ -230,6 +230,13 @@ function displayMainSection(mainContent){
             initialiseTableSearchBox();
             selectSidebar(document.querySelector("#Role"));
             break;
+        case 'workList':
+            showWorkTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#WorkType"));
+            break;
         case 'deesignationList':
             showDeesignationTable(mainContent);
             addEventTotoggle_button();
@@ -260,6 +267,12 @@ function displayMainSection(mainContent){
             closePopUpForm();
             storePopUpForm();
             selectSidebar(document.querySelector("#Designation"));
+            break;
+        case 'work':
+            showDesignationFormData(mainContent);
+            closePopUpForm();
+            storePopUpForm();
+            selectSidebar(document.querySelector("#WorkType"));
             break;
         case 'cip':
             showCipFormData(mainContent);
