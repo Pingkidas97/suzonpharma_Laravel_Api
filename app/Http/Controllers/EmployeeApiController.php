@@ -147,7 +147,7 @@ class EmployeeApiController extends Controller
 
         if($employeeListLength>1)
             {$employeeDashboard[]=
-                array('name' => 'Subordinates', 'url' =>route("employee.subordinate"), 'iconId' => 'SubordinatesIcon');
+                array('name' => 'Team', 'url' =>route("employee.subordinate"), 'iconId' => 'SubordinatesIcon');
             }
 
         return response()->json(['sidebar'=>$employeeDashboard,"type"=>"sidebar","name"=>Auth::user()->name,"logoutUrl"=>route("employee.logout")]);

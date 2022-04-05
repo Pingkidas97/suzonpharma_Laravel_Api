@@ -41,6 +41,13 @@ a:hover .PlanIcon,a.active .PlanIcon  ,.dashboard_icon.PlanIcon{
 a:hover .ReportIcon ,a.active .ReportIcon ,.dashboard_icon.ReportIcon{
     background-image: url(../image/square-poll-horizontal-solid-hover.svg);
 }
+.WorkIcon {
+    background: url(../image/work.svg) no-repeat;
+  }
+
+a:hover .WorkIcon ,a.active .WorkIcon ,.dashboard_icon.WorkIcon{
+    background-image: url(../image/work-hover.svg);
+}
 .SubordinatesIcon {
     background: url(../image/users-solid.svg) no-repeat;
   }

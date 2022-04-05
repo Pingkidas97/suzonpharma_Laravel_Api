@@ -80,6 +80,16 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
             Route::get('/{employee}/status',[EmployeeApiController::class,'statusEmployee'])->name("admin.employee.status");
         });
 
+         //WORK ROLE ROUTES
+         Route::prefix("work")->group(function(){
+            Route::get('/{work?}',[DeesignationApiController::class,'showWork'])->name("admin.work.show");
+
+            //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
+            Route::post('/store/{work?}',[DeesignationApiController::class,'storeWork'])->name("admin.work.store");
+
+            Route::delete('/{work}/delete',[DeesignationApiController::class,'destroyWork'])->name("admin.work.destroy");
+
+        });
 
         //DOCTOR ROUTES
         Route::prefix("doctor")->group(function(){

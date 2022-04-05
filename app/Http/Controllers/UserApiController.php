@@ -14,6 +14,7 @@ use App\Models\Report;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\Utility;
+use App\Models\Work;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -147,6 +148,8 @@ class UserApiController extends Controller
 
         $adminDashboard[]=array('name' => 'Designation', 'url' =>route("admin.deesignation.show"), 'iconId' => 'DesignationIcon','total'=>sprintf("%02d", Deesignation::all()->count()));
 
+        $adminDashboard[]=array('name' => 'Work Type', 'url' =>route("admin.work.show"), 'iconId' => 'WorkIcon','total'=>sprintf("%02d", Work::all()->count()));
+
         $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon','total'=>sprintf("%02d", Location::all()->count()));
 
         $adminDashboard[]=array('name' => 'Employee', 'url' =>route("admin.employee.show"), 'iconId' => 'SubordinatesIcon','total'=>sprintf("%02d", Employee::all()->count()));
@@ -170,6 +173,8 @@ class UserApiController extends Controller
         $adminDashboard[]=array('name' => 'Role', 'url' =>route("admin.employeerole.show"), 'iconId' => 'RoleIcon');
 
         $adminDashboard[]=array('name' => 'Designation', 'url' =>route("admin.deesignation.show"), 'iconId' => 'DesignationIcon');
+
+        $adminDashboard[]=array('name' => 'Work Type', 'url' =>route("admin.work.show"), 'iconId' => 'WorkIcon');
 
         $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon');
 
