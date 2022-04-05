@@ -44,7 +44,7 @@ function showPlanFormData(mainContent)
 
     var table = createHtmlElement({
         tag:"table",
-        id:"DoctorTable",
+        id:"PlanFormTable",
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
