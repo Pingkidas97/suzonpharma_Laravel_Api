@@ -46,7 +46,7 @@ function showPlanFormData(mainContent)
         tag:"table",
         id:"PlanFormTable",
         className:'table',
-        style:'width: 60%;margin: 30px auto;'
+        style:'width: 60%;margin: 30px auto;padding-bottom:15px;',
     });
     var thead = createHtmlElement({tag:"thead"});
     var tr=createTableHeader(['','Name','Type'])

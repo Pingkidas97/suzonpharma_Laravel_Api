@@ -24,7 +24,7 @@ function initialiseCalender(mainContent)
             }
             else if(mainContent.type=='plan' && showDate!='')
             {
-                td.dataset.url=mainContent.url;
+                td.dataset.url=mainContent.url+'/store';
                 td.dataset.csrf=mainContent.csrf;
                 td.dataset.date = JSON.stringify(mainContent.year+'-'+mainContent.monthNo+'-'+showDate) ;
                 td.dataset.showdate = JSON.stringify(showDate+' '+mainContent.month+','+mainContent.year) ;
