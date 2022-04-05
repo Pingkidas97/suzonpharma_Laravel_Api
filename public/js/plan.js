@@ -39,7 +39,8 @@ document.querySelector('#mainSection').appendChild(left_section);
 function showPlanFormData(mainContent)
 {
     var form = createHtmlElement({tag:"form",id:"planForm",className:'formDiv'});
-    form.appendChild(createFieldSet({tag:"input",value:((mainContent.plan==undefined)?"":mainContent.plan.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
+    form.appendChild(createHtmlElement({tag:"label",for:data.id,innerText:'Date : '+mainContent.date}));
+    form.appendChild(createHtmlElement({tag:"input",value:mainContent.date,id:"plan_date",name:"plan_date",type:"text"}));
 
     var table = createHtmlElement({
         tag:"table",
@@ -47,21 +48,22 @@ function showPlanFormData(mainContent)
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Type'])
+    var tr=createTableHeader(['','Name','Type'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
     for (const i in mainContent.locations) {
         let location = mainContent.locations[i];
-
-        var tr=createTableBody([(parseInt(i)+1),location['name'],'Location']) ;
+        var checkbox=createHtmlElement({tag:"input",value:employee['id']+'_Location',name:"checked[]",type:"checkbox"})
+        var tr=createTableBody([checkbox,location['name'],'Location']) ;
 
         tbody.appendChild(tr);
     }
     for (const i in mainContent.employees) {
         let employee = mainContent.employees[i];
 
-        var tr=createTableBody([(parseInt(i)+1),employee['name'],'Employee']) ;
+        var checkbox=createHtmlElement({tag:"input",value:employee['id']+'_Employee',name:"checked[]",type:"checkbox"})
+        var tr=createTableBody([checkbox,employee['name'],'Employee']) ;
 
         tbody.appendChild(tr);
     }
