@@ -13,6 +13,7 @@ use App\Http\Controllers\PlanController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\UserApiController;
 use App\Http\Controllers\VisitableController;
+use App\Http\Controllers\WorkController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -82,12 +83,12 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
 
          //WORK ROLE ROUTES
          Route::prefix("work")->group(function(){
-            Route::get('/{work?}',[DeesignationApiController::class,'showWork'])->name("admin.work.show");
+            Route::get('/{work?}',[WorkController::class,'showWork'])->name("admin.work.show");
 
             //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
-            Route::post('/store/{work?}',[DeesignationApiController::class,'storeWork'])->name("admin.work.store");
+            Route::post('/store/{work?}',[WorkController::class,'storeWork'])->name("admin.work.store");
 
-            Route::delete('/{work}/delete',[DeesignationApiController::class,'destroyWork'])->name("admin.work.destroy");
+            Route::delete('/{work}/delete',[WorkController::class,'destroyWork'])->name("admin.work.destroy");
 
         });
 
