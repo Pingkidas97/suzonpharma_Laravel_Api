@@ -523,3 +523,10 @@ label
 	border-bottom-right-radius: 12px;
 	text-align: center;
 }
+#PlanFormTable {
+	width: 60%;
+	margin: 30px auto;
+}
+#planForm {
+	text-align: center;
+}
