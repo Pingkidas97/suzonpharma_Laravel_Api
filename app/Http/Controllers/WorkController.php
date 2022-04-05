@@ -26,7 +26,7 @@ class WorkController extends Controller
             $lastPage = ($works->count()%$count == 0)? intdiv($works->count(), $count):intdiv($works->count(), $count)+1;
             return response()->json(["works"=>($works->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($works->count() == 0)?0:intval($page),"type"=>"workList","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.Work.show"),"csrf"=>csrf_token(),"search"=> $request->search],201);
         }
-        return response()->json(['Work'=>$Work,"type"=>"work","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.Work.show"),"csrf"=>csrf_token()],201);
+        return response()->json(['Work'=>$Work,"type"=>"work","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.work.show"),"csrf"=>csrf_token()],201);
 
 
         // if($Work==null)
