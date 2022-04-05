@@ -54,7 +54,7 @@ class PlanController extends Controller
         }
         $table=($user->subordinates->count()=='0')?"locations":"employees";
         $rules=[
-            'planable_id'=> 'required|exists:'.$table.',id|integer',
+            'checked'=> 'required|array',
             'plan_date'=>'date',
              ];
         $values = $request->validate($rules);
