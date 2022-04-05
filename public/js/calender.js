@@ -27,6 +27,7 @@ function initialiseCalender(mainContent)
                 td.dataset.url=mainContent.storeurl;
                 td.dataset.csrf=mainContent.csrf;
                 td.dataset.date = JSON.stringify(mainContent.year+'-'+mainContent.monthNo+'-'+showDate) ;
+                td.dataset.showdate = JSON.stringify(showDate+' '+mainContent.month+','+mainContent.year) ;
                 td.dataset.locations = JSON.stringify(mainContent.locations) ;
                 td.dataset.employees = JSON.stringify(mainContent.employees) ;
                 td.addEventListener("click", (evt)=>{
@@ -35,6 +36,7 @@ function initialiseCalender(mainContent)
                         locations:JSON.parse(evt.currentTarget.dataset.locations),
                         employees:JSON.parse(evt.currentTarget.dataset.employees),
                         date:JSON.parse(evt.currentTarget.dataset.date),
+                        showdate:JSON.parse(evt.currentTarget.dataset.showdate),
                         csrf:evt.currentTarget.dataset.csrf});
                     closePopUpForm();
                     storePopUpForm();

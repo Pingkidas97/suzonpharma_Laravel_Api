@@ -39,8 +39,8 @@ document.querySelector('#mainSection').appendChild(left_section);
 function showPlanFormData(mainContent)
 {
     var form = createHtmlElement({tag:"form",id:"planForm",className:'formDiv'});
-    form.appendChild(createHtmlElement({tag:"label",innerText:'Date : '+mainContent.date}));
-    form.appendChild(createHtmlElement({tag:"input",value:mainContent.date,id:"plan_date",name:"plan_date",type:"text"}));
+    form.appendChild(createHtmlElement({tag:"label",innerText:'Date : '+mainContent.showdate}));
+    form.appendChild(createHtmlElement({tag:"input",value:mainContent.date,id:"plan_date",name:"plan_date",type:"hidden"}));
 
     var table = createHtmlElement({
         tag:"table",
