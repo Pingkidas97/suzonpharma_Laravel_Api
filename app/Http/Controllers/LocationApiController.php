@@ -55,7 +55,8 @@ class LocationApiController extends Controller
         $values = $request->validate($rules, $locationmsg);
         if (isset($values["location_id"])) {
             $parentLocation = Location::find($values["location_id"]);
-            if ($parentLocation->type != $values["type"] - 1) {
+
+            if (($parentLocation->type != $values["type"] - 1 )|| (($values["type"] == 5) && ($parentLocation->type != $values["type"] - 2 ))) {
                 // if($parentLocation->type == 2 && $values["type"]==4)
                 if ($values["type"] == 4 || $values["type"] == 5) {
                     if ($parentLocation->type != 2) {
