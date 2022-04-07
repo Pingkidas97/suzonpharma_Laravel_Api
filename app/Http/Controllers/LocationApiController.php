@@ -56,7 +56,7 @@ class LocationApiController extends Controller
         if (isset($values["location_id"])) {
             $parentLocation = Location::find($values["location_id"]);
 
-            if (($parentLocation->type != $values["type"] - 1 )|| (($values["type"] == 5) && ($parentLocation->type != $values["type"] - 2 ))) {
+            if (($parentLocation->type != $values["type"] - 1 )||($values["type"] == 5)) {
                 // if($parentLocation->type == 2 && $values["type"]==4)
                 if ($values["type"] == 4 || $values["type"] == 5) {
                     if ($parentLocation->type != 2) {
