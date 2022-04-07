@@ -21,14 +21,14 @@ class EmployeeApiController extends Controller
         if($employee==null)
         {
             $page=$request->page;
-            $search= $request->search;
+            $search=strtolower ($request->search);
             if($page == null)$page = 1;
             $count = 6;
             $employees=Employee::all();
             if($search!=null){
                 $employees = $employees->filter(function($emp, $i)use($search){
                     // dump($emp, $emp->headQuarter, $emp->designation, $emp->creator);
-                    return strpos($emp->name, $search)!==false||strpos($emp->email, $search)!==false||strpos($emp->phone, $search)!==false||strpos($emp->headQuarter->name, $search)!==false||strpos($emp->designation->name, $search)!==false||strpos($emp->creator->name, $search)!==false;
+                    return strpos(strtolower($emp->name), $search)!==false||strpos(strtolower($emp->email), $search)!==false||strpos($emp->phone, $search)!==false||strpos(strtolower($emp->headQuarter->name), $search)!==false||strpos(strtolower($emp->designation->name), $search)!==false||strpos(strtolower($emp->creator->name), $search)!==false;
                 });
             }
             $lastPage = ($employees->count()%$count == 0)? intdiv($employees->count(), $count):intdiv($employees->count(), $count)+1;

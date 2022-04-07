@@ -13,14 +13,14 @@ class DeesignationApiController extends Controller
         if($deesignation==null)
         {
             $page=$request->page;
-            $search= $request->search;
+            $search= strtolower($request->search);
             if($page == null)$page = 1;
             $count = 6;
             $deesignations=Deesignation::all();
             if($search!=null){
                 $deesignations = $deesignations->filter(function($emp, $i)use($search){
                     // dump($emp, $emp->headQuarter, $emp->designation, $emp->creator);
-                    return strpos($emp->name, $search)!==false;
+                    return strpos(strtolower($emp->name), $search)!==false;
                 });
             }
             $lastPage = ($deesignations->count()%$count == 0)? intdiv($deesignations->count(), $count):intdiv($deesignations->count(), $count)+1;

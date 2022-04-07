@@ -17,7 +17,7 @@ class CipController extends Controller
         $user = Auth::user();
         if($cip==null)
         {
-            $responseArray = $this->getCips($user, $request->page, $request->search);
+            $responseArray = $this->getCips($user, $request->page, strtolower($request->search));
             $responseArray["type"] = "cipList";
             if(get_class($user) == User::class)
             {
@@ -110,7 +110,7 @@ class CipController extends Controller
         $cip->associated_hospital = $values["associated_hospital"];
         $cip->visitable()->associate($visitable);
         $cip->save();
-        $responseArray = $this->getCips($user,$request->page,$request->search);
+        $responseArray = $this->getCips($user,$request->page,strtolower($request->search));
         $responseArray["type"] = "cipList";
         $responseArray["url"]=route("employee.cip.show");
         $responseArray["message"]='Great! Cip Successfully Store ';
@@ -131,7 +131,7 @@ class CipController extends Controller
         }
         if($search!=null){
             $cips = $cips->filter(function($cip, $i)use($search){
-                return strpos($cip->name, $search)!==false||strpos($cip->email, $search)!==false||strpos($cip->phone, $search)!==false||strpos($cip->location->name, $search)!==false||strpos($cip->cip->Associated_hospital, $search)!==false;
+                return strpos(strtolower($cip->name), $search)!==false||strpos(strtolower($cip->email), $search)!==false||strpos(strtolower($cip->phone), $search)!==false||strpos(strtolower($cip->location->name), $search)!==false||strpos(strtolower($cip->cip->Associated_hospital), $search)!==false;
             });
         }
         $lastPage = ($cips->count()%$count == 0)? intdiv($cips->count(), $count):intdiv($cips->count(), $count)+1;

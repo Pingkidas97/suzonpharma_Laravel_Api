@@ -18,7 +18,7 @@ class DoctorController extends Controller
         $user = Auth::user();
         if($doctor==null)
         {
-            $responseArray = $this->getDoctors($user, $request->page, $request->search);
+            $responseArray = $this->getDoctors($user, $request->page, strtolower($request->search));
             $responseArray["type"] = "doctorList";
 
             if(get_class($user) == User::class)
@@ -130,7 +130,7 @@ class DoctorController extends Controller
         $doctor->category = $values["category"];
         $doctor->visitable()->associate($visitable);
         $doctor->save();
-        $responseArray = $this->getDoctors($user,$request->page,$request->search);
+        $responseArray = $this->getDoctors($user,$request->page,strtolower($request->search));
         $responseArray["type"] = "doctorList";
         $responseArray["url"]=route("employee.doctor.show");
         $responseArray["message"]='Great! Doctor Successfully Store ';
@@ -150,7 +150,7 @@ class DoctorController extends Controller
         }
         if($search!=null){
             $doctors = $doctors->filter(function($doc, $i)use($search){
-                return strpos($doc->name, $search)!==false||strpos($doc->email, $search)!==false||strpos($doc->phone, $search)!==false||strpos($doc->location->name, $search)!==false||strpos($doc->doctor->speciality, $search)!==false||strpos($doc->doctor->category, $search)!==false;
+                return strpos(strtolower($doc->name), $search)!==false||strpos(strtolower($doc->email), $search)!==false||strpos(strtolower($doc->phone), $search)!==false||strpos(strtolower($doc->location->name), $search)!==false||strpos(strtolower($doc->doctor->speciality), $search)!==false||strpos(strtolower($doc->doctor->category), $search)!==false;
             });
         }
         $lastPage = ($doctors->count()%$count == 0)? intdiv($doctors->count(), $count):intdiv($doctors->count(), $count)+1;
