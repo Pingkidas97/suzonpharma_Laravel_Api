@@ -13,13 +13,13 @@ class WorkController extends Controller
         if($work==null)
         {
             $page=$request->page;
-            $search= $request->search;
+            $search= strtolower($request->search);
             if($page == null)$page = 1;
             $count = 6;
             $works=Work::all();
             if($search!=null){
                 $works = $works->filter(function($emp, $i)use($search){
-                    return strpos($emp->name, $search)!==false;
+                    return strpos(strtolower($emp->name), $search)!==false;
                 });
             }
             $lastPage = ($works->count()%$count == 0)? intdiv($works->count(), $count):intdiv($works->count(), $count)+1;

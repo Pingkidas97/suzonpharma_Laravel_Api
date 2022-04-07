@@ -155,18 +155,7 @@ class ReportController extends Controller
         $count = 7;
         $date=date('Y-m-d',strtotime($selectedDate.'-'.$selectedMonth));
         $reports = $employee->reports->load(["visitable"])->where("report_date",$date);
-        // return $reports;
-        // if(get_class($user) == User::class)
-        // {
-        //     $reports = Visitable::all()->whereNotNull('doctor');
-        // }else{
-        //     $reports = $user->getAllreports();
-        // }
-        // if($search!=null){
-        //     $reports = $reports->filter(function($doc, $i)use($search){
-        //         return strpos($doc->name, $search)!==false||strpos($doc->email, $search)!==false||strpos($doc->phone, $search)!==false||strpos($doc->location->name, $search)!==false||strpos($doc->doctor->speciality, $search)!==false||strpos($doc->doctor->category, $search)!==false;
-        //     });
-        // }
+
         $lastPage = ($reports->count()%$count == 0)? intdiv($reports->count(), $count):intdiv($reports->count(), $count)+1;
         return ["reports"=>($reports->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($reports->count() == 0)?0:intval($page)];
 
