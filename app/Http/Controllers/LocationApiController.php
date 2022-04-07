@@ -103,7 +103,7 @@ class LocationApiController extends Controller
     {
         if($type!='1')
         {
-            if($type=='4'){
+            if($type=='4' || $type=='5'){
                 return Location::orwhere('type', '=', '2')->orwhere('type', '=', '3')->get();
             }
             return Location::all()->where('type','=',$type-1);

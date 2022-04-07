@@ -103,7 +103,7 @@ function showLocationFormData(mainContent)
     var form = createHtmlElement({tag:"form",id:"locationForm",className:'grid formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.location==undefined)?"":mainContent.location.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
 
-    var type=[{'id':'1','name':"Region"},{'id':'2','name':'Area'},{'id':'3','name':'Head Quaters'},{'id':'4','name':'Location'}];
+    var type=[{'id':'1','name':"Region"},{'id':'2','name':'Area'},{'id':'3','name':'Head Quaters'},{'id':'4','name':'X-Station'},{'id':'5','name':'Out-Station'}];
     form.appendChild(createFieldSet({tag:"select",value:((mainContent.location==undefined)?"":mainContent.location.type),id:"Type",name:"type",innerText:"Location Type",list:type}));
 
 
