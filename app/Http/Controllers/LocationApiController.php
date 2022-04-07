@@ -44,7 +44,7 @@ class LocationApiController extends Controller
     {
         $rules = [
             'name' => 'required|string|max:255',
-            'type' => 'required|integer|max:4|min:1',
+            'type' => 'required|integer|max:5|min:1',
             'location_id' => ($request->type != 1 ? 'required' : "nullable") . "|exists:locations,id",
         ];
         $locationmsg = [
