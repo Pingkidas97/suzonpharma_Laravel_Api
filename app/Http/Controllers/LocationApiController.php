@@ -15,7 +15,7 @@ class LocationApiController extends Controller
         $user = Auth::user();
         if ($location == null)
         {
-            $responseArray = $this->getLocations($user, $request->page, strtolower($request->search));
+            $responseArray = $this->getLocations($user, $request->page, $request->search);
             if(get_class($user) == User::class)
             {
 
@@ -88,7 +88,7 @@ class LocationApiController extends Controller
         }
         $location->save();
         $user = Auth::user();
-        $responseArray = $this->getLocations($user,$request->page,strtolower($request->search));
+        $responseArray = $this->getLocations($user,$request->page,$request->search);
         $responseArray["type"] = "locationList";
         $responseArray["url"]=route("employee.location.show");
         $responseArray["message"]='Great! Location Successfully Store ';
@@ -134,7 +134,7 @@ class LocationApiController extends Controller
         }
         if($search!=null){
             $locations = $locations->filter(function($loc, $i)use($search){
-                return strpos(strtolower($loc->name), $search)!==false||strpos(strtolower($loc->type), $search)!==false||strpos(strtolower($loc->parent->name), $search)!==false;
+                return strpos($loc->name, $search)!==false||strpos($loc->type, $search)!==false||strpos($loc->parent->name, $search)!==false;
             });
         }
 
