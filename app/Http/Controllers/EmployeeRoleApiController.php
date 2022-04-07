@@ -12,14 +12,14 @@ class EmployeeRoleApiController extends Controller
         if($employeerole==null)
         {
             $page=$request->page;
-            $search= $request->search;
+            $search=strtolower($request->search) ;
             if($page == null)$page = 1;
             $count = 6;
             $employeeroles=Employeerole::all();
             if($search!=null){
                 $employeeroles = $employeeroles->filter(function($emp, $i)use($search){
                     // dump($emp, $emp->headQuarter, $emp->designation, $emp->creator);
-                    return strpos($emp->name, $search)!==false;
+                    return strpos(strtolower($emp->name), $search)!==false;
                 });
             }
             $lastPage = ($employeeroles->count()%$count == 0)? intdiv($employeeroles->count(), $count):intdiv($employeeroles->count(), $count)+1;
