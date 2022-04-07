@@ -529,4 +529,5 @@ label
     width:300px;
     height: 100px;
     overflow-y: scroll;
+    color: #000;
 }
