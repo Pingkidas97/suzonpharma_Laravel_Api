@@ -70,7 +70,7 @@ class LocationApiController extends Controller
                     return response()->json([
                         'message' => "The given data was invalid.",
                         "errors" => [
-                            "location_id" => "You should select a parent location of " . Utility::getLocationTypeName($values["type"] - 1) . " type",
+                            "location_id" => "You should select a parent location of " . Utility::getLocationTypeName(3) . " type",
                         ],
                     ], 422);
                 }
