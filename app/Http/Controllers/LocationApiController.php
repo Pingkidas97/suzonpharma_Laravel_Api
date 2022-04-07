@@ -57,7 +57,7 @@ class LocationApiController extends Controller
             $parentLocation = Location::find($values["location_id"]);
             if ($parentLocation->type != $values["type"] - 1) {
                 // if($parentLocation->type == 2 && $values["type"]==4)
-                if ($values["type"] == 4) {
+                if ($values["type"] == 4 || $values["type"] == 5) {
                     if ($parentLocation->type != 2) {
                         return response()->json([
                             'message' => "The given data was invalid.",

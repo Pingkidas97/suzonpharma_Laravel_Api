@@ -31,7 +31,10 @@ function showAdminLocationTable(mainContent){
                 var hdq='Head Quaters';
                 break;
             case 4:
-                var  hdq='Location';
+                var  hdq='X-Station';
+                break;
+            case 5:
+                var  hdq='Out-Station';
                 break;
         }
         let parent = "";
