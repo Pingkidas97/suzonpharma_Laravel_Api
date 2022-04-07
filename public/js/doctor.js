@@ -97,7 +97,17 @@ function showDoctorFormData(mainContent)
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.speciality),id:"Speciality",name:"speciality",type:"text",innerText:"Speciality"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.category),id:"Category",name:"category",type:"text",innerText:"Category"}));
 
-
+    let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
+    var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
+    fieldset.appendChild(label);
+    var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
+    fieldset.appendChild(div);
+    for (const i in mainContent.locations) {
+        let location = mainContent.locations[i];
+        var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"checked[]",type:"checkbox",innerText:location['name']})
+        div.appendChild(checkbox);
+    }
+    form.appendChild(fieldset);
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.doctor==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.doctor==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.doctor.id);

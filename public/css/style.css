@@ -523,4 +523,10 @@ label
 	border-bottom-right-radius: 12px;
 	text-align: center;
 }
-
+.LocationCheckbox
+{
+    border:2px solid #ccc;
+    width:300px;
+    height: 100px;
+    overflow-y: scroll;
+}
