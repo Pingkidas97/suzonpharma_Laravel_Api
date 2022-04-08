@@ -92,7 +92,7 @@ function showDoctorFormData(mainContent)
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.phone),id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.dob),id:"Dob",name:"dob",type:"date",innerText:"Date Of Birth"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.anniversary),id:"Anniversary",name:"anniversary",type:"date",innerText:"Anniversary"}));
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.location_id),id:"Location",name:"location_id",type:"date",innerText:"Location",list:mainContent.locations}));
+    // form.appendChild(createFieldSet({tag:"select",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.location_id),id:"Location",name:"location_id",type:"date",innerText:"Location",list:mainContent.locations}));
 
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.speciality),id:"Speciality",name:"speciality",type:"text",innerText:"Speciality"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.category),id:"Category",name:"category",type:"text",innerText:"Category"}));
