@@ -134,7 +134,7 @@ class LocationApiController extends Controller
         }
         if($search!=null){
             $locations = $locations->filter(function($loc, $i)use($search){
-                return strpos($loc->name, $search)!==false||strpos($loc->type, $search)!==false||strpos($loc->parent->name, $search)!==false;
+                return strpos($loc->name, $search)!==false||strpos($loc->type, $search)!==false||(isset($loc->parent) && strpos($loc->parent->name, $search)!==false);
             });
         }
 
