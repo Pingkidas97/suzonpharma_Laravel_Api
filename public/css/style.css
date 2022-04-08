@@ -89,6 +89,11 @@ input:not([type = checkbox]) , select
     margin-bottom: 17px;
     line-height: 2em;
 }
+
+input[type=checkbox]{
+    margin-right: 1em;
+}
+
 button:hover {
 	background: #2dd1f7;
 	color: #ffffff;
