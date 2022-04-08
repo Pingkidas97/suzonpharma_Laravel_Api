@@ -104,8 +104,13 @@ function showDoctorFormData(mainContent)
     fieldset.appendChild(div);
     for (const i in mainContent.locations) {
         let location = mainContent.locations[i];
-        var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"checked[]",type:"checkbox",innerText:location['name']})
-        div.appendChild(checkbox);
+        var fieldsetdiv = createHtmlElement({tag:"div"});
+            var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"checked[]",type:"checkbox",id:"location"+location['id']})
+            fieldsetdiv.appendChild(checkbox);
+            var label=createHtmlElement({tag:"label",for:"location"+location['id'],innerText:location['name']})
+            fieldsetdiv.appendChild(label);
+        div.appendChild(fieldsetdiv);
+
     }
     form.appendChild(fieldset);
 
