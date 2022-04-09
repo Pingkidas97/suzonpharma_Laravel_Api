@@ -86,26 +86,30 @@ class DoctorController extends Controller
         $values = $request->validate($rules);
 
         // dd("after validation");
-        $parentLocation = Location::find($values["location_id"]);
-
         if(get_class($user) == Employee::class)
         {
-            if(!$user->getAllLocations()->pluck("id")->contains($values["location_id"])){
+            $parentLocation = Location::find($values["location_id"]);
+
+            if(get_class($user) == Employee::class)
+            {
+                if(!$user->getAllLocations()->pluck("id")->contains($values["location_id"])){
+                    return response()->json([
+                        'message'=>"The given data was invalid.",
+                        "errors"=>[
+                            "location_id"=>"You cannot use this location ",
+                        ],],422);
+                }
+            }
+            if($parentLocation->type ==1)
+            {
                 return response()->json([
                     'message'=>"The given data was invalid.",
                     "errors"=>[
-                        "location_id"=>"You cannot use this location ",
+                        "location_id"=>"You cannot select Region as a location ",
                     ],],422);
             }
         }
-        if($parentLocation->type ==1)
-        {
-            return response()->json([
-                'message'=>"The given data was invalid.",
-                "errors"=>[
-                    "location_id"=>"You cannot select Region as a location ",
-                ],],422);
-        }
+
 
 
 
