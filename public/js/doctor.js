@@ -6,7 +6,7 @@ function showDoctorTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Email','Ph No.','Location','Specialisation','Category','Status','Action'])
+    var tr=createTableHeader(['#','Name','Email','Ph No.','Specialisation','Category','Status','Action'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
@@ -32,7 +32,7 @@ function showDoctorTable(mainContent){
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=mainContent.url+"/"+doctor.id;
         //end action
-        var tr=createTableBody([(parseInt(i)+1),doctor['name'],doctor['email'],doctor['phone'],doctor.location.name,doctor.doctor.speciality,doctor.doctor.category,outerDiv,img]) ;
+        var tr=createTableBody([(parseInt(i)+1),doctor['name'],doctor['email'],doctor['phone'],doctor.doctor.speciality,doctor.doctor.category,outerDiv,img]) ;
 
         tbody.appendChild(tr);
     }
