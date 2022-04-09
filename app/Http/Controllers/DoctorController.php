@@ -23,17 +23,20 @@ class DoctorController extends Controller
 
             if(get_class($user) == User::class)
             {
-                $responseArray["locations"]=Location::all();
+                // $responseArray["locations"]=Location::all()->where('type','>',1);
                 $responseArray["dashboardUrl"]=route("admin.dashboard").'admi111n';
                 $responseArray["url"]=route("admin.doctor.show");
+                $responseArray["employees"]=Employee::all();
+
             }
             else
             {
                 $responseArray["locations"]=$user->getAlllocations()->filter(function ($value, $key) {
-                    return $value['type']> 2;
+                    return $value['type']> 1;
                 });
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
                 $responseArray["url"]=route("employee.doctor.show");
+                $responseArray["employees"]=Auth::user();
             }
             $responseArray["search"]=$request->search;
             $responseArray["csrf"]=csrf_token();
@@ -52,7 +55,7 @@ class DoctorController extends Controller
             else
             {
                 $locations=$user->getAlllocations()->filter(function ($value, $key) {
-                    return $value['type']> 2;
+                    return $value['type']> 1;
                 });
                 $dashboardUrl=route("employee.dashboard");
                 $url=route("employee.doctor.show");
@@ -73,12 +76,14 @@ class DoctorController extends Controller
             'email' => 'required|email|max:255|unique:visitables,email'.(isset($doctor)?",".$doctor->id:""),
             'dob'=> 'required|date',
             'anniversary'=> 'required|date',
-            'location_id'=> 'required|exists:locations,id|integer',
+            'location_id'=> 'required|array|max:2f',
             'speciality'=> 'required|string|max:255',
             'category'=> 'required',
+            "location_id.*"=>"required|integer|exists:locations,id|integer"
         ];
 
         $values = $request->validate($rules);
+
         // dd("after validation");
         $parentLocation = Location::find($values["location_id"]);
         $user = Auth::user();
@@ -92,7 +97,7 @@ class DoctorController extends Controller
                     ],],422);
             }
         }
-        if($parentLocation->type ==1 && $parentLocation->type==2)
+        if($parentLocation->type ==1)
         {
             return response()->json([
                 'message'=>"The given data was invalid.",
