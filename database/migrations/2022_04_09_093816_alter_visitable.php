@@ -14,6 +14,7 @@ class AlterVisitable extends Migration
     public function up()
     {
         Schema::table('visitables', function (Blueprint $table) {
+            $table->foreign("location_id");
             $table->dropColumn("location_id");
         });
     }
