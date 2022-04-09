@@ -139,9 +139,12 @@ class CipController extends Controller
         $visitable->phone = $values["phone"];
         $visitable->dob = $values["dob"];
         $visitable->anniversary = $values["anniversary"];
-        $visitable->location_id = $values["location_id"];
+        // $visitable->location_id = $values["location_id"];
         $visitable->email = $values["email"];
         $visitable->save();
+        foreach($values["location_id"] as $id){
+            $visitable->location()->attach(Location::find($id));
+        }
         // $cip->id = $visitable->id;
         $cip->associated_hospital = $values["associated_hospital"];
         $cip->visitable()->associate($visitable);
