@@ -92,13 +92,16 @@ class DoctorController extends Controller
 
             if(get_class($user) == Employee::class)
             {
-                if(!$user->getAllLocations()->pluck("id")->contains($values["location_id"])){
-                    return response()->json([
-                        'message'=>"The given data was invalid.",
-                        "errors"=>[
-                            "location_id"=>"You cannot use this location ",
-                        ],],422);
+                foreach ($values["location_id"] as $key => $value) {
+                     if(!$user->getAllLocations()->pluck("id")->contains($value)){
+                        return response()->json([
+                            'message'=>"The given data was invalid.",
+                            "errors"=>[
+                                "location_id.". $key=>"You cannot use this location ",
+                            ],],422);
+                    }
                 }
+
             }
             if($parentLocation->type ==1)
             {
@@ -131,13 +134,17 @@ class DoctorController extends Controller
         $visitable->phone = $values["phone"];
         $visitable->dob = $values["dob"];
         $visitable->anniversary = $values["anniversary"];
-        if(get_class($user) == Employee::class){
-            $visitable->location_id = $values["location_id"];
+        $visitable->email = $values["email"];
+        $visitable->save();
+        foreach($values["location_id"] as $id){
+            $visitable->location()->attach(Location::find($id));
         }
 
-        $visitable->email = $values["email"];
+        // if(get_class($user) == Employee::class){
+            // $visitable->location_id = $values["location_id"];
+        // }
+
         // $visitable->status = $values["status"];
-        $visitable->save();
         // $doctor->id = $visitable->id;
         $doctor->speciality = $values["speciality"];
         $doctor->category = $values["category"];
