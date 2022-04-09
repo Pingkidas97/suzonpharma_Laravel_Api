@@ -55,37 +55,73 @@ class CipController extends Controller
     }
 
     public function storeCip(Request $request ,Cip $cip=null)
-    { $rules=[
+    {
+        $user = Auth::user();
+        $rules=[
             'name' => 'required|string|max:255',
             'phone' => 'required|digits_between:10,15|unique:visitables,phone'.(isset($cip)?",".$cip->id:""),
             'email' => 'required|email|max:255|unique:visitables,email'.(isset($cip)?",".$cip->id:""),
             'dob'=> 'required|date',
             'anniversary'=> 'required|date',
-            'location_id'=> 'required|exists:locations,id|integer',
+            // 'location_id'=> 'required|exists:locations,id|integer',
             'associated_hospital'=> 'required|string|max:255',
+            'location_id'=> (get_class($user) == Employee::class)?'required|array|max:2':"nullable",
+            "location_id.*"=>(get_class($user) == Employee::class)?"required|integer|exists:locations,id|integer":"",
+
         ];
 
         $values = $request->validate($rules);
-        $user = Auth::user();
+
+        // if(get_class($user) == Employee::class)
+        // {
+        //     if(!$user->getAllLocations()->pluck("id")->contains($values["location_id"])){
+        //         return response()->json([
+        //             'message'=>"The given data was invalid.",
+        //             "errors"=>[
+        //                 "location_id"=>"You cannot use this location ",
+        //             ],],422);
+        //     }
+        // }
+        // $parentLocation = Location::find($values["location_id"]);
+        // if($parentLocation->type ==1 && $parentLocation->type==2)
+        // {
+        //     return response()->json([
+        //         'message'=>"The given data was invalid.",
+        //         "errors"=>[
+        //             "location_id"=>"You cannot select Region as a location ",
+        //         ],],422);
+        // }
         if(get_class($user) == Employee::class)
         {
-            if(!$user->getAllLocations()->pluck("id")->contains($values["location_id"])){
+            foreach ($values["location_id"] as $key => $value) {
+                $parentLocation = Location::find($value);
+            }
+
+            if(get_class($user) == Employee::class)
+            {
+                foreach ($values["location_id"] as $key => $value) {
+
+                     if(!$user->getAllLocations()->pluck("id")->contains($value)){
+                        return response()->json([
+                            'message'=>"The given data was invalid.",
+                            "errors"=>[
+                                "location_id.". $key=>"You cannot use this location ",
+                            ],],422);
+                    }
+
+                }
+
+            }
+            if($parentLocation->type ==1)
+            {
                 return response()->json([
                     'message'=>"The given data was invalid.",
                     "errors"=>[
-                        "location_id"=>"You cannot use this location ",
+                        "location_id"=>"You cannot select Region as a location ",
                     ],],422);
             }
         }
-        $parentLocation = Location::find($values["location_id"]);
-        if($parentLocation->type ==1 && $parentLocation->type==2)
-        {
-            return response()->json([
-                'message'=>"The given data was invalid.",
-                "errors"=>[
-                    "location_id"=>"You cannot select Region as a location ",
-                ],],422);
-        }
+
 
         if($cip==null)
         {
