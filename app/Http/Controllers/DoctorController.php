@@ -131,7 +131,10 @@ class DoctorController extends Controller
         $visitable->phone = $values["phone"];
         $visitable->dob = $values["dob"];
         $visitable->anniversary = $values["anniversary"];
-        $visitable->location_id = $values["location_id"];
+        if(get_class($user) == Employee::class){
+            $visitable->location_id = $values["location_id"];
+        }
+
         $visitable->email = $values["email"];
         // $visitable->status = $values["status"];
         $visitable->save();
