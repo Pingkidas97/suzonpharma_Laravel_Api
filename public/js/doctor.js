@@ -143,3 +143,53 @@ function showDoctorFormData(mainContent)
     document.getElementsByTagName("body")[0].appendChild(div);
 }
 
+function locationPopupForm(mainContent){
+    var form = createHtmlElement({tag:"form",id:"doctorLocationForm",className:'grid formDiv'});
+
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.location_id),id:"Location",name:"location_id",type:"date",innerText:"Location",list:mainContent.locations}));
+
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.speciality),id:"Speciality",name:"speciality",type:"text",innerText:"Speciality"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.category),id:"Category",name:"category",type:"text",innerText:"Category"}));
+
+
+    if(mainContent.locations!==undefined)
+    {
+       let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
+        var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
+        fieldset.appendChild(label);
+        var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
+        fieldset.appendChild(div);
+        for (const i in mainContent.locations) {
+            let location = mainContent.locations[i];
+            var fieldsetdiv = createHtmlElement({tag:"div"});
+                var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id[]",type:"checkbox",id:"location"+location['id']})
+                fieldsetdiv.appendChild(checkbox);
+                var label=createHtmlElement({tag:"label",for:"location"+location['id'],innerText:location['name']})
+                fieldsetdiv.appendChild(label);
+            div.appendChild(fieldsetdiv);
+
+        }
+        form.appendChild(fieldset);
+    }
+
+
+
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.doctor==undefined)?"Save":'Update'),});
+    input.dataset.url=((mainContent.doctor==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.doctor.id);
+    input.dataset.csrf = mainContent.csrf;
+    form.appendChild(input);
+
+
+
+    var div =createHtmlElement({tag:"div",id:'PopUpForm'});
+
+    var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
+    var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.doctor==undefined)?"Add New Details":'Edit  Details')});
+    header.appendChild(header1);
+    header.appendChild(img);
+    div.appendChild(header);
+
+    div.appendChild(form);
+    document.getElementsByTagName("body")[0].appendChild(div);
+}

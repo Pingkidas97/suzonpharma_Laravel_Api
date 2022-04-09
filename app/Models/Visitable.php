@@ -19,7 +19,7 @@ class Visitable extends Model
     protected $with =["location"];
     public function location()
     {
-        return $this->belongsTo(Location::class);
+        return $this->belongsToMany(Location::class);
     }
     public function doctor()
     {

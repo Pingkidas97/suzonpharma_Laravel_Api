@@ -26,7 +26,7 @@ class Location extends Model
     }
     public function vistables()
     {
-        return $this->hasMany(Visitable::class);
+        return $this->belongsToMany(Visitable::class);
     }
     public function getAllDoctors():Collection
     {

@@ -24,7 +24,7 @@ class DoctorController extends Controller
             if(get_class($user) == User::class)
             {
                 // $responseArray["locations"]=Location::all()->where('type','>',1);
-                $responseArray["dashboardUrl"]=route("admin.dashboard").'admi111n';
+                $responseArray["dashboardUrl"]=route("admin.dashboard");
                 $responseArray["url"]=route("admin.doctor.show");
                 $responseArray["employees"]=Employee::all();
 
@@ -144,7 +144,16 @@ class DoctorController extends Controller
         $doctor->visitable()->associate($visitable);
         $doctor->save();
         $responseArray = $this->getDoctors($user,$request->page,strtolower($request->search));
-        $responseArray["type"] = "doctorList";
+        if(get_class($user) == Employee::class){
+            $responseArray["type"] = "doctorList";
+        }
+        else
+        {
+            $responseArray["type"] = "locationPopup";
+            $responseArray["employees"]=Employee::all();
+            $responseArray["locations"]=Location::all();
+        }
+
         $responseArray["url"]=route("employee.doctor.show");
         $responseArray["message"]='Great! Doctor Successfully Store ';
         return response()->json($responseArray,201);
