@@ -118,9 +118,10 @@ function showDoctorFormData(mainContent)
             div.appendChild(fieldsetdiv);
 
         }
+        form.appendChild(fieldset);
     }
 
-    form.appendChild(fieldset);
+
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.doctor==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.doctor==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.doctor.id);
