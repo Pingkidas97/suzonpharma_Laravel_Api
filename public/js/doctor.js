@@ -65,10 +65,13 @@ function showDoctorTable(mainContent){
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Doctor'});
     input.dataset.url=mainContent.url+"/store";
-    input.dataset.locations = JSON.stringify(mainContent.locations) ;
+    // input.dataset.locations = JSON.stringify(mainContent.locations) ;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
-        showDoctorFormData({locations:JSON.parse(evt.currentTarget.dataset.locations),url:evt.currentTarget.dataset.url,csrf:evt.currentTarget.dataset.csrf});
+        showDoctorFormData({
+            // locations:JSON.parse(evt.currentTarget.dataset.locations),
+            url:evt.currentTarget.dataset.url,
+            csrf:evt.currentTarget.dataset.csrf});
         closePopUpForm();
         storePopUpForm();
     });
