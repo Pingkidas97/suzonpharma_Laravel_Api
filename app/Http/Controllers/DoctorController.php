@@ -88,11 +88,14 @@ class DoctorController extends Controller
         // dd("after validation");
         if(get_class($user) == Employee::class)
         {
-            $parentLocation = Location::find($values["location_id"]);
+            foreach ($values["location_id"] as $key => $value) {
+                $parentLocation = Location::find($value);
+            }
 
             if(get_class($user) == Employee::class)
             {
                 foreach ($values["location_id"] as $key => $value) {
+
                      if(!$user->getAllLocations()->pluck("id")->contains($value)){
                         return response()->json([
                             'message'=>"The given data was invalid.",
@@ -100,6 +103,7 @@ class DoctorController extends Controller
                                 "location_id.". $key=>"You cannot use this location ",
                             ],],422);
                     }
+
                 }
 
             }
