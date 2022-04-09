@@ -69,24 +69,25 @@ class DoctorController extends Controller
 
     public function storeDoctor(Request $request,Doctor $doctor=null)
     {
-        // dd("before validation");
+        $user = Auth::user();
         $rules=[
             'name' => 'required|string|max:255',
             'phone' => 'required|digits_between:10,15|unique:visitables,phone'.(isset($doctor)?",".$doctor->id:""),
             'email' => 'required|email|max:255|unique:visitables,email'.(isset($doctor)?",".$doctor->id:""),
             'dob'=> 'required|date',
             'anniversary'=> 'required|date',
-            'location_id'=> 'required|array|max:2f',
+            'location_id'=> (get_class($user) == Employee::class)?'required|array|max:2':"nullable",
             'speciality'=> 'required|string|max:255',
             'category'=> 'required',
-            "location_id.*"=>"required|integer|exists:locations,id|integer"
+            "location_id.*"=>(get_class($user) == Employee::class)?"required|integer|exists:locations,id|integer":"",
+            // "location_id"=>'required|array|',
         ];
 
         $values = $request->validate($rules);
 
         // dd("after validation");
         $parentLocation = Location::find($values["location_id"]);
-        $user = Auth::user();
+
         if(get_class($user) == Employee::class)
         {
             if(!$user->getAllLocations()->pluck("id")->contains($values["location_id"])){

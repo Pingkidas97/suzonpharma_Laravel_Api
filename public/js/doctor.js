@@ -100,14 +100,15 @@ function showDoctorFormData(mainContent)
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.speciality),id:"Speciality",name:"speciality",type:"text",innerText:"Speciality"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.category),id:"Category",name:"category",type:"text",innerText:"Category"}));
 
-    let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
-    var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
-    fieldset.appendChild(label);
-    var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
-    fieldset.appendChild(div);
+
     if(mainContent.locations!==undefined)
     {
-         for (const i in mainContent.locations) {
+       let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
+        var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
+        fieldset.appendChild(label);
+        var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
+        fieldset.appendChild(div);  f
+        for (const i in mainContent.locations) {
             let location = mainContent.locations[i];
             var fieldsetdiv = createHtmlElement({tag:"div"});
                 var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id[]",type:"checkbox",id:"location"+location['id']})
