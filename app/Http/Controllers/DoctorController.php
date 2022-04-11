@@ -63,6 +63,7 @@ class DoctorController extends Controller
                 $responseArray["selectLocation"]=$doctor->visitable->location->pluck('id');
             }
             $responseArray["type"] = "doctor";
+            $responseArray["doctor"] = $doctor;
             return response()->json($responseArray,200);
         }
         throw new AuthorizationException("You are not authorised to view this doctor");

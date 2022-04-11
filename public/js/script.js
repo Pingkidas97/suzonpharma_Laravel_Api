@@ -31,9 +31,9 @@ function formload(evt){
         window.sessionStorage.setItem("api-token", response.token);
         window.sessionStorage.setItem("url", response.url);
         window.sessionStorage.setItem("sidebarUrl", response.sidebarUrl);
-        let element = createHtmlElement({tag:"a"});
-        element.dataset.url = response.sidebarUrl;
-        CallForshowTable(element);
+        // let element = createHtmlElement({tag:"a"});
+        // element.dataset.url = response.sidebarUrl;
+        // CallForshowTable(element);
     }else if(evt.target.status == 422){
         let errors = JSON.parse(evt.target.response).errors;
         for(error in errors){
