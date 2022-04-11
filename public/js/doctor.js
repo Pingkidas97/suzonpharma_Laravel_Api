@@ -20,7 +20,7 @@ function showDoctorTable(mainContent){
         }else{
             var div = createHtmlElement({tag:"div",className:'button_area'});
         }
-        div.dataset.url=mainContent.url+"/"+doctor.id+"/status";
+        div.dataset.url=doctor.statusUrl;
         var button_div =createHtmlElement({tag:"div",className:'button',id:'ball'});
         div.appendChild(button_div) ;
         outerDiv.appendChild(div);
@@ -30,9 +30,9 @@ function showDoctorTable(mainContent){
 
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
-        img.dataset.url=mainContent.url+"/"+doctor.id;
+        img.dataset.url=doctor.editUrl;
         //end action
-        var tr=createTableBody([(parseInt(i)+1),doctor['name'],doctor['email'],doctor['phone'],doctor.doctor.speciality,doctor.doctor.category,outerDiv,img]) ;
+        var tr=createTableBody([(parseInt(i)+1),doctor['name'],doctor['email'],doctor['phone'],doctor.speciality,doctor.category,outerDiv,img]) ;
 
         tbody.appendChild(tr);
     }
