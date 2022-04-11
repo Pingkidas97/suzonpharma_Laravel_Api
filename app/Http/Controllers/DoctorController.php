@@ -187,17 +187,17 @@ class DoctorController extends Controller
         if(get_class($user) == User::class)
         {
             $doctors = Visitable::all()->whereNotNull('doctor');
-            foreach($doctors as $doctor)
-            {
-                $doctor->url = route("admin.doctor.show",$doctor);
-            }
+            // foreach($doctors as $doctor)
+            // {
+            //     $doctor->url = route("admin.doctor.show",$doctor);
+            // }
         }else
         {
             $doctors = $user->getAllDoctors();
-            foreach($doctors as $doctor){
+            // foreach($doctors as $doctor){
 
-                $doctor->url = route("employee.doctor.show",$doctor);
-            }
+            //     $doctor->url = route("employee.doctor.show",$doctor);
+            // }
         }
 
         if($search!=null){
@@ -206,7 +206,7 @@ class DoctorController extends Controller
             });
         }
         $doct = collect();
-        foreach($doctors as $i => $doctor){
+        foreach($doctors as $doctor){
             $doc = new \stdClass();
             $doc->name = $doctor->name;
             $doc->email = $doctor->email;
@@ -223,7 +223,7 @@ class DoctorController extends Controller
             }
             $doct=$doct->concat($doc);
         }
-        // dd($doct, $doctors);
+        dd($doct, $doctors);
         $lastPage = ($doctors->count()%$count == 0)? intdiv($doctors->count(), $count):intdiv($doctors->count(), $count)+1;
         return ["doctors"=>($doct->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($doctors->count() == 0)?0:intval($page)];
 
