@@ -159,7 +159,16 @@ function callForStoreForm(element)
     let formData=new FormData(storeDataForm);
     var object = {};
     formData.forEach(function(value, key){
+        const searchTerm = ']';
+       if(key.indexOf(searchTerm,-1)==-1)
+       {
         object[key] = value;
+       }
+       else
+       {
+        object[key][] = value;
+       }
+
     });
     var json = JSON.stringify(object);
     let xhr=new XMLHttpRequest();
