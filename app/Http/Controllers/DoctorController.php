@@ -60,7 +60,7 @@ class DoctorController extends Controller
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
                 $responseArray["url"]=route("employee.doctor.show");
 
-                $responseArray["selectLocation"]=$doctor->location->pluck('id');
+                $responseArray["selectLocation"]=$doctor->visitable->location->pluck('id');
             }
             return response()->json($responseArray,200);
         }
