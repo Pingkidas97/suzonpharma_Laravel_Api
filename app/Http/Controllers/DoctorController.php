@@ -187,16 +187,44 @@ class DoctorController extends Controller
         if(get_class($user) == User::class)
         {
             $doctors = Visitable::all()->whereNotNull('doctor');
-        }else{
+            foreach($doctors as $doctor)
+            {
+                $doctor->url = route("admin.doctor.show",$doctor);
+            }
+        }else
+        {
             $doctors = $user->getAllDoctors();
+            foreach($doctors as $doctor){
+
+                $doctor->url = route("employee.doctor.show",$doctor);
+            }
         }
+
         if($search!=null){
             $doctors = $doctors->filter(function($doc, $i)use($search){
                 return strpos(strtolower($doc->name), $search)!==false||strpos(strtolower($doc->email), $search)!==false||strpos(strtolower($doc->phone), $search)!==false||strpos(strtolower($doc->location->name), $search)!==false||strpos(strtolower($doc->doctor->speciality), $search)!==false||strpos(strtolower($doc->doctor->category), $search)!==false;
             });
         }
+        $doct = collect();
+        foreach($doctors->values() as $i => $doctor){
+            $doc = new \stdClass();
+            $doc->name = $doctor->name;
+            $doc->email = $doctor->email;
+            $doc->phone = $doctor->phone;
+            $doc->status = $doctor->status;
+            $doc->category = $doctor->doctor->category;
+            $doc->speciality = $doctor->doctor->speciality;
+            if(get_class($user) == User::class){
+                $doc->editUrl = route("admin.doctor.show", $doctor);
+                $doc->statusUrl = route("admin.doctor.status", $doctor);
+            }else{
+                $doc->editUrl = route("employee.doctor.show", $doctor);
+                $doc->statusUrl = route("employee.doctor.status", $doctor);
+            }
+            $doct->append($doc);
+        }
         $lastPage = ($doctors->count()%$count == 0)? intdiv($doctors->count(), $count):intdiv($doctors->count(), $count)+1;
-        return ["doctors"=>($doctors->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($doctors->count() == 0)?0:intval($page)];
+        return ["doctors"=>($doct->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($doctors->count() == 0)?0:intval($page)];
 
     }
 

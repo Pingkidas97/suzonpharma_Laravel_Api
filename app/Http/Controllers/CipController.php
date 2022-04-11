@@ -165,9 +165,19 @@ class CipController extends Controller
         if(get_class($user) == User::class)
         {
             $cips = Visitable::all()->whereNotNull('cip');
-        }else{
+            foreach($cips as $cip)
+            {
+                $cip->url = route("admin.cip.show",$cip);
+            }
+        }else
+        {
             $cips = $user->getAllCips();
+            foreach($cips as $cip)
+            {
+                $cip->url = route("employee.cip.show",$cip);
+            }
         }
+
         if($search!=null){
             $cips = $cips->filter(function($cip, $i)use($search){
                 return strpos(strtolower($cip->name), $search)!==false||strpos(strtolower($cip->email), $search)!==false||strpos(strtolower($cip->phone), $search)!==false||strpos(strtolower($cip->location->name), $search)!==false||strpos(strtolower($cip->cip->Associated_hospital), $search)!==false;
