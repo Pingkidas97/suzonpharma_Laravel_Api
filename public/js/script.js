@@ -158,6 +158,7 @@ function callForStoreForm(element)
     let storeDataForm = document.querySelector("#PopUpForm form, #loginForm");
     let formData=new FormData(storeDataForm);
     var object = {};
+    let arr = [];
     formData.forEach(function(value, key){
         const searchTerm = ']';
        if(key.indexOf(searchTerm,-1)==-1)
@@ -166,7 +167,14 @@ function callForStoreForm(element)
        }
        else
        {
-        object[key][] = value;
+           key = key.substring(0, key.indexOf("["));
+        //    arr[key][]=value;
+        if(object[key] == undefined){
+            object[key] = [value];
+        }else{
+            object[key].push(value);
+        }
+        // object[key][] = value;
        }
 
     });
