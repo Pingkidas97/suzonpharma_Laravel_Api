@@ -223,7 +223,7 @@ class DoctorController extends Controller
             }
             $doct=$doct->concat([$doc]);
         }
-        dd($doct, $doctors);
+        // dd($doct, $doctors);
         $lastPage = ($doctors->count()%$count == 0)? intdiv($doctors->count(), $count):intdiv($doctors->count(), $count)+1;
         return ["doctors"=>($doct->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($doctors->count() == 0)?0:intval($page)];
 
