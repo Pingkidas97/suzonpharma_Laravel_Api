@@ -221,7 +221,7 @@ class DoctorController extends Controller
                 $doc->editUrl = route("employee.doctor.show", $doctor);
                 $doc->statusUrl = route("employee.doctor.status", $doctor);
             }
-            $doct=$doct->concat($doc);
+            $doct=$doct->concat([$doc]);
         }
         dd($doct, $doctors);
         $lastPage = ($doctors->count()%$count == 0)? intdiv($doctors->count(), $count):intdiv($doctors->count(), $count)+1;
