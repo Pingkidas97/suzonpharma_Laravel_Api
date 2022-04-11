@@ -31,7 +31,7 @@ class DoctorController extends Controller
             }
             else
             {
-                $responseArray["locations"]=$user->getAlllocations()->filter(function ($value, $key) {
+                $responseArray["locations"]=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
                     return $value['type']> 1;
                 });
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
@@ -48,19 +48,21 @@ class DoctorController extends Controller
         {
             if(get_class($user) == User::class)
             {
-                $locations=Location::all();
-                $dashboardUrl=route("admin.dashboard").'admi111n';
-                $url=route("admin.doctor.show");
+                // $locations=Location::all();
+                $responseArray["dashboardUrl"]=route("admin.dashboard");
+                $responseArray["url"]=route("admin.doctor.show");
             }
             else
             {
-                $locations=$user->getAlllocations()->filter(function ($value, $key) {
+                $responseArray["locations"]=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
                     return $value['type']> 1;
                 });
-                $dashboardUrl=route("employee.dashboard");
-                $url=route("employee.doctor.show");
+                $responseArray["dashboardUrl"]=route("employee.dashboard");
+                $responseArray["url"]=route("employee.doctor.show");
+
+                $responseArray["selectLocation"]=$doctor->location()->pluck('id');
             }
-            return response()->json(["csrf"=>csrf_token(),'doctor'=>$doctor, "locations"=>$locations,"type"=>"doctor","dashboardUrl"=>$dashboardUrl,"url"=>$url],200);
+            return response()->json($responseArray,200);
         }
         throw new AuthorizationException("You are not authorised to view this doctor");
     }
@@ -88,33 +90,30 @@ class DoctorController extends Controller
         // dd("after validation");
         if(get_class($user) == Employee::class)
         {
+
             foreach ($values["location_id"] as $key => $value) {
+
+                if(!$user->headQuarter->getAllLocations()->pluck("id")->contains($value)){
+                   return response()->json([
+                       'message'=>"The given data was invalid.",
+                       "errors"=>[
+                           "location_id.". $key=>"You cannot use this location ",
+                       ],],422);
+               }
+
+           }
+           foreach ($values["location_id"] as $key => $value) {
                 $parentLocation = Location::find($value);
-            }
-
-            if(get_class($user) == Employee::class)
-            {
-                foreach ($values["location_id"] as $key => $value) {
-
-                     if(!$user->getAllLocations()->pluck("id")->contains($value)){
+                if($parentLocation->type ==1)
+                    {
                         return response()->json([
                             'message'=>"The given data was invalid.",
                             "errors"=>[
-                                "location_id.". $key=>"You cannot use this location ",
+                                "location_id"=>"You cannot select Region as a location ",
                             ],],422);
                     }
-
-                }
-
             }
-            if($parentLocation->type ==1)
-            {
-                return response()->json([
-                    'message'=>"The given data was invalid.",
-                    "errors"=>[
-                        "location_id"=>"You cannot select Region as a location ",
-                    ],],422);
-            }
+
         }
 
 
@@ -140,9 +139,19 @@ class DoctorController extends Controller
         $visitable->anniversary = $values["anniversary"];
         $visitable->email = $values["email"];
         $visitable->save();
-        foreach($values["location_id"] as $id){
-            $visitable->location()->attach(Location::find($id));
+        if(get_class($user) == Employee::class)
+        {
+            foreach($user->headQuarter->getAllLocations() as $id)
+            {
+                $visitable->location()->detach($id);
+            }
+            foreach($values["location_id"] as $id)
+                {
+
+                    $visitable->location()->attach(Location::find($id));
+                }
         }
+
 
         // if(get_class($user) == Employee::class){
             // $visitable->location_id = $values["location_id"];
