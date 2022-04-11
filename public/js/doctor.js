@@ -107,7 +107,9 @@ function showDoctorFormData(mainContent)
         var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
         fieldset.appendChild(label);
         var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
-        fieldset.appendChild(createHtmlElement({tag:"input",type:"hidden",name:"location_id"}));
+        let inp = createHtmlElement({tag:"input",type:"hidden",name:"location_id"});
+        inp.disabled = true;
+        fieldset.appendChild(inp);
         fieldset.appendChild(div);
         for (const i in mainContent.locations) {
             let location = mainContent.locations[i];
