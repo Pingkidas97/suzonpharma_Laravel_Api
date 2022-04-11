@@ -53,7 +53,7 @@ class Employee extends Model
         foreach($this->subordinates as $subordinate){
             $allDoctors = $allDoctors->concat($subordinate->getAllDoctors);
         }
-        return $allDoctors;
+        return $allDoctors->unique('id');
     }
 
     public function getAllLocations():Collection
@@ -71,7 +71,7 @@ class Employee extends Model
         foreach($this->subordinates as $subordinate){
             $allCips = $allCips->concat($subordinate->getAllCips);
         }
-        return $allCips;
+        return $allCips->unique('id');
     }
 
     public function getAllEmployees():Collection
@@ -87,7 +87,7 @@ class Employee extends Model
         foreach($this->subordinates as $subordinate){
             $allVisitables = $allVisitables->concat($subordinate->getAllVisitables);
         }
-        return $allVisitables;
+        return $allVisitables->unique('id');
     }
     public function reports()
     {
