@@ -6,6 +6,7 @@ use App\Models\Doctor;
 use App\Models\Employee;
 use App\Models\Location;
 use App\Models\User;
+use App\Models\Utility;
 use App\Models\Visitable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
@@ -207,6 +208,8 @@ class DoctorController extends Controller
                 return strpos(strtolower($doc->name), $search)!==false||strpos(strtolower($doc->email), $search)!==false||strpos(strtolower($doc->phone), $search)!==false||strpos(strtolower($doc->location->name), $search)!==false||strpos(strtolower($doc->doctor->speciality), $search)!==false||strpos(strtolower($doc->doctor->category), $search)!==false;
             });
         }
+        $lastPage = ($doctors->count()%$count == 0)? intdiv($doctors->count(), $count):intdiv($doctors->count(), $count)+1;
+        $doctors=$doctors->values()->skip(($page-1)*$count)->take($count)->all();
         $doct = collect();
         foreach($doctors as $doctor){
             $doc = new \stdClass();
@@ -230,14 +233,13 @@ class DoctorController extends Controller
         if(!empty($search)){
             $parameters["search"] = $search;
         }
-        $lastPage["value"] = ($doctors->count()%$count == 0)? intdiv($doctors->count(), $count):intdiv($doctors->count(), $count)+1;
-        if(get_class($user) == User::class){
-            $lastPage["url"] = route("admin.doctor.show",[]);
+        if(get_class(Auth::user()) == User::class){
+            $routeName = "admin.doctor.show";
         }else{
-            $lastPage["url"] =
+            $routeName = "employee.doctor.show";
         }
 
-        return ["doctors"=>($doct->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($doctors->count() == 0)?0:intval($page)];
+        return ["doctors"=>$doct,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$routeName)];
 
     }
 
