@@ -43,7 +43,7 @@ function showAdminLocationTable(mainContent){
         // }
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
-        img.dataset.url=location.editUrl;
+        img.dataset.url=location['editUrl'];
         //end action
         var tr=createTableBody([(parseInt(i)+1),location['name'],location['type'],location['parent'],img]) ;
 
