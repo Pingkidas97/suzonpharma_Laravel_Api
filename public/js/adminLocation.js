@@ -19,7 +19,7 @@ function showAdminLocationTable(mainContent){
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
     for (const i in mainContent.locations) {
-        // let location = mainContent.locations[i];
+        let location = mainContent.locations[i];
         // switch(location.type){
         //     case 1:
         //        var hdq='Region';
