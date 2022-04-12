@@ -34,7 +34,7 @@ class DoctorController extends Controller
             {
                 $responseArray["locations"]=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
                     return $value['type']> 1;
-                });
+                })->pluck('id','name');
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
                 $responseArray["url"]=route("employee.doctor.show");
                 $responseArray["employees"]=Auth::user();
