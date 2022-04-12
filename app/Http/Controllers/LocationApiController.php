@@ -24,7 +24,7 @@ class LocationApiController extends Controller
                 $responseArray["type"]="adminLocationList";
             } else {
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
-                $responseArray["type"]="LocationList";
+                $responseArray["type"]="locationList";
             }
             $responseArray["search"]=$request->search;
             $responseArray["csrf"]=csrf_token();
