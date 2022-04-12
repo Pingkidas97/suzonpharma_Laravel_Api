@@ -20,10 +20,11 @@ class LocationApiController extends Controller
             if(get_class($user) == User::class){
 
                 $responseArray["dashboardUrl"]=route("admin.dashboard");
-                // $responseArray["storeurl"]=route("admin.location.store");
-                // $responseArray["url"]=route("admin.location.show");
+                $responseArray["storeurl"]=route("admin.location.store");
+                $responseArray["type"]="adminLocationList";
             } else {
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
+                $responseArray["type"]="LocationList";
             }
             $responseArray["search"]=$request->search;
             $responseArray["csrf"]=csrf_token();
@@ -143,10 +144,11 @@ class LocationApiController extends Controller
             // $loc->name = $location->name;
             // $loc->type = Utility::getLocationTypeName($location->type);
             // $loc->parent = $location->parent?$location->parent->name:"";
-            // if(get_class($user) == User::class){
-            //     $loc->editUrl = route("admin.location.show",$location);
-            // }
-            $locs = $locs->concat([$location->getRequiredData("admin.location.show")]);
+            $editUrl='';
+            if(get_class($user) == User::class){
+                $editUrl = "admin.location.show";
+            }
+            $locs = $locs->concat([$location->getRequiredData($editUrl)]);
         }
         $parmeters = array();
         if(!empty($search)){

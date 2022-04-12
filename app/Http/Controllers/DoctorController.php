@@ -26,7 +26,7 @@ class DoctorController extends Controller
             {
                 // $responseArray["locations"]=Location::all()->where('type','>',1);
                 $responseArray["dashboardUrl"]=route("admin.dashboard");
-                $responseArray["url"]=route("admin.doctor.show");
+                $responseArray["storeUrl"]=route("admin.doctor.store");
                 $responseArray["employees"]=Employee::all();
 
             }
@@ -217,21 +217,21 @@ class DoctorController extends Controller
         $doctors=$doctors->values()->skip(($page-1)*$count)->take($count)->all();
         $doct = collect();
         foreach($doctors as $doctor){
-            $doc = new \stdClass();
-            $doc->name = $doctor->name;
-            $doc->email = $doctor->email;
-            $doc->phone = $doctor->phone;
-            $doc->status = $doctor->status;
-            $doc->category = $doctor->doctor->category;
-            $doc->speciality = $doctor->doctor->speciality;
+            // $doc = new \stdClass();
+            // $doc->name = $doctor->name;
+            // $doc->email = $doctor->email;
+            // $doc->phone = $doctor->phone;
+            // $doc->status = $doctor->status;
+            // $doc->category = $doctor->doctor->category;
+            // $doc->speciality = $doctor->doctor->speciality;
             if(get_class($user) == User::class){
-                $doc->editUrl = route("admin.doctor.show", $doctor);
-                $doc->statusUrl = route("admin.doctor.status", $doctor);
+                $editUrl = "admin.doctor.show";
+                $statusUrl = "admin.doctor.status";
             }else{
-                $doc->editUrl = route("employee.doctor.show", $doctor);
-                $doc->statusUrl = route("employee.doctor.status", $doctor);
+                $editUrl = "employee.doctor.show";
+                $statusUrl = "employee.doctor.status";
             }
-            $doct=$doct->concat([$doc]);
+            $doct=$doct->concat([$doctor->getRequiredData($editUrl,$statusUrl)]);
         }
         // dd($doct, $doctors);
         $parameters = array();

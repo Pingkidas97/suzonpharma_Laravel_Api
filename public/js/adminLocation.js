@@ -43,9 +43,9 @@ function showAdminLocationTable(mainContent){
         // }
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
-        img.dataset.url=location.url;
+        img.dataset.url=location.editUrl;
         //end action
-        var tr=createTableBody([(parseInt(i)+1),location['name'],hdq,parent,img]) ;
+        var tr=createTableBody([(parseInt(i)+1),location['name'],location['type'],location['parent'],img]) ;
 
         tbody.appendChild(tr);
     }
@@ -130,7 +130,7 @@ function showLocationFormData(mainContent)
 
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.location==undefined)?"Save":'Update'),});
-    input.dataset.url=((mainContent.location==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.location.id);
+    input.dataset.url=((mainContent.location==undefined)?mainContent.url:mainContent.url+"/"+mainContent.location.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
 

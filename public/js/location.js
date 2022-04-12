@@ -11,28 +11,11 @@ function showLocationTable(mainContent){
     var tbody = createHtmlElement({tag:"tbody"});
     for (const i in mainContent.locations) {
         let location = mainContent.locations[i];
-        switch(location.type){
-            case 1:
-               var hdq='Region';
-                break;
-            case 2:
-                var hdq='Area';
-                break;
-            case 3:
-                var hdq='Head Quaters';
-                break;
-            case 4:
-                var  hdq='Ex-Station';
-                break;
-            case 5:
-                var  hdq='Out-Station';
-                break;
-        }
-        let parent = "";
-        if(location.parent!=null){
-            parent = location.parent.name;
-        }
-        var tr=createTableBody([(parseInt(i)+1),location['name'],hdq,parent]) ;
+        // let parent = "";
+        // if(location.parent!=null){
+        //     parent = location.parent.name;
+        // }
+        var tr=createTableBody([(parseInt(i)+1),location['name'],location['type'],location['parent']]) ;
 
         tbody.appendChild(tr);
     }
