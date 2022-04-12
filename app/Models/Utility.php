@@ -1,6 +1,9 @@
 <?php
 
 namespace App\Models;
+
+use Illuminate\Support\Collection;
+
 class Utility{
     private function __construct(){}
 
@@ -20,9 +23,33 @@ class Utility{
             case 3:
                 return "Head Quarter";
             case 4:
-                return "Location";
+                return "Ex-Station";
+            case 5:
+                return "Out-Station";
             default:
                 return "";
         }
     }
+
+    public static function getPaginationPage(array $parmeters, int $pageNo, string $routeName):\stdClass{
+        $page = new \stdClass();
+        $parmeters["page"]=$page->num = $pageNo;
+        $page->url = route($routeName,$parmeters);
+        return $page;
+    }
+
+    public static function getPagination(int $page, int $lastPage, array $parmeters, string $routeName):Collection
+    {
+        $pagination = collect();
+        if($page !== $lastPage){
+            $pagination = $pagination->concat(["lastPage"=>Utility::getPaginationPage($parmeters, $lastPage, $routeName)]);
+            $pagination = $pagination->concat(["nextPage"=>Utility::getPaginationPage($parmeters, $page+1, $routeName)]);
+        }
+        if($page !== 1){
+            $pagination = $pagination->concat(["firstPage"=>Utility::getPaginationPage($parmeters, 1, $routeName)]);
+            $pagination = $pagination->concat(["previousPage"=>Utility::getPaginationPage($parmeters, $page-1, $routeName)]);
+        }
+        return $pagination;
+    }
+
 }

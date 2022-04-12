@@ -19,28 +19,28 @@ function showAdminLocationTable(mainContent){
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
     for (const i in mainContent.locations) {
-        let location = mainContent.locations[i];
-        switch(location.type){
-            case 1:
-               var hdq='Region';
-                break;
-            case 2:
-                var hdq='Area';
-                break;
-            case 3:
-                var hdq='Head Quaters';
-                break;
-            case 4:
-                var  hdq='X-Station';
-                break;
-            case 5:
-                var  hdq='Out-Station';
-                break;
-        }
-        let parent = "";
-        if(location.parent!=null){
-            parent = location.parent.name;
-        }
+        // let location = mainContent.locations[i];
+        // switch(location.type){
+        //     case 1:
+        //        var hdq='Region';
+        //         break;
+        //     case 2:
+        //         var hdq='Area';
+        //         break;
+        //     case 3:
+        //         var hdq='Head Quaters';
+        //         break;
+        //     case 4:
+        //         var  hdq='Ex-Station';
+        //         break;
+        //     case 5:
+        //         var  hdq='Out-Station';
+        //         break;
+        // }
+        // let parent = "";
+        // if(location.parent!=null){
+        //     parent = location.parent.name;
+        // }
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=location.url;

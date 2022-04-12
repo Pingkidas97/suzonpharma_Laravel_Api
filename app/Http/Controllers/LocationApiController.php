@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\Utility;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use stdClass;
 
 class LocationApiController extends Controller
 {
@@ -137,9 +138,30 @@ class LocationApiController extends Controller
                 return strpos(strtolower($loc->name) , $search)!==false||strpos(strtolower($loc->type) , $search)!==false||(isset($loc->parent) && strpos(strtolower($loc->parent->name) , $search)!==false);
             });
         }
-
         $lastPage = ($locations->count()%$count == 0)? intdiv($locations->count(), $count):intdiv($locations->count(), $count)+1;
-        return ["locations"=>($locations->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($locations->count() == 0)?0:intval($page),"type"=>$type];
+        $locs = collect();
+        $locations = $locations->values()->skip(($page-1)*$count)->take($count)->all();
+        foreach($locations as $location){
+            $loc = new \stdClass();
+            $loc->name = $location->name;
+            $loc->type = Utility::getLocationTypeName($location->type);
+            $loc->parent = $location->parent?$location->parent->name:"";
+            if(get_class($user) == User::class){
+                $loc->editUrl = route("admin.location.show",$location);
+            }
+            $locs = $locs->concat([$loc]);
+        }
+        $parmeters = array();
+        if(!empty($search)){
+            $parmeters["search"]=$search;
+        }
+        if(get_class(Auth::user()) == User::class){
+            $routeName = "admin.location.show";
+        }else{
+            $routeName = "employee.location.show";
+        }
 
+        return ["locations"=>$locations,"pagination"=>Utility::getPagination($page, $lastPage, $parmeters, $routeName)];
     }
+
 }

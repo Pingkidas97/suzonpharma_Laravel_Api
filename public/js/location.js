@@ -22,7 +22,7 @@ function showLocationTable(mainContent){
                 var hdq='Head Quaters';
                 break;
             case 4:
-                var  hdq='X-Station';
+                var  hdq='Ex-Station';
                 break;
             case 5:
                 var  hdq='Out-Station';

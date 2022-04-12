@@ -226,7 +226,17 @@ class DoctorController extends Controller
             $doct=$doct->concat([$doc]);
         }
         // dd($doct, $doctors);
-        $lastPage = ($doctors->count()%$count == 0)? intdiv($doctors->count(), $count):intdiv($doctors->count(), $count)+1;
+        $parameters = array();
+        if(!empty($search)){
+            $parameters["search"] = $search;
+        }
+        $lastPage["value"] = ($doctors->count()%$count == 0)? intdiv($doctors->count(), $count):intdiv($doctors->count(), $count)+1;
+        if(get_class($user) == User::class){
+            $lastPage["url"] = route("admin.doctor.show",[]);
+        }else{
+            $lastPage["url"] =
+        }
+
         return ["doctors"=>($doct->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($doctors->count() == 0)?0:intval($page)];
 
     }
