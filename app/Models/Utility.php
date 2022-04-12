@@ -40,10 +40,13 @@ class Utility{
 
     public static function getPagination(int $page, int $lastPage, array $parmeters, string $routeName):Collection
     {
+        dump($page, $lastPage, $parmeters, $routeName);
         $pagination = collect();
         if($page !== $lastPage){
             $pagination = $pagination->concat(["lastPage"=>Utility::getPaginationPage($parmeters, $lastPage, $routeName)]);
+            dump($pagination);
             $pagination = $pagination->concat(["nextPage"=>Utility::getPaginationPage($parmeters, $page+1, $routeName)]);
+            dd($pagination);
         }
         if($page !== 1){
             $pagination = $pagination->concat(["firstPage"=>Utility::getPaginationPage($parmeters, 1, $routeName)]);

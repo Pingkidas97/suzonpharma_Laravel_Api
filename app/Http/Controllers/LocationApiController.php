@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Location;
 use App\Models\User;
 use App\Models\Utility;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use stdClass;
@@ -14,18 +15,14 @@ class LocationApiController extends Controller
     public function showlocation(Request $request, Location $location = null)
     {
         $user = Auth::user();
-        if ($location == null)
-        {
+        if ($location == null) {
             $responseArray = $this->getLocations($user, $request->page, strtolower($request->search) );
-            if(get_class($user) == User::class)
-            {
+            if(get_class($user) == User::class){
 
                 $responseArray["dashboardUrl"]=route("admin.dashboard");
-                $responseArray["storeurl"]=route("admin.location.store");
-                $responseArray["url"]=route("admin.location.show");
-            }
-            else
-            {
+                // $responseArray["storeurl"]=route("admin.location.store");
+                // $responseArray["url"]=route("admin.location.show");
+            } else {
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
             }
             $responseArray["search"]=$request->search;
@@ -161,7 +158,7 @@ class LocationApiController extends Controller
             $routeName = "employee.location.show";
         }
 
-        return ["locations"=>$locations,"pagination"=>Utility::getPagination($page, $lastPage, $parmeters, $routeName)];
+        return ["locations"=>$locs,"pagination"=>Utility::getPagination($page, $lastPage, $parmeters, $routeName)];
     }
 
 }
