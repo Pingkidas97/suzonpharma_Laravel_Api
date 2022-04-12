@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use stdClass;
 
 class Location extends Model
 {
@@ -68,5 +69,17 @@ class Location extends Model
     public function plan()
     {
         return $this->morphMany(Plan::class, 'planable');
+    }
+
+    public function getRequiredData(string $routeName):\stdClass{
+        $loc = new \stdClass();
+        $loc->id = $this->id;
+        $loc->name = $this->name;
+        $loc->type = Utility::getLocationTypeName($this->type);
+        $loc->parent = $this->parent?$this->parent->name:"";
+        if(!empty($routeName)){
+            $loc->editUrl = route($routeName,$this);
+        }
+        return $loc;
     }
 }

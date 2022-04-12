@@ -139,14 +139,14 @@ class LocationApiController extends Controller
         $locs = collect();
         $locations = $locations->values()->skip(($page-1)*$count)->take($count)->all();
         foreach($locations as $location){
-            $loc = new \stdClass();
-            $loc->name = $location->name;
-            $loc->type = Utility::getLocationTypeName($location->type);
-            $loc->parent = $location->parent?$location->parent->name:"";
-            if(get_class($user) == User::class){
-                $loc->editUrl = route("admin.location.show",$location);
-            }
-            $locs = $locs->concat([$loc]);
+            // $loc = new \stdClass();
+            // $loc->name = $location->name;
+            // $loc->type = Utility::getLocationTypeName($location->type);
+            // $loc->parent = $location->parent?$location->parent->name:"";
+            // if(get_class($user) == User::class){
+            //     $loc->editUrl = route("admin.location.show",$location);
+            // }
+            $locs = $locs->concat([$location->getRequiredData("admin.location.show")]);
         }
         $parmeters = array();
         if(!empty($search)){
