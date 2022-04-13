@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Deesignation;
+use App\Models\Utility;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DeesignationApiController extends Controller
 {
@@ -24,7 +26,26 @@ class DeesignationApiController extends Controller
                 });
             }
             $lastPage = ($deesignations->count()%$count == 0)? intdiv($deesignations->count(), $count):intdiv($deesignations->count(), $count)+1;
-            return response()->json(["deesignations"=>($deesignations->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($deesignations->count() == 0)?0:intval($page),"type"=>"deesignationList","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.deesignation.show"),"csrf"=>csrf_token(),"search"=> $request->search],201);
+            $deesignations=$deesignations->values()->skip(($page-1)*$count)->take($count)->all();
+            $dees = collect();
+            foreach($deesignations as $deesignation){
+                $editUrl = "admin.doctor.show";
+                $statusUrl = "admin.doctor.status";
+                $dees=$dees->concat([$deesignation->getRequiredData($editUrl,$statusUrl)]);
+            }
+
+            $parameters = array();
+            if(!empty($search)){
+                $parameters["search"] = $search;
+            }
+            if(get_class(Auth::user()) == User::class){
+                $routeName = "admin.deesignation.show";
+            }else{
+                $routeName = "employee.deesignation.show";
+            }
+
+            return ["deesignations"=>$dees,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$routeName)];
+
         }
         return response()->json(['deesignation'=>$deesignation,"type"=>"deesignation","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.deesignation.show"),"csrf"=>csrf_token()],201);
 

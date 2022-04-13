@@ -11,5 +11,12 @@ class Deesignation extends Model
     protected $fillable = [
         'name',
     ];
-
+    public function getRequiredData(string $editUrl,string $statusUrl):\stdClass{
+        $dees = new \stdClass();
+        $dees->id = $this->id;
+        $dees->name = $this->name;
+        $dees->editUrl = route($editUrl,$this);
+        $dees->statusUrl = route($statusUrl,$this);
+        return $dees;
+    }
 }
