@@ -26,6 +26,7 @@ class CipController extends Controller
                 $responseArray["locations"]=Location::all();
                 $responseArray["dashboardUrl"]=route("admin.dashboard");
                 $responseArray["storeUrl"]=route("admin.cip.store");
+                $responseArray["searchUrl"] = route("admin.cip.show");
             }
             else
             {
@@ -34,6 +35,7 @@ class CipController extends Controller
                 });
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
                 $responseArray["storeUrl"]=route("employee.cip.store");
+                $responseArray["searchUrl"]=route("employee.cip.show");
             }
             $responseArray["search"]=$request->search;
             $responseArray["csrf"]=csrf_token();
