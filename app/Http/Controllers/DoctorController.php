@@ -41,7 +41,7 @@ class DoctorController extends Controller
                 }
                 $responseArray["locations"]=$locs;
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
-                $responseArray["url"]=route("employee.doctor.show");
+                $responseArray["storeUrl"]=route("employee.doctor.store");
                 $responseArray["employees"]=Auth::user();
             }
             $responseArray["search"]=$request->search;

@@ -23,8 +23,8 @@ class CipController extends Controller
             if(get_class($user) == User::class)
             {
                 $responseArray["locations"]=Location::all();
-                $responseArray["dashboardUrl"]=route("admin.dashboard").'admi111n';
-                $responseArray["url"]=route("admin.cip.show");
+                $responseArray["dashboardUrl"]=route("admin.dashboard");
+                $responseArray["storeUrl"]=route("admin.cip.store");
             }
             else
             {
@@ -32,7 +32,7 @@ class CipController extends Controller
                     return $value['type']> 2;
                 });
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
-                $responseArray["url"]=route("employee.cip.show");
+                $responseArray["storeUrl"]=route("employee.cip.store");
             }
             $responseArray["search"]=$request->search;
             $responseArray["csrf"]=csrf_token();
@@ -195,7 +195,7 @@ class CipController extends Controller
                 $editUrl = "employee.cip.show";
                 $statusUrl = "employee.cip.status";
             }
-            $cip1=$cip1->concat([$cip->getRequiredDoctorData($editUrl,$statusUrl)]);
+            $cip1=$cip1->concat([$cip->getRequiredCipData($editUrl,$statusUrl)]);
         }
         $parameters = array();
         if(!empty($search)){

@@ -64,7 +64,7 @@ function showDoctorTable(mainContent){
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Doctor'});
-    input.dataset.url=mainContent.url+"/store";
+    input.dataset.url=mainContent.storeUrl;
     input.dataset.locations = JSON.stringify((mainContent.locations!=undefined)?mainContent.locations:"") ;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
