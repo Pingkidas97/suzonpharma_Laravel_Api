@@ -24,7 +24,7 @@ class DoctorController extends Controller
 
             if(get_class($user) == User::class)
             {
-                // $responseArray["locations"]=Location::all()->where('type','>',1);
+                $responseArray["searchUrl"] = route("admin.doctor.show");
                 $responseArray["dashboardUrl"]=route("admin.dashboard");
                 $responseArray["storeUrl"]=route("admin.doctor.store");
                 $responseArray["employees"]=Employee::all();
@@ -43,6 +43,8 @@ class DoctorController extends Controller
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
                 $responseArray["storeUrl"]=route("employee.doctor.store");
                 $responseArray["employees"]=Auth::user();
+                $responseArray["searchUrl"] = route("employee.doctor.show");
+
             }
             $responseArray["search"]=$request->search;
             $responseArray["csrf"]=csrf_token();
