@@ -184,7 +184,7 @@ class CipController extends Controller
 // dd($cips);
         if($search!=null){
             $cips = $cips->filter(function($cip, $i)use($search){
-                return strpos(strtolower($cip->name), $search)!==false||strpos(strtolower($cip->email), $search)!==false||strpos(strtolower($cip->phone), $search)!==false||strpos(strtolower(implode($cip->location->pluck("name")->all()), ' ,'), $search)!==false||strpos(strtolower($cip->cip->Associated_hospital), $search)!==false;
+                return strpos(strtolower($cip->name), $search)!==false||strpos(strtolower($cip->email), $search)!==false||strpos(strtolower($cip->phone), $search)!==false||strpos(strtolower(implode(' ,', $cip->location->pluck("name")->all())), $search)!==false||strpos(strtolower($cip->cip->Associated_hospital), $search)!==false;
             });
         }
         $lastPage = ($cips->count()%$count == 0)? intdiv($cips->count(), $count):intdiv($cips->count(), $count)+1;
