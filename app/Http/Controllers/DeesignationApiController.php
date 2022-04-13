@@ -29,22 +29,17 @@ class DeesignationApiController extends Controller
             $deesignations=$deesignations->values()->skip(($page-1)*$count)->take($count)->all();
             $dees = collect();
             foreach($deesignations as $deesignation){
-                $editUrl = "admin.doctor.show";
-                $statusUrl = "admin.doctor.status";
-                $dees=$dees->concat([$deesignation->getRequiredData($editUrl,$statusUrl)]);
+                $editUrl = "admin.deesignation.show";
+                $dees=$dees->concat([$deesignation->getRequiredData($editUrl)]);
             }
 
             $parameters = array();
             if(!empty($search)){
                 $parameters["search"] = $search;
             }
-            if(get_class(Auth::user()) == User::class){
-                $routeName = "admin.deesignation.show";
-            }else{
-                $routeName = "employee.deesignation.show";
-            }
+            $editUrl = "admin.deesignation.show";
 
-            return ["deesignations"=>$dees,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$routeName)];
+            return ["deesignations"=>$dees,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"deesignationList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.deesignation.show"),"csrf"=>csrf_token()];
 
         }
         return response()->json(['deesignation'=>$deesignation,"type"=>"deesignation","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.deesignation.show"),"csrf"=>csrf_token()],201);
