@@ -429,35 +429,35 @@ cretePagination = response =>{
     let paginationSection = createHtmlElement({tag:"section",id:"Pagination"});
     let a = createHtmlElement({tag:"a",className:"pagination_button"});
     a.innerText = "First";
-    if(response.currentPage > 1){
-        a.dataset.url = response.url+"?page=1";
+    if(response.pagination.firstPage != undefined){
+        a.dataset.url = response.pagination.firstPage.url;
         a.addEventListener("click", paginationClicked)
         a.classList.add("clickable");
     }
     paginationSection.appendChild(a);
     a = createHtmlElement({tag:"a",className:"pagination_button"});
     a.innerText = "Previous";
-    if(response.currentPage > 1){
-        a.dataset.url = response.url+"?page="+(response.currentPage-1);
+    if(response.pagination.previousPage !== undefined){
+        a.dataset.url = response.pagination.previousPage.url;
         a.addEventListener("click", paginationClicked)
         a.classList.add("clickable");
     }
     paginationSection.appendChild(a);
     a = createHtmlElement({tag:"a",className:"pagination_button"});
-    a.innerText = "Page "+response.currentPage+" of "+response.lastPage;
+    a.innerText = "Page "+response.pagination.currentPage+" of "+response.pagination.lastPage.num;
     paginationSection.appendChild(a);
     a = createHtmlElement({tag:"a",className:"pagination_button"});
     a.innerText = "Next";
-    if(response.currentPage < response.lastPage){
-        a.dataset.url = response.url+"?page="+(parseInt(response.currentPage) + 1);
+    if(response.pagination.nextPage !== undefined){
+        a.dataset.url = response.pagination.nextPage.url;
         a.addEventListener("click", paginationClicked)
         a.classList.add("clickable");
     }
     paginationSection.appendChild(a);
     a = createHtmlElement({tag:"a",className:"pagination_button"});
     a.innerText = "Last";
-    if(response.currentPage < response.lastPage){
-        a.dataset.url = response.url+"?page="+(response.lastPage);
+    if(response.pagination.lastPage !== undefined){
+        a.dataset.url = response.pagination.lastPage.url;
         a.addEventListener("click", paginationClicked)
         a.classList.add("clickable");
     }

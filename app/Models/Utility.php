@@ -49,6 +49,8 @@ class Utility{
             $pagination ["firstPage"]=Utility::getPaginationPage($parmeters, 1, $routeName);
             $pagination["previousPage"]=Utility::getPaginationPage($parmeters, $page-1, $routeName);
         }
+        $pagination["currentPage"]=$page;
+
         return collect($pagination);
     }
 
