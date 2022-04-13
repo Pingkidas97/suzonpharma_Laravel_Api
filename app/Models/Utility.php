@@ -42,7 +42,6 @@ class Utility{
     {
         $pagination = array();
         if($page !== $lastPage){
-            $pagination ["lastPage"]=Utility::getPaginationPage($parmeters, $lastPage, $routeName);
             $pagination["nextPage"]=Utility::getPaginationPage($parmeters, $page+1, $routeName);
         }
         if($page !== 1){
@@ -50,6 +49,7 @@ class Utility{
             $pagination["previousPage"]=Utility::getPaginationPage($parmeters, $page-1, $routeName);
         }
         $pagination["currentPage"]=$page;
+        $pagination ["lastPage"]=Utility::getPaginationPage($parmeters, $lastPage, $routeName);
 
         return collect($pagination);
     }
