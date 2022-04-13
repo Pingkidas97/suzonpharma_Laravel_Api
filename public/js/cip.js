@@ -19,7 +19,7 @@ function showCipTable(mainContent){
         }else{
             var div = createHtmlElement({tag:"div",className:'button_area'});
         }
-        div.dataset.url=mainContent.url+"/"+cip.id+"/status";
+        div.dataset.url=cip.statusUrl;
         var button_div =createHtmlElement({tag:"div",className:'button',id:'ball'});
         div.appendChild(button_div) ;
         outerDiv.appendChild(div);
@@ -29,9 +29,9 @@ function showCipTable(mainContent){
 
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
-        img.dataset.url=mainContent.url+"/"+cip.id;
+        img.dataset.url=cip.editUrl;
         //end action
-        var tr=createTableBody([(parseInt(i)+1),cip['name'],cip['email'],cip['phone'],cip.cip.associated_hospital,outerDiv,img]) ;
+        var tr=createTableBody([(parseInt(i)+1),cip['name'],cip['email'],cip['phone'],cip.associated_hospital,outerDiv,img]) ;
 
         tbody.appendChild(tr);
     }

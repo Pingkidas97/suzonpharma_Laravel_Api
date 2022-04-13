@@ -444,7 +444,7 @@ cretePagination = response =>{
     }
     paginationSection.appendChild(a);
     a = createHtmlElement({tag:"a",className:"pagination_button"});
-    a.innerText = "Page "+response.pagination.currentPage+" of "+response.pagination.lastPage.num;
+    a.innerText = "Page "+response.pagination.currentPage.page+" of "+response.pagination.currentPage.lastPage;
     paginationSection.appendChild(a);
     a = createHtmlElement({tag:"a",className:"pagination_button"});
     a.innerText = "Next";

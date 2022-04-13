@@ -6,6 +6,7 @@ use App\Models\Cip;
 use App\Models\User;
 use App\Models\Employee;
 use App\Models\Location;
+use App\Models\Utility;
 use App\Models\Visitable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -165,17 +166,17 @@ class CipController extends Controller
         if(get_class($user) == User::class)
         {
             $cips = Visitable::all()->whereNotNull('cip');
-            foreach($cips as $cip)
-            {
-                $cip->url = route("admin.cip.show",$cip);
-            }
+            // foreach($cips as $cip)
+            // {
+            //     $cip->url = route("admin.cip.show",$cip);
+            // }
         }else
         {
             $cips = $user->getAllCips();
-            foreach($cips as $cip)
-            {
-                $cip->url = route("employee.cip.show",$cip);
-            }
+            // foreach($cips as $cip)
+            // {
+            //     $cip->url = route("employee.cip.show",$cip);
+            // }
         }
 
         if($search!=null){
@@ -184,8 +185,28 @@ class CipController extends Controller
             });
         }
         $lastPage = ($cips->count()%$count == 0)? intdiv($cips->count(), $count):intdiv($cips->count(), $count)+1;
-        $page = ($cips->count() == 0)?0:intval($page);
-        return ["cips"=>$cips->values()->skip(($page-1)*$count)->take($count)->all(),"lastPage"=>$lastPage, "currentPage"=>$page];
+        $cips=$cips->values()->skip(($page-1)*$count)->take($count)->all();
+        $cip1 = collect();
+        foreach($cips as $cip){
+            if(get_class($user) == User::class){
+                $editUrl = "admin.cip.show";
+                $statusUrl = "admin.cip.status";
+            }else{
+                $editUrl = "employee.cip.show";
+                $statusUrl = "employee.cip.status";
+            }
+            $cip1=$cip1->concat([$cip->getRequiredDoctorData($editUrl,$statusUrl)]);
+        }
+        $parameters = array();
+        if(!empty($search)){
+            $parameters["search"] = $search;
+        }
+        if(get_class(Auth::user()) == User::class){
+            $routeName = "admin.cip.show";
+        }else{
+            $routeName = "employee.cip.show";
+        }
+        return ["cips"=>$cip,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$routeName)];
     }
 
 }

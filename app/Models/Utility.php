@@ -43,13 +43,16 @@ class Utility{
         $pagination = array();
         if($page !== $lastPage){
             $pagination["nextPage"]=Utility::getPaginationPage($parmeters, $page+1, $routeName);
+            $pagination ["lastPage"]=Utility::getPaginationPage($parmeters, $lastPage, $routeName);
         }
         if($page !== 1){
             $pagination ["firstPage"]=Utility::getPaginationPage($parmeters, 1, $routeName);
             $pagination["previousPage"]=Utility::getPaginationPage($parmeters, $page-1, $routeName);
         }
-        $pagination["currentPage"]=$page;
-        $pagination ["lastPage"]=Utility::getPaginationPage($parmeters, $lastPage, $routeName);
+        $details = new \stdClass();
+        $details->page = $page;
+        $details->last = $lastPage;
+        $pagination["currentPage"]=$details;
 
         return collect($pagination);
     }
