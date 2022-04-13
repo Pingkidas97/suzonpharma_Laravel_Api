@@ -33,4 +33,27 @@ class Visitable extends Model
     {
         return $this->hasMany(Report::class,'id');
     }
+    public function getRequiredDoctorData(string $editUrl,string $statusUrl):\stdClass{
+        $doc = new \stdClass();
+            $doc->name = $this->name;
+            $doc->email = $this->email;
+            $doc->phone = $this->phone;
+            $doc->status = $this->status;
+            $doc->category = $this->doctor->category;
+            $doc->speciality = $this->doctor->speciality;
+            $doc->editUrl = route($editUrl,$this);
+            $doc->statusUrl = route($statusUrl,$this);
+        return $doc;
+    }
+    public function getRequiredCipData(string $editUrl,string $statusUrl):\stdClass{
+        $cip = new \stdClass();
+            $cip->name = $this->name;
+            $cip->email = $this->email;
+            $cip->phone = $this->phone;
+            $cip->status = $this->status;
+            $cip->associated_hospital = $this->cip->associated_hospital;
+            $cip->editUrl = route($editUrl,$this);
+            $cip->statusUrl = route($statusUrl,$this);
+        return $cip;
+    }
 }

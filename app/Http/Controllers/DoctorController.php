@@ -231,7 +231,7 @@ class DoctorController extends Controller
                 $editUrl = "employee.doctor.show";
                 $statusUrl = "employee.doctor.status";
             }
-            $doct=$doct->concat([$doctor->getRequiredData($editUrl,$statusUrl)]);
+            $doct=$doct->concat([$doctor->getRequiredDoctorData($editUrl,$statusUrl)]);
         }
         // dd($doct, $doctors);
         $parameters = array();
