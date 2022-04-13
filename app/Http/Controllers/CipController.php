@@ -8,6 +8,7 @@ use App\Models\Employee;
 use App\Models\Location;
 use App\Models\Utility;
 use App\Models\Visitable;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
