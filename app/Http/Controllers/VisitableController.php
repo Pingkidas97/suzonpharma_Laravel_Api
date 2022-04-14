@@ -38,4 +38,16 @@ class VisitableController extends Controller
        return response()->json(['message'=>'Status Update Succesfully'],201);
 
     }
+    public function showAvailableLocation()
+    {
+        $locations=Auth::user()->headQuarter->getAlllocations()->filter(function ($value, $key) {
+            return $value['type']> 1;
+        });
+        $locs = collect();
+        foreach($locations as $locaction){
+            $locs = $locs->concat([$locaction->getRequiredData("")]);
+        }
+        $responseArray["locations"]=$locs;
+        return response()->json($responseArray,200);
+    }
 }

@@ -176,6 +176,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
             Route::post('/store/{cip?}',[CipController::class,'storeCip'])->name("employee.cip.store");
             Route::get('/{visitable}/status',[VisitableController::class,'status'])->name("employee.cip.status");
         });
+        Route::get('visitables/showAvailableLocation',[VisitableController::class,'showAvailableLocation'])->name("employee.visitable.showAvailableLocation");
 
         //REPORT ROUTES
         Route::prefix("report")->group(function(){
