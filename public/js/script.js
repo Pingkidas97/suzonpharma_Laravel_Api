@@ -31,6 +31,7 @@ function formload(evt){
         window.sessionStorage.setItem("api-token", response.token);
         window.sessionStorage.setItem("url", response.url);
         window.sessionStorage.setItem("sidebarUrl", response.sidebarUrl);
+        location.reload();
         // let element = createHtmlElement({tag:"a"});
         // element.dataset.url = response.sidebarUrl;
         // CallForshowTable(element);
