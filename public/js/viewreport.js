@@ -115,19 +115,19 @@ function showReportTable(mainContent){
 
     if(mainContent.reports!=undefined)
     {
-        for (const i in mainContent.reports['reports']) {
-            let report = mainContent.reports['reports'][i];
+        for (const i in mainContent.reports.reports) {
+            let report = mainContent.reports.reports[i];
             let medicine='';
             for (const j in report.medicines)
             {
-                medicine=medicine+report.medicines[j].name;
+                medicine=medicine+report.medicines[j];
 
                 if(j!=report.medicines.length-1)
                 {
                     medicine=medicine+',';
                 }
             }
-            var tr=createTableBody([(parseInt(i)+1),report.visitable.name,report.reportcallnotes.callnotes,medicine]) ;
+            var tr=createTableBody([(parseInt(i)+1),report.visitable,report.callnotes,medicine]) ;
 
             tbody.appendChild(tr);
         }

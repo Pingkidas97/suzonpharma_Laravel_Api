@@ -7,6 +7,7 @@ use App\Models\Report;
 use App\Models\Reportcallnotes;
 use App\Models\Reportlocations;
 use App\Models\User;
+use App\Models\Utility;
 use Carbon\Carbon;
 use DateTime;
 use Illuminate\Http\Request;
@@ -157,7 +158,25 @@ class ReportController extends Controller
         $reports = $employee->reports->load(["visitable"])->where("report_date",$date);
 
         $lastPage = ($reports->count()%$count == 0)? intdiv($reports->count(), $count):intdiv($reports->count(), $count)+1;
-        return ["reports"=>($reports->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($reports->count() == 0)?0:intval($page)];
+
+        $reports=$reports->values()->skip(($page-1)*$count)->take($count)->all();
+        $rep = collect();
+        foreach($reports as $report){
+                       $rep=$rep->concat([$report->getRequiredData()]);
+        }
+        // dd($rep, $reports);
+        $parameters = array();
+        if(!empty($search)){
+            $parameters["search"] = $search;
+        }
+        if(get_class(Auth::user()) == User::class){
+            $routeName = "admin.report.show";
+        }else{
+            $routeName = "employee.report.show";
+        }
+
+        return ["reports"=>$rep,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$routeName)];
+        // return ["reports"=>($reports->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($reports->count() == 0)?0:intval($page)];
 
     }
     public function showDateReport(Employee $employee,$date)

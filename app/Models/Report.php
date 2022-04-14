@@ -33,6 +33,14 @@ class Report extends Model
     {
         return $this->belongsToMany(Medicine::class);
     }
+    public function getRequiredData():\stdClass{
+        $rep = new \stdClass();
+        $rep->id = $this->id;
+        $rep->visitable = $this->visitable->name;
+        $rep->callnotes = $this->reportcallnotes->callnotes;
+        $rep->medicines = $this->medicines->pluck('name');
 
+        return $rep;
+    }
 
 }
