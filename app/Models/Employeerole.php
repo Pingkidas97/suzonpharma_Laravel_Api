@@ -11,5 +11,11 @@ class Employeerole extends Model
     protected $fillable = [
         'name',
     ];
-
+    public function getRequiredData(string $editUrl):\stdClass{
+        $emps = new \stdClass();
+        $emps->id = $this->id;
+        $emps->name = $this->name;
+        $emps->editUrl = route($editUrl,$this);
+        return $emps;
+    }
 }

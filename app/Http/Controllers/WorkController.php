@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Utility;
 use App\Models\Work;
 use Illuminate\Http\Request;
 
@@ -23,7 +24,23 @@ class WorkController extends Controller
                 });
             }
             $lastPage = ($works->count()%$count == 0)? intdiv($works->count(), $count):intdiv($works->count(), $count)+1;
-            return response()->json(["works"=>($works->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($works->count() == 0)?0:intval($page),"type"=>"workList","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.work.show"),"csrf"=>csrf_token(),"search"=> $request->search],201);
+
+            $works=$works->values()->skip(($page-1)*$count)->take($count)->all();
+            $wrks = collect();
+            foreach($works as $work){
+                $editUrl = "admin.work.show";
+                $wrks=$wrks->concat([$work->getRequiredData($editUrl)]);
+            }
+
+            $parameters = array();
+            if(!empty($search)){
+                $parameters["search"] = $search;
+            }
+            $editUrl = "admin.work.show";
+
+            return response()->json(["works"=>$wrks,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"workList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.work.show"),"csrf"=>csrf_token()],201);
+
+            // return response()->json(["works"=>($works->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($works->count() == 0)?0:intval($page),"type"=>"workList","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.work.show"),"csrf"=>csrf_token(),"search"=> $request->search],201);
         }
         return response()->json(['work'=>$work,"type"=>"work","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.work.show"),"csrf"=>csrf_token()],201);
 
