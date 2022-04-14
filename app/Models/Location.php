@@ -82,4 +82,14 @@ class Location extends Model
         }
         return $loc;
     }
+    public function getRequiredDataForVisitable(string $routeName):\stdClass{
+        $loc = new \stdClass();
+        $loc->id = $this->id;
+        $loc->name = $this->name;
+        if(!empty($routeName)){
+            $loc->editUrl = route($routeName,$this);
+        }
+        return $loc;
+    }
+
 }

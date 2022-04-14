@@ -45,7 +45,7 @@ class VisitableController extends Controller
         });
         $locs = collect();
         foreach($locations as $locaction){
-            $locs = $locs->concat([$locaction->getRequiredData("")]);
+            $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
         }
         $responseArray["locations"]=$locs;
         return response()->json($responseArray,200);

@@ -30,9 +30,14 @@ class CipController extends Controller
             }
             else
             {
-                $responseArray["locations"]=$user->getAlllocations()->filter(function ($value, $key) {
-                    return $value['type']> 2;
+                $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
+                    return $value['type']> 1;
                 });
+                $locs = collect();
+                foreach($locations as $locaction){
+                    $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
+                }
+                $responseArray["locations"]=$locs;
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
                 $responseArray["storeUrl"]=route("employee.cip.store");
                 $responseArray["searchUrl"]=route("employee.cip.show");

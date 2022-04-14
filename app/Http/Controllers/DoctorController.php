@@ -37,7 +37,7 @@ class DoctorController extends Controller
                 });
                 $locs = collect();
                 foreach($locations as $locaction){
-                    $locs = $locs->concat([$locaction->getRequiredData("")]);
+                    $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
                 }
                 $responseArray["locations"]=$locs;
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
