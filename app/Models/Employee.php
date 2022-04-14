@@ -106,7 +106,7 @@ class Employee extends Model
         $emps->phone = $this->phone;
         $emps->doj = $this->doj;
         $emps->location = $this->headQuarter->name;
-        $emps->manager = $this->manager->name;
+        $emps->manager =$this->manager?$this->manager->name:"";
         $emps->designation = $this->designation->name;
         $emps->editUrl = route($editUrl,$this);
         $emps->statusUrl = route($statusUrl,$this);
