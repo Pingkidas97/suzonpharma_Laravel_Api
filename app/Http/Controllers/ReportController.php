@@ -157,7 +157,7 @@ class ReportController extends Controller
         $date=date('Y-m-d',strtotime($selectedDate.'-'.$selectedMonth));
         $reports = $employee->reports->load(["visitable"])->where("report_date",$date);
 
-        $lastPage = ($reports->count()%$count == 0)? intdiv($reports->count(), $count):intdiv($reports->count(), $count)+1;
+        $lastPage = ($reports->count()%$count == 0 && $reports->count() > 0)? intdiv($reports->count(), $count):intdiv($reports->count(), $count)+1;
 
         $reports=$reports->values()->skip(($page-1)*$count)->take($count)->all();
         $rep = collect();
