@@ -98,6 +98,19 @@ class Employee extends Model
     {
         return $this->morphMany(Plan::class, 'planable');
     }
-
+    public function getRequiredData(string $editUrl, string $statusUrl):\stdClass{
+        $emps = new \stdClass();
+        $emps->id = $this->id;
+        $emps->name = $this->name;
+        $emps->email = $this->email;
+        $emps->phone = $this->phone;
+        $emps->doj = $this->doj;
+        $emps->location = $this->headQuarter->name;
+        $emps->manager = $this->manager->name;
+        $emps->designation = $this->designation->name;
+        $emps->editUrl = route($editUrl,$this);
+        $emps->statusUrl = route($statusUrl,$this);
+        return $emps;
+    }
 
 }
