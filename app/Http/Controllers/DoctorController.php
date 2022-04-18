@@ -62,9 +62,14 @@ class DoctorController extends Controller
             }
             else
             {
-                $responseArray["locations"]=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
+                $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
                     return $value['type']> 1;
                 });
+                $locs = collect();
+                foreach($locations as $locaction){
+                    $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
+                }
+                $responseArray["locations"]=$locs;
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
                 $responseArray["url"]=route("employee.doctor.show");
 

@@ -43,6 +43,7 @@ class Visitable extends Model
             $doc->speciality = $this->doctor->speciality;
             $doc->editUrl = route($editUrl,$this);
             $doc->statusUrl = route($statusUrl,$this);
+            $doc->srNo=$srNo;
         return $doc;
     }
     public function getRequiredCipData(string $editUrl,string $statusUrl,string $srNo):\stdClass{
@@ -54,6 +55,7 @@ class Visitable extends Model
             $cip->associated_hospital = $this->cip->associated_hospital;
             $cip->editUrl = route($editUrl,$this);
             $cip->statusUrl = route($statusUrl,$this);
+            $cip->srNo=$srNo;
         return $cip;
     }
 }
