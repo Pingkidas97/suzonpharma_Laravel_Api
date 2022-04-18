@@ -30,7 +30,7 @@ function showEmployeeTable(mainContent){
 
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
-        img.dataset.url=mainContent.editUrl;
+        img.dataset.url=employee.editUrl;
         //end action
         // let manager = "";
         // if(employee.manager!=null){
@@ -68,7 +68,7 @@ function showEmployeeTable(mainContent){
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Employee'});
-    input.dataset.url=mainContent.url+"/store";
+    input.dataset.url=mainContent.storeUrl;
     input.dataset.locations = JSON.stringify(mainContent.locations) ;
     input.dataset.designations = JSON.stringify(mainContent.designations) ;
     input.dataset.managers = JSON.stringify(mainContent.managers) ;
