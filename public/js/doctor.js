@@ -64,7 +64,7 @@ function showDoctorTable(mainContent){
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Doctor'});
-    input.dataset.url=mainContent.searchUrl;
+    input.dataset.url=mainContent.storeUrl;
     input.dataset.locations = JSON.stringify((mainContent.locations!=undefined)?mainContent.locations:"") ;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
@@ -77,7 +77,7 @@ function showDoctorTable(mainContent){
     });
     div.appendChild(input);
     var searchBox = createHtmlElement({tag:"input",id:'tableSearchBox',type:'text',placeholder:'Search Text ...',value:mainContent.search});
-    searchBox.dataset.url=mainContent.url;
+    searchBox.dataset.url=mainContent.searchUrl;
     div.appendChild(searchBox);
     document.querySelector("#mainSection").appendChild(div);
 
