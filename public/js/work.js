@@ -17,7 +17,7 @@ function showWorkTable(mainContent){
         img.dataset.url=mainContent.url+"/"+work.id;
         //end action
 
-        var tr=createTableBody([(parseInt(i)+1),work['name'],img]) ;
+        var tr=createTableBody([work.srNo,work['name'],img]) ;
 
         tbody.appendChild(tr);
     }
