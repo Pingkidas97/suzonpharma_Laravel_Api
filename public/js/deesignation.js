@@ -17,7 +17,7 @@ function showDeesignationTable(mainContent){
         img.dataset.url=mainContent.url+"/"+deesignation.id;
         //end action
 
-        var tr=createTableBody([(parseInt(i)+1),deesignation['name'],img]) ;
+        var tr=createTableBody([deesignation.srNo,deesignation['name'],img]) ;
 
         tbody.appendChild(tr);
     }

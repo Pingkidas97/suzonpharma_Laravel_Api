@@ -28,9 +28,11 @@ class DeesignationApiController extends Controller
             $lastPage = ($deesignations->count()%$count == 0)? intdiv($deesignations->count(), $count):intdiv($deesignations->count(), $count)+1;
             $deesignations=$deesignations->values()->skip(($page-1)*$count)->take($count)->all();
             $dees = collect();
+            $lastno=($page-1)*$count;
             foreach($deesignations as $deesignation){
+                $lastno++;
                 $editUrl = "admin.deesignation.show";
-                $dees=$dees->concat([$deesignation->getRequiredData($editUrl)]);
+                $dees=$dees->concat([$deesignation->getRequiredData($editUrl,$lastno)]);
             }
 
             $parameters = array();

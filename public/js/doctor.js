@@ -32,7 +32,7 @@ function showDoctorTable(mainContent){
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=doctor.editUrl;
         //end action
-        var tr=createTableBody([(parseInt(i)+1),doctor['name'],doctor['email'],doctor['phone'],doctor.speciality,doctor.category,outerDiv,img]) ;
+        var tr=createTableBody([doctor.srNo,doctor['name'],doctor['email'],doctor['phone'],doctor.speciality,doctor.category,outerDiv,img]) ;
 
         tbody.appendChild(tr);
     }

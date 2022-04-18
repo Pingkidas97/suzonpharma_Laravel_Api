@@ -45,7 +45,7 @@ function showAdminLocationTable(mainContent){
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=location['editUrl'];
         //end action
-        var tr=createTableBody([(parseInt(i)+1),location['name'],location['type'],location['parent'],img]) ;
+        var tr=createTableBody([location.srNo,location['name'],location['type'],location['parent'],img]) ;
 
         tbody.appendChild(tr);
     }

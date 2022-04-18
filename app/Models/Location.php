@@ -71,7 +71,7 @@ class Location extends Model
         return $this->morphMany(Plan::class, 'planable');
     }
 
-    public function getRequiredData(string $routeName):\stdClass{
+    public function getRequiredData(string $routeName,string $srNo):\stdClass{
         $loc = new \stdClass();
         $loc->id = $this->id;
         $loc->name = $this->name;
@@ -80,6 +80,7 @@ class Location extends Model
         if(!empty($routeName)){
             $loc->editUrl = route($routeName,$this);
         }
+        $loc->srNo=$srNo;
         return $loc;
     }
     public function getRequiredDataForVisitable(string $routeName):\stdClass{

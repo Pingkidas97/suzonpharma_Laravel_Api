@@ -263,7 +263,9 @@ class CipController extends Controller
         $lastPage = ($cips->count()%$count == 0 && $cips->count() > 0)? intdiv($cips->count(), $count):intdiv($cips->count(), $count)+1;
         $cips=$cips->values()->skip(($page-1)*$count)->take($count)->all();
         $cip1 = collect();
+        $lastno=($page-1)*$count;
         foreach($cips as $cip){
+            $lastno++;
             if(get_class($user) == User::class){
                 $editUrl = "admin.cip.show";
                 $statusUrl = "admin.cip.status";
@@ -271,7 +273,7 @@ class CipController extends Controller
                 $editUrl = "employee.cip.show";
                 $statusUrl = "employee.cip.status";
             }
-            $cip1=$cip1->concat([$cip->getRequiredCipData($editUrl,$statusUrl)]);
+            $cip1=$cip1->concat([$cip->getRequiredCipData($editUrl,$statusUrl,$lastno)]);
         }
         $parameters = array();
         if(!empty($search)){

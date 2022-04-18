@@ -161,8 +161,10 @@ class ReportController extends Controller
 
         $reports=$reports->values()->skip(($page-1)*$count)->take($count)->all();
         $rep = collect();
+        $lastno=($page-1)*$count;
         foreach($reports as $report){
-                       $rep=$rep->concat([$report->getRequiredData()]);
+            $lastno++;
+            $rep=$rep->concat([$report->getRequiredData($lastno)]);
         }
         // dd($rep, $reports);
         $parameters = array();

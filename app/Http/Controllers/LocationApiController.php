@@ -138,8 +138,10 @@ class LocationApiController extends Controller
         }
         $lastPage = ($locations->count()%$count == 0)? intdiv($locations->count(), $count):intdiv($locations->count(), $count)+1;
         $locs = collect();
+        $lastno=($page-1)*$count;
         $locations = $locations->values()->skip(($page-1)*$count)->take($count)->all();
         foreach($locations as $location){
+            $lastno++;
             // $loc = new \stdClass();
             // $loc->name = $location->name;
             // $loc->type = Utility::getLocationTypeName($location->type);
@@ -148,7 +150,7 @@ class LocationApiController extends Controller
             if(get_class($user) == User::class){
                 $editUrl = "admin.location.show";
             }
-            $locs = $locs->concat([$location->getRequiredData($editUrl)]);
+            $locs = $locs->concat([$location->getRequiredData($editUrl,$lastno)]);
         }
         $parmeters = array();
         if(!empty($search)){

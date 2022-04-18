@@ -218,7 +218,9 @@ class DoctorController extends Controller
         $lastPage = ($doctors->count()%$count == 0)? intdiv($doctors->count(), $count):intdiv($doctors->count(), $count)+1;
         $doctors=$doctors->values()->skip(($page-1)*$count)->take($count)->all();
         $doct = collect();
+        $lastno=($page-1)*$count;
         foreach($doctors as $doctor){
+            $lastno++;
             // $doc = new \stdClass();
             // $doc->name = $doctor->name;
             // $doc->email = $doctor->email;
@@ -233,7 +235,7 @@ class DoctorController extends Controller
                 $editUrl = "employee.doctor.show";
                 $statusUrl = "employee.doctor.status";
             }
-            $doct=$doct->concat([$doctor->getRequiredDoctorData($editUrl,$statusUrl)]);
+            $doct=$doct->concat([$doctor->getRequiredDoctorData($editUrl,$statusUrl,$lastno)]);
         }
         // dd($doct, $doctors);
         $parameters = array();

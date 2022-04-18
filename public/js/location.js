@@ -15,7 +15,7 @@ function showLocationTable(mainContent){
         // if(location.parent!=null){
         //     parent = location.parent.name;
         // }
-        var tr=createTableBody([(parseInt(i)+1),location['name'],location['type'],location['parent']]) ;
+        var tr=createTableBody([location.srNo,location['name'],location['type'],location['parent']]) ;
 
         tbody.appendChild(tr);
     }

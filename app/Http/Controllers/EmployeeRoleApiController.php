@@ -26,9 +26,11 @@ class EmployeeRoleApiController extends Controller
 
             $employeeroles=$employeeroles->values()->skip(($page-1)*$count)->take($count)->all();
             $emps = collect();
+            $lastno=($page-1)*$count;
             foreach($employeeroles as $employeerole){
+                $lastno++;
                 $editUrl = "admin.employeerole.show";
-                $emps=$emps->concat([$employeerole->getRequiredData($editUrl)]);
+                $emps=$emps->concat([$employeerole->getRequiredData($editUrl,$lastno)]);
             }
 
             $parameters = array();

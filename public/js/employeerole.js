@@ -17,7 +17,7 @@ function showEmployeeroleTable(mainContent){
         img.dataset.url=mainContent.url+"/"+employeerole.id;
         //end action
 
-        var tr=createTableBody([(parseInt(i)+1),employeerole['name'],img]) ;
+        var tr=createTableBody([employeerole.srNo,employeerole['name'],img]) ;
 
         tbody.appendChild(tr);
     }

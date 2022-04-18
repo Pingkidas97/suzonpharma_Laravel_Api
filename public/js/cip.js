@@ -31,7 +31,7 @@ function showCipTable(mainContent){
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=cip.editUrl;
         //end action
-        var tr=createTableBody([(parseInt(i)+1),cip['name'],cip['email'],cip['phone'],cip.associated_hospital,outerDiv,img]) ;
+        var tr=createTableBody([cip.srNo,cip['name'],cip['email'],cip['phone'],cip.associated_hospital,outerDiv,img]) ;
 
         tbody.appendChild(tr);
     }
