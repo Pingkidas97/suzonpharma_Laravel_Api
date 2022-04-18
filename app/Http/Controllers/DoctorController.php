@@ -27,7 +27,6 @@ class DoctorController extends Controller
                 $responseArray["searchUrl"] = route("admin.doctor.show");
                 $responseArray["dashboardUrl"]=route("admin.dashboard");
                 $responseArray["storeUrl"]=route("admin.doctor.store");
-                $responseArray["employees"]=Employee::all();
 
             }
             else
@@ -42,7 +41,6 @@ class DoctorController extends Controller
                 $responseArray["locations"]=$locs;
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
                 $responseArray["storeUrl"]=route("employee.doctor.store");
-                $responseArray["employees"]=Auth::user();
                 $responseArray["searchUrl"] = route("employee.doctor.show");
 
             }
