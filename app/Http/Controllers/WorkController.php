@@ -31,6 +31,7 @@ class WorkController extends Controller
                 $editUrl = "admin.work.show";
                 $wrks=$wrks->concat([$i=>$work->getRequiredData($editUrl)]);
             }
+            dd($wrks);
 
             $parameters = array();
             if(!empty($search)){
