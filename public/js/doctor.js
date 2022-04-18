@@ -115,7 +115,7 @@ function showDoctorFormData(mainContent)
             let location = mainContent.locations[i];
             var fieldsetdiv = createHtmlElement({tag:"div"});
                 var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+location['id']})
-                if(mainContent.selectLocation.indexOf(location['id']) !== -1){
+                if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(location['id']) !== -1)){
                     checkbox.checked=true;
                 }
                 fieldsetdiv.appendChild(checkbox);
