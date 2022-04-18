@@ -47,18 +47,39 @@ class CipController extends Controller
             return response()->json($responseArray,200);
         }
         if(get_class($user) == User::class || $user->getAllCips()->pluck('id')->contains($cip->id))
+        // {
+        //     if(get_class($user) == User::class)
+        //     {
+        //         $locations=Location::all();
+        //     }
+        //     else
+        //     {
+        //         $locations=$user->getAlllocations()->filter(function ($value, $key) {
+        //             return $value['type']> 2;
+        //         });
+        //     }
+        //     return response()->json(["csrf"=>csrf_token(),'cip'=>$cip,"locations"=>$locations,"type"=>"cip","dashboardUrl"=>route("employee.dashboard"),"url"=>route("employee.cip.show")],200);
+        // }
         {
             if(get_class($user) == User::class)
             {
-                $locations=Location::all();
+                // $locations=Location::all();
+                $responseArray["dashboardUrl"]=route("admin.dashboard");
+                $responseArray["url"]=route("admin.cip.show");
             }
             else
             {
-                $locations=$user->getAlllocations()->filter(function ($value, $key) {
-                    return $value['type']> 2;
+                $responseArray["locations"]=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
+                    return $value['type']> 1;
                 });
+                $responseArray["dashboardUrl"]=route("employee.dashboard");
+                $responseArray["url"]=route("employee.cip.show");
+
+                $responseArray["selectLocation"]=$cip->visitable->location->pluck('id');
             }
-            return response()->json(["csrf"=>csrf_token(),'cip'=>$cip,"locations"=>$locations,"type"=>"cip","dashboardUrl"=>route("employee.dashboard"),"url"=>route("employee.cip.show")],200);
+            $responseArray["type"] = "cip";
+            $responseArray["cip"] = $cip;
+            return response()->json($responseArray,200);
         }
         throw new AuthorizationException("You are not authorised to view this cip");
     }

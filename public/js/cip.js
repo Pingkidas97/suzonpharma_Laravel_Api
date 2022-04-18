@@ -94,17 +94,42 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.cip==undefined)?"":mainContent.cip.associated_hospital),id:"Associated_hospital",name:"associated_hospital",type:"text",innerText:"Associated Hospital"}));
 
 
+    // if(mainContent.locations!==undefined)
+    // {
+    //    let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
+    //     var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
+    //     fieldset.appendChild(label);
+    //     var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
+    //     fieldset.appendChild(div);
+    //     for (const i in mainContent.locations) {
+    //         let location = mainContent.locations[i];
+    //         var fieldsetdiv = createHtmlElement({tag:"div"});
+    //             var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id[]",type:"checkbox",id:"location"+location['id']})
+    //             fieldsetdiv.appendChild(checkbox);
+    //             var label=createHtmlElement({tag:"label",for:"location"+location['id'],innerText:location['name']})
+    //             fieldsetdiv.appendChild(label);
+    //         div.appendChild(fieldsetdiv);
+
+    //     }
+    //     form.appendChild(fieldset);
+    // }
     if(mainContent.locations!==undefined)
     {
        let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
         var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
         fieldset.appendChild(label);
         var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
+        let inp = createHtmlElement({tag:"input",type:"hidden",name:"location_id"});
+        inp.disabled = true;
+        fieldset.appendChild(inp);
         fieldset.appendChild(div);
         for (const i in mainContent.locations) {
             let location = mainContent.locations[i];
             var fieldsetdiv = createHtmlElement({tag:"div"});
-                var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id[]",type:"checkbox",id:"location"+location['id']})
+                var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+location['id']})
+                if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(location['id']) !== -1)){
+                    checkbox.checked=true;
+                }
                 fieldsetdiv.appendChild(checkbox);
                 var label=createHtmlElement({tag:"label",for:"location"+location['id'],innerText:location['name']})
                 fieldsetdiv.appendChild(label);
@@ -113,7 +138,6 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
         }
         form.appendChild(fieldset);
     }
-
 
 
 
