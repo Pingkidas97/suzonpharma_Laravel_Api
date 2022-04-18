@@ -19,7 +19,7 @@
             <section class="login_form">
             </section>
             <div class="form_section">
-                <img src="image/suzan_pharma_logo.png" alt="Suzan Pharma" class="login_logo">
+                <img src="image/suzan_pharma_logo.svg" alt="Suzan Pharma" class="login_logo">
                 <section class="form_border ">
                     <div class="login-grid-container ">
                         <div data-url="{{ route('employee.login') }}" class="grid-item" id="employee">Employee</div>

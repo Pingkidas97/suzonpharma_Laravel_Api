@@ -71,7 +71,7 @@ function loginContainer(mainContent)
 
         var form_section=createHtmlElement({tag:"div",className:"form_section"});
 
-            var login_logo=createHtmlElement({tag:"img",src:"image/suzan_pharma_logo.png",className:"login_logo"});
+            var login_logo=createHtmlElement({tag:"img",src:"image/suzan_pharma_logo.svg",className:"login_logo"});
             login_logo.alt="Suzan Pharma";
             form_section.appendChild(login_logo);
 

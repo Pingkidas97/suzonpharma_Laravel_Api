@@ -8,7 +8,7 @@ function sidebarContainer(mainContent)
         var sidebar_icon=createHtmlElement({tag:"section",className:"sidebar_icon",id:"MenuIcon"});
         sidebar.appendChild(sidebar_icon);
 
-        var dashboard_logo=createHtmlElement({tag:"img",src:"image/suzan_pharma_logo.png",className:"dashboard_logo"});
+        var dashboard_logo=createHtmlElement({tag:"img",src:"image/suzan_pharma_logo.svg",className:"dashboard_logo"});
         dashboard_logo.alt="Suzan Pharma";
         sidebar.appendChild(dashboard_logo);
 

@@ -10,7 +10,7 @@
 </head>
 <body>
     <section  class="sidebar">
-        <img src="image/suzan_pharma_logo.png" alt="Suzan Pharma" class="dashboard_logo">
+        <img src="image/suzan_pharma_logo.svg" alt="Suzan Pharma" class="dashboard_logo">
         <a>Doctor</a>
         <a>Cip</a>
         <a>Plan</a>
@@ -31,7 +31,7 @@
 
 
     {{-- <header> --}}
-        {{-- <section ><img src="image/suzan_pharma_logo.png" alt="Suzan Pharma" class="dashboard_logo">
+        {{-- <section ><img src="image/suzan_pharma_logo.svg" alt="Suzan Pharma" class="dashboard_logo">
         </section> --}}
          {{-- <section style="justify-content: end;">
             <div  class="dropdown" >

@@ -10,7 +10,7 @@
 <body id="dashboardBody">
     <section  class="sidebar">
         <span id="MenuIcon" class="sidebar_icon"></span>
-        <img src="image/suzan_pharma_logo.png" alt="Suzan Pharma" class="dashboard_logo">
+        <img src="image/suzan_pharma_logo.svg" alt="Suzan Pharma" class="dashboard_logo">
         <nav id="MenuItems">
             <a id="DashboardSidebar" class="sidebar_item active" data-url="{{route("employee.dashboard")}}">
                 <span id="DashboardIcon" class="sidebar_icon"></span>Dashboard
