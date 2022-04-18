@@ -123,35 +123,62 @@ class CipController extends Controller
         //             "location_id"=>"You cannot select Region as a location ",
         //         ],],422);
         // }
+        // if(get_class($user) == Employee::class)
+        // {
+        //     foreach ($values["location_id"] as $key => $value) {
+        //         $parentLocation = Location::find($value);
+        //     }
+
+        //     if(get_class($user) == Employee::class)
+        //     {
+        //         foreach ($values["location_id"] as $key => $value) {
+
+        //              if(!$user->getAllLocations()->pluck("id")->contains($value)){
+        //                 return response()->json([
+        //                     'message'=>"The given data was invalid.",
+        //                     "errors"=>[
+        //                         "location_id.". $key=>"You cannot use this location ",
+        //                     ],],422);
+        //             }
+
+        //         }
+
+        //     }
+        //     if($parentLocation->type ==1)
+        //     {
+        //         return response()->json([
+        //             'message'=>"The given data was invalid.",
+        //             "errors"=>[
+        //                 "location_id"=>"You cannot select Region as a location ",
+        //             ],],422);
+        //     }
+        // }
         if(get_class($user) == Employee::class)
         {
+
             foreach ($values["location_id"] as $key => $value) {
+
+                if(!$user->headQuarter->getAllLocations()->pluck("id")->contains($value)){
+                   return response()->json([
+                       'message'=>"The given data was invalid.",
+                       "errors"=>[
+                           "location_id.". $key=>"You cannot use this location ",
+                       ],],422);
+               }
+
+           }
+           foreach ($values["location_id"] as $key => $value) {
                 $parentLocation = Location::find($value);
-            }
-
-            if(get_class($user) == Employee::class)
-            {
-                foreach ($values["location_id"] as $key => $value) {
-
-                     if(!$user->getAllLocations()->pluck("id")->contains($value)){
+                if($parentLocation->type ==1)
+                    {
                         return response()->json([
                             'message'=>"The given data was invalid.",
                             "errors"=>[
-                                "location_id.". $key=>"You cannot use this location ",
+                                "location_id"=>"You cannot select Region as a location ",
                             ],],422);
                     }
-
-                }
-
             }
-            if($parentLocation->type ==1)
-            {
-                return response()->json([
-                    'message'=>"The given data was invalid.",
-                    "errors"=>[
-                        "location_id"=>"You cannot select Region as a location ",
-                    ],],422);
-            }
+
         }
 
 
