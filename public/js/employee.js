@@ -20,7 +20,7 @@ function showEmployeeTable(mainContent){
         }else{
             var div = createHtmlElement({tag:"div",className:'button_area'});
         }
-        div.dataset.url=mainContent.statusUrl;
+        div.dataset.url=employee.statusUrl;
         var button_div =createHtmlElement({tag:"div",className:'button',id:'ball'});
         div.appendChild(button_div) ;
         outerDiv.appendChild(div);
