@@ -330,8 +330,11 @@ function displayMainSection(mainContent){
             loginContainer(mainContent);
             initialise();
             break;
-        case "locationPopup":
-            locationPopupForm(mainContent);
+        case "locationDoctorPopup":
+            locationDoctorPopupForm(mainContent);
+            break;
+        case "locationCipPopup":
+            locationCipPopupForm(mainContent);
             break;
         case "locationParents":
             updateparent(mainContent);

@@ -95,7 +95,6 @@ class CipController extends Controller
             'email' => 'required|email|max:255|unique:visitables,email'.(isset($cip)?",".$cip->id:""),
             'dob'=> 'required|date',
             'anniversary'=> 'required|date',
-            // 'location_id'=> 'required|exists:locations,id|integer',
             'associated_hospital'=> 'required|string|max:255',
             'location_id'=> (get_class($user) == Employee::class)?'required|array|max:2':"nullable",
             "location_id.*"=>(get_class($user) == Employee::class)?"required|integer|exists:locations,id|integer":"",
@@ -201,15 +200,34 @@ class CipController extends Controller
         // $visitable->location_id = $values["location_id"];
         $visitable->email = $values["email"];
         $visitable->save();
-        foreach($values["location_id"] as $id){
-            $visitable->location()->attach(Location::find($id));
+        if(get_class($user) == Employee::class)
+        {
+            foreach($user->headQuarter->getAllLocations() as $id)
+            {
+                $visitable->location()->detach($id);
+            }
+            foreach($values["location_id"] as $id)
+                {
+
+                    $visitable->location()->attach(Location::find($id));
+                }
         }
+
+
         // $cip->id = $visitable->id;
         $cip->associated_hospital = $values["associated_hospital"];
         $cip->visitable()->associate($visitable);
         $cip->save();
         $responseArray = $this->getCips($user,$request->page,strtolower($request->search));
-        $responseArray["type"] = "cipList";
+        if(get_class($user) == Employee::class){
+            $responseArray["type"] = "cipList";
+        }
+        else
+        {
+            $responseArray["type"] = "locationCipPopup";
+            $responseArray["employees"]=Employee::all();
+            $responseArray["locations"]=Location::all();
+        }
         $responseArray["url"]=route("employee.cip.show");
         $responseArray["message"]='Great! Cip Successfully Store ';
         return response()->json($responseArray,201);

@@ -179,7 +179,7 @@ class DoctorController extends Controller
         }
         else
         {
-            $responseArray["type"] = "locationPopup";
+            $responseArray["type"] = "locationDoctorPopup";
             $responseArray["employees"]=Employee::all();
             $responseArray["locations"]=Location::all();
         }
