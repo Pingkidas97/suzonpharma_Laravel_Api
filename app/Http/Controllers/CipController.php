@@ -23,10 +23,11 @@ class CipController extends Controller
             $responseArray["type"] = "cipList";
             if(get_class($user) == User::class)
             {
-                $responseArray["locations"]=Location::all();
+                $responseArray["searchUrl"] = route("admin.cip.show");
                 $responseArray["dashboardUrl"]=route("admin.dashboard");
                 $responseArray["storeUrl"]=route("admin.cip.store");
-                $responseArray["searchUrl"] = route("admin.cip.show");
+                $responseArray["employees"]=Employee::all();
+
             }
             else
             {
@@ -40,7 +41,8 @@ class CipController extends Controller
                 $responseArray["locations"]=$locs;
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
                 $responseArray["storeUrl"]=route("employee.cip.store");
-                $responseArray["searchUrl"]=route("employee.cip.show");
+                $responseArray["employees"]=Auth::user();
+                $responseArray["searchUrl"] = route("employee.cip.show");
             }
             $responseArray["search"]=$request->search;
             $responseArray["csrf"]=csrf_token();
