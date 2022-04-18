@@ -27,11 +27,12 @@ class WorkController extends Controller
 
             $works=$works->values()->skip(($page-1)*$count)->take($count)->all();
             $wrks = collect();
-            foreach($works as $i => $work){
+            $lastno=($page-1)*$count;
+            foreach($works as $work){
                 $editUrl = "admin.work.show";
-                $wrks=$wrks->concat([$i=>$work->getRequiredData($editUrl)]);
+                $lastno++;
+                $wrks=$wrks->concat([$work->getRequiredData($editUrl,$lastno)]);
             }
-            dd($wrks);
 
             $parameters = array();
             if(!empty($search)){

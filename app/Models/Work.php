@@ -11,11 +11,12 @@ class Work extends Model
     protected $fillable = [
         'name',
     ];
-    public function getRequiredData(string $editUrl):\stdClass{
+    public function getRequiredData(string $editUrl,string $srNo):\stdClass{
         $weks = new \stdClass();
         $weks->id = $this->id;
         $weks->name = $this->name;
         $weks->editUrl = route($editUrl,$this);
+        $weks->srNo=$srNo;
         return $weks;
     }
 }
