@@ -39,7 +39,7 @@ class EmployeeApiController extends Controller
             foreach($employees as $employee){
                 $lastno++;
                 $editUrl = "admin.employee.show";
-                $statusUrl = "admin.doctor.status";
+                $statusUrl = "admin.employee.status";
                 $emps=$emps->concat([$employee->getRequiredData($editUrl,$statusUrl,$lastno)]);
             }
 
