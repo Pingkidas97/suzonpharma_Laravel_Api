@@ -30,6 +30,22 @@ class Utility{
                 return "";
         }
     }
+    public static function getAmountRatioName(int $amount) :string{
+        switch($amount){
+            case 1:
+                return "Region";
+            case 2:
+                return "Area";
+            case 3:
+                return "Head Quarter";
+            case 4:
+                return "Ex-Station";
+            case 5:
+                return "Out-Station";
+            default:
+                return "";
+        }
+    }
 
     public static function getPaginationPage(array $parmeters, int $pageNo, string $routeName):\stdClass{
         $page = new \stdClass();
