@@ -180,6 +180,8 @@ class UserApiController extends Controller
 
         $adminDashboard[]=array('name' => 'Employee', 'url' =>route("admin.employee.show"), 'iconId' => 'SubordinatesIcon');
 
+        $adminDashboard[]=array('name' => 'Chemist', 'url' =>route("admin.chemist.show"), 'iconId' => 'SubordinatesIcon');
+
         $adminDashboard[]= array('name' => 'Doctor', 'url' =>route("admin.doctor.show"), 'iconId' => 'DoctorIcon');
 
         $adminDashboard[]= array('name' => 'Cip', 'url' =>route("admin.cip.show"), 'iconId' => 'CipIcon');

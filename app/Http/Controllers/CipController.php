@@ -68,6 +68,7 @@ class CipController extends Controller
                 // $locations=Location::all();
                 $responseArray["dashboardUrl"]=route("admin.dashboard");
                 $responseArray["url"]=route("admin.cip.show");
+                $responseArray["storeUrl"]=route("employee.cip.store",$cip);
             }
             else
             {
@@ -76,7 +77,7 @@ class CipController extends Controller
                 });
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
                 $responseArray["url"]=route("employee.cip.show");
-
+                $responseArray["storeUrl"]=route("employee.cip.store",$cip);
                 $responseArray["selectLocation"]=$cip->visitable->location->pluck('id');
             }
             $responseArray["type"] = "cip";
@@ -229,6 +230,7 @@ class CipController extends Controller
             $responseArray["locations"]=Location::all();
         }
         $responseArray["url"]=route("employee.cip.show");
+
         $responseArray["message"]='Great! Cip Successfully Store ';
         return response()->json($responseArray,201);
 

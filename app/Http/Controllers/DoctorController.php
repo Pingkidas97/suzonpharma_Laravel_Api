@@ -57,6 +57,7 @@ class DoctorController extends Controller
                 // $locations=Location::all();
                 $responseArray["dashboardUrl"]=route("admin.dashboard");
                 $responseArray["url"]=route("admin.doctor.show");
+                $responseArray["storeUrl"]=route("admin.doctor.store",$doctor);
             }
             else
             {
@@ -70,11 +71,13 @@ class DoctorController extends Controller
                 $responseArray["locations"]=$locs;
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
                 $responseArray["url"]=route("employee.doctor.show");
-
+                $responseArray["storeUrl"]=route("employee.doctor.store",$doctor);
                 $responseArray["selectLocation"]=$doctor->visitable->location->pluck('id');
             }
             $responseArray["type"] = "doctor";
             $responseArray["doctor"] = $doctor;
+
+
             return response()->json($responseArray,200);
         }
         throw new AuthorizationException("You are not authorised to view this doctor");
