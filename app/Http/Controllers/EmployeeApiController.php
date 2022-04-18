@@ -34,11 +34,11 @@ class EmployeeApiController extends Controller
             $lastPage = ($employees->count()%$count == 0)? intdiv($employees->count(), $count):intdiv($employees->count(), $count)+1;
 
             $employees=$employees->values()->skip(($page-1)*$count)->take($count)->all();
-            $wrks = collect();
+            $emps = collect();
             foreach($employees as $employee){
                 $editUrl = "admin.employee.show";
                 $statusUrl = "admin.doctor.status";
-                $wrks=$wrks->concat([$employee->getRequiredData($editUrl,$statusUrl)]);
+                $emps=$emps->concat([$employee->getRequiredData($editUrl,$statusUrl)]);
             }
 
             $parameters = array();
@@ -47,7 +47,7 @@ class EmployeeApiController extends Controller
             }
             $editUrl = "admin.employee.show";
 
-            return response()->json(["employees"=>$wrks,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),"csrf"=>csrf_token()],201);
+            return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),"locations"=>Location::all(),"designations"=>Deesignation::all(),"managers"=>Employee::all(),"csrf"=>csrf_token()],201);
 
             // return response()->json(["employees"=>($employees->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($employees->count() == 0)?0:intval($page),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.employee.show"),"csrf"=>csrf_token(),"locations"=>Location::all(),"designations"=>Deesignation::all(),"managers"=>Employee::all(),"search"=> $request->search],201);
 
