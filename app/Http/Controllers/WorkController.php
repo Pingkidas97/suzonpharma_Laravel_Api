@@ -27,9 +27,9 @@ class WorkController extends Controller
 
             $works=$works->values()->skip(($page-1)*$count)->take($count)->all();
             $wrks = collect();
-            foreach($works as $work){
+            foreach($works as $i => $work){
                 $editUrl = "admin.work.show";
-                $wrks=$wrks->concat([$work->getRequiredData($editUrl)]);
+                $wrks=$wrks->concat([$i=>$work->getRequiredData($editUrl)]);
             }
 
             $parameters = array();
