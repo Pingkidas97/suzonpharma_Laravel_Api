@@ -140,6 +140,14 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
 
         });
 
+        Route::prefix("chemist")->group(function(){
+            Route::get('/{chemist?}',[EmployeeApiController::class,'showEmployee'])->name("admin.chemist.show");
+
+            //FOR STORING NEW USER AND UPDATING STORING USER
+            Route::post('/store/{chemist?}',[EmployeeApiController::class,'storeEmployee'])->name("admin.chemist.store");
+            Route::get('/{chemist}/status',[EmployeeApiController::class,'statusEmployee'])->name("admin.chemist.status");
+        });
+
         //LOGOUT
         Route::post('logout',[UserApiController::class,'logout'])->name("admin.logout");
         Route::get("dashboard", [UserApiController::class,'dashboard'])->name("admin.dashboard");
