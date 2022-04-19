@@ -90,11 +90,11 @@ function showDoctorTable(mainContent){
 function showDoctorFormData(mainContent)
 {
     var form = createHtmlElement({tag:"form",id:"doctorForm",className:'grid formDiv'});
-    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
-    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.email),id:"Email",name:"email",type:"email",innerText:"Email Id"}));
-    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.phone),id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
-    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.dob),id:"Dob",name:"dob",type:"date",innerText:"Date Of Birth"}));
-    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.anniversary),id:"Anniversary",name:"anniversary",type:"date",innerText:"Anniversary"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.email),id:"Email",name:"email",type:"email",innerText:"Email Id"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.phone),id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.dob),id:"Dob",name:"dob",type:"date",innerText:"Date Of Birth"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.anniversary),id:"Anniversary",name:"anniversary",type:"date",innerText:"Anniversary"}));
     // form.appendChild(createFieldSet({tag:"select",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.location_id),id:"Location",name:"location_id",type:"date",innerText:"Location",list:mainContent.locations}));
 
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.speciality),id:"Speciality",name:"speciality",type:"text",innerText:"Speciality"}));
