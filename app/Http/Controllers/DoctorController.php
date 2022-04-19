@@ -75,7 +75,7 @@ class DoctorController extends Controller
                 $responseArray["selectLocation"]=$doctor->visitable->location->pluck('id');
             }
             $responseArray["type"] = "doctor";
-            $responseArray["doctor"] = $doctor->getDoctorDetails();
+            $responseArray["doctor"] = $doctor->visitable->getDoctorDetails();
 
 
             return response()->json($responseArray,200);

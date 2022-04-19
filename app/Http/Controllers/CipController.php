@@ -67,7 +67,7 @@ class CipController extends Controller
                 $responseArray["selectLocation"]=$cip->visitable->location->pluck('id');
             }
             $responseArray["type"] = "cip";
-            $responseArray["cip"] = $cip->getCipDetails();
+            $responseArray["cip"] = $cip->visitable->getCipDetails();
             return response()->json($responseArray,200);
         }
         throw new AuthorizationException("You are not authorised to view this cip");
