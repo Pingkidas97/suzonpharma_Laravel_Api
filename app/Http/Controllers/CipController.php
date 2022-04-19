@@ -26,8 +26,6 @@ class CipController extends Controller
                 $responseArray["searchUrl"] = route("admin.cip.show");
                 $responseArray["dashboardUrl"]=route("admin.dashboard");
                 $responseArray["storeUrl"]=route("admin.cip.store");
-                $responseArray["employees"]=Employee::all();
-
             }
             else
             {
@@ -49,19 +47,7 @@ class CipController extends Controller
             return response()->json($responseArray,200);
         }
         if(get_class($user) == User::class || $user->getAllCips()->pluck('id')->contains($cip->id))
-        // {
-        //     if(get_class($user) == User::class)
-        //     {
-        //         $locations=Location::all();
-        //     }
-        //     else
-        //     {
-        //         $locations=$user->getAlllocations()->filter(function ($value, $key) {
-        //             return $value['type']> 2;
-        //         });
-        //     }
-        //     return response()->json(["csrf"=>csrf_token(),'cip'=>$cip,"locations"=>$locations,"type"=>"cip","dashboardUrl"=>route("employee.dashboard"),"url"=>route("employee.cip.show")],200);
-        // }
+
         {
             if(get_class($user) == User::class)
             {
@@ -81,7 +67,7 @@ class CipController extends Controller
                 $responseArray["selectLocation"]=$cip->visitable->location->pluck('id');
             }
             $responseArray["type"] = "cip";
-            $responseArray["cip"] = $cip;
+            $responseArray["cip"] = $cip->getCipDetails();
             return response()->json($responseArray,200);
         }
         throw new AuthorizationException("You are not authorised to view this cip");
@@ -104,55 +90,7 @@ class CipController extends Controller
 
         $values = $request->validate($rules);
 
-        // if(get_class($user) == Employee::class)
-        // {
-        //     if(!$user->getAllLocations()->pluck("id")->contains($values["location_id"])){
-        //         return response()->json([
-        //             'message'=>"The given data was invalid.",
-        //             "errors"=>[
-        //                 "location_id"=>"You cannot use this location ",
-        //             ],],422);
-        //     }
-        // }
-        // $parentLocation = Location::find($values["location_id"]);
-        // if($parentLocation->type ==1 && $parentLocation->type==2)
-        // {
-        //     return response()->json([
-        //         'message'=>"The given data was invalid.",
-        //         "errors"=>[
-        //             "location_id"=>"You cannot select Region as a location ",
-        //         ],],422);
-        // }
-        // if(get_class($user) == Employee::class)
-        // {
-        //     foreach ($values["location_id"] as $key => $value) {
-        //         $parentLocation = Location::find($value);
-        //     }
 
-        //     if(get_class($user) == Employee::class)
-        //     {
-        //         foreach ($values["location_id"] as $key => $value) {
-
-        //              if(!$user->getAllLocations()->pluck("id")->contains($value)){
-        //                 return response()->json([
-        //                     'message'=>"The given data was invalid.",
-        //                     "errors"=>[
-        //                         "location_id.". $key=>"You cannot use this location ",
-        //                     ],],422);
-        //             }
-
-        //         }
-
-        //     }
-        //     if($parentLocation->type ==1)
-        //     {
-        //         return response()->json([
-        //             'message'=>"The given data was invalid.",
-        //             "errors"=>[
-        //                 "location_id"=>"You cannot select Region as a location ",
-        //             ],],422);
-        //     }
-        // }
         if(get_class($user) == Employee::class)
         {
 
@@ -213,9 +151,6 @@ class CipController extends Controller
                     $visitable->location()->attach(Location::find($id));
                 }
         }
-
-
-        // $cip->id = $visitable->id;
         $cip->associated_hospital = $values["associated_hospital"];
         $cip->visitable()->associate($visitable);
         $cip->save();
@@ -244,19 +179,10 @@ class CipController extends Controller
         if(get_class($user) == User::class)
         {
             $cips = Visitable::all()->whereNotNull('cip');
-            // foreach($cips as $cip)
-            // {
-            //     $cip->url = route("admin.cip.show",$cip);
-            // }
         }else
         {
             $cips = $user->getAllCips();
-            // foreach($cips as $cip)
-            // {
-            //     $cip->url = route("employee.cip.show",$cip);
-            // }
         }
-// dd($cips);
         if($search!=null){
             $cips = $cips->filter(function($cip, $i)use($search){
                 return strpos(strtolower($cip->name), $search)!==false||strpos(strtolower($cip->email), $search)!==false||strpos(strtolower($cip->phone), $search)!==false||strpos(strtolower(implode(' ,', $cip->location->pluck("name")->all())), $search)!==false||strpos(strtolower($cip->cip->Associated_hospital), $search)!==false;

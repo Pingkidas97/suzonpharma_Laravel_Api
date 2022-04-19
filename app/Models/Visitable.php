@@ -58,4 +58,25 @@ class Visitable extends Model
             $cip->srNo=$srNo;
         return $cip;
     }
+    public function getDoctorDetails():\stdClass{
+        $doc = new \stdClass();
+            $doc->name = $this->name;
+            $doc->email = $this->email;
+            $doc->phone = $this->phone;
+            $doc->anniversary = $this->anniversary;
+            $doc->dob = $this->dob;
+            $doc->category = $this->doctor->category;
+            $doc->speciality = $this->doctor->speciality;
+        return $doc;
+    }
+    public function getCipDetails():\stdClass{
+        $cip = new \stdClass();
+            $cip->name = $this->name;
+            $cip->email = $this->email;
+            $cip->phone = $this->phone;
+            $cip->anniversary = $this->anniversary;
+            $cip->dob = $this->dob;
+            $cip->associated_hospital = $this->cip->associated_hospital;
+        return $cip;
+    }
 }
