@@ -49,14 +49,11 @@ class DoctorController extends Controller
             return response()->json($responseArray,200);
 
         }
-        // dd($user, );
         if(get_class($user) == User::class || $user->getAllDoctors()->pluck('id')->contains($doctor->id))
         {
             if(get_class($user) == User::class)
             {
-                // $locations=Location::all();
                 $responseArray["dashboardUrl"]=route("admin.dashboard");
-                $responseArray["url"]=route("admin.doctor.show");
                 $responseArray["storeUrl"]=route("admin.doctor.store",$doctor);
             }
             else
@@ -70,7 +67,6 @@ class DoctorController extends Controller
                 }
                 $responseArray["locations"]=$locs;
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
-                $responseArray["url"]=route("employee.doctor.show");
                 $responseArray["storeUrl"]=route("employee.doctor.store",$doctor);
                 $responseArray["selectLocation"]=$doctor->visitable->location->pluck('id');
             }

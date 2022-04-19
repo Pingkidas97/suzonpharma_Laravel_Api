@@ -39,7 +39,6 @@ class CipController extends Controller
                 $responseArray["locations"]=$locs;
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
                 $responseArray["storeUrl"]=route("employee.cip.store");
-                $responseArray["employees"]=Auth::user();
                 $responseArray["searchUrl"] = route("employee.cip.show");
             }
             $responseArray["search"]=$request->search;
@@ -51,18 +50,20 @@ class CipController extends Controller
         {
             if(get_class($user) == User::class)
             {
-                // $locations=Location::all();
                 $responseArray["dashboardUrl"]=route("admin.dashboard");
-                $responseArray["url"]=route("admin.cip.show");
-                $responseArray["storeUrl"]=route("employee.cip.store",$cip);
+                $responseArray["storeUrl"]=route("admin.cip.store",$cip);
             }
             else
             {
-                $responseArray["locations"]=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
+                $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
                     return $value['type']> 1;
                 });
+                $locs = collect();
+                foreach($locations as $locaction){
+                    $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
+                }
+                $responseArray["locations"]=$locs;
                 $responseArray["dashboardUrl"]=route("employee.dashboard");
-                $responseArray["url"]=route("employee.cip.show");
                 $responseArray["storeUrl"]=route("employee.cip.store",$cip);
                 $responseArray["selectLocation"]=$cip->visitable->location->pluck('id');
             }
@@ -87,15 +88,10 @@ class CipController extends Controller
             "location_id.*"=>(get_class($user) == Employee::class)?"required|integer|exists:locations,id|integer":"",
 
         ];
-
         $values = $request->validate($rules);
-
-
         if(get_class($user) == Employee::class)
         {
-
             foreach ($values["location_id"] as $key => $value) {
-
                 if(!$user->headQuarter->getAllLocations()->pluck("id")->contains($value)){
                    return response()->json([
                        'message'=>"The given data was invalid.",
@@ -136,7 +132,6 @@ class CipController extends Controller
         $visitable->phone = $values["phone"];
         $visitable->dob = $values["dob"];
         $visitable->anniversary = $values["anniversary"];
-        // $visitable->location_id = $values["location_id"];
         $visitable->email = $values["email"];
         $visitable->save();
         if(get_class($user) == Employee::class)
