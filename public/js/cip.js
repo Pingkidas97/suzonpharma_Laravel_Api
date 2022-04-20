@@ -64,7 +64,7 @@ function showCipTable(mainContent){
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Cip'});
     input.dataset.url=mainContent.storeUrl;
-    input.dataset.locations = JSON.stringify(mainContent.locations) ;
+    input.dataset.locations = JSON.stringify((mainContent.locations!=undefined)?mainContent.locations:"undefined") ;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
         showCipFormData({locations:JSON.parse(evt.currentTarget.dataset.locations),url:evt.currentTarget.dataset.url,csrf:evt.currentTarget.dataset.csrf});
