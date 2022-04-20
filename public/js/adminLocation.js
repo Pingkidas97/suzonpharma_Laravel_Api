@@ -72,7 +72,7 @@ function showAdminLocationTable(mainContent){
 
     var main=document.getElementById("mainSection");
     main.className='mainfortable';
-    document.getElementById("mainSection").innerHTML='';
+    document.getElementById("mainSection").innerHTML=' ';
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Location'});
