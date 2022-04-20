@@ -93,7 +93,6 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
 
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.cip==undefined)?"":mainContent.cip.associated_hospital),id:"Associated_hospital",name:"associated_hospital",type:"text",innerText:"Associated Hospital"}));
 
-
     // if(mainContent.locations!==undefined)
     // {
     //    let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
@@ -113,7 +112,8 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
     //     }
     //     form.appendChild(fieldset);
     // }
-    if(mainContent.locations!==undefined || mainContent.locations!=="undefined")
+    alert(mainContent.locations);
+    if(mainContent.locations!==undefined)
     {
        let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
         var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
