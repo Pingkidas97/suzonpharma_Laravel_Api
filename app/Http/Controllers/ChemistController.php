@@ -48,7 +48,7 @@ class ChemistController extends Controller
             //return response()->json(['chemists'=>chemist::all()],201);
         }
 
-        return response()->json(['chemist'=>$chemist,"type"=>"chemist","dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::all(),"designations"=>Deesignation::all(),"AmountOption"=>Utility::getAmountArray(),"managers"=>chemist::all(),"url"=>route("admin.chemist.show"),"csrf"=>csrf_token()],201);
+        return response()->json(['chemist'=>$chemist,"type"=>"chemist","dashboardUrl"=>route("admin.dashboard"),,"AmountOption"=>Utility::getAmountArray(),"managers"=>chemist::all(),"url"=>route("admin.chemist.show"),"csrf"=>csrf_token()],201);
     }
 
     public function storeChemist(Request $request ,chemist $chemist=null)
