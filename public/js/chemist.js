@@ -9,33 +9,33 @@ function showChemistTable(mainContent){
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
-    for (const i in mainContent.cips) {
-        let cip = mainContent.cips[i];
+    for (const i in mainContent.chemists) {
+        let chemist = mainContent.chemists[i];
         //start status
         var outerDiv = createHtmlElement({tag:"div"});
-        if(cip.status=='0')
+        if(chemist.status=='0')
         {
             var div = createHtmlElement({tag:"div",className:'button_area off'});
         }else{
             var div = createHtmlElement({tag:"div",className:'button_area'});
         }
-        div.dataset.url=cip.statusUrl;
+        div.dataset.url=chemist.statusUrl;
         var button_div =createHtmlElement({tag:"div",className:'button',id:'ball'});
         div.appendChild(button_div) ;
         outerDiv.appendChild(div);
-        var input =createHtmlElement({tag:"input",type:'hidden',value:cip.status,id:'ball'});
+        var input =createHtmlElement({tag:"input",type:'hidden',value:chemist.status,id:'ball'});
         outerDiv.appendChild(input);
         //end status
 
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
-        img.dataset.url=cip.editUrl;
+        img.dataset.url=chemist.editUrl;
         //end action
-        var tr=createTableBody([cip.srNo,cip['name'],cip['email'],cip['phone'],cip.associated_hospital,outerDiv,img]) ;
+        var tr=createTableBody([chemist.srNo,chemist['name'],chemist['email'],chemist['phone'],chemist.contact_person,chemist['amount'],outerDiv,img]) ;
 
         tbody.appendChild(tr);
     }
-    if(mainContent.cips.length==0)
+    if(mainContent.chemists.length==0)
     {
         var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
         td.setAttribute("colspan", 8);
@@ -51,9 +51,9 @@ function showChemistTable(mainContent){
     var span = createHtmlElement({tag:"span",innerText:'Dashboard',className:'sidebar_item'});
     span.dataset.url=mainContent.dashboardUrl;
     div.appendChild(span);
-    var span = createHtmlElement({tag:"span",innerText:' > Cip',});
+    var span = createHtmlElement({tag:"span",innerText:' > chemist',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Cip Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'chemist Details'});
     header.appendChild(div);
     header.appendChild(h1);
 
@@ -62,7 +62,7 @@ function showChemistTable(mainContent){
     document.getElementById("mainSection").innerHTML='';
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
-    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Cip'});
+    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add chemist'});
     input.dataset.url=mainContent.storeUrl;
     input.dataset.locations = JSON.stringify((mainContent.locations!=undefined)?mainContent.locations:"") ;
     input.dataset.csrf=mainContent.csrf;
