@@ -64,7 +64,7 @@ function showChemistTable(mainContent){
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add chemist'});
     input.dataset.url=mainContent.storeUrl;
-    // input.dataset.locations = JSON.stringify((mainContent.locations!=undefined)?mainContent.locations:"") ;
+    input.dataset.AmountOption = JSON.stringify(mainContent.AmountOption) ;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
         showChemistFormData({url:evt.currentTarget.dataset.url,csrf:evt.currentTarget.dataset.csrf});
@@ -87,31 +87,8 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.email),id:"Email",name:"email",type:"email",innerText:"Email Id"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.phone),id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.contact_person),id:"Contact Person",name:"contact_person",type:"text",innerText:"Contact Person"}));
-    // form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.anniversary),id:"Anniversary",name:"anniversary",type:"date",innerText:"Anniversary"}));
-    // form.appendChild(createFieldSet({tag:"select",value:((mainContent.chemist==undefined)?"":mainContent.chemist.visitable.location_id),id:"Location",name:"location_id",type:"date",innerText:"Location",list:mainContent.locations}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.location==undefined)?"":mainContent.location.type),id:"Type",name:"type",innerText:"Location Type",list:mainContent.AmountOption}));
 
-    // form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.associated_hospital),id:"Associated_hospital",name:"associated_hospital",type:"text",innerText:"Associated Hospital"}));
-
-
-    // if(mainContent.locations!==undefined)
-    // {
-    //    let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
-    //     var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
-    //     fieldset.appendChild(label);
-    //     var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
-    //     fieldset.appendChild(div);
-    //     for (const i in mainContent.locations) {
-    //         let location = mainContent.locations[i];
-    //         var fieldsetdiv = createHtmlElement({tag:"div"});
-    //             var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id[]",type:"checkbox",id:"location"+location['id']})
-    //             fieldsetdiv.appendChild(checkbox);
-    //             var label=createHtmlElement({tag:"label",for:"location"+location['id'],innerText:location['name']})
-    //             fieldsetdiv.appendChild(label);
-    //         div.appendChild(fieldsetdiv);
-
-    //     }
-    //     form.appendChild(fieldset);
-    // }
 
 
 
