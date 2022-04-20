@@ -32,7 +32,7 @@ class Utility{
     }
 
     public static function getLocationTypeArray():array{
-        return [1=>"Region",2=>"Area",3=>"Head Quarter",4=>"Ex-Station",5=>"Out-Station"];
+       return([['id'=>'1','name'=>"Region"],['id'=>'2','name'=>'Area'],['id'=>'3','name'=>'Head Quaters'],['id'=>'4','name'=>'Ex-Station'],['id'=>'5','name'=>'Out-Station']]);
     }
     public static function getAmountRatioName(int $amount) :string{
         switch($amount){
@@ -53,7 +53,8 @@ class Utility{
         }
     }
     public static function getAmountArray():array{
-        return [1=>"Less Than 50K",2=>"50K to 1L",3=>"1L to 2L",4=>"2L to 5L",5=>"5L to 10L",6=>"10L to Above"];
+        // return [1=>"Less Than 50K",2=>"50K to 1L",3=>"1L to 2L",4=>"2L to 5L",5=>"5L to 10L",6=>"10L to Above"];
+        return([['id'=>'1','name'=>"Less Than 50K"],['id'=>'2','name'=>'50K to 1L'],['id'=>'3','name'=>'1L to 2L'],['id'=>'4','name'=>'2L to 5L'],['id'=>'5','name'=>'5L to 10'],['id'=>'6','name'=>'10L to Above']]);
     }
     public static function getPaginationPage(array $parmeters, int $pageNo, string $routeName):\stdClass{
         $page = new \stdClass();
