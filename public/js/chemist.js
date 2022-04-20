@@ -80,7 +80,7 @@ function showChemistTable(mainContent){
     document.querySelector("#mainSection").appendChild(table);
     document.querySelector("#mainSection").appendChild(cretePagination(mainContent));
 }
-function showCipFormData(mainContent)
+function showChemistFormData(mainContent)
 {
 var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
