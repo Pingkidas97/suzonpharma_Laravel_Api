@@ -67,7 +67,10 @@ function showChemistTable(mainContent){
     input.dataset.AmountOption = JSON.stringify(mainContent.AmountOption) ;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
-        showChemistFormData({url:evt.currentTarget.dataset.url,csrf:evt.currentTarget.dataset.csrf});
+        showChemistFormData({
+            url:evt.currentTarget.dataset.url,
+            AmountOption:evt.currentTarget.dataset.AmountOption,
+            csrf:evt.currentTarget.dataset.csrf});
         closePopUpForm();
         storePopUpForm();
     });

@@ -313,6 +313,13 @@ function displayMainSection(mainContent){
             storePopUpForm();
             selectSidebar(document.querySelector("#Location"));
             break;
+        case 'chemist':
+            showChemistFormData(mainContent);
+            initializeTypeChange();
+            closePopUpForm();
+            storePopUpForm();
+            selectSidebar(document.querySelector("#Chemist"));
+            break;
         case "sidebar":
             sidebarContainer(mainContent);
             let element = createHtmlElement({tag:"a"});
