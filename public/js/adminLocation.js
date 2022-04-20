@@ -78,7 +78,7 @@ function showAdminLocationTable(mainContent){
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Location'});
     input.dataset.url=mainContent.storeurl;
     input.dataset.csrf=mainContent.csrf;
-    input.dataset.Locatuiontype = JSON.stringify(mainContent.location.Locatuiontype) ;
+    input.dataset.Locatuiontype = JSON.stringify(mainContent.Locatuiontype) ;
     input.addEventListener("click", (evt)=>{
         showLocationFormData({
             url:evt.currentTarget.dataset.url,
