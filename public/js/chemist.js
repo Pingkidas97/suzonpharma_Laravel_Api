@@ -64,12 +64,12 @@ function showChemistTable(mainContent){
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add chemist'});
     input.dataset.url=mainContent.storeUrl;
-    input.dataset.AmountOption = JSON.stringify(mainContent.AmountOption) ;
+    input.dataset.amountoption = JSON.stringify(mainContent.amountoption) ;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
         showChemistFormData({
             url:evt.currentTarget.dataset.url,
-            AmountOption:evt.currentTarget.dataset.AmountOption,
+            amountoption:evt.currentTarget.dataset.amountoption,
             csrf:evt.currentTarget.dataset.csrf});
         closePopUpForm();
         storePopUpForm();
@@ -90,7 +90,7 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.email),id:"Email",name:"email",type:"email",innerText:"Email Id"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.phone),id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.contact_person),id:"Contact Person",name:"contact_person",type:"text",innerText:"Contact Person"}));
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.chemist==undefined)?"":mainContent.chemist.amount),id:"Type",name:"type",innerText:"Amount Ratio",list:mainContent.AmountOption}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.chemist==undefined)?"":mainContent.chemist.amount),id:"Type",name:"type",innerText:"Amount Ratio",list:mainContent.amountoption}));
 
 
 
