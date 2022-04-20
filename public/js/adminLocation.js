@@ -78,11 +78,11 @@ function showAdminLocationTable(mainContent){
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Location'});
     input.dataset.url=mainContent.storeurl;
     input.dataset.csrf=mainContent.csrf;
-    // input.dataset.parent = JSON.stringify(mainContent.location.parent) ;
+    input.dataset.Locatuiontype = JSON.stringify(mainContent.location.Locatuiontype) ;
     input.addEventListener("click", (evt)=>{
         showLocationFormData({
             url:evt.currentTarget.dataset.url,
-            // managers:JSON.parse(evt.currentTarget.dataset.managers),
+            Locatuiontype:JSON.parse(evt.currentTarget.dataset.Locatuiontype),
             csrf:evt.currentTarget.dataset.csrf});
         initializeTypeChange();
         closePopUpForm();
@@ -103,8 +103,8 @@ function showLocationFormData(mainContent)
     var form = createHtmlElement({tag:"form",id:"locationForm",className:'grid formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.location==undefined)?"":mainContent.location.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
 
-    var type=[{'id':'1','name':"Region"},{'id':'2','name':'Area'},{'id':'3','name':'Head Quaters'},{'id':'4','name':'X-Station'},{'id':'5','name':'Out-Station'}];
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.location==undefined)?"":mainContent.location.type),id:"Type",name:"type",innerText:"Location Type",list:type}));
+    // var type=[{'id':'1','name':"Region"},{'id':'2','name':'Area'},{'id':'3','name':'Head Quaters'},{'id':'4','name':'X-Station'},{'id':'5','name':'Out-Station'}];
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.location==undefined)?"":mainContent.location.type),id:"Type",name:"type",innerText:"Location Type",list:mainContent.Locatuiontype}));
 
 
 

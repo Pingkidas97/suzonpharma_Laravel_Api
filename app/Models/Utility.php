@@ -30,23 +30,31 @@ class Utility{
                 return "";
         }
     }
+
+    public static function getLocationTypeArray():array{
+        return [1=>"Region",2=>"Area",3=>"Head Quarter",4=>"Ex-Station",5=>"Out-Station"];
+    }
     public static function getAmountRatioName(int $amount) :string{
         switch($amount){
             case 1:
-                return "Region";
+                return "Less Than 50K";
             case 2:
-                return "Area";
+                return "50K to 1L";
             case 3:
-                return "Head Quarter";
+                return "1L to 2L";
             case 4:
-                return "Ex-Station";
+                return "2L to 5L";
             case 5:
-                return "Out-Station";
+                return "5L to 10L";
+            case 6:
+                return "10L to Above";
             default:
                 return "";
         }
     }
-
+    public static function getAmountArray():array{
+        return [1=>"Less Than 50K",2=>"50K to 1L",3=>"1L to 2L",4=>"2L to 5L",5=>"5L to 10L",6=>"10L to Above"];
+    }
     public static function getPaginationPage(array $parmeters, int $pageNo, string $routeName):\stdClass{
         $page = new \stdClass();
         $parmeters["page"]=$page->num = $pageNo;

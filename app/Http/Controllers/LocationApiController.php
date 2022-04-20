@@ -28,12 +28,13 @@ class LocationApiController extends Controller
             }
             $responseArray["search"]=$request->search;
             $responseArray["csrf"]=csrf_token();
+            $responseArray['Locatuiontype']=Utility::getLocationTypeArray();
             return response()->json($responseArray,200);
         }
 
         if (get_class($user) == User::class || $user->getAlllocations()->pluck('id')->contains($location->id))
         {
-            return response()->json(["csrf"=>csrf_token(),'location'=>$location,"url"=>route("admin.location.show"),"type"=>"location",'parents'=>$this->parentLocations($location->type)],200);
+            return response()->json(["csrf"=>csrf_token(),'location'=>$location,"url"=>route("admin.location.show"),'Locatuiontype'=>Utility::getLocationTypeArray(),"type"=>"location",'parents'=>$this->parentLocations($location->type)],200);
         }
         throw new AuthorizationException("You are not authorised to view this location");
 
