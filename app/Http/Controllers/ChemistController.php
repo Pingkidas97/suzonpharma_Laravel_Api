@@ -54,16 +54,19 @@ class ChemistController extends Controller
     public function storeChemist(Request $request ,chemist $chemist=null)
     {
             $rules=[
-                'name' => 'required|string|max:255',
-                'contact_person'=> 'required|string|max:255',
-                'phone' => 'required|digits_between:10,15|unique:chemists,phone'.(isset($chemist)?",".$chemist->id:""),
-                'email' => 'required|email|max:255|unique:chemists,email'.(isset($chemist)?",".$chemist->id:""),
-                'amount' => 'required|integer|max:5|min:1',
-                'status'=> 'nullable',
+                'name'=>'required|string|max:255',
+                'contact_person'=>'required|string|max:255',
+                'phone'=>'required|digits_between:10,15|unique:chemists,phone'.(isset($chemist)?",".$chemist->id:""),
+                'email'=>'required|email|max:255|unique:chemists,email'.(isset($chemist)?",".$chemist->id:""),
+                'amount'=>'required|integer|max:5|min:1',
+                'status'=>'nullable',
                 ];
 
             $values = $request->validate($rules);
-
+            if($chemist==null)
+            {
+                $chemist = new chemist;
+            }
             $chemist->name = $values["name"];
             $chemist->phone = $values["phone"];
             $chemist->contact_person = $values["contact_person"];
@@ -71,9 +74,8 @@ class ChemistController extends Controller
             $chemist->amount = $values["amount"];
             $chemist->status = $values["status"]??1;;
             $chemist->save();
-            $msg1='Mail Sent Successfully';
             $msg='Great! Chemist Successfully Store ';
-            return response()->json(['message'=>$msg,'email'=>$msg1],201);
+            return response()->json(['message'=>$msg],201);
 
 
     }
