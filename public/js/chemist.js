@@ -86,7 +86,7 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.email),id:"Email",name:"email",type:"email",innerText:"Email Id"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.phone),id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
-    form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.dob),id:"Contact Person",name:"contact_person",type:"text",innerText:"Contact Person"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.contact_person),id:"Contact Person",name:"contact_person",type:"text",innerText:"Contact Person"}));
     // form.appendChild(createFieldSet({tag:"input",value:((mainContent.chemist==undefined)?"":mainContent.chemist.anniversary),id:"Anniversary",name:"anniversary",type:"date",innerText:"Anniversary"}));
     // form.appendChild(createFieldSet({tag:"select",value:((mainContent.chemist==undefined)?"":mainContent.chemist.visitable.location_id),id:"Location",name:"location_id",type:"date",innerText:"Location",list:mainContent.locations}));
 
