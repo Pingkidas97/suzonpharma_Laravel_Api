@@ -158,7 +158,7 @@ function locationPopupForm(mainContent){
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.category),id:"Category",name:"category",type:"text",innerText:"Category"}));
 
 
-    if(mainContent.locations!==undefined)
+    if(mainContent.locations!==undefined ||mainContent.locations!=="" )
     {
        let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
         var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
