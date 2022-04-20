@@ -198,11 +198,11 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
 
         });
         Route::prefix("chemist")->group(function(){
-            Route::get('/{chemist?}',[ChemistController::class,'showChemist'])->name("admin.chemist.show");
+            Route::get('/{chemist?}',[ChemistController::class,'showChemist'])->name("employee.chemist.show");
 
             //FOR STORING NEW USER AND UPDATING STORING USER
-            Route::post('/store/{chemist?}',[ChemistController::class,'storeChemist'])->name("admin.chemist.store");
-            Route::get('/{chemist}/status',[ChemistController::class,'statusChemist'])->name("admin.chemist.status");
+            Route::post('/store/{chemist?}',[ChemistController::class,'storeChemist'])->name("employee.chemist.store");
+            Route::get('/{chemist}/status',[ChemistController::class,'statusChemist'])->name("employee.chemist.status");
         });
          //PLAN ROUTES
          Route::prefix("plan")->group(function(){
