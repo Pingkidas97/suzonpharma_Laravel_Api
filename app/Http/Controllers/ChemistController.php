@@ -55,55 +55,32 @@ class ChemistController extends Controller
     {
             $rules=[
                 'name' => 'required|string|max:255',
+                'contact_person'=> 'required|string|max:255',
                 'phone' => 'required|digits_between:10,15|unique:chemists,phone'.(isset($chemist)?",".$chemist->id:""),
                 'email' => 'required|email|max:255|unique:chemists,email'.(isset($chemist)?",".$chemist->id:""),
-                'doj'=> 'required|date',
-                'location_id'=> 'required|exists:locations,id|integer',
-                'designation_id'=> 'required|exists:deesignations,id|integer',
-                'manager_id'=> 'required|exists:chemists,id|integer',
+                'amount' => 'required|integer|max:5|min:1',
                 'status'=> 'nullable',
                 ];
-            // $employeemsg=[
-            //     'name.required' => 'Name is required',
-            //     'role.required' => 'Role is required'
-            // ];
-            // $values = $request->validate($rules, $employeemsg);
-            $values = $request->validate($rules);
-            if($chemist==null)
-            {
-                $chemist = new chemist;
-                $details['pwd']=Utility::generatePassword();
-                $details['email']=$request->email;
-                Mail::to($request->email)->send(new employeeMail($details));
-                $chemist->password=Hash::make($details['pwd']);
-                // $chemist->password=Hash::make('1234');
-                if (Mail::failures()) {
-                    dd(Mail::failures());
-                    return response()->Fail('Sorry! Please try again latter');
-                }
 
-            }
+            $values = $request->validate($rules);
 
             $chemist->name = $values["name"];
             $chemist->phone = $values["phone"];
-            $chemist->doj = $values["doj"];
+            $chemist->contact_person = $values["contact_person"];
             $chemist->email = $values["email"];
-            $chemist->status = $values["status"]??1;
-            $chemist->designation()->associate(Deesignation::find($values["designation_id"]));
-            $chemist->manager()->associate(chemist::find($values["manager_id"]));
-            $chemist->headQuarter()->associate(Location::find($values["location_id"]));
-            $chemist->creator()->associate(Auth::user());
+            $chemist->amount = $values["amount"];
+            $chemist->status = $values["status"]??1;;
             $chemist->save();
             $msg1='Mail Sent Successfully';
-            $msg='Great! chemist Successfully Store ';
+            $msg='Great! Chemist Successfully Store ';
             return response()->json(['message'=>$msg,'email'=>$msg1],201);
 
 
     }
-    public function statusChemist(Chemist $employee)
+    public function statusChemist(Chemist $chemist)
     {
-        $employee->status=($employee->status=='1')? '0':'1';
-        $employee->save();
+        $chemist->status=($chemist->status=='1')? '0':'1';
+        $chemist->save();
        return response()->json(['message'=>'Status Update Succesfully'],201);
 
     }
