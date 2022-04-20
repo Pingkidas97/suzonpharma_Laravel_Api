@@ -89,7 +89,7 @@ class DoctorController extends Controller
             'phone' => 'required|digits_between:10,15|unique:visitables,phone'.(isset($doctor)?",".$doctor->id:""),
             'email' => 'required|email|max:255|unique:visitables,email'.(isset($doctor)?",".$doctor->id:""),
             'dob'=> 'required|date',
-            'anniversary'=> 'required|date',
+            'anniversary'=> 'nullable|date',
             'location_id'=> (get_class($user) == Employee::class)?'required|array|max:2':"nullable",
             'speciality'=> 'required|string|max:255',
             'category'=> 'required',
