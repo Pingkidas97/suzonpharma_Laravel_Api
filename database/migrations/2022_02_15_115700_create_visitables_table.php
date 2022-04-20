@@ -18,7 +18,7 @@ class CreateVisitablesTable extends Migration
             $table->string('name');
             $table->string('phone')->unique();
             $table->string('email')->unique();
-            $table->date('anniversary')->nullable()->change();
+            $table->date('anniversary');
             $table->date('dob');
             $table->foreignId('location_id')->constrained('locations');
             $table->tinyInteger('status',false,true)->default(1);
