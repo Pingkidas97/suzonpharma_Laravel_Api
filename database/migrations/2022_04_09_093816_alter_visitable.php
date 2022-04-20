@@ -27,7 +27,9 @@ class AlterVisitable extends Migration
     public function down()
     {
         Schema::table('visitables', function (Blueprint $table) {
+            $table->unsignedBigInteger("location_id");
             $table->foreignId('location_id')->constrained('locations');
+            $table->foreign("location_id", "visitables_location_id_foreign")->references("id")->on("locations")->onUpdate("cascade")->onDelete("restrict");
         });
     }
 }

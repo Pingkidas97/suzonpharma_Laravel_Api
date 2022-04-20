@@ -51,7 +51,7 @@ class ChemistController extends Controller
         return response()->json(['chemist'=>$chemist,"type"=>"chemist","dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::all(),"designations"=>Deesignation::all(),"managers"=>chemist::all(),"url"=>route("admin.chemist.show"),"csrf"=>csrf_token()],201);
     }
 
-    public function storeEmployee(Request $request ,chemist $chemist=null)
+    public function storeChemist(Request $request ,chemist $chemist=null)
     {
             $rules=[
                 'name' => 'required|string|max:255',
@@ -100,7 +100,7 @@ class ChemistController extends Controller
 
 
     }
-    public function statusEmployee(Chemist $employee)
+    public function statusChemist(Chemist $employee)
     {
         $employee->status=($employee->status=='1')? '0':'1';
         $employee->save();

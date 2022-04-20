@@ -219,6 +219,14 @@ function displayMainSection(mainContent){
             initialiseTableSearchBox();
             selectSidebar(document.querySelector("#Employee"));
             break;
+
+        case 'chemistList':
+            showChemistTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Cip"));
+            break;
         case 'cipList':
             showCipTable(mainContent);
             addEventTotoggle_button();

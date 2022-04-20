@@ -58,5 +58,6 @@
         <script src="js/adminDashboard.js"></script>
         <script src="js/plan.js"></script>
         <script src="js/work.js"></script>
+        <script src="js/chemist.js"></script>
     </body>
  </html>

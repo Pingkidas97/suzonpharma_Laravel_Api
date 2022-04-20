@@ -16,6 +16,7 @@ class CreateLocationPlanTransitsTable extends Migration
         Schema::create('location_plan_transits', function (Blueprint $table) {
             $table->foreignId('locationPlan_id')->constrained('location_plans');
             $table->enum('transitType', ['to', 'from']);
+            $table->
         });
     }
 

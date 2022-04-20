@@ -80,13 +80,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
             Route::post('/store/{employee?}',[EmployeeApiController::class,'storeEmployee'])->name("admin.employee.store");
             Route::get('/{employee}/status',[EmployeeApiController::class,'statusEmployee'])->name("admin.employee.status");
         });
-        Route::prefix("chemist")->group(function(){
-            Route::get('/{chemist?}',[EmployeeApiController::class,'showEmployee'])->name("admin.chemist.show");
 
-            //FOR STORING NEW USER AND UPDATING STORING USER
-            Route::post('/store/{chemist?}',[EmployeeApiController::class,'storeEmployee'])->name("admin.chemist.store");
-            Route::get('/{chemist}/status',[EmployeeApiController::class,'statusEmployee'])->name("admin.chemist.status");
-        });
 
          //WORK ROLE ROUTES
          Route::prefix("work")->group(function(){
@@ -141,11 +135,11 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
         });
 
         Route::prefix("chemist")->group(function(){
-            Route::get('/{chemist?}',[EmployeeApiController::class,'showEmployee'])->name("admin.chemist.show");
+            Route::get('/{chemist?}',[EmployeeApiController::class,'showChemist'])->name("admin.chemist.show");
 
             //FOR STORING NEW USER AND UPDATING STORING USER
-            Route::post('/store/{chemist?}',[EmployeeApiController::class,'storeEmployee'])->name("admin.chemist.store");
-            Route::get('/{chemist}/status',[EmployeeApiController::class,'statusEmployee'])->name("admin.chemist.status");
+            Route::post('/store/{chemist?}',[EmployeeApiController::class,'storeChemist'])->name("admin.chemist.store");
+            Route::get('/{chemist}/status',[EmployeeApiController::class,'statusChemist'])->name("admin.chemist.status");
         });
 
         //LOGOUT
@@ -202,7 +196,13 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
             Route::post('/store/{report?}',[ReportController::class,'storeReport'])->name("employee.report.store");
 
         });
+        Route::prefix("chemist")->group(function(){
+            Route::get('/{chemist?}',[EmployeeApiController::class,'showChemist'])->name("admin.chemist.show");
 
+            //FOR STORING NEW USER AND UPDATING STORING USER
+            Route::post('/store/{chemist?}',[EmployeeApiController::class,'storeChemist'])->name("admin.chemist.store");
+            Route::get('/{chemist}/status',[EmployeeApiController::class,'statusChemist'])->name("admin.chemist.status");
+        });
          //PLAN ROUTES
          Route::prefix("plan")->group(function(){
             Route::get('/',[PlanController::class,'nextMonthPlan'])->name("employee.plan.nextMonthPlan");
