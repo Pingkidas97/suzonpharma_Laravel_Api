@@ -1,5 +1,0 @@
-[20-Apr-2022 10:07:15 UTC] PHP Fatal error:  Cannot use empty array elements in arrays in /home1/suzank6h/public_html/reporting/app/Http/Controllers/ChemistController.php on line 51
-[20-Apr-2022 10:07:18 UTC] PHP Fatal error:  Cannot use empty array elements in arrays in /home1/suzank6h/public_html/reporting/app/Http/Controllers/ChemistController.php on line 51
-[20-Apr-2022 10:07:39 UTC] PHP Fatal error:  Cannot use empty array elements in arrays in /home1/suzank6h/public_html/reporting/app/Http/Controllers/ChemistController.php on line 51
-[20-Apr-2022 10:09:42 UTC] PHP Fatal error:  Cannot use empty array elements in arrays in /home1/suzank6h/public_html/reporting/app/Http/Controllers/ChemistController.php on line 51
-[20-Apr-2022 10:10:13 UTC] PHP Fatal error:  Cannot use empty array elements in arrays in /home1/suzank6h/public_html/reporting/app/Http/Controllers/ChemistController.php on line 51
