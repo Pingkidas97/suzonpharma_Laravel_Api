@@ -94,10 +94,11 @@ class Employee extends Model
         return $this->hasMany(Report::class,'employee_id');
     }
 
-    // public function plans()
-    // {
-    //     return $this->morphMany(Plan::class, 'planable');
-    // }
+    public function plans()
+    {
+        return $this->hasMany(Plan::class);
+    }
+
     public function getRequiredData(string $editUrl, string $statusUrl,string $srNo):\stdClass{
         $emps = new \stdClass();
         $emps->id = $this->id;
