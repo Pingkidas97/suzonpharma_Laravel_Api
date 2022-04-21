@@ -84,7 +84,7 @@ class Utility{
     public static function getDuration():array{
         return([['id'=>'1','name'=>"Full Day"],['id'=>'2','name'=>'Half Day']]);
     }
-    public static function getDuration($duration):array{
+    public static function getDuration(int $duration):string{
         switch($duration){
             case 1:
                 return "full";
