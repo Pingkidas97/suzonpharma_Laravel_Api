@@ -112,12 +112,8 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
     //     }
     //     form.appendChild(fieldset);
     // }
-    // if(mainContent.locations!=="undefined")
-    // {
-    //      alert(mainContent.locations);
-    // }
-
-    if((mainContent.locations!==undefined) || (mainContent.locations!=="undefined") )
+    alert(mainContent.locations);
+    if(mainContent.locations!==undefined || mainContent.locations!=="undefined" )
     {
        let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
         var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});

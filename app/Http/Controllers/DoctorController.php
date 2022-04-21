@@ -187,7 +187,7 @@ class DoctorController extends Controller
         }
 
         $responseArray["url"]=route("employee.doctor.show");
-        $responseArray["message"]='Great! Doctor Successfully Stored ';
+        $responseArray["message"]='Great! Doctor Successfully Store ';
         return response()->json($responseArray,201);
 
     }

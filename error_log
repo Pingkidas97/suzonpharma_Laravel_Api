@@ -1,0 +1,1 @@
+[17-Mar-2022 07:20:01 UTC] PHP Fatal error:  Cannot declare class Database\Seeders\UserSeeder, because the name is already in use in /home1/suzank6h/public_html/reporting/database/seeders/EmployeeSeeder.php on line 11

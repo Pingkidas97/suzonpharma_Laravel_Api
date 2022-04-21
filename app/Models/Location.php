@@ -66,10 +66,10 @@ class Location extends Model
         return $allVisitables;
     }
 
-    // public function plan()
-    // {
-    //     return $this->morphMany(Plan::class, 'planable');
-    // }
+    public function plan()
+    {
+        return $this->morphMany(Plan::class, 'planable');
+    }
 
     public function getRequiredData(string $routeName,string $srNo):\stdClass{
         $loc = new \stdClass();

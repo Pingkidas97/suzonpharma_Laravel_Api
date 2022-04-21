@@ -161,7 +161,7 @@ class CipController extends Controller
         }
         $responseArray["url"]=route("employee.cip.show");
 
-        $responseArray["message"]='Great! Cip Successfully Stored ';
+        $responseArray["message"]='Great! Cip Successfully Store ';
         return response()->json($responseArray,201);
 
     }
