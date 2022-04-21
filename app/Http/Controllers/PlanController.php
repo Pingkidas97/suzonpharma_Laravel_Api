@@ -111,8 +111,7 @@ class PlanController extends Controller
 
     public function nextMonthPlan(){
         $user = Auth::user();
-
-        dd($user);
+        // dd($user);
         $today=Carbon::today();
         $carbon=$today->addMonth();
         $year=$carbon->year;
@@ -120,8 +119,10 @@ class PlanController extends Controller
         $day=$carbon->firstOfMonth()->day;
         $firstday=$carbon->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
-        $plan=$user->plans;
-        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,'employees'=>$user->getAllEmployees(),"dashboardUrl"=>route("employee.dashboard"),'url'=>route("employee.plan.nextMonthPlan"),'locations'=>$user->getAllLocations()->filter(function ($value, $key) {
+        // $plan=$user->plan;
+        return response()->json(["type"=>"plan","csrf"=>csrf_token(),
+        // "plans"=>$plan,
+        "carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,'employees'=>$user->getAllEmployees(),"dashboardUrl"=>route("employee.dashboard"),'url'=>route("employee.plan.nextMonthPlan"),'locations'=>$user->getAllLocations()->filter(function ($value, $key) {
             return $value['type']> 2;
         })]);
         // return response()->json(['Reports'=>$user->getAllEmployees()],201);
