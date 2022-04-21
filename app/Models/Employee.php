@@ -94,7 +94,7 @@ class Employee extends Model
         return $this->hasMany(Report::class,'employee_id');
     }
 
-    public function plans()
+    public function plan()
     {
         return $this->hasMany(Plan::class);
     }
