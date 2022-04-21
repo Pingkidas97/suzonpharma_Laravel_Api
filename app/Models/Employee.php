@@ -96,7 +96,7 @@ class Employee extends Model
 
     public function plans()
     {
-        return $this->morphMany(Plan::class, 'planable');
+        return $this->hasMany(Plan::class);
     }
     public function getRequiredData(string $editUrl, string $statusUrl,string $srNo):\stdClass{
         $emps = new \stdClass();
