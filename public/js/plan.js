@@ -38,11 +38,12 @@ document.querySelector('#mainSection').appendChild(left_section);
 }
 function showPlanFormData(mainContent)
 {
-    var form = createHtmlElement({tag:"form",id:"planForm",className:'formDiv grid'});
+    var form = createHtmlElement({tag:"form",id:"planForm",className:'formDiv grid',style:'text-align:center;'});
     form.appendChild(createHtmlElement({tag:"label",innerText:'Date : '+mainContent.showdate,style:'grid-column: 1 / 3;'}));
     form.appendChild(createHtmlElement({tag:"input",value:mainContent.date,id:"plan_date",name:"plan_date",type:"hidden"}));
     form.appendChild(createHtmlElement({tag:"input",disabled:'',name:"checked",type:"hidden"}));
     form.appendChild(createFieldSet({tag:"select",value:'',id:"type",name:"type_id",innerText:"Work Type",list:mainContent.works}));
+    form.appendChild(createFieldSet({tag:"select",value:'',id:"duration",name:"duration",innerText:"Duration",list:mainContent.durations}));
 
     // var table = createHtmlElement({
     //     tag:"table",

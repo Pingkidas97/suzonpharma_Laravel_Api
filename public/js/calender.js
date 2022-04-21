@@ -29,12 +29,12 @@ function initialiseCalender(mainContent)
                 td.dataset.date = JSON.stringify(mainContent.year+'-'+mainContent.monthNo+'-'+showDate) ;
                 td.dataset.showdate = JSON.stringify(showDate+' '+mainContent.month+','+mainContent.year) ;
                 td.dataset.works = JSON.stringify(mainContent.works) ;
-                // td.dataset.employees = JSON.stringify(mainContent.employees) ;
+                td.dataset.durations = JSON.stringify(mainContent.durations) ;
                 td.addEventListener("click", (evt)=>{
                     showPlanFormData({
                         url:evt.currentTarget.dataset.url,
                         works:JSON.parse(evt.currentTarget.dataset.works),
-                        // employees:JSON.parse(evt.currentTarget.dataset.employees),
+                        durations:JSON.parse(evt.currentTarget.dataset.durations),
                         date:JSON.parse(evt.currentTarget.dataset.date),
                         showdate:JSON.parse(evt.currentTarget.dataset.showdate),
                         csrf:evt.currentTarget.dataset.csrf});

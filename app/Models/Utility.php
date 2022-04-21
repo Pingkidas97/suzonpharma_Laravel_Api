@@ -81,5 +81,18 @@ class Utility{
 
         return collect($pagination);
     }
+    public static function getDuration():array{
+        return([['id'=>'1','name'=>"Full Day"],['id'=>'2','name'=>'Half Day']]);
+    }
+    public static function getDuration($duration):array{
+        switch($duration){
+            case 1:
+                return "full";
+            case 2:
+                return "half";
+            default:
+                return "";
+        }
+    }
 
 }
