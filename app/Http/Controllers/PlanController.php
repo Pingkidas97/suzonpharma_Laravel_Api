@@ -6,6 +6,7 @@ use App\Models\Employee;
 use App\Models\Location;
 use App\Models\Plan;
 use App\Models\User;
+use App\Models\Work;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -120,11 +121,11 @@ class PlanController extends Controller
         $firstday=$carbon->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
         $plan=$user->plans;
-        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,'employees'=>$user->getAllEmployees(),"dashboardUrl"=>route("employee.dashboard"),'url'=>route("employee.plan.nextMonthPlan"),'locations'=>$user->getAllLocations()->filter(function ($value, $key) {
-            return $value['type']> 2;
-        })]);
-        // return response()->json(['Reports'=>$user->getAllEmployees()],201);
-        // return json_encode(Auth::user());
+        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store"),"works"=>Work::getAllWorks()]);
+        // return response()->json(['Reports'=>$user->getAllEmployees()],201);'locations'=>$user->getAllLocations()->filter(function ($value, $key) {
+        //     return $value['type']> 2;
+        // })
+        // return json_encode(Auth::user());'employees'=>$user->getAllEmployees(),
     //    return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
     }
 }

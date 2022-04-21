@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class LocationPlan extends Model
 {
     use HasFactory;
-    public function plan()
+    public function plans()
     {
         return $this->hasMany(Plan::class, "plan_id");
     }

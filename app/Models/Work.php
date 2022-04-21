@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 class Work extends Model
 {
@@ -18,5 +19,9 @@ class Work extends Model
         $weks->editUrl = route($editUrl,$this);
         $weks->srNo=$srNo;
         return $weks;
+    }
+
+    public static function getAllWorks():Collection{
+        return Work::all(["id","name"]);
     }
 }
