@@ -206,6 +206,15 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
             Route::post('/store/{chemist?}',[ChemistController::class,'storeChemist'])->name("employee.chemist.store");
             Route::get('/{chemist}/status',[ChemistController::class,'statusChemist'])->name("employee.chemist.status");
         });
+         //WORK ROLE ROUTES
+         Route::prefix("work")->group(function(){
+            // Route::get('/{work?}',[WorkController::class,'showWork'])->name("employee.work.show");
+
+
+            Route::post('/field/{work}',[WorkController::class,'getWorkDetails'])->name("employee.work.field");
+
+
+        });
          //PLAN ROUTES
          Route::prefix("plan")->group(function(){
             Route::get('/',[PlanController::class,'nextMonthPlan'])->name("employee.plan.nextMonthPlan");

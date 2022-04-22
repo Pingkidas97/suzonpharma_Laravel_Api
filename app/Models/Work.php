@@ -22,7 +22,11 @@ class Work extends Model
     }
 
     public static function getAllWorks():Collection{
-        return Work::all(["id","name"]);
+        $works = Work::all(["id","name"]);
+        foreach($works as $work){
+            $work->url = route("employee.work.field", $work);
+        }
+        return $works;
     }
     public function fieldWork()
     {
