@@ -38,7 +38,7 @@ function initialiseCalender(mainContent)
                         date:JSON.parse(evt.currentTarget.dataset.date),
                         showdate:JSON.parse(evt.currentTarget.dataset.showdate),
                         csrf:evt.currentTarget.dataset.csrf});
-                    initializeWorkTypeChange();
+                        initializeWorkTypeChange();
                     closePopUpForm();
                     storePopUpForm();
                 });

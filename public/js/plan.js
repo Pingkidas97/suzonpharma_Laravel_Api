@@ -1,5 +1,5 @@
 initializeWorkTypeChange=()=>{
-    document.querySelector("#Type").addEventListener('change',function(evt){
+    document.querySelector("#type").addEventListener('change',function(evt){
         let element = createHtmlElement({tag:"a"});
             element.dataset.url =evt.currentTarget.url;
             alert(evt.currentTarget.url);
