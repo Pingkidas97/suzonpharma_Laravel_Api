@@ -124,6 +124,9 @@ function createFieldSet(data){
                     optionData.selected = "1";
                 }
                 var option =createHtmlElement(optionData);
+                if(object[key].url !== undefined){
+                    option.dataset.url = object[key].url;
+                }
                 field.appendChild(option);
 
             }
