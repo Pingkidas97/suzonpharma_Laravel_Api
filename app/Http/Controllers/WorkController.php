@@ -87,4 +87,8 @@ class WorkController extends Controller
         $work->delete();
         return response()->json(['Message'=>'Designation delete successfully'],201);
     }
+    public function getWorkDetails(Work $work)
+    {
+    dd($work->fieldWork());
+    }
 }

@@ -91,6 +91,8 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
             Route::post('/store/{work?}',[WorkController::class,'storeWork'])->name("admin.work.store");
 
             Route::delete('/{work}/delete',[WorkController::class,'destroyWork'])->name("admin.work.destroy");
+            Route::post('/field/{work}',[WorkController::class,'getWorkDetails'])->name("admin.work.field");
+
 
         });
 

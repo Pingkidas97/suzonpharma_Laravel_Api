@@ -24,4 +24,8 @@ class Work extends Model
     public static function getAllWorks():Collection{
         return Work::all(["id","name"]);
     }
+    public function fieldWork()
+    {
+        return $this->hasMany(Fieldwork::class);
+    }
 }
