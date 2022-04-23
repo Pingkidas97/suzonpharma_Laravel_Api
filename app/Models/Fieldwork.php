@@ -8,22 +8,35 @@ use Illuminate\Database\Eloquent\Model;
 class Fieldwork extends Model
 {
     use HasFactory;
-    public static function getFieldDetails(int $field) :string{
-        switch($field){
+    // public static function getFieldDetails(int $field) :string{
+    //     switch($field){
+    //         case 1:
+    //             return "multipleLocation";
+    //         case 2:
+    //             return "duration";
+    //         case 3:
+    //             return "1L to 2L";
+    //         case 4:
+    //             return "2L to 5L";
+    //         case 5:
+    //             return "5L to 10L";
+    //         case 6:
+    //             return "10L to Above";
+    //         default:
+    //             return "";
+    //     }
+    // }
+    public function getDataForField($field,$user)
+    {
+
+        switch ($this->field) {
             case 1:
-                return "multipleLocation";
-            case 2:
-                return "duration";
-            case 3:
-                return "1L to 2L";
-            case 4:
-                return "2L to 5L";
-            case 5:
-                return "5L to 10L";
-            case 6:
-                return "10L to Above";
+              return["value"=>($user->getAllLocations()->filter(function ($value, $key) {return $value['type']> 2;})), "name"=>"multilocation"];
+                break;
+
             default:
-                return "";
+                # code...
+                break;
         }
     }
 }

@@ -90,28 +90,19 @@ class WorkController extends Controller
         return response()->json(['Message'=>'Designation delete successfully'],201);
     }
 
-    public function getDataForField($field)
-    {
-        $user = Auth::user();
-        switch ($field) {
-            case 'multipleLocation':
-              return($user->getAllLocations()->filter(function ($value, $key) {return $value['type']> 2;}));
-                break;
 
-            default:
-                # code...
-                break;
-        }
-    }
+
     public function getWorkDetails(Work $work)
     {
 
         $fieldworks=$work->fieldWork;
         // $field=collect();
+        $user = Auth::user();
         foreach($fieldworks as $fieldwork){
           //  $field=$field->concat([Utility::getFieldDetails($fieldwork->field)]);
           $field=Fieldwork::getFieldDetails(($fieldwork->field));
-          $responseArray[$field]=$this->getDataForField($field);
+          $data = $fieldwork->getDataForField($user);
+          $responseArray[$data["name"]]= $data["value"];
         }
         $responseArray["type"]="fieldDetails";
         return response()->json([$responseArray],201);
