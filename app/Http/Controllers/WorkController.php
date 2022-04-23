@@ -89,6 +89,6 @@ class WorkController extends Controller
     }
     public function getWorkDetails(Work $work)
     {
-    dd($work->fieldWork());
+    dd($work->fieldWork);
     }
 }
