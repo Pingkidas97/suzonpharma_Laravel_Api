@@ -31,10 +31,22 @@ class Fieldwork extends Model
 
         switch ($this->field) {
             case 1:
-              return [
-                  "value" => ($user->getAllLocations()->filter(function ($value, $key) {
-                      return $value['type']> 2;
-                    })->only(["name","id"])),
+                $locations=$user->getAlllocations()->filter(function ($value, $key) {
+                    return $value['type']> 2;
+                });
+                $locs = collect();
+                foreach($locations as $locaction){
+                    $locs = $locs->concat([$locaction->getRequiredDataForPlan("")]);
+                }
+                // $responseArray["locations"]=$locs;
+
+
+
+
+              return ["value" => $locs,
+                //   "value" => ($user->getAllLocations()->filter(function ($value, $key) {
+                //       return $value['type']> 2;
+                //     })->only(["name","id"])),
                   "name"=>"multilocation"
                 ];
                 // break;
