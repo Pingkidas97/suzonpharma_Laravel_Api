@@ -114,6 +114,6 @@ class WorkController extends Controller
           $responseArray[$field]=$this->getDataForField($field);
         }
         $responseArray["type"]="fieldDetails";
-        return response()->json([$$responseArray],201);
+        return response()->json([$responseArray],201);
     }
 }
