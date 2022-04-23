@@ -99,7 +99,7 @@ class Utility{
             case 1:
                 return "multipleLocation";
             case 2:
-                return "50K to 1L";
+                return "duration";
             case 3:
                 return "1L to 2L";
             case 4:
