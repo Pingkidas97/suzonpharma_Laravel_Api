@@ -34,7 +34,7 @@ class Fieldwork extends Model
               return [
                   "value" => ($user->getAllLocations()->filter(function ($value, $key) {
                       return $value['type']> 2;
-                    })),
+                    })->pluck(["name","id"])),
                   "name"=>"multilocation"
                 ];
                 // break;
