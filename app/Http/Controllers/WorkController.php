@@ -102,7 +102,7 @@ class WorkController extends Controller
           //  $field=$field->concat([Utility::getFieldDetails($fieldwork->field)]);
         //   $field=Fieldwork::getFieldDetails(($fieldwork->field));
           $data = $fieldwork->getDataForField($user);
-          dd($data);
+        //   dd($data);
           $field = $data["name"];
           $responseArray[$field]= $data["value"];
         }
