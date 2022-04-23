@@ -89,6 +89,6 @@ class WorkController extends Controller
     }
     public function getWorkDetails(Work $work)
     {
-    dd($work->fieldWork);
+        return response()->json(['Message'=>$work->fieldWork],201);
     }
 }
