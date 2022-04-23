@@ -105,7 +105,7 @@ class Location extends Model
             $vis->name = $visitable->name;
             if($visitable->doctor !=null){
                 $vis->speciality = $visitable->doctor->speciality;
-                $loc->doc->concat([$vis]);
+                $loc->doc = $loc->doc->concat([$vis]);
             }
             if($visitable->cip != null){
                 $vis->associated_hospital = $visitable->cip->associated_hospital;
