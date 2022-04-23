@@ -92,6 +92,7 @@ class WorkController extends Controller
 
     public function getDataForField($field)
     {
+        $user = Auth::user();
         switch ($field) {
             case 'multipleLocation':
               $user->getAllLocations()->filter(function ($value, $key) {return $value['type']> 2;});
@@ -107,7 +108,6 @@ class WorkController extends Controller
 
         $fieldworks=$work->fieldWork;
         // $field=collect();
-        $user = Auth::user();
         foreach($fieldworks as $fieldwork){
           //  $field=$field->concat([Utility::getFieldDetails($fieldwork->field)]);
           $field=Fieldwork::getFieldDetails(($fieldwork->field));
