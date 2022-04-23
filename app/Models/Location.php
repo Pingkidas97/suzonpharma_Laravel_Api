@@ -97,6 +97,8 @@ class Location extends Model
         $loc = new \stdClass();
         $loc->id = $this->id;
         $loc->name = $this->name;
+        $loc->doc = $this->getAllDoctors();
+        $loc->cip = $this->getAllCips();
         if(!empty($routeName)){
             $loc->editUrl = route($routeName,$this);
         }
