@@ -45,9 +45,9 @@ function formload(evt){
     else if(evt.target.status == 201){
         displayMainSection(JSON.parse(evt.target.response));
     }
-    else if(evt.target.status == 401){
-        window.sessionStorage.removeItem("api-token");
-    }
+    // else if(evt.target.status == 401){
+    //     window.sessionStorage.removeItem("api-token");
+    // }
     else if(evt.target.status == 210){
         // window.sessionStorage.removeItem("api-token");
         // window.sessionStorage.removeItem("url");
@@ -388,6 +388,7 @@ function CallForshowTable(element)
     fetch(element.dataset.url,{headers: myHeaders}).then(function(response) {
         if (!response.ok) {
             if(response.status == 401){
+                window.sessionStorage.removeItem("api-token");
                 callCommonUrl();
             }
             throw new Error(`HTTP error! status: ${response.status}`);
