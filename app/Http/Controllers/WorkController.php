@@ -103,9 +103,9 @@ class WorkController extends Controller
         //   $field=Fieldwork::getFieldDetails(($fieldwork->field));
           $data = $fieldwork->getDataForField($user);
         //   dd($data);
-        return response()->json([$data["name"]],201);
-          $field = $data["name"];
-          $responseArray[$field]= $data["value"];
+        // return response()->json([$data["name"]],201);
+        //   $field = $data["name"];
+          $responseArray[$data["name"]]= $data["value"];
         }
         $responseArray["type"]="fieldDetails";
         return response()->json([$responseArray],201);
