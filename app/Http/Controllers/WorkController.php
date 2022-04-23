@@ -100,7 +100,7 @@ class WorkController extends Controller
         $user = Auth::user();
         foreach($fieldworks as $fieldwork){
           //  $field=$field->concat([Utility::getFieldDetails($fieldwork->field)]);
-          $field=Fieldwork::getFieldDetails(($fieldwork->field));
+        //   $field=Fieldwork::getFieldDetails(($fieldwork->field));
           $data = $fieldwork->getDataForField($user);
           $responseArray[$data["name"]]= $data["value"];
         }
