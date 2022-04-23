@@ -26,7 +26,7 @@ class Fieldwork extends Model
     //             return "";
     //     }
     // }
-    public function getDataForField($field,$user)
+    public function getDataForField(Employee $user):array
     {
 
         switch ($this->field) {
