@@ -45,9 +45,10 @@ function formload(evt){
     else if(evt.target.status == 201){
         displayMainSection(JSON.parse(evt.target.response));
     }
-    // else if(evt.target.status == 401){
-    //     window.sessionStorage.removeItem("api-token");
-    // }
+    else if(evt.target.status == 401){
+        window.sessionStorage.removeItem("api-token");
+        callCommonUrl();
+    }
     else if(evt.target.status == 210){
         // window.sessionStorage.removeItem("api-token");
         // window.sessionStorage.removeItem("url");
@@ -391,7 +392,9 @@ function CallForshowTable(element)
                 window.sessionStorage.removeItem("api-token");
                 callCommonUrl();
             }
-            throw new Error(`HTTP error! status: ${response.status}`);
+            else{
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
         }
         // window.sessionStorage.setItem("url", element.dataset.url);
         return response.json();
