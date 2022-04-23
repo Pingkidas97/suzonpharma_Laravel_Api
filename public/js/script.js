@@ -207,7 +207,7 @@ function storePopUpForm()
     });
 }
 function displayMainSection(mainContent){
-    console.log(mainContent);
+    // console.log(mainContent);
     if(mainContent.csrf != undefined){
         window.sessionStorage.setItem("csrf", mainContent.csrf);
     }
