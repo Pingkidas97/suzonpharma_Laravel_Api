@@ -31,7 +31,10 @@ class Fieldwork extends Model
 
         switch ($this->field) {
             case 1:
-              return["value"=>($user->getAllLocations()->filter(function ($value, $key) {return $value['type']> 2;})), "name"=>"multilocation"];
+              return [
+                  "value" => ($user->getAllLocations()->filter(function ($value, $key) {return $value['type']> 2;})),
+                  "name"=>"multilocation"
+                ];
                 // break;
 
             default:
