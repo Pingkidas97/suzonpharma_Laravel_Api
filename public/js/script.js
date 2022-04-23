@@ -45,9 +45,13 @@ function formload(evt){
     else if(evt.target.status == 201){
         displayMainSection(JSON.parse(evt.target.response));
     }
-    else if(evt.target.status == 210){
+    else if(evt.target.status == 401){
         window.sessionStorage.removeItem("api-token");
-        window.sessionStorage.removeItem("url");
+    }
+    else if(evt.target.status == 210){
+        // window.sessionStorage.removeItem("api-token");
+        // window.sessionStorage.removeItem("url");
+        window.sessionStorage.clear();
         window.location.reload();
     }
 }

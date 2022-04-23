@@ -89,6 +89,11 @@ class WorkController extends Controller
     }
     public function getWorkDetails(Work $work)
     {
+
+        $fieldworks=$work->fieldWork;
+        foreach($fieldworks as $fieldwork){
+            $field=$fieldwork->field;
+        }
         return response()->json(['Message'=>$work->fieldWork],201);
     }
 }
