@@ -95,7 +95,7 @@ class WorkController extends Controller
         $user = Auth::user();
         switch ($field) {
             case 'multipleLocation':
-              $user->getAllLocations()->filter(function ($value, $key) {return $value['type']> 2;});
+              return($user->getAllLocations()->filter(function ($value, $key) {return $value['type']> 2;}));
                 break;
 
             default:
