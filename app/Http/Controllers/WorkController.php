@@ -91,7 +91,7 @@ class WorkController extends Controller
     {
 
         $fieldworks=$work->fieldWork;
-        dd($fieldworks);
+        // dd($fieldworks);
         $field=collect();
         foreach($fieldworks as $fieldwork){
             $field=$field->concat(Utility::getFieldDetails($fieldwork->field));
