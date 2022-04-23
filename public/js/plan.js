@@ -94,10 +94,10 @@ function showPlanFormData(mainContent)
 
     // form.appendChild(table);
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plan==undefined)?"Save":'Update'),});
-    input.dataset.url=((mainContent.plan==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.plan.id);
-    input.dataset.csrf = mainContent.csrf;
-    form.appendChild(input);
+    // var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plan==undefined)?"Save":'Update'),});
+    // input.dataset.url=((mainContent.plan==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.plan.id);
+    // input.dataset.csrf = mainContent.csrf;
+    // form.appendChild(input);
 
 
 
