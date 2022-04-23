@@ -93,14 +93,24 @@ class Location extends Model
         return $loc;
     }
 
-    public function getRequiredDataForPlan(string $routeName):\stdClass{
+    public function getRequiredDataForPlan():\stdClass{
         $loc = new \stdClass();
         $loc->id = $this->id;
         $loc->name = $this->name;
-        $loc->doc = $this->getAllDoctors();
-        $loc->cip = $this->getAllCips();
-        if(!empty($routeName)){
-            $loc->editUrl = route($routeName,$this);
+        $loc->doc = collect();
+        $loc->cip = collect();
+        foreach($this->vistables as $visitable){
+            $vis = new \stdClass();
+            $vis->id = $visitable->id;
+            $vis->name = $visitable->name;
+            if($visitable->doctor !=null){
+                $vis->speciality = $visitable->doctor->speciality;
+                $loc->doc->concat([$vis]);
+            }
+            if($visitable->cip != null){
+                $vis->associated_hospital = $visitable->cip->associated_hospital;
+                $loc->cip = $loc->cip->concat([$vis]);
+            }
         }
         return $loc;
     }
