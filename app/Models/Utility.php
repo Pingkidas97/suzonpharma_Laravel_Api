@@ -94,5 +94,23 @@ class Utility{
                 return "";
         }
     }
+    public static function getFieldDetails(int $field) :string{
+        switch($field){
+            case 1:
+                return "multipleLocation";
+            case 2:
+                return "50K to 1L";
+            case 3:
+                return "1L to 2L";
+            case 4:
+                return "2L to 5L";
+            case 5:
+                return "5L to 10L";
+            case 6:
+                return "10L to Above";
+            default:
+                return "";
+        }
+    }
 
 }

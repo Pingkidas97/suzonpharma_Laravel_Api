@@ -91,9 +91,10 @@ class WorkController extends Controller
     {
 
         $fieldworks=$work->fieldWork;
+        $field=collect();
         foreach($fieldworks as $fieldwork){
-            $field=$fieldwork->field;
+            $field=Utility::getFieldDetails($fieldwork->field) ;
         }
-        return response()->json(['Message'=>$work->fieldWork],201);
+        return response()->json(['Message'=>$field],201);
     }
 }
