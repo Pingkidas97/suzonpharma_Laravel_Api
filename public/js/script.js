@@ -345,6 +345,8 @@ function displayMainSection(mainContent){
             initialiseCalender(mainContent);
             selectSidebar(document.querySelector("#Plan"));
             break;
+        case "fieldDetails":
+            fieldDetailsContent(mainContent);
         case "admin_dashboard":
             // alert("admin_dashboard");
             admindashboard(mainContent);

@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Fieldwork;
 use App\Models\Utility;
 use App\Models\Work;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class WorkController extends Controller
 {
@@ -87,14 +89,31 @@ class WorkController extends Controller
         $work->delete();
         return response()->json(['Message'=>'Designation delete successfully'],201);
     }
+
+    public function getDataForField($field)
+    {
+        switch ($field) {
+            case 'multipleLocation':
+              $user->getAllLocations()->filter(function ($value, $key) {return $value['type']> 2;});
+                break;
+
+            default:
+                # code...
+                break;
+        }
+    }
     public function getWorkDetails(Work $work)
     {
 
         $fieldworks=$work->fieldWork;
-        $field=collect();
+        // $field=collect();
+        $user = Auth::user();
         foreach($fieldworks as $fieldwork){
-            $field=$field->concat([Utility::getFieldDetails($fieldwork->field)]);
+          //  $field=$field->concat([Utility::getFieldDetails($fieldwork->field)]);
+          $field=Fieldwork::getFieldDetails(($fieldwork->field));
+          $responseArray[$field]=getDataForField($field);
         }
-        return response()->json(['Message'=>$field],201);
+        $responseArray["type"]="fieldDetails";
+        return response()->json([$$responseArray],201);
     }
 }
