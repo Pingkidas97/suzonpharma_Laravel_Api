@@ -555,7 +555,7 @@ fieldset > label
 }
 .VisibleNameLi
 {
-    margin-left: 3em;
+    /* margin-left: 3em; */
     padding: 5px;
-
+    font-weight: 200;
 }
