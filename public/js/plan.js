@@ -9,7 +9,15 @@ initializeWorkTypeChange=()=>{
 }
 initialiseHideShow=()=>{
     document.querySelectorall(".locationLi").addEventListener('click',function(evt){
-        evt.currentTarget.classList.add('show');
+        // evt.currentTarget.classList.add('show');
+        button_area = evt.currentTarget;
+        if(button_area.classList.contains('show')){
+            button_area.classList.remove('show');
+        }
+        else
+        {
+            button_area.classList.add('show');
+        }
         });
 }
 function planContent(mainContent){
