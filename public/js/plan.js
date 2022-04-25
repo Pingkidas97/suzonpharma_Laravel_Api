@@ -126,7 +126,8 @@ function fieldDetailsContent(mainContent)
                 var locationLi =createHtmlElement({tag:"li",innerText:location.name});
                 outerUL.appendChild(locationLi);
             }
+            div.appendChild(outerUL);
         }
-    div.appendChild(outerUL);
+
     document.getElementById('planForm').appendChild(div);
 }
