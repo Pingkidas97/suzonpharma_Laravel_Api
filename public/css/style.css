@@ -541,19 +541,21 @@ fieldset > label
     list-style: none;
     text-align: left;
 }
-.locationLi
-{
-    background-color: #1e5abb;
-    padding: 5px;
-    color: #f2f2f2;
-    font-weight: bold;
-
+.locationLi {
+	padding: 5px;
+	font-weight: bold;
+	border-bottom: 2px solid #1D2C59;
 }
 .VisibleHeaderLi
 {
-    background-color: #3368bf;
+    border-bottom: 1px solid #1D2C59;
     padding: 5px;
-    color: #f2f2f2;
     font-weight: bold;
     margin-left: 2em;
+}
+.VisibleNameLi
+{
+    margin-left: 3em;
+    padding: 5px;
+
 }

@@ -103,6 +103,7 @@ class Location extends Model
             $vis = new \stdClass();
             $vis->id = $visitable->id;
             $vis->name = $visitable->name;
+            $vis->phone = $visitable->phone;
             if($visitable->doctor !=null){
                 $vis->speciality = $visitable->doctor->speciality;
                 $loc->doc = $loc->doc->concat([$vis]);
