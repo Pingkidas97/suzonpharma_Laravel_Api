@@ -8,17 +8,20 @@ initializeWorkTypeChange=()=>{
 
 }
 initialiseHideShow=()=>{
-    document.querySelectorAll(".locationLi").addEventListener('click',function(evt){
-        // evt.currentTarget.classList.add('show');
-        button_area = evt.currentTarget;
-        if(button_area.classList.contains('show')){
-            button_area.classList.remove('show');
-        }
-        else
-        {
-            button_area.classList.add('show');
-        }
-        });
+    document.querySelectorAll(".locationLi").forEach(element => {
+        element.addEventListener('click',function(evt){
+            // evt.currentTarget.classList.add('show');
+            button_area = evt.currentTarget;
+            if(button_area.classList.contains('show')){
+                button_area.classList.remove('show');
+            }else{
+                document.querySelectorAll(".locationLi.show").forEach(ele=>{
+                    ele.classList.remove("show");
+                });
+                button_area.classList.add('show');
+            }
+            });
+    });
 }
 function planContent(mainContent){
 
