@@ -131,7 +131,7 @@ function fieldDetailsContent(mainContent)
                             locationLi.appendChild(checkbox);
                             var label=createHtmlElement({tag:"label",for:"location"+locationData['id'],innerText:locationData['name']});
                             locationLi.appendChild(label);
-                            var img=createHtmlElement({tag:"img",className:'downArrow'});
+                            var img=createHtmlElement({tag:"span",className:'downArrow'});
                             locationLi.appendChild(img);
                         outerUL.appendChild(locationLi);
                             let docUL =createHtmlElement({tag:"ul"});
