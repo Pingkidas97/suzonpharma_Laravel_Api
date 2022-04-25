@@ -153,7 +153,7 @@ function fieldDetailsContent(mainContent)
                                         visitabledocUL.appendChild(docLi);
                                     }
                                 docUL.appendChild(visitabledocUL);
-                            outerUL.appendChild(docUL);
+                            locationLi.appendChild(docUL);
 
                             let cipUL =createHtmlElement({tag:"ul"});
                                 let cipLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi list"});
@@ -174,7 +174,7 @@ function fieldDetailsContent(mainContent)
                                         visitablecipUL.appendChild(cipLi);
                                     }
                                     cipUL.appendChild(visitablecipUL);
-                            outerUL.appendChild(cipUL);
+                            locationLi.appendChild(cipUL);
 
                     }
                     div.appendChild(outerUL);
