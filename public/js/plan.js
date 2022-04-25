@@ -114,3 +114,19 @@ function showPlanFormData(mainContent)
     document.getElementsByTagName("body")[0].appendChild(div);
 }
 
+function fieldDetailsContent(mainContent)
+{
+    var div =createHtmlElement({tag:"div"});
+    if(mainContent.multilocation!==undefined)
+        {
+            var outerUL =createHtmlElement({tag:"ul"});
+            for (const i in mainContent.multilocation)
+            {
+                location=mainContent.multilocation[i];
+                var locationLi =createHtmlElement({tag:"li",innerText:location.name});
+                outerUL.appendChild(locationLi);
+            }
+        }
+    header.appendChild(outerUL);
+    document.getElementById('planForm').appendChild(div);
+}
