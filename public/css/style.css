@@ -537,3 +537,9 @@ fieldset > label
     /*! color: #000; */
     /*! align-content: start; */
 }
+.locationLi
+{
+    text-align: left;
+    background-color: #07b2d9;
+    padding: 5px;
+}

@@ -122,11 +122,11 @@ function fieldDetailsContent(mainContent)
            const element = mainContent.content[key];
            switch (key) {
                case "multilocation":
-                    let outerUL =createHtmlElement({tag:"ul"});
+                    let outerUL =createHtmlElement({tag:"ul",style:"grid-column: 1 / 3;"});
                     for (const i in element)
                     {
                         let locationData=element[i];
-                        let locationLi =createHtmlElement({tag:"li",innerText:locationData.name});
+                        let locationLi =createHtmlElement({tag:"li",innerText:locationData.name,className:"locationLi"});
                         outerUL.appendChild(locationLi);
                     }
                     div.appendChild(outerUL);
