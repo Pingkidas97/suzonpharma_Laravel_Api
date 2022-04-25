@@ -346,6 +346,7 @@ function displayMainSection(mainContent){
             selectSidebar(document.querySelector("#Plan"));
             break;
         case "fieldDetails":
+            alert('fieldDetails');
             fieldDetailsContent(mainContent);
         case "admin_dashboard":
             // alert("admin_dashboard");
