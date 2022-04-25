@@ -537,11 +537,17 @@ fieldset > label
     /*! color: #000; */
     /*! align-content: start; */
 }
+.list{
+    list-style: none;
+    text-align: left;
+}
 .locationLi
 {
-    text-align: left;
-    background-color: #07b2d9;
+    background-color: #1e5abb;
     padding: 5px;
-    list-style: none;
 
+}
+.VisibleHeaderLi
+{
+    background-color: #3368bf;
 }

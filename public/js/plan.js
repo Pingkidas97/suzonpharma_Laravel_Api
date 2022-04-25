@@ -126,25 +126,28 @@ function fieldDetailsContent(mainContent)
                     for (const i in element)
                     {
                         let locationData=element[i];
-                        let locationLi =createHtmlElement({tag:"li",innerText:locationData.name,className:"locationLi"});
+                        let locationLi =createHtmlElement({tag:"li",innerText:locationData.name,className:"locationLi list"});
                         outerUL.appendChild(locationLi);
                             let docUL =createHtmlElement({tag:"ul"});
-                            for (const i in locationData.doc)
-                            {
-                                let doc=locationData.doc[i];
-                                let docLi =createHtmlElement({tag:"li",innerText:doc.name,className:"docLi"});
-
+                                let docLi =createHtmlElement({tag:"li",innerText:"Doctor",className:"VisibleHeaderLi list"});
                                 docUL.appendChild(docLi);
-                            }
+                                for (const i in locationData.doc)
+                                {
+                                    let doc=locationData.doc[i];
+                                    let docLi =createHtmlElement({tag:"li",innerText:doc.name,className:"VisibleNameLi list"});
+                                    docUL.appendChild(docLi);
+                                }
                             outerUL.appendChild(docUL);
-                            let cipUL =createHtmlElement({tag:"ul"});
-                            for (const i in locationData.cip)
-                            {
-                                let cip=locationData.cip[i];
-                                let cipLi =createHtmlElement({tag:"li",innerText:cip.name,className:"cipLi"});
 
+                            let cipUL =createHtmlElement({tag:"ul"});
+                                let cipLi =createHtmlElement({tag:"li",innerText:"Cip",className:"VisibleHeaderLi list"});
                                 cipUL.appendChild(cipLi);
-                            }
+                                for (const i in locationData.cip)
+                                {
+                                    let cip=locationData.cip[i];
+                                    let cipLi =createHtmlElement({tag:"li",innerText:cip.name,className:"VisibleNameLi list"});
+                                    cipUL.appendChild(cipLi);
+                                }
                             outerUL.appendChild(cipUL);
 
                     }
