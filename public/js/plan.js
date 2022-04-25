@@ -126,7 +126,12 @@ function fieldDetailsContent(mainContent)
                     for (const i in element)
                     {
                         let locationData=element[i];
-                        let locationLi =createHtmlElement({tag:"li",innerText:locationData.name,className:"locationLi list"});
+                        let locationLi =createHtmlElement({tag:"li",className:"locationLi list"});
+                            var checkbox=createHtmlElement({tag:"input",value:locationData['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+locationData['id']});
+                            locationLi.appendChild(checkbox);
+                            var label=createHtmlElement({tag:"label",for:"location"+locationData['id'],innerText:locationData['name']})
+                            locationLi.appendChild(label);
+                            var img=createHtmlElement({tag:"img",className:'downArrow'});
                         outerUL.appendChild(locationLi);
                             let docUL =createHtmlElement({tag:"ul"});
                                 let docLi =createHtmlElement({tag:"li",innerText:"Doctor",className:"VisibleHeaderLi list"});

@@ -124,5 +124,8 @@ a:hover #LogoutIcon {
     display: none;
 }
 
-
+.downArrow
+{
+    background: url(../image/downArrow.svg) no-repeat;
+}
 
