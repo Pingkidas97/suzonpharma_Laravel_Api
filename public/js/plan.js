@@ -129,12 +129,17 @@ function fieldDetailsContent(mainContent)
                         let locationLi =createHtmlElement({tag:"li",className:"locationLi list"});
                             var checkbox=createHtmlElement({tag:"input",value:locationData['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+locationData['id']});
                             locationLi.appendChild(checkbox);
-                            var label=createHtmlElement({tag:"label",for:"location"+locationData['id'],innerText:locationData['name']})
+                            var label=createHtmlElement({tag:"label",for:"location"+locationData['id'],innerText:locationData['name']});
                             locationLi.appendChild(label);
                             var img=createHtmlElement({tag:"img",className:'downArrow'});
+                            locationLi.appendChild(img);
                         outerUL.appendChild(locationLi);
                             let docUL =createHtmlElement({tag:"ul"});
-                                let docLi =createHtmlElement({tag:"li",innerText:"Doctor",className:"VisibleHeaderLi list"});
+                                let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi list"});
+                                    var checkbox=createHtmlElement({tag:"input",type:"checkbox"});
+                                    docLi.appendChild(checkbox);
+                                    var label=createHtmlElement({tag:"label",innerText:'Doctor'});
+                                    docLi.appendChild(label);
                                 docUL.appendChild(docLi);
                                 let visitabledocUL =createHtmlElement({tag:"ul"});
                                     for (const i in locationData.doc)
@@ -151,7 +156,11 @@ function fieldDetailsContent(mainContent)
                             outerUL.appendChild(docUL);
 
                             let cipUL =createHtmlElement({tag:"ul"});
-                                let cipLi =createHtmlElement({tag:"li",innerText:"Cip",className:"VisibleHeaderLi list"});
+                                let cipLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi list"});
+                                    var checkbox=createHtmlElement({tag:"input",type:"checkbox"});
+                                    cipLi.appendChild(checkbox);
+                                    var label=createHtmlElement({tag:"label",innerText:'Cip'});
+                                    cipLi.appendChild(label);
                                 cipUL.appendChild(cipLi);
                                 let visitablecipUL =createHtmlElement({tag:"ul"});
                                     for (const i in locationData.cip)
