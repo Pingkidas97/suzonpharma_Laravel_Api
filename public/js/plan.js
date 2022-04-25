@@ -8,7 +8,7 @@ initializeWorkTypeChange=()=>{
 
 }
 initialiseHideShow=()=>{
-    document.querySelectorall(".locationLi").addEventListener('click',function(evt){
+    document.querySelectorAll(".locationLi").addEventListener('click',function(evt){
         // evt.currentTarget.classList.add('show');
         button_area = evt.currentTarget;
         if(button_area.classList.contains('show')){
