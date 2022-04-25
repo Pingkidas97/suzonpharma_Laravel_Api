@@ -154,9 +154,9 @@ function fieldDetailsContent(mainContent)
                                         let cip=locationData.cip[i];
                                         let cipLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
                                             var checkbox=createHtmlElement({tag:"input",value:cip['id'],name:"cip_id["+i+"]",type:"checkbox",id:"cip"+cip['id']});
-                                            docLi.appendChild(checkbox);
+                                            cipLi.appendChild(checkbox);
                                             var label=createHtmlElement({tag:"label",for:"cip"+cip['id'],innerText:cip['name']+' ( '+cip.associated_hospital+' Hospital ) - '+cip.phone})
-                                            docLi.appendChild(label);
+                                            cipLi.appendChild(label);
                                         visitablecipUL.appendChild(cipLi);
                                     }
                                     cipUL.appendChild(visitablecipUL);
