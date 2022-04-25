@@ -127,6 +127,7 @@ function fieldDetailsContent(mainContent)
                     {
                         let locationData=element[i];
                         let locationLi =createHtmlElement({tag:"li",innerText:locationData.name,className:"locationLi"});
+                        outerUL.appendChild(locationLi);
                             let docUL =createHtmlElement({tag:"ul"});
                             for (const i in locationData.doc)
                             {
@@ -145,7 +146,7 @@ function fieldDetailsContent(mainContent)
                                 cipUL.appendChild(cipLi);
                             }
                             div.appendChild(cipUL);
-                        outerUL.appendChild(locationLi);
+
                     }
                     div.appendChild(outerUL);
                    break;
