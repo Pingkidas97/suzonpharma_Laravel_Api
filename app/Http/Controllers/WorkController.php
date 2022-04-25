@@ -108,7 +108,7 @@ class WorkController extends Controller
         //   return response()->json([$field],201);
           $responseArray[$field]= $data["value"];
         }
-        $responseArray["type"]="fieldDetails";
-        return response()->json([$responseArray],201);
+        // $responseArray["type"]="fieldDetails";
+        return response()->json(["type"=>"fieldDetails",$responseArray],201);
     }
 }
