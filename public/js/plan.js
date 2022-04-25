@@ -136,7 +136,7 @@ function fieldDetailsContent(mainContent)
 
                                 docUL.appendChild(docLi);
                             }
-                            div.appendChild(docUL);
+                            outerUL.appendChild(docUL);
                             let cipUL =createHtmlElement({tag:"ul"});
                             for (const i in locationData.cip)
                             {
@@ -145,7 +145,7 @@ function fieldDetailsContent(mainContent)
 
                                 cipUL.appendChild(cipLi);
                             }
-                            div.appendChild(cipUL);
+                            outerUL.appendChild(cipUL);
 
                     }
                     div.appendChild(outerUL);
