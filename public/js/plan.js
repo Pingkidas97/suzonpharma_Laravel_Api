@@ -127,6 +127,6 @@ function fieldDetailsContent(mainContent)
                 outerUL.appendChild(locationLi);
             }
         }
-    header.appendChild(outerUL);
+    div.appendChild(outerUL);
     document.getElementById('planForm').appendChild(div);
 }
