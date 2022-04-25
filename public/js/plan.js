@@ -7,7 +7,11 @@ initializeWorkTypeChange=()=>{
         });
 
 }
-
+initialiseHideShow=()=>{
+    document.querySelectorall(".locationLi").addEventListener('click',function(evt){
+        evt.currentTarget.classList.add('show');
+        });
+}
 function planContent(mainContent){
 
     document.getElementById("mainSection").innerHTML='';
