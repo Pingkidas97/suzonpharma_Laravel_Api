@@ -117,20 +117,39 @@ function showPlanFormData(mainContent)
 function fieldDetailsContent(mainContent)
 {
     var div =createHtmlElement({tag:"div"});
-    for (const i of mainContent.content) {
-         if(mainContent.content.multilocation!==undefined)
-        {
-            var outerUL =createHtmlElement({tag:"ul"});
-            for (const i in mainContent.content.multilocation)
-            {
-                location=mainContent.content.multilocation[i];
-                var locationLi =createHtmlElement({tag:"li",innerText:location.name});
-                outerUL.appendChild(locationLi);
-            }
-            div.appendChild(outerUL);
-        }
+   for (const key in mainContent.content) {
+       if (Object.hasOwnProperty.call(mainContent.content, key)) {
+           const element = mainContent.content[key];
+           switch (key) {
+               case "multilocation":
+                    var outerUL =createHtmlElement({tag:"ul"});
+                    for (const i in element)
+                    {
+                        location=element[i];
+                        var locationLi =createHtmlElement({tag:"li",innerText:location.name});
+                        outerUL.appendChild(locationLi);
+                    }
+                    div.appendChild(outerUL);
+                   break;
 
-    }
+               default:
+                   break;
+           }
+       }
+   }
+    //      if(mainContent.content.multilocation!==undefined)
+    //     {
+    //         var outerUL =createHtmlElement({tag:"ul"});
+    //         for (const i in mainContent.content.multilocation)
+    //         {
+    //             location=mainContent.content.multilocation[i];
+    //             var locationLi =createHtmlElement({tag:"li",innerText:location.name});
+    //             outerUL.appendChild(locationLi);
+    //         }
+    //         div.appendChild(outerUL);
+    //     }
+
+    // }
 
     document.getElementById('planForm').appendChild(div);
 }
