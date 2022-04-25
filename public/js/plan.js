@@ -116,17 +116,17 @@ function showPlanFormData(mainContent)
 
 function fieldDetailsContent(mainContent)
 {
-    var div =createHtmlElement({tag:"div"});
+    let div =createHtmlElement({tag:"div"});
    for (const key in mainContent.content) {
        if (Object.hasOwnProperty.call(mainContent.content, key)) {
            const element = mainContent.content[key];
            switch (key) {
                case "multilocation":
-                    var outerUL =createHtmlElement({tag:"ul"});
+                    let outerUL =createHtmlElement({tag:"ul"});
                     for (const i in element)
                     {
-                        location=element[i];
-                        var locationLi =createHtmlElement({tag:"li",innerText:location.name});
+                        let locationData=element[i];
+                        let locationLi =createHtmlElement({tag:"li",innerText:locationData.name});
                         outerUL.appendChild(locationLi);
                     }
                     div.appendChild(outerUL);
