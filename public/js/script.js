@@ -251,6 +251,7 @@ function displayMainSection(mainContent){
             break;
         case 'locationList':
             showLocationTable(mainContent);
+            initialiseTableSearchBox();
             selectSidebar(document.querySelector("#Location"));
             break;
         case 'reportList':
