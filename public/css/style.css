@@ -565,3 +565,9 @@ fieldset > label
 .locationLi > ul {
 	display: none;
 }
+.searchdiv
+{
+    position: relative;
+    justify-self: end;
+    align-self: center;
+}

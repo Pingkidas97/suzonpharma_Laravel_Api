@@ -50,10 +50,12 @@
 	border-radius: 5px;
 	width: auto;
 	line-height: 2.25em;
-	justify-self: end;
-	align-self: center;
+	/* justify-self: end;
+	align-self: center; */
 	margin: 0;
-	grid-column: 2 / 3;
+	/* grid-column: 2 / 3; */
+    display: inline-block;
+    vertical-align: super;
 }
 .tableSelectBox{
     background: #f2f2f2;
