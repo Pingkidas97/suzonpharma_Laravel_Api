@@ -441,7 +441,7 @@ function callForLogout(element)
 initialiseTableSearchBox =()=>{
     document.getElementById("tableSearchBox").focus();
     document.querySelector('#tableSearchButton').addEventListener('click',evt=>{
-        element = evt.currentTarget;
+        element = document.getElementById("tableSearchBox");
         value=element.value;
         element.dataset.url = element.dataset.url + "?search="+element.value;
         CallForshowTable(element);
