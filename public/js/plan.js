@@ -149,7 +149,7 @@ function fieldDetailsContent(mainContent)
                             var img=createHtmlElement({tag:"span",className:'downArrow'});
                             locationLi.appendChild(img);
                         outerUL.appendChild(locationLi);
-                            let docUL =createHtmlElement({tag:"ul"});
+                            let docUL =createHtmlElement({tag:"ul",style:"background-color:red;"});
                                 let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi list"});
                                     var checkbox=createHtmlElement({tag:"input",type:"checkbox"});
                                     docLi.appendChild(checkbox);
