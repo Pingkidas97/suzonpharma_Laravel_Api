@@ -50,7 +50,7 @@ function showLocationTable(mainContent){
     // searchBox.dataset.url=mainContent.url;
     // div.appendChild(searchBox);
     var searchdiv = createHtmlElement({tag:"div",className:'searchdiv'});
-    var searchBox = createHtmlElement({tag:"input",id:'tableSearchBox',type:'text',placeholder:'Search Text ...',value:mainContent.search});
+    var searchBox = createHtmlElement({tag:"input",id:'tableSearchBox',className:'locationSearch',type:'text',placeholder:'Search Text ...',value:mainContent.search});
     searchBox.dataset.url=mainContent.searchUrl;
     searchdiv.appendChild(searchBox);
     var img=createHtmlElement({tag:"span",className:'search',id:'tableSearchButton' });
