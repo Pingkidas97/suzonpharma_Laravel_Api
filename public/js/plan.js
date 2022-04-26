@@ -2,7 +2,7 @@ initializeWorkTypeChange=()=>{
     document.querySelector("#type").addEventListener('change',function(evt){
         let element = createHtmlElement({tag:"a"});
             element.dataset.url = evt.target.selectedOptions[0].dataset.url;
-            alert(element.dataset.url );
+            // alert(element.dataset.url );
             CallForshowTable(element);
         });
 
