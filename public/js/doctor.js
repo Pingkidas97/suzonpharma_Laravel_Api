@@ -81,7 +81,6 @@ function showDoctorTable(mainContent){
         searchBox.dataset.url=mainContent.searchUrl;
         searchdiv.appendChild(searchBox);
         var img=createHtmlElement({tag:"span",className:'search',id:'tableSearchButton' });
-        // img.dataset.url=mainContent.searchUrl;
         searchdiv.appendChild(img);
     div.appendChild(searchdiv);
 
