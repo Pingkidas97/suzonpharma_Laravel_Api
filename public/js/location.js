@@ -46,9 +46,16 @@ function showLocationTable(mainContent){
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
 
+    // var searchBox = createHtmlElement({tag:"input",id:'tableSearchBox locationSearch',type:'text',placeholder:'Search Text ...',value:mainContent.search});
+    // searchBox.dataset.url=mainContent.url;
+    // div.appendChild(searchBox);
+    var searchdiv = createHtmlElement({tag:"div",className:'searchdiv'});
     var searchBox = createHtmlElement({tag:"input",id:'tableSearchBox',type:'text',placeholder:'Search Text ...',value:mainContent.search});
-    searchBox.dataset.url=mainContent.url;
-    div.appendChild(searchBox);
+    searchBox.dataset.url=mainContent.searchUrl;
+    searchdiv.appendChild(searchBox);
+    var img=createHtmlElement({tag:"span",className:'search',id:'tableSearchButton' });
+    searchdiv.appendChild(img);
+    div.appendChild(searchdiv);
     document.querySelector("#mainSection").appendChild(div);
 
     document.querySelector("#mainSection").appendChild(table);
