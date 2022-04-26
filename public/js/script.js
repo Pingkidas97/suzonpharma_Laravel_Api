@@ -446,12 +446,12 @@ initialiseTableSearchBox =()=>{
         element.dataset.url = element.dataset.url + "?search="+element.value;
         CallForshowTable(element);
     });
-    document.getElementById("tableSearchBox").addEventListener("keypress", evt=>{
-        element = evt.currentTarget;
-        value=element.value;
-        element.dataset.url = element.dataset.url + "?search="+element.value;
-        CallForshowTable(element);
-    });
+    // document.getElementById("tableSearchBox").addEventListener("keypress", evt=>{
+    //     element = evt.currentTarget;
+    //     value=element.value;
+    //     element.dataset.url = element.dataset.url + "?search="+element.value;
+    //     CallForshowTable(element);
+    // });
 }
 initialiseMenubar =()=>{
         document.querySelectorAll('.sidebar_item, .adminDeshboardgrid').forEach((ele,i,arr)=>{
