@@ -141,15 +141,17 @@ function fieldDetailsContent(mainContent)
                     for (const i in element)
                     {
                         let locationData=element[i];
-                        let locationLi =createHtmlElement({tag:"li",className:"locationLi list grid"});
-                            var firstdiv=createHtmlElement({tag:"div",});
-                                var checkbox=createHtmlElement({tag:"input",value:locationData['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+locationData['id']});
-                                firstdiv.appendChild(checkbox);
-                                var label=createHtmlElement({tag:"label",for:"location"+locationData['id'],innerText:locationData['name']});
-                                firstdiv.appendChild(label);
-                            locationLi.appendChild(firstdiv);
-                            var img=createHtmlElement({tag:"span",className:'downArrow'});
-                            locationLi.appendChild(img);
+                        let locationLi =createHtmlElement({tag:"li",className:"locationLi list"});
+                            let gridDiv =createHtmlElement({tag:"div",className:"grid"});
+                                var firstdiv=createHtmlElement({tag:"div",});
+                                    var checkbox=createHtmlElement({tag:"input",value:locationData['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+locationData['id']});
+                                    firstdiv.appendChild(checkbox);
+                                    var label=createHtmlElement({tag:"label",for:"location"+locationData['id'],innerText:locationData['name']});
+                                    firstdiv.appendChild(label);
+                                gridDiv.appendChild(firstdiv);
+                                var img=createHtmlElement({tag:"span",className:'downArrow'});
+                                gridDiv.appendChild(img);
+                            locationLi.appendChild(gridDiv);
                         outerUL.appendChild(locationLi);
                             let docUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
                                 let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi list"});
