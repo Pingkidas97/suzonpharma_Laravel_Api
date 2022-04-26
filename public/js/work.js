@@ -62,6 +62,7 @@ function showWorkTable(mainContent){
     var searchdiv = createHtmlElement({tag:"div",className:'searchdiv'});
         var searchBox = createHtmlElement({tag:"input",id:'tableSearchBox',type:'text',placeholder:'Search Text ...',value:mainContent.search});
         searchBox.dataset.url=mainContent.searchUrl;
+        searchBox.title='Search For Name';
         searchdiv.appendChild(searchBox);
         var img=createHtmlElement({tag:"span",className:'search',id:'tableSearchButton' });
         searchdiv.appendChild(img);
