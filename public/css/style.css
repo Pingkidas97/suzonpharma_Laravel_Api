@@ -570,4 +570,5 @@ fieldset > label
     position: relative;
     justify-self: end;
     align-self: center;
+    grid-column: 2 / 3;
 }
