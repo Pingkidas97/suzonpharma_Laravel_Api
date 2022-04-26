@@ -214,7 +214,7 @@ class DoctorController extends Controller
 
         if($search!=null){
             $doctors = $doctors->filter(function($doc, $i)use($search){
-                return strpos(strtolower($doc->name), $search)!==false||strpos(strtolower($doc->email), $search)!==false||strpos(strtolower($doc->phone), $search)!==false||strpos(strtolower($doc->doctor->speciality), $search)!==false||strpos(strtolower($doc->doctor->category), $search)!==false;
+                return strpos(strtolower($doc->name), $search)!==false||strpos(strtolower($doc->email), $search)!==false||strpos(strtolower($doc->phone), $search)!==false||strpos(strtolower($doc->doctor->speciality), $search)!==false||strpos(strtolower($doc->doctor->category), $search)!==false||strpos(strtolower(implode(' ,', $cip->location->pluck("name")->all())), $search)!==false;
             });
         }
         $lastPage = ($doctors->count()%$count == 0)? intdiv($doctors->count(), $count):intdiv($doctors->count(), $count)+1;
