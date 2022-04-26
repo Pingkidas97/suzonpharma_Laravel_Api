@@ -76,9 +76,14 @@ function showDoctorTable(mainContent){
         storePopUpForm();
     });
     div.appendChild(input);
-    var searchBox = createHtmlElement({tag:"input",id:'tableSearchBox',type:'text',placeholder:'Search Text ...',value:mainContent.search});
-    searchBox.dataset.url=mainContent.searchUrl;
-    div.appendChild(searchBox);
+    var searchdiv = createHtmlElement({tag:"div",className:'searchdiv'});
+        var searchBox = createHtmlElement({tag:"input",id:'tableSearchBox',type:'text',placeholder:'Search Text ...',value:mainContent.search});
+        searchBox.dataset.url=mainContent.searchUrl;
+        searchdiv.appendChild(searchBox);
+        var img=createHtmlElement({tag:"span",className:'search'});
+        searchdiv.appendChild(img);
+    div.appendChild(searchdiv);
+
     document.querySelector("#mainSection").appendChild(div);
 
     document.querySelector("#mainSection").appendChild(table);

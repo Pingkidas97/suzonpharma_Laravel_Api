@@ -135,3 +135,10 @@ a:hover #LogoutIcon {
 .locationLi.show >.downArrow {
 	background: url(../image/upArrow.svg) no-repeat;
 }
+.search{
+    background: url(../image/search.svg) no-repeat;
+	width: 1em;
+	display: inline-block;
+	height: 1em;
+	margin-left: 1em;
+}
