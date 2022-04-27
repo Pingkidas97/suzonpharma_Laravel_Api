@@ -78,11 +78,12 @@ class CipController extends Controller
     public function storeCip(Request $request ,Cip $cip=null)
     {
         $user = Auth::user();
+        $date = Carbon::now()->subYears(18)->format("Y-m-d");
         $rules=[
             'name' => 'required|string|max:255',
             'phone' => 'required|digits_between:10,15|unique:visitables,phone'.(isset($cip)?",".$cip->id:""),
             'email' => 'required|email|max:255|unique:visitables,email'.(isset($cip)?",".$cip->id:""),
-            'dob'=> 'required|date',
+            'dob'=> 'required|date|before:'.$date,
             'anniversary'=> 'nullable|date',
             'associated_hospital'=> 'required|string|max:255',
             'location_id'=> (get_class($user) == Employee::class)?'required|array|max:1':"nullable",
@@ -90,15 +91,15 @@ class CipController extends Controller
 
         ];
         $values = $request->validate($rules);
-        $age = Carbon::parse($values["dob"])->diff(Carbon::now())->y;
-        if($age<18)
-        {
-            return response()->json([
-                'message'=>"The given data was invalid.",
-                "errors"=>[
-                    "dob"=>"minimum age is 18yrs",
-                ],],422);
-        }
+        // $age = Carbon::parse($values["dob"])->diff(Carbon::now())->y;
+        // if($age<18)
+        // {
+        //     return response()->json([
+        //         'message'=>"The given data was invalid.",
+        //         "errors"=>[
+        //             "dob"=>"minimum age is 18yrs",
+        //         ],],422);
+        // }
         if(get_class($user) == Employee::class)
         {
             foreach ($values["location_id"] as $key => $value) {
