@@ -85,11 +85,12 @@ class DoctorController extends Controller
     public function storeDoctor(Request $request,Doctor $doctor=null)
     {
         $user = Auth::user();
+        $date = Carbon::now()->subYears(18)->format("Y-m-d");
         $rules=[
             'name' => 'required|string|max:255',
             'phone' => 'required|digits_between:10,15|unique:visitables,phone'.(isset($doctor)?",".$doctor->id:""),
             'email' => 'required|email|max:255|unique:visitables,email'.(isset($doctor)?",".$doctor->id:""),
-            'dob'=> 'required|date',
+            'dob'=> 'required|date|before:'.$date,
             'anniversary'=> 'nullable|date',
             'location_id'=> (get_class($user) == Employee::class)?'required|array|max:2':"nullable",
             'speciality'=> 'required|string|max:255',
@@ -99,15 +100,7 @@ class DoctorController extends Controller
         ];
 
         $values = $request->validate($rules);
-        $age = Carbon::parse($values["dob"])->diff(Carbon::now())->y;
-        if($age<25)
-        {
-            return response()->json([
-                'message'=>"The given data was invalid.",
-                "errors"=>[
-                    "dob"=>"minimum age is 25yrs",
-                ],],422);
-        }
+
         // dd("after validation");
         if(get_class($user) == Employee::class)
         {

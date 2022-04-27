@@ -28,6 +28,32 @@ initialiseHideShow=()=>{
             evt.stopPropagation();
         });
     });
+    document.querySelectorAll(".visitable").forEach(element => {
+        element.addEventListener('change',function(evt){
+            let checkbox = evt.currentTarget;
+            let visitableUl = checkbox.parentNode.parentNode;
+            let allChecked = false;
+            let allUnChecked = false;
+            visitableUl.querySelectorAll(".visitable").forEach(e=>{
+                if(e.checked && allChecked){
+                    allChecked = true;
+                }elseif(!allUnChecked){
+                    allUnChecked = true;
+                }
+            });
+            let input=visitableUl.previousSibling.previousSibling;
+            if(allChecked && allUnChecked){
+                input.checked = false;
+                input.indeterminate = true;
+            }elseif(!allChecked && allUnChecked){
+                input.checked = false;
+                input.indeterminate = false;
+            }elseif(allChecked && !allUnChecked){
+                input.checked = true;
+                input.indeterminate = false;
+            }
+        });
+    });
 }
 function planContent(mainContent){
 

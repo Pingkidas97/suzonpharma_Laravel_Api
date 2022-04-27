@@ -91,15 +91,7 @@ class CipController extends Controller
 
         ];
         $values = $request->validate($rules);
-        // $age = Carbon::parse($values["dob"])->diff(Carbon::now())->y;
-        // if($age<18)
-        // {
-        //     return response()->json([
-        //         'message'=>"The given data was invalid.",
-        //         "errors"=>[
-        //             "dob"=>"minimum age is 18yrs",
-        //         ],],422);
-        // }
+
         if(get_class($user) == Employee::class)
         {
             foreach ($values["location_id"] as $key => $value) {
