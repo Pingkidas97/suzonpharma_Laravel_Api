@@ -23,7 +23,7 @@ initialiseHideShow=()=>{
             }
         });
     });
-    document.querySelectorAll(".visitable").forEach(element => {
+    document.querySelectorAll(".visitable",".VisibleNameLi").forEach(element => {
         element.addEventListener('click',function(evt){
             evt.stopPropagation();
         });
@@ -75,50 +75,6 @@ function showPlanFormData(mainContent)
     form.appendChild(createHtmlElement({tag:"input",disabled:'',name:"checked",type:"hidden"}));
     form.appendChild(createFieldSet({tag:"select",value:'',id:"type",name:"type_id",innerText:"Work Type",list:mainContent.works}));
     form.appendChild(createFieldSet({tag:"select",value:'',id:"duration",name:"duration",innerText:"Duration",list:mainContent.durations}));
-
-    // var table = createHtmlElement({
-    //     tag:"table",
-    //     id:"PlanFormTable",
-    //     className:'table',
-    //     style:'width: 60%;margin: 30px auto;padding-bottom:15px;',
-    // });
-    // var thead = createHtmlElement({tag:"thead"});
-    // var tr=createTableHeader(['','Name','Type'])
-    // thead.appendChild(tr);
-    // table.appendChild(thead);
-    // var tbody = createHtmlElement({tag:"tbody"});
-    // for (const i in mainContent.locations) {
-    //     let location = mainContent.locations[i];
-    //     var checkbox=createHtmlElement({tag:"input",value:location['id']+'_Location',name:"checked[]",type:"checkbox"})
-    //     var tr=createTableBody([checkbox,location['name'],'Location']) ;
-
-    //     tbody.appendChild(tr);
-    // }
-    // for (const i in mainContent.employees) {
-    //     let employee = mainContent.employees[i];
-
-    //     var checkbox=createHtmlElement({tag:"input",value:employee['id']+'_Employee',name:"checked[]",type:"checkbox"})
-    //     var tr=createTableBody([checkbox,employee['name'],'Employee']) ;
-
-    //     tbody.appendChild(tr);
-    // }
-    // if(tbody.children.length == 0)
-    // {
-    //     var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
-    //     td.setAttribute("colspan", 9);
-    //     var tr=createHtmlElement({tag:"tr"});
-    //     tr.appendChild(td);
-    //     tbody.appendChild(tr);
-    // }
-
-    // table.appendChild(tbody);
-
-    // form.appendChild(table);
-
-    // var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plan==undefined)?"Save":'Update'),});
-    // input.dataset.url=((mainContent.plan==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.plan.id);
-    // input.dataset.csrf = mainContent.csrf;
-    // form.appendChild(input);
 
 
 
