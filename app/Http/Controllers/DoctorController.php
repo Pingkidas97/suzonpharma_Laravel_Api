@@ -8,6 +8,7 @@ use App\Models\Location;
 use App\Models\User;
 use App\Models\Utility;
 use App\Models\Visitable;
+use Carbon\Carbon;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -98,7 +99,15 @@ class DoctorController extends Controller
         ];
 
         $values = $request->validate($rules);
-
+        $age = Carbon::parse($values["dob"])->diff(Carbon::now())->y;
+        if($age<25)
+        {
+            return response()->json([
+                'message'=>"The given data was invalid.",
+                "errors"=>[
+                    "Date of Birth"=>"minimum age is 25yrs",
+                ],],422);
+        }
         // dd("after validation");
         if(get_class($user) == Employee::class)
         {
