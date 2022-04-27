@@ -61,7 +61,7 @@ class ChemistController extends Controller
                 $dashboardUrl=route("employee.dashboard");
             }
 
-            return response()->json(["chemists"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"chemistList","dashboardUrl"=>$dashboardUrl,"searchUrl"=>$searchUrl,"storeUrl"=>$storeUrl,"amountoption"=>Utility::getAmountArray(),"csrf"=>csrf_token()],201);
+            return response()->json(["chemists"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"chemistList","dashboardUrl"=>$dashboardUrl,"searchUrl"=>$searchUrl,"storeUrl"=>$storeUrl,"amountoption"=>Utility::getAmountArray(),"search"=>$request->search,"csrf"=>csrf_token()],201);
 
             // return response()->json(["chemists"=>($chemists->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($chemists->count() == 0)?0:intval($page),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.chemist.show"),"csrf"=>csrf_token(),"locations"=>Location::all(),"designations"=>Deesignation::all(),"managers"=>chemist::all(),"search"=> $request->search],201);
 
