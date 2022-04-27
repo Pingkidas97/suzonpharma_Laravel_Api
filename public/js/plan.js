@@ -25,7 +25,7 @@ initialiseHideShow=()=>{
     });
     document.querySelectorAll(".visitable").forEach(element => {
         element.addEventListener('click',function(evt){
-            evt.currentTarget.preventDefault();
+            evt.preventDefault();
         });
     });
 }
