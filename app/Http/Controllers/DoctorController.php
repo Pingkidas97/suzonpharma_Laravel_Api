@@ -105,7 +105,7 @@ class DoctorController extends Controller
             return response()->json([
                 'message'=>"The given data was invalid.",
                 "errors"=>[
-                    "Date of Birth"=>"minimum age is 25yrs",
+                    "dob"=>"minimum age is 25yrs",
                 ],],422);
         }
         // dd("after validation");
