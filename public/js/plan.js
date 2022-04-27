@@ -37,7 +37,7 @@ initialiseHideShow=()=>{
             visitableUl.querySelectorAll(".visitable").forEach(e=>{
                 if(e.checked && allChecked){
                     allChecked = true;
-                }elseif(!allUnChecked){
+                }else if(!allUnChecked){
                     allUnChecked = true;
                 }
             });
@@ -45,10 +45,10 @@ initialiseHideShow=()=>{
             if(allChecked && allUnChecked){
                 input.checked = false;
                 input.indeterminate = true;
-            }elseif(!allChecked && allUnChecked){
+            }else if(!allChecked && allUnChecked){
                 input.checked = false;
                 input.indeterminate = false;
-            }elseif(allChecked && !allUnChecked){
+            }else if(allChecked && !allUnChecked){
                 input.checked = true;
                 input.indeterminate = false;
             }
