@@ -20,7 +20,7 @@ initialiseHideShow=()=>{
                 });
                 button_area.classList.add('show');
             }
-            });
+        });
     });
 }
 function planContent(mainContent){
