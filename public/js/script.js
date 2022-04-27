@@ -91,7 +91,7 @@ function createHtmlElement(data)
    var htmlTag= document.createElement(data.tag);
    htmlTag.className=(data.className!= undefined) ? data.className : '';
    htmlTag.id=(data.id!= undefined) ? data.id : '';
-   htmlTag.for=(data.for!= undefined) ? data.for : '';
+   htmlTag.htmlFor=(data.for!= undefined) ? data.for : '';
    htmlTag.innerText=(data.innerText!= undefined) ? data.innerText : '';
    (data.appendChild!= undefined) ? htmlTag.appendChild(data.appendChild) : '';
    htmlTag.value=(data.value!= undefined) ? data.value : '';
