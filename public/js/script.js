@@ -349,6 +349,7 @@ function displayMainSection(mainContent){
         case "fieldDetails":
             fieldDetailsContent(mainContent);
             initialiseHideShow();
+            break;
         case "admin_dashboard":
             admindashboard(mainContent);
             break;
