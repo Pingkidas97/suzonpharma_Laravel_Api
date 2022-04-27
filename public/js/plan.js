@@ -5,6 +5,11 @@ initializeWorkTypeChange=()=>{
             // alert(element.dataset.url );
             CallForshowTable(element);
         });
+        document.querySelectorAll(".visitable").forEach(element => {
+            element.addEventListener('click',function(evt){
+                evt.currentTarget.preventDefault();
+            });
+        });
 
 }
 initialiseHideShow=()=>{
