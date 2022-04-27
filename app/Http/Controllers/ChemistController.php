@@ -50,15 +50,15 @@ class ChemistController extends Controller
             if(get_class($user) == User::class)
             {
                 $editUrl = "admin.chemist.show";
-                $searchUrl="admin.chemist.show";
-                $storeUrl="admin.chemist.store";
-                $dashboardUrl="admin.dashboard";
+                $searchUrl=route("admin.chemist.show");
+                $storeUrl=route("admin.chemist.store");
+                $dashboardUrl=route("admin.dashboard");
             }
             else{
                 $editUrl = "employee.chemist.show";
-                $searchUrl="employee.chemist.show";
-                $storeUrl="employee.chemist.store";
-                $dashboardUrl="employee.dashboard";
+                $searchUrl=route("employee.chemist.show");
+                $storeUrl=route("employee.chemist.store");
+                $dashboardUrl=route("employee.dashboard");
             }
 
             return response()->json(["chemists"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"chemistList","dashboardUrl"=>$dashboardUrl,"searchUrl"=>$searchUrl,"storeUrl"=>$storeUrl,"amountoption"=>Utility::getAmountArray(),"csrf"=>csrf_token()],201);
