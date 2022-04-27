@@ -157,7 +157,7 @@ function fieldDetailsContent(mainContent)
                                 let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi list"});
                                     var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'doctor'+locationData['id']});
                                     docLi.appendChild(checkbox);
-                                    var label=createHtmlElement({tag:"label",innerText:'Doctor',for:'doctor'+locationData['id']});
+                                    var label=createHtmlElement({tag:"label",innerText:'Doctor',for:('doctor'+locationData['id'])});
                                     docLi.appendChild(label);
                                 docUL.appendChild(docLi);
                                 let visitabledocUL =createHtmlElement({tag:"ul"});
