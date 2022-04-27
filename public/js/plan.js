@@ -204,19 +204,10 @@ function fieldDetailsContent(mainContent)
            }
        }
    }
-    //      if(mainContent.content.multilocation!==undefined)
-    //     {
-    //         var outerUL =createHtmlElement({tag:"ul"});
-    //         for (const i in mainContent.content.multilocation)
-    //         {
-    //             location=mainContent.content.multilocation[i];
-    //             var locationLi =createHtmlElement({tag:"li",innerText:location.name});
-    //             outerUL.appendChild(locationLi);
-    //         }
-    //         div.appendChild(outerUL);
-    //     }
-
-    // }
+   var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plan==undefined)?"Save":'Update'),});
+   input.dataset.url=((mainContent.plan==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.plan.id);
+   input.dataset.csrf = mainContent.csrf;
+   div.appendChild(input);
 
     document.getElementById('planForm').appendChild(div);
 }
