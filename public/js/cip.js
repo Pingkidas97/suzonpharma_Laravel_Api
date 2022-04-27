@@ -117,7 +117,7 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
     //     }
     //     form.appendChild(fieldset);
     // }
-    alert(mainContent.locations);
+    // alert(mainContent.locations);
     if(mainContent.locations!==undefined || mainContent.locations!=="undefined" )
     {
        let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
