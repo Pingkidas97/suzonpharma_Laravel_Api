@@ -5,13 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\Chemist;
 use App\Models\Utility;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ChemistController extends Controller
 {
     public function showChemist(Request $request,Chemist $chemist=null)
     {
         if($chemist==null)
-        {
+        {  $user = Auth::user();
             $page=$request->page;
             $search=strtolower ($request->search);
             if($page == null)$page = 1;
@@ -30,8 +31,15 @@ class ChemistController extends Controller
             $lastno=($page-1)*$count;
             foreach($chemists as $chemist){
                 $lastno++;
-                $editUrl = "admin.chemist.show";
-                $statusUrl = "admin.chemist.status";
+                if(get_class($user) == User::class)
+                {
+                    $editUrl = "admin.chemist.show";
+                    $statusUrl = "admin.chemist.status";
+                }
+                else{
+                    $editUrl = "employee.chemist.show";
+                    $statusUrl = "employee.chemist.status";
+                }
                 $emps=$emps->concat([$chemist->getRequiredData($editUrl,$statusUrl,$lastno)]);
             }
 
@@ -39,7 +47,13 @@ class ChemistController extends Controller
             if(!empty($search)){
                 $parameters["search"] = $search;
             }
-            $editUrl = "admin.chemist.show";
+            if(get_class($user) == User::class)
+            {
+                $editUrl = "admin.chemist.show";
+            }
+            else{
+                $editUrl = "employee.chemist.show";
+            }
 
             return response()->json(["chemists"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"chemistList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.chemist.show"),"storeUrl"=>route("admin.chemist.store"),"amountoption"=>Utility::getAmountArray(),"csrf"=>csrf_token()],201);
 

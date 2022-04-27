@@ -233,7 +233,7 @@ function displayMainSection(mainContent){
             addEventTotoggle_button();
             editForm();
             initialiseTableSearchBox();
-            selectSidebar(document.querySelector("#Cip"));
+            selectSidebar(document.querySelector("#Chemist"));
             break;
         case 'cipList':
             showCipTable(mainContent);
