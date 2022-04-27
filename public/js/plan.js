@@ -35,9 +35,9 @@ initialiseHideShow=()=>{
             let allChecked = false;
             let allUnChecked = false;
             visitableUl.querySelectorAll(".visitable").forEach(e=>{
-                if(e.checked && !allChecked){
+                if(e.checked){
                     allChecked = true;
-                }else if(!allUnChecked){
+                }else{
                     allUnChecked = true;
                 }
             });
