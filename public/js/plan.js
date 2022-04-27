@@ -23,7 +23,7 @@ initialiseHideShow=()=>{
             }
         });
     });
-    document.querySelectorAll(".visitable",".VisibleNameLi").forEach(element => {
+    document.querySelectorAll(".visitable,.VisibleNameLi").forEach(element => {
         element.addEventListener('click',function(evt){
             evt.stopPropagation();
         });
