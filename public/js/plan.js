@@ -41,6 +41,20 @@ initialiseHideShow=()=>{
             }
         });
     });
+    document.querySelectorAll(".location").forEach(element => {
+        element.addEventListener('change',function(evt){
+            evt.stopPropagation();
+            let input = evt.currentTarget;
+            if(evt.checked){
+                input.checked=false;
+                alert("checked");
+            }
+            else{
+                input.checked=true;
+                alert("not checked");
+            }
+        });
+    });
     document.querySelectorAll(".visitable").forEach(element => {
         element.addEventListener('change',function(evt){
             let checkbox = evt.currentTarget;
