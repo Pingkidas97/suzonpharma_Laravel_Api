@@ -135,7 +135,7 @@ a:hover #LogoutIcon {
     grid-column: 2 / 3;
 }
 
-.locationLi.show >.downArrow {
+.locationLi.show > .grid >.downArrow {
 	background: url(../image/upArrow.svg) no-repeat;
 }
 .search{
