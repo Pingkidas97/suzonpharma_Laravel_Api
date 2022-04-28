@@ -74,7 +74,7 @@ initialiseHideShow=()=>{
                     }
                 });
             }
-            if( input.parentNode.classList.contains('doctorli'))
+            if( input.parentNode.classList.contains('cipLi'))
             {
                 input.parentNode.parentNode.previousSibling.querySelectorAll("input").forEach(ele=>{
                     if(ele.checked){
@@ -242,7 +242,7 @@ function fieldDetailsContent(mainContent)
                             if(locationData.cip.length>0)
                             {
                                 let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
-                                let cipLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi list"});
+                                let cipLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi cipLi list"});
                                     var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'cipheading'+locationData['id']});
                                     cipLi.appendChild(checkbox);
                                     var label=createHtmlElement({tag:"label",innerText:'Cip',for:'cipheading'+locationData['id']});
