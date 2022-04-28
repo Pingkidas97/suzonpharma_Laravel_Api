@@ -59,7 +59,7 @@ initialiseHideShow=()=>{
             let input = evt.currentTarget;
                 input.parentNode.parentNode.querySelectorAll("input").forEach(ele=>{
                     ele.checked = input.checked;
-                    ele.indeterminate = false;
+                    ele.indeterminate = !input.checked;
                 });
 
             let allChecked = false;
