@@ -90,7 +90,7 @@ initialiseHideShow=()=>{
                 locationInput.indeterminate = true;
             }else if(!allChecked && allUnChecked){
                 locationInput.checked = false;
-                locationInput.indeterminate = false;
+                locationInput.indeterminate = true;
             }else if(allChecked && !allUnChecked){
                 locationInput.checked = true;
                 locationInput.indeterminate = false;
