@@ -32,7 +32,7 @@ initialiseHideShow=()=>{
         element.addEventListener('click',function(evt){
             evt.stopPropagation();
             let checkbox = evt.currentTarget;
-            let locationLi = checkbox.parentNode.parentNode;
+            let locationLi = checkbox.parentNode.parentNode.parentNode;
             if (!locationLi.classList.contains('show')) {
                 document.querySelectorAll(".locationLi.show").forEach(ele=>{
                     ele.classList.remove("show");
