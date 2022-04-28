@@ -84,6 +84,7 @@ initialiseHideShow=()=>{
                     }
                 });
             }
+            alert(allChecked,allUnChecked);
             let locationInput = input.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input");
             if(allChecked && allUnChecked){
                 locationInput.checked = false;
