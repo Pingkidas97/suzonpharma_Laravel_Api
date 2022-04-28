@@ -45,14 +45,17 @@ initialiseHideShow=()=>{
         element.addEventListener('change',function(evt){
             evt.stopPropagation();
             let input = evt.currentTarget;
-            if(evt.checked){
-                input.checked=false;
+            // if(input.checked){
+                input.checked=!input.checked;
+                input.parentNode.parentNode.parentNode.querySelectorAll("input").forEach(ele=>{
+                    ele.checked = input.checked;
+                });
                 alert("checked");
-            }
-            else{
-                input.checked=true;
-                alert("not checked");
-            }
+            // }
+            // else{
+            //     input.checked=true;
+            //     alert("not checked");
+            // }
         });
     });
     document.querySelectorAll(".visitable").forEach(element => {
