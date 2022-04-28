@@ -49,6 +49,7 @@ initialiseHideShow=()=>{
                 // input.checked=!input.checked;
                 input.parentNode.parentNode.parentNode.querySelectorAll("input").forEach(ele=>{
                     ele.checked = input.checked;
+                    ele.indeterminate = false;
                 });
                 // alert("checked");
             // }
