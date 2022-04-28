@@ -64,6 +64,8 @@ initialiseHideShow=()=>{
 
             let allChecked = false;
             let allUnChecked = false;
+            alert(allChecked);
+            alert(allUnChecked);
             if( input.parentNode.classList.contains('doctorli'))
             {
                 input.parentNode.parentNode.nextSibling.querySelectorAll("input").forEach(ele=>{
@@ -84,7 +86,8 @@ initialiseHideShow=()=>{
                     }
                 });
             }
-            alert(allChecked,allUnChecked);
+            alert(allChecked);
+            alert(allUnChecked);
             let locationInput = input.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input");
             if(allChecked && allUnChecked){
                 locationInput.checked = false;
