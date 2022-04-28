@@ -72,7 +72,7 @@ initialiseHideShow=()=>{
                 }
             });
             let input=visitableUl.previousSibling.previousSibling;
-            let locationInput = input.parentNode.parentNode.previousSibling.previousSibling;
+            let locationInput = input.parentNode.parentNode.previousSibling.querySelector("input");
             if(allChecked && allUnChecked){
                 input.checked = false;
                 input.indeterminate = true;
