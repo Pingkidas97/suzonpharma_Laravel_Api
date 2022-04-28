@@ -46,7 +46,7 @@ initialiseHideShow=()=>{
             evt.stopPropagation();
             let input = evt.currentTarget;
             // if(input.checked){
-                input.checked=!input.checked;
+                // input.checked=!input.checked;
                 input.parentNode.parentNode.parentNode.querySelectorAll("input").forEach(ele=>{
                     ele.checked = input.checked;
                 });
