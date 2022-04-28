@@ -61,6 +61,41 @@ initialiseHideShow=()=>{
                     ele.checked = input.checked;
                     ele.indeterminate = false;
                 });
+
+            let allChecked = false;
+            let allUnChecked = false;
+            if( input.parentNode.classList.contains('doctorli'))
+            {
+                input.parentNode.parentNode.nextSibling.querySelectorAll("input").forEach(ele=>{
+                    if(ele.checked){
+                        allChecked = true;
+                    }else{
+                        allUnChecked = true;
+                    }
+                });
+            }
+            if( input.parentNode.classList.contains('doctorli'))
+            {
+                input.parentNode.parentNode.previousSibling.querySelectorAll("input").forEach(ele=>{
+                    if(ele.checked){
+                        allChecked = true;
+                    }else{
+                        allUnChecked = true;
+                    }
+                });
+            }
+            let locationInput = input.parentNode.parentNode.parentNode.previousSibling.previousSibling.querySelector("input");
+            if(allChecked && allUnChecked){
+                locationInput.checked = false;
+                locationInput.indeterminate = true;
+            }else if(!allChecked && allUnChecked){
+                locationInput.checked = false;
+                locationInput.indeterminate = false;
+            }else if(allChecked && !allUnChecked){
+                locationInput.checked = true;
+                locationInput.indeterminate = false;
+            }
+
         });
     });
     document.querySelectorAll(".visitable").forEach(element => {
@@ -184,7 +219,7 @@ function fieldDetailsContent(mainContent)
                             locationLi.appendChild(gridDiv);
                         outerUL.appendChild(locationLi);
                             let docUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
-                                let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi list"});
+                                let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi doctorli list"});
                                     var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'doctor'+locationData['id']});
                                     docLi.appendChild(checkbox);
                                     var label=createHtmlElement({tag:"label",innerText:'Doctor',for:('doctor'+locationData['id'])});
