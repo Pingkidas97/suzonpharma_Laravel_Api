@@ -45,18 +45,22 @@ initialiseHideShow=()=>{
         element.addEventListener('change',function(evt){
             evt.stopPropagation();
             let input = evt.currentTarget;
-            // if(input.checked){
-                // input.checked=!input.checked;
                 input.parentNode.parentNode.parentNode.querySelectorAll("input").forEach(ele=>{
                     ele.checked = input.checked;
                     ele.indeterminate = false;
                 });
-                // alert("checked");
-            // }
-            // else{
-            //     input.checked=true;
-            //     alert("not checked");
-            // }
+        });
+    });
+
+
+    document.querySelectorAll(".visitabletype").forEach(element => {
+        element.addEventListener('change',function(evt){
+            // evt.stopPropagation();
+            let input = evt.currentTarget;
+                input.parentNode.parentNode.querySelectorAll("input").forEach(ele=>{
+                    ele.checked = input.checked;
+                    ele.indeterminate = false;
+                });
         });
     });
     document.querySelectorAll(".visitable").forEach(element => {
