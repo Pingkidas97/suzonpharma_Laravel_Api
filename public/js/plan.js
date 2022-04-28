@@ -162,7 +162,7 @@ function fieldDetailsContent(mainContent)
                                 docLi.appendChild(visitabledocUL);
                             locationLi.appendChild(docUL);
 
-                            if(locationData.cip!=undefined)
+                            if(locationData.cip.length==0)
                             {
                                 let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
                                 let cipLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi list"});
