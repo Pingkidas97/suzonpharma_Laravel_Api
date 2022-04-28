@@ -50,7 +50,7 @@ initialiseHideShow=()=>{
                 input.parentNode.parentNode.parentNode.querySelectorAll("input").forEach(ele=>{
                     ele.checked = input.checked;
                 });
-                alert("checked");
+                // alert("checked");
             // }
             // else{
             //     input.checked=true;
@@ -61,7 +61,7 @@ initialiseHideShow=()=>{
     document.querySelectorAll(".visitable").forEach(element => {
         element.addEventListener('change',function(evt){
             let checkbox = evt.currentTarget;
-            let visitableUl = checkbox.parentNode.parentNode.parentNode;
+            let visitableUl = checkbox.parentNode.parentNode;
             let allChecked = false;
             let allUnChecked = false;
             visitableUl.querySelectorAll(".visitable").forEach(e=>{
