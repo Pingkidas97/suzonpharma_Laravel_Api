@@ -23,15 +23,28 @@ initialiseHideShow=()=>{
             }
         });
     });
-    document.querySelectorAll(".visitable,.VisibleNameLi").forEach(element => {
+    document.querySelectorAll(".visitable,.VisibleNameLi,.visitabletype").forEach(element => {
         element.addEventListener('click',function(evt){
             evt.stopPropagation();
+        });
+    });
+    document.querySelectorAll(".location").forEach(element => {
+        element.addEventListener('click',function(evt){
+            evt.stopPropagation();
+            let checkbox = evt.currentTarget;
+            let locationLi = checkbox.parentNode.parentNode;
+            if (!locationLi.classList.contains('show')) {
+                document.querySelectorAll(".locationLi.show").forEach(ele=>{
+                    ele.classList.remove("show");
+                });
+                locationLi.classList.add('show');
+            }
         });
     });
     document.querySelectorAll(".visitable").forEach(element => {
         element.addEventListener('change',function(evt){
             let checkbox = evt.currentTarget;
-            let visitableUl = checkbox.parentNode.parentNode;
+            let visitableUl = checkbox.parentNode.parentNode.parentNode;
             let allChecked = false;
             let allUnChecked = false;
             visitableUl.querySelectorAll(".visitable").forEach(e=>{
