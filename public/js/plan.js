@@ -162,7 +162,9 @@ function fieldDetailsContent(mainContent)
                                 docLi.appendChild(visitabledocUL);
                             locationLi.appendChild(docUL);
 
-                            let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+                            if(locationData.cip!=undefined)
+                            {
+                                let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
                                 let cipLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi list"});
                                     var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'cipheading'+locationData['id']});
                                     cipLi.appendChild(checkbox);
@@ -181,13 +183,15 @@ function fieldDetailsContent(mainContent)
                                         visitablecipUL.appendChild(cipLi);
                                     }
                                     cipLi.appendChild(visitablecipUL);
-                            locationLi.appendChild(cipUL);
+                                locationLi.appendChild(cipUL);
+                            }
+
 
                     }
                     div.appendChild(outerUL);
                    break;
 
-               default:
+                default:
                    break;
            }
        }
