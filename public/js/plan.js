@@ -138,7 +138,7 @@ initialiseHideShow=()=>{
             if(allChecked1 && allUnChecked1){
                  locationInput.checked = false;
                 locationInput.indeterminate = true;
-            }else if(!allChecked1 && allUnChecked1){
+            }else if(!allChecked1 && allUnChecked1 && allIndeterminate){
 
                 locationInput.checked = false;
                 locationInput.indeterminate = false;
@@ -146,7 +146,7 @@ initialiseHideShow=()=>{
                 locationInput.checked = true;
                 locationInput.indeterminate = false;
             }
-            else if((!allChecked1 && !allUnChecked1 && allIndeterminate)||(!allChecked1 && allUnChecked1 && allIndeterminate)){
+            else if(!allChecked1 && !allUnChecked1 && allIndeterminate){
                 locationInput.checked = false;
                 locationInput.indeterminate = true;
             }
