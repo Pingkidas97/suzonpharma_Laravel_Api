@@ -201,7 +201,8 @@ function showPlanFormData(mainContent)
     form.appendChild(createFieldSet({tag:"select",value:'',id:"type",name:"type_id",innerText:"Work Type",list:mainContent.works}));
     form.appendChild(createFieldSet({tag:"select",value:'',id:"duration",name:"duration",innerText:"Duration",list:mainContent.durations}));
 
-   ({tag:"div",id:'PopUpForm'});
+
+    var div =createHtmlElement({tag:"div",id:'PopUpForm'});
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
@@ -209,11 +210,12 @@ function showPlanFormData(mainContent)
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
+
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plan==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.plan==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.plan.id);
     input.dataset.csrf = mainContent.csrf;
     div.appendChild(input);
-    var div =createHtmlElement
+
     div.appendChild(form);
     document.getElementsByTagName("body")[0].appendChild(div);
 }
