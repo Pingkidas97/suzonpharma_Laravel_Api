@@ -100,8 +100,8 @@ class PlanController extends Controller
             if($locationplan == null)
             {
                 $locationplan = new LocationPlan;
-                $locationplan->plans()->attach($plan);
-                $locationplan->Location()->attach($location_id);
+                $locationplan->plans()->associate($plan);
+                $locationplan->Location()->associate($location_id);
                 $locationplan->save();
             }
             // $old_location_id=$location_id;
