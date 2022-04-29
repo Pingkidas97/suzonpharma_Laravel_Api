@@ -103,7 +103,7 @@ class EmployeeApiController extends Controller
             $employee->creator()->associate(Auth::user());
             $employee->save();
             $msg1='Mail Sent Successfully';
-            $msg='Great! employee Successfully Store ';
+            $msg='Great! employee Successfully Stored ';
             return response()->json(['message'=>$msg,'email'=>$msg1],201);
 
 

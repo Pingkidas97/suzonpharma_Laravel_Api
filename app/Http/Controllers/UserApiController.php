@@ -75,7 +75,7 @@ class UserApiController extends Controller
             $user->creator()->associate(Auth::user());
             $user->save();
             $msg1='Mail Sent Successfully';
-            $msg='Great! User Successfully Store ';
+            $msg='Great! User Successfully Stored ';
             return response()->json(['message'=>$msg,'email'=>$msg1],201);
 
 

@@ -63,7 +63,7 @@ class EmployeeRoleApiController extends Controller
 
             $employeerole->name = $values["name"];
             $employeerole->save();
-            $msg='Great! Employee Role Successfully Store ';
+            $msg='Great! Employee Role Successfully Stored ';
             return response()->json(['message'=>$msg],201);
 
 

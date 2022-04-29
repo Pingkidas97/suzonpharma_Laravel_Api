@@ -235,7 +235,7 @@ function fieldDetailsContent(mainContent)
                         let locationLi =createHtmlElement({tag:"li",className:"locationLi list"});
                             let gridDiv =createHtmlElement({tag:"div",className:"grid"});
                                 var firstdiv=createHtmlElement({tag:"div",});
-                                    var checkbox=createHtmlElement({tag:"input",value:locationData['id'],name:"location_id",type:"checkbox",id:"location"+locationData['id'],className:"location"});
+                                    var checkbox=createHtmlElement({tag:"input",value:locationData['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+locationData['id'],className:"location"});
                                     firstdiv.appendChild(checkbox);
                                     var label=createHtmlElement({tag:"label",for:"location"+locationData['id'],innerText:locationData['name']});
                                     firstdiv.appendChild(label);
@@ -252,11 +252,11 @@ function fieldDetailsContent(mainContent)
                                     docLi.appendChild(label);
                                     visitableUL.appendChild(docLi);
                                     let visitabledocUL =createHtmlElement({tag:"ul"});
-                                        for (const i in locationData.doc)
+                                        for (const ii in locationData.doc)
                                         {
                                             let doc=locationData.doc[i];
                                             let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
-                                                var checkbox=createHtmlElement({tag:"input",value:doc['id'],name:"visitable_id",type:"checkbox",id:"doc"+doc['id'],className:"visitable"});
+                                                var checkbox=createHtmlElement({tag:"input",value:doc['id'],name:"visitable_id["+i+"][]",type:"checkbox",id:"doc"+doc['id'],className:"visitable"});
                                                 docLi.appendChild(checkbox);
                                                 var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
                                                 docLi.appendChild(label);
@@ -275,11 +275,11 @@ function fieldDetailsContent(mainContent)
                                     cipLi.appendChild(label);
                                     visitableUL.appendChild(cipLi);
                                     let visitablecipUL =createHtmlElement({tag:"ul"});
-                                        for (const i in locationData.cip)
+                                        for (const iii in locationData.cip)
                                         {
                                             let cip=locationData.cip[i];
                                             let cipLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
-                                                var checkbox=createHtmlElement({tag:"input",value:cip['id'],name:"visitable_id",type:"checkbox",id:"cip"+cip['id'],className:"visitable"});
+                                                var checkbox=createHtmlElement({tag:"input",value:cip['id'],name:"visitable_id["+i+"][]",type:"checkbox",id:"cip"+cip['id'],className:"visitable"});
                                                 cipLi.appendChild(checkbox);
                                                 var label=createHtmlElement({tag:"label",className:"VisibleName",for:"cip"+cip['id'],innerText:cip['name']+' ( '+cip.associated_hospital+' Hospital ) - '+cip.phone})
                                                 cipLi.appendChild(label);

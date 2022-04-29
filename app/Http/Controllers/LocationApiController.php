@@ -93,7 +93,7 @@ class LocationApiController extends Controller
         $responseArray = $this->getLocations($user,$request->page,strtolower($request->search) );
         $responseArray["type"] = "locationList";
         $responseArray["url"]=route("employee.location.show");
-        $responseArray["message"]='Great! Location Successfully Store ';
+        $responseArray["message"]='Great! Location Successfully Stored ';
         return response()->json($responseArray,201);
     }
 

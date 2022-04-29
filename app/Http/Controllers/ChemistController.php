@@ -95,7 +95,7 @@ class ChemistController extends Controller
             $chemist->amount = $values["amount"];
             $chemist->status = $values["status"]??1;;
             $chemist->save();
-            $msg='Great! Chemist Successfully Store ';
+            $msg='Great! Chemist Successfully Stored ';
             return response()->json(['message'=>$msg],201);
 
 

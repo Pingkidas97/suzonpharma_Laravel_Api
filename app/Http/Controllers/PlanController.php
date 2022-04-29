@@ -4,12 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\Employee;
 use App\Models\Location;
+use App\Models\LocationPlan;
+use App\Models\LocationPlanVisitable;
 use App\Models\Plan;
 use App\Models\User;
 use App\Models\Utility;
 use App\Models\Work;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 
 class PlanController extends Controller
@@ -42,15 +45,69 @@ class PlanController extends Controller
         return response()->json(['plans'=>$employee->plans->pluck('plan_date')],201);
 
     }
+    public function StoreFieldWorkdata(Request $request)
+    {
+        // $user = Auth::user();
+
+        // if((get_class($user) == Employee::class))
+        // {
+            $size = count($request->location_id);
+            $rules=[
+            'location_id'=>"required|array",
+            "location_id.*"=>"required|integer|exists:locations,id|integer",
+            'visitable_id'=>"required|array",
+            "visitable_id.*"=>"required|array|size:".$size,
+            "visitable_id.*.*"=>"required|integer|exists:visitables,id|integer",
+         ];
+         $rules = $this->getPlanValidationRule($rules);
+         $values = $request->validate($rules);
+         $plan = $this->storePlanModel($values);
+
+         foreach($values["location_id"] as $i=> $id)
+         {
+             $locationplan = new LocationPlan;
+             $locationplan->plans()->associate($plan);
+             $locationplan->Location()->associate($id);
+             $locationplan->save();
+            foreach($values["visitable_id"][$i] as $visitable_id){
+                $LocationPlanVisitable=new LocationPlanVisitable;
+                $LocationPlanVisitable->LocationPlans()->associate($locationplan);
+                $LocationPlanVisitable->Visitable()->associate($$visitable_id);
+                $LocationPlanVisitable->save();
+            }
+         }
+         $msg='Great! Plan Successfully Stored ';
+        return response()->json(['message'=>$msg,],201);
+
+    }
+
+    private function getPlanValidationRule(array $rules):array{
+        $rules['type_id']= 'required';
+        $rules['duration']='required';
+        $rules['plan_date']='required';
+        return $rules;
+    }
+
+    private function storePlanModel(array $values):Plan{
+        $plan = new Plan;
+        $plan->work()->associate($values["type_id"]);
+        $plan->duration = $values["duration"];
+        $plan->plan_date = $values["plan_date"];
+        $plan->save();
+        return $plan;
+    }
 
     public function storePlan(Request $request )
     {
-        $rules=[
-            'type_id'=> 'required',
-            // 'plan_date'=>'date',
-             ];
-        $values = $request->validate($rules);
-        return response()->json([ $values],422);
+        switch ($request->type_id) {
+            case 10:
+                return $this->StoreFieldWorkdata($request);
+
+            default:
+                # code...
+                break;
+        }
+
         // $user = Auth::user();
         // if(get_class($user) == User::class)
         // {

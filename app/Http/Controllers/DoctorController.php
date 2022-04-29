@@ -85,7 +85,7 @@ class DoctorController extends Controller
     public function storeDoctor(Request $request,Doctor $doctor=null)
     {
         $user = Auth::user();
-        $date = Carbon::now()->subYears(18)->format("Y-m-d");
+        $date = Carbon::now()->subYears(22)->format("Y-m-d");
         $rules=[
             'name' => 'required|string|max:255',
             'phone' => 'required|digits_between:10,15|unique:visitables,phone'.(isset($doctor)?",".$doctor->id:""),
@@ -189,7 +189,7 @@ class DoctorController extends Controller
         }
 
         $responseArray["url"]=route("employee.doctor.show");
-        $responseArray["message"]='Great! Doctor Successfully Store ';
+        $responseArray["message"]='Great! Doctor Successfully Stored ';
         return response()->json($responseArray,201);
 
     }

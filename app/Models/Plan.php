@@ -20,4 +20,5 @@ class Plan extends Model
     {
         return $this->belongsTo(Work::class, "type_id");
     }
+
 }
