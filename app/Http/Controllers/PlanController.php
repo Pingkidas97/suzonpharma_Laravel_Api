@@ -90,19 +90,21 @@ class PlanController extends Controller
          $rules = $this->getPlanValidationRule($rules);
          $values = $request->validate($rules);
          $plan = $this->storePlanModel($values);
-         $old_location_id='';
+        //  $old_location_id='';
          foreach($valuesvisitable_id["visitable_id"] as $id)
          {
             $idArray=explode("_",$id);
             $location_id=$idArray[0];
             $visitable_id=$idArray[1];
-            $locationplan = new LocationPlan;
-            if($old_location_id!=$location_id)
+            $locationplan = LocationPlan::where("plan_id", $plan->id)->where("location_id", $location_id)->get()->first();
+            if($locationplan == null)
             {
-                $locationplan->plans()->associate($plan);
-                $locationplan->Location()->associate($location_id);
+                $locationplan = new LocationPlan;
+                $locationplan->plans()->attach($plan);
+                $locationplan->Location()->attach($location_id);
                 $locationplan->save();
             }
+            // $old_location_id=$location_id;
             $LocationPlanVisitable=new LocationPlanVisitable;
             $LocationPlanVisitable->LocationPlans()->associate($locationplan);
             $LocationPlanVisitable->Visitable()->associate($$visitable_id);
