@@ -10,7 +10,7 @@ class LocationPlanVisitable extends Model
     use HasFactory;
     public function LocationPlans()
     {
-        return $this->hasMany(LocationPlan::class, "locationPlan_id");
+        return $this->belongsTo(LocationPlan::class, "locationPlan_id");
     }
     public function Visitable()
     {

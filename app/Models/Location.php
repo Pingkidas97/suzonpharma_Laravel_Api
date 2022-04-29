@@ -20,6 +20,10 @@ class Location extends Model
     {
         return $this->belongsTo(Location::class, "location_id");
     }
+    public function locationplan()
+    {
+        return $this->belongsTo(LocationPlan::class, "location_id");
+    }
 
     public function children()
     {

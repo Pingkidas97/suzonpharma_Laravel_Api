@@ -21,4 +21,9 @@ class Plan extends Model
         return $this->belongsTo(Work::class, "type_id");
     }
 
+    public function locationPlan()
+    {
+        return $this->hasMany(LocationPlan::class, "plan_id");
+    }
+
 }
