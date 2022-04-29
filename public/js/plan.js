@@ -55,7 +55,7 @@ initialiseHideShow=()=>{
 
     document.querySelectorAll(".visitabletype,.visitabletypename").forEach(element => {
         element.addEventListener('change',function(evt){
-            // evt.stopPropagation();
+            evt.stopPropagation();
             let input = evt.currentTarget;
                 input.parentNode.querySelectorAll("input").forEach(ele=>{
                     ele.checked = input.checked;
@@ -64,8 +64,6 @@ initialiseHideShow=()=>{
 
             let allChecked = false;
             let allUnChecked = false;
-            // alert(allChecked);
-            // alert(allUnChecked);
             input.parentNode.parentNode.querySelectorAll("input").forEach(ele=>{
                     if(ele.checked){
                         allChecked = true;
@@ -73,8 +71,6 @@ initialiseHideShow=()=>{
                         allUnChecked = true;
                     }
                 });
-                // alert(allChecked);
-                // alert(allUnChecked);
             let locationInput = input.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input");
             if(allChecked && allUnChecked){
                 locationInput.checked = false;
@@ -89,21 +85,21 @@ initialiseHideShow=()=>{
 
         });
     });
-    document.querySelectorAll(".visitable").forEach(element => {
+    document.querySelectorAll(".visitable,.VisibleNam").forEach(element => {
         element.addEventListener('change',function(evt){
             let checkbox = evt.currentTarget;
             let visitableUl = checkbox.parentNode.parentNode;
             let allChecked = false;
             let allUnChecked = false;
-            visitableUl.querySelectorAll(".visitable").forEach(e=>{
+            visitableUl.querySelectorAll(".input").forEach(e=>{
                 if(e.checked){
                     allChecked = true;
                 }else{
                     allUnChecked = true;
                 }
             });
-            let input=visitableUl.previousSibling.previousSibling;
-            let locationInput = input.parentNode.parentNode.previousSibling.querySelector("input");
+             let locationul=visitableUl.parentNode;
+            let locationInput = locationul.firstChild.firstChild.querySelector("input");
             if(allChecked && allUnChecked){
                 input.checked = false;
                 input.indeterminate = true;
@@ -120,6 +116,24 @@ initialiseHideShow=()=>{
                 locationInput.checked = true;
                 locationInput.indeterminate = false;
             }
+            // let input=visitableUl.previousSibling.previousSibling;
+            // let locationInput = input.parentNode.parentNode.previousSibling.querySelector("input");
+            // if(allChecked && allUnChecked){
+            //     input.checked = false;
+            //     input.indeterminate = true;
+            //     locationInput.checked = false;
+            //     locationInput.indeterminate = true;
+            // }else if(!allChecked && allUnChecked){
+            //     input.checked = false;
+            //     input.indeterminate = false;
+            //     locationInput.checked = false;
+            //     locationInput.indeterminate = false;
+            // }else if(allChecked && !allUnChecked){
+            //     input.checked = true;
+            //     input.indeterminate = false;
+            //     locationInput.checked = true;
+            //     locationInput.indeterminate = false;
+            // }
         });
     });
 }
@@ -223,7 +237,7 @@ function fieldDetailsContent(mainContent)
                                             let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
                                                 var checkbox=createHtmlElement({tag:"input",value:doc['id'],name:"doc_id["+i+"]",type:"checkbox",id:"doc"+doc['id'],className:"visitable"});
                                                 docLi.appendChild(checkbox);
-                                                var label=createHtmlElement({tag:"label",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
+                                                var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
                                                 docLi.appendChild(label);
                                             visitabledocUL.appendChild(docLi);
                                         }
@@ -246,7 +260,7 @@ function fieldDetailsContent(mainContent)
                                             let cipLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
                                                 var checkbox=createHtmlElement({tag:"input",value:cip['id'],name:"cip_id["+i+"]",type:"checkbox",id:"cip"+cip['id'],className:"visitable"});
                                                 cipLi.appendChild(checkbox);
-                                                var label=createHtmlElement({tag:"label",for:"cip"+cip['id'],innerText:cip['name']+' ( '+cip.associated_hospital+' Hospital ) - '+cip.phone})
+                                                var label=createHtmlElement({tag:"label",className:"VisibleName",for:"cip"+cip['id'],innerText:cip['name']+' ( '+cip.associated_hospital+' Hospital ) - '+cip.phone})
                                                 cipLi.appendChild(label);
                                             visitablecipUL.appendChild(cipLi);
                                         }
