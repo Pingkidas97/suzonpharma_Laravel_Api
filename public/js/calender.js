@@ -40,7 +40,7 @@ function initialiseCalender(mainContent)
                         csrf:evt.currentTarget.dataset.csrf});
                         initializeWorkTypeChange();
                     closePopUpForm();
-                    // storePopUpForm();
+                    storePopUpForm();
                 });
             }
             td.innerText=showDate;
