@@ -108,7 +108,7 @@ class PlanController extends Controller
             // $old_location_id=$location_id;
             $LocationPlanVisitable=new LocationPlanVisitable;
             $LocationPlanVisitable->LocationPlans()->associate($locationplan);
-            $LocationPlanVisitable->Visitable()->associate($$visitable_id);
+            $LocationPlanVisitable->Visitable()->associate($visitable_id);
             $LocationPlanVisitable->save();
          }
         //  foreach($values["location_id"] as $i=> $id)
