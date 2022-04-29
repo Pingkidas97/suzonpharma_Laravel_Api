@@ -103,16 +103,38 @@ initialiseHideShow=()=>{
             if(allChecked && allUnChecked){
                 visitabletypeCheckbox.checked = false;
                 visitabletypeCheckbox.indeterminate = true;
-                locationInput.checked = false;
-                locationInput.indeterminate = true;
+                // locationInput.checked = false;
+                // locationInput.indeterminate = true;
             }else if(!allChecked && allUnChecked){
                 visitabletypeCheckbox.checked = false;
                 visitabletypeCheckbox.indeterminate = false;
-                locationInput.checked = false;
-                locationInput.indeterminate = false;
+                // locationInput.checked = false;
+                // locationInput.indeterminate = false;
             }else if(allChecked && !allUnChecked){
                 visitabletypeCheckbox.checked = true;
                 visitabletypeCheckbox.indeterminate = false;
+                // locationInput.checked = true;
+                // locationInput.indeterminate = false;
+            }
+
+
+            let allChecked1 = false;
+            let allUnChecked1 = false;
+            checkbox.parentNode.parentNode.parentNode.parentNode.parentNode.querySelectorAll(".visitabletype").forEach(e=>{
+                if(e.checked){
+                    allChecked1 = true;
+                }else{
+                    allUnChecked1 = true;
+                }
+            });
+            if(allChecked1 && allUnChecked1){
+                 locationInput.checked = false;
+                locationInput.indeterminate = true;
+            }else if(!allChecked1 && allUnChecked1){
+
+                locationInput.checked = false;
+                locationInput.indeterminate = false;
+            }else if(allChecked1 && !allUnChecked1){
                 locationInput.checked = true;
                 locationInput.indeterminate = false;
             }
