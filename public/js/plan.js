@@ -99,22 +99,22 @@ initialiseHideShow=()=>{
                 }
             });
              let visitabletypeCheckbox=checkbox.parentNode.parentNode.parentNode.querySelector(".visitabletype");
-            // let locationInput = locationul.firstChild.firstChild.querySelector("input");
+            let locationInput = checkbox.parentNode.parentNode.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input");
             if(allChecked && allUnChecked){
                 visitabletypeCheckbox.checked = false;
                 visitabletypeCheckbox.indeterminate = true;
-                // locationInput.checked = false;
-                // locationInput.indeterminate = true;
+                locationInput.checked = false;
+                locationInput.indeterminate = true;
             }else if(!allChecked && allUnChecked){
                 visitabletypeCheckbox.checked = false;
                 visitabletypeCheckbox.indeterminate = false;
-                // locationInput.checked = false;
-                // locationInput.indeterminate = false;
+                locationInput.checked = false;
+                locationInput.indeterminate = false;
             }else if(allChecked && !allUnChecked){
                 visitabletypeCheckbox.checked = true;
                 visitabletypeCheckbox.indeterminate = false;
-                // locationInput.checked = true;
-                // locationInput.indeterminate = false;
+                locationInput.checked = true;
+                locationInput.indeterminate = false;
             }
             // let input=visitableUl.previousSibling.previousSibling;
             // let locationInput = input.parentNode.parentNode.previousSibling.querySelector("input");
