@@ -95,7 +95,7 @@ initialiseHideShow=()=>{
             // }
             alert(allChecked);
             alert(allUnChecked);
-            let locationInput = input.parentNode.parentNode.firstChild.firstChild.querySelector("input");
+            let locationInput = input.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input");
             if(allChecked && allUnChecked){
                 locationInput.checked = false;
                 locationInput.indeterminate = true;
