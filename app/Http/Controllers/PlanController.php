@@ -138,6 +138,7 @@ class PlanController extends Controller
         $plan->work()->associate($values["type_id"]);
         $plan->duration = $values["duration"];
         $plan->plan_date = $values["plan_date"];
+        $plan->employee_id=Auth::user()->id;
         $plan->save();
         return $plan;
     }
