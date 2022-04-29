@@ -98,7 +98,7 @@ initialiseHideShow=()=>{
                     allUnChecked = true;
                 }
             });
-             let visitabletypeCheckbox=checkbox.parentNode.parentNode.parentNode.firstChild.querySelector(".visitabletype");
+             let visitabletypeCheckbox=checkbox.parentNode.parentNode.parentNode.querySelector(".visitabletype");
             // let locationInput = locationul.firstChild.firstChild.querySelector("input");
             if(allChecked && allUnChecked){
                 visitabletypeCheckbox.checked = false;
