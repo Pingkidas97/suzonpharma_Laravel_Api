@@ -2,7 +2,6 @@ initializeWorkTypeChange=()=>{
     document.querySelector("#type").addEventListener('change',function(evt){
         let element = createHtmlElement({tag:"a"});
             element.dataset.url = evt.target.selectedOptions[0].dataset.url;
-            // alert(element.dataset.url );
             CallForshowTable(element);
         });
 
@@ -11,7 +10,6 @@ initializeWorkTypeChange=()=>{
 initialiseHideShow=()=>{
     document.querySelectorAll(".locationLi").forEach(element => {
         element.addEventListener('click',function(evt){
-            // evt.currentTarget.classList.add('show');
             button_area = evt.currentTarget;
             if(button_area.classList.contains('show')){
                 button_area.classList.remove('show');
@@ -103,18 +101,12 @@ initialiseHideShow=()=>{
             if(allChecked && allUnChecked){
                 visitabletypeCheckbox.checked = false;
                 visitabletypeCheckbox.indeterminate = true;
-                // locationInput.checked = false;
-                // locationInput.indeterminate = true;
             }else if(!allChecked && allUnChecked){
                 visitabletypeCheckbox.checked = false;
                 visitabletypeCheckbox.indeterminate = false;
-                // locationInput.checked = false;
-                // locationInput.indeterminate = false;
             }else if(allChecked && !allUnChecked){
                 visitabletypeCheckbox.checked = true;
                 visitabletypeCheckbox.indeterminate = false;
-                // locationInput.checked = true;
-                // locationInput.indeterminate = false;
             }
 
 
@@ -158,24 +150,7 @@ initialiseHideShow=()=>{
                 locationInput.checked =true;
                 locationInput.indeterminate = false;
             }
-            // let input=visitableUl.previousSibling.previousSibling;
-            // let locationInput = input.parentNode.parentNode.previousSibling.querySelector("input");
-            // if(allChecked && allUnChecked){
-            //     input.checked = false;
-            //     input.indeterminate = true;
-            //     locationInput.checked = false;
-            //     locationInput.indeterminate = true;
-            // }else if(!allChecked && allUnChecked){
-            //     input.checked = false;
-            //     input.indeterminate = false;
-            //     locationInput.checked = false;
-            //     locationInput.indeterminate = false;
-            // }else if(allChecked && !allUnChecked){
-            //     input.checked = true;
-            //     input.indeterminate = false;
-            //     locationInput.checked = true;
-            //     locationInput.indeterminate = false;
-            // }
+
         });
     });
 }
@@ -226,8 +201,11 @@ function showPlanFormData(mainContent)
     form.appendChild(createFieldSet({tag:"select",value:'',id:"type",name:"type_id",innerText:"Work Type",list:mainContent.works}));
     form.appendChild(createFieldSet({tag:"select",value:'',id:"duration",name:"duration",innerText:"Duration",list:mainContent.durations}));
 
-
-
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plan==undefined)?"Save":'Update'),});
+    input.dataset.url=((mainContent.plan==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.plan.id);
+    input.dataset.csrf = mainContent.csrf;
+    div.appendChild(input);
+    div.appendChild(form);
     var div =createHtmlElement({tag:"div",id:'PopUpForm'});
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
@@ -256,7 +234,7 @@ function fieldDetailsContent(mainContent)
                         let locationLi =createHtmlElement({tag:"li",className:"locationLi list"});
                             let gridDiv =createHtmlElement({tag:"div",className:"grid"});
                                 var firstdiv=createHtmlElement({tag:"div",});
-                                    var checkbox=createHtmlElement({tag:"input",value:locationData['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+locationData['id'],className:"location"});
+                                    var checkbox=createHtmlElement({tag:"input",value:locationData['id'],name:"location_id",type:"checkbox",id:"location"+locationData['id'],className:"location"});
                                     firstdiv.appendChild(checkbox);
                                     var label=createHtmlElement({tag:"label",for:"location"+locationData['id'],innerText:locationData['name']});
                                     firstdiv.appendChild(label);
@@ -277,7 +255,7 @@ function fieldDetailsContent(mainContent)
                                         {
                                             let doc=locationData.doc[i];
                                             let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
-                                                var checkbox=createHtmlElement({tag:"input",value:doc['id'],name:"doc_id["+i+"]",type:"checkbox",id:"doc"+doc['id'],className:"visitable"});
+                                                var checkbox=createHtmlElement({tag:"input",value:doc['id'],name:"visitable_id",type:"checkbox",id:"doc"+doc['id'],className:"visitable"});
                                                 docLi.appendChild(checkbox);
                                                 var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
                                                 docLi.appendChild(label);
@@ -300,7 +278,7 @@ function fieldDetailsContent(mainContent)
                                         {
                                             let cip=locationData.cip[i];
                                             let cipLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
-                                                var checkbox=createHtmlElement({tag:"input",value:cip['id'],name:"cip_id["+i+"]",type:"checkbox",id:"cip"+cip['id'],className:"visitable"});
+                                                var checkbox=createHtmlElement({tag:"input",value:cip['id'],name:"visitable_id",type:"checkbox",id:"cip"+cip['id'],className:"visitable"});
                                                 cipLi.appendChild(checkbox);
                                                 var label=createHtmlElement({tag:"label",className:"VisibleName",for:"cip"+cip['id'],innerText:cip['name']+' ( '+cip.associated_hospital+' Hospital ) - '+cip.phone})
                                                 cipLi.appendChild(label);
@@ -320,10 +298,7 @@ function fieldDetailsContent(mainContent)
            }
        }
    }
-   var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plan==undefined)?"Save":'Update'),});
-   input.dataset.url=((mainContent.plan==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.plan.id);
-   input.dataset.csrf = mainContent.csrf;
-   div.appendChild(input);
+
 
     document.getElementById('planForm').appendChild(div);
 }
