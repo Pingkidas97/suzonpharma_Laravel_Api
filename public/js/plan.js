@@ -57,7 +57,7 @@ initialiseHideShow=()=>{
         element.addEventListener('change',function(evt){
             // evt.stopPropagation();
             let input = evt.currentTarget;
-                input.parentNode.parentNode.querySelectorAll("input").forEach(ele=>{
+                input.parentNode.querySelectorAll("input").forEach(ele=>{
                     ele.checked = input.checked;
                     ele.indeterminate = false;
                 });
@@ -66,29 +66,36 @@ initialiseHideShow=()=>{
             let allUnChecked = false;
             alert(allChecked);
             alert(allUnChecked);
-            if( input.parentNode.classList.contains('doctorli'))
-            {
-                input.parentNode.parentNode.nextSibling.querySelectorAll("input").forEach(ele=>{
+            input.parentNode.parentNode.querySelectorAll("input").forEach(ele=>{
                     if(ele.checked){
                         allChecked = true;
                     }else{
                         allUnChecked = true;
                     }
                 });
-            }
-            if( input.parentNode.classList.contains('cipLi'))
-            {
-                input.parentNode.parentNode.previousSibling.querySelectorAll("input").forEach(ele=>{
-                    if(ele.checked){
-                        allChecked = true;
-                    }else{
-                        allUnChecked = true;
-                    }
-                });
-            }
+            // if( input.parentNode.classList.contains('doctorli'))
+            // {
+            //     input.parentNode.parentNode.nextSibling.querySelectorAll("input").forEach(ele=>{
+            //         if(ele.checked){
+            //             allChecked = true;
+            //         }else{
+            //             allUnChecked = true;
+            //         }
+            //     });
+            // }
+            // if( input.parentNode.classList.contains('cipLi'))
+            // {
+            //     input.parentNode.parentNode.previousSibling.querySelectorAll("input").forEach(ele=>{
+            //         if(ele.checked){
+            //             allChecked = true;
+            //         }else{
+            //             allUnChecked = true;
+            //         }
+            //     });
+            // }
             alert(allChecked);
             alert(allUnChecked);
-            let locationInput = input.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input");
+            let locationInput = input.parentNode.parentNode.firstChild.firstChild.querySelector("input");
             if(allChecked && allUnChecked){
                 locationInput.checked = false;
                 locationInput.indeterminate = true;
