@@ -52,7 +52,7 @@ class PlanController extends Controller
         // if((get_class($user) == Employee::class))
         // {
             $size = $request->location_id;
-            return response()->json($size,201);
+            return response()->json(['size'=>$size],201);
             $rules=[
             'location_id'=>"required|array",
             "location_id.*"=>"required|integer|exists:locations,id|integer",
