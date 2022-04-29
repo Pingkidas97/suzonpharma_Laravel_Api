@@ -98,23 +98,23 @@ initialiseHideShow=()=>{
                     allUnChecked = true;
                 }
             });
-             let locationul=visitableUl.parentNode;
-            let locationInput = locationul.firstChild.firstChild.querySelector("input");
+             let visitabletypeCheckbox=visitableUl.parentNode.previousSibling.querySelector("input");
+            // let locationInput = locationul.firstChild.firstChild.querySelector("input");
             if(allChecked && allUnChecked){
-                input.checked = false;
-                input.indeterminate = true;
-                locationInput.checked = false;
-                locationInput.indeterminate = true;
+                visitabletypeCheckbox.checked = false;
+                visitabletypeCheckbox.indeterminate = true;
+                // locationInput.checked = false;
+                // locationInput.indeterminate = true;
             }else if(!allChecked && allUnChecked){
-                input.checked = false;
-                input.indeterminate = false;
-                locationInput.checked = false;
-                locationInput.indeterminate = false;
+                visitabletypeCheckbox.checked = false;
+                visitabletypeCheckbox.indeterminate = false;
+                // locationInput.checked = false;
+                // locationInput.indeterminate = false;
             }else if(allChecked && !allUnChecked){
-                input.checked = true;
-                input.indeterminate = false;
-                locationInput.checked = true;
-                locationInput.indeterminate = false;
+                visitabletypeCheckbox.checked = true;
+                visitabletypeCheckbox.indeterminate = false;
+                // locationInput.checked = true;
+                // locationInput.indeterminate = false;
             }
             // let input=visitableUl.previousSibling.previousSibling;
             // let locationInput = input.parentNode.parentNode.previousSibling.querySelector("input");
