@@ -91,7 +91,7 @@ initialiseHideShow=()=>{
             let visitableUl = checkbox.parentNode.parentNode;
             let allChecked = false;
             let allUnChecked = false;
-            visitableUl.querySelectorAll(".input").forEach(e=>{
+            visitableUl.querySelectorAll("input").forEach(e=>{
                 if(e.checked){
                     allChecked = true;
                 }else{
