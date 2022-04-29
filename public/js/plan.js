@@ -211,6 +211,9 @@ function showPlanFormData(mainContent)
     header.appendChild(img);
     div.appendChild(header);
 
+    var fieldDetails =createHtmlElement({tag:"div",id:'fieldDetails'});
+    form.appendChild(fieldDetails);
+
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plan==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.plan==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.plan.id);
     input.dataset.csrf = mainContent.csrf;
@@ -301,5 +304,5 @@ function fieldDetailsContent(mainContent)
    }
 
 
-    document.getElementById('planForm').appendChild(div);
+    document.getElementById('fieldDetails').appendChild(div);
 }
