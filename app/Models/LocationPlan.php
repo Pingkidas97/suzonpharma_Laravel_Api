@@ -14,10 +14,10 @@ class LocationPlan extends Model
     }
     public function Location()
     {
-        return $this->hasMany(Location::class, "location_id");
+        return $this->belongsTo(Location::class, "location_id");
     }
-    public function LocationPlans()
+    public function locationPlanVisitables()
     {
-        return $this->hasMany(LocationPlan::class, "locationPlan_id");
+        return $this->hasMany(LocationPlanVisitable::class, "locationPlan_id");
     }
 }

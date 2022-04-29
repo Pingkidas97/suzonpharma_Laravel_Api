@@ -22,7 +22,7 @@ class Location extends Model
     }
     public function locationplan()
     {
-        return $this->belongsTo(LocationPlan::class, "location_id");
+        return $this->hasMany(LocationPlan::class, "location_id");
     }
 
     public function children()
