@@ -154,6 +154,10 @@ initialiseHideShow=()=>{
                 locationInput.checked = false;
                 locationInput.indeterminate = true;
             }
+            else if(allChecked1 && allUnChecked1 && !allIndeterminate){
+                locationInput.checked =true;
+                locationInput.indeterminate = false;
+            }
             // let input=visitableUl.previousSibling.previousSibling;
             // let locationInput = input.parentNode.parentNode.previousSibling.querySelector("input");
             // if(allChecked && allUnChecked){
