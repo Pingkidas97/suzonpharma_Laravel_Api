@@ -214,7 +214,7 @@ function showPlanFormData(mainContent)
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plan==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.plan==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.plan.id);
     input.dataset.csrf = mainContent.csrf;
-    div.appendChild(input);
+    form.appendChild(input);
 
     div.appendChild(form);
     document.getElementsByTagName("body")[0].appendChild(div);
