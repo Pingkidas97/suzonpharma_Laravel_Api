@@ -53,7 +53,7 @@ initialiseHideShow=()=>{
     });
 
 
-    document.querySelectorAll(".visitabletype").forEach(element => {
+    document.querySelectorAll(".visitabletype,.visitabletypename").forEach(element => {
         element.addEventListener('change',function(evt){
             // evt.stopPropagation();
             let input = evt.currentTarget;
@@ -73,28 +73,7 @@ initialiseHideShow=()=>{
                         allUnChecked = true;
                     }
                 });
-            // if( input.parentNode.classList.contains('doctorli'))
-            // {
-            //     input.parentNode.parentNode.nextSibling.querySelectorAll("input").forEach(ele=>{
-            //         if(ele.checked){
-            //             allChecked = true;
-            //         }else{
-            //             allUnChecked = true;
-            //         }
-            //     });
-            // }
-            // if( input.parentNode.classList.contains('cipLi'))
-            // {
-            //     input.parentNode.parentNode.previousSibling.querySelectorAll("input").forEach(ele=>{
-            //         if(ele.checked){
-            //             allChecked = true;
-            //         }else{
-            //             allUnChecked = true;
-            //         }
-            //     });
-            // }
-            // alert(allChecked);
-            // alert(allUnChecked);
+
             let locationInput = input.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input");
             if(allChecked && allUnChecked){
                 locationInput.checked = false;
@@ -104,6 +83,9 @@ initialiseHideShow=()=>{
                 locationInput.indeterminate = true;
             }else if(allChecked && !allUnChecked){
                 locationInput.checked = true;
+                locationInput.indeterminate = false;
+            }else if(!allChecked && !allUnChecked){
+                locationInput.checked = false;
                 locationInput.indeterminate = false;
             }
 
@@ -233,7 +215,7 @@ function fieldDetailsContent(mainContent)
                                 let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi doctorli list"});
                                     var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'doctor'+locationData['id']});
                                     docLi.appendChild(checkbox);
-                                    var label=createHtmlElement({tag:"label",innerText:'Doctor',for:('doctor'+locationData['id'])});
+                                    var label=createHtmlElement({tag:"label",innerText:'Doctor',className:"visitabletypename",for:('doctor'+locationData['id'])});
                                     docLi.appendChild(label);
                                     visitableUL.appendChild(docLi);
                                     let visitabledocUL =createHtmlElement({tag:"ul"});
@@ -256,7 +238,7 @@ function fieldDetailsContent(mainContent)
                                 let cipLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi cipLi list"});
                                     var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'cipheading'+locationData['id']});
                                     cipLi.appendChild(checkbox);
-                                    var label=createHtmlElement({tag:"label",innerText:'Cip',for:'cipheading'+locationData['id']});
+                                    var label=createHtmlElement({tag:"label",innerText:'Cip',className:"visitabletypename",for:'cipheading'+locationData['id']});
                                     cipLi.appendChild(label);
                                     visitableUL.appendChild(cipLi);
                                     let visitablecipUL =createHtmlElement({tag:"ul"});
