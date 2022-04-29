@@ -120,11 +120,19 @@ initialiseHideShow=()=>{
 
             let allChecked1 = false;
             let allUnChecked1 = false;
+            let allIndeterminate=false;
             checkbox.parentNode.parentNode.parentNode.parentNode.parentNode.querySelectorAll(".visitabletype").forEach(e=>{
                 if(e.checked){
                     allChecked1 = true;
                 }else{
-                    allUnChecked1 = true;
+                    if(e.indeterminate)
+                    {
+                        allIndeterminate=true;
+                    }
+                    else
+                    {
+                        allUnChecked1 = true;
+                    }
                 }
             });
             if(allChecked1 && allUnChecked1){
@@ -137,6 +145,10 @@ initialiseHideShow=()=>{
             }else if(allChecked1 && !allUnChecked1){
                 locationInput.checked = true;
                 locationInput.indeterminate = false;
+            }
+            else if(!allChecked1 && !allUnChecked1 && allIndeterminate){
+                locationInput.checked = false;
+                locationInput.indeterminate = true;
             }
             // let input=visitableUl.previousSibling.previousSibling;
             // let locationInput = input.parentNode.parentNode.previousSibling.querySelector("input");
