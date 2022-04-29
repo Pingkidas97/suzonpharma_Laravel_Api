@@ -9,11 +9,13 @@ use App\Models\LocationPlanVisitable;
 use App\Models\Plan;
 use App\Models\User;
 use App\Models\Utility;
+use App\Models\Visitable;
 use App\Models\Work;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use phpDocumentor\Reflection\Types\Null_;
 
 class PlanController extends Controller
 {
@@ -51,33 +53,74 @@ class PlanController extends Controller
 
         // if((get_class($user) == Employee::class))
         // {
-            dd($request);
-            $size = $request->location_id;
-            return response()->json(['size'=>$size],201);
+            // dd($request);
+            // $size = $request->location_id;
+            // return response()->json(['size'=>$size],201);
             $rules=[
-            'location_id'=>"required|array",
-            "location_id.*"=>"required|integer|exists:locations,id|integer",
+            // 'location_id'=>"required|array",
+            // "location_id.*"=>"required|integer|exists:locations,id|integer",
             'visitable_id'=>"required|array",
-            "visitable_id.*"=>"required|array|size:".$size,
-            "visitable_id.*.*"=>"required|integer|exists:visitables,id|integer",
+            // "visitable_id.*"=>"required|array|size:".$size,
+            // "visitable_id.*.*"=>"required|integer|exists:visitables,id|integer",
          ];
+         $valuesvisitable_id = $request->validate($rules);
+
+         foreach($valuesvisitable_id["visitable_id"] as $id)
+         {
+            $idArray=explode("_",$id);
+            $location_id=$idArray[0];
+            $visitable_id=$idArray[1];
+            if(Location::find($location_id)==Null)
+            {
+                return response()->json([
+                                'message'=>"The given data was invalid.",
+                                "errors"=>[
+                                    "location_id"=>"Supplied Location Id is invalid",
+                                ],],422);
+            }
+            if(Visitable::find($visitable_id)==Null)
+            {
+                return response()->json([
+                                'message'=>"The given data was invalid.",
+                                "errors"=>[
+                                    "location_id"=>"Supplied Doctor/Cip is invalid",
+                                ],],422);
+            }
+         }
          $rules = $this->getPlanValidationRule($rules);
          $values = $request->validate($rules);
          $plan = $this->storePlanModel($values);
-
-         foreach($values["location_id"] as $i=> $id)
+         $old_location_id='';
+         foreach($valuesvisitable_id["visitable_id"] as $id)
          {
-             $locationplan = new LocationPlan;
-             $locationplan->plans()->associate($plan);
-             $locationplan->Location()->associate($id);
-             $locationplan->save();
-            foreach($values["visitable_id"][$i] as $visitable_id){
-                $LocationPlanVisitable=new LocationPlanVisitable;
-                $LocationPlanVisitable->LocationPlans()->associate($locationplan);
-                $LocationPlanVisitable->Visitable()->associate($$visitable_id);
-                $LocationPlanVisitable->save();
+            $idArray=explode("_",$id);
+            $location_id=$idArray[0];
+            $visitable_id=$idArray[1];
+            $locationplan = new LocationPlan;
+            if($old_location_id!=$location_id)
+            {
+                $locationplan->plans()->associate($plan);
+                $locationplan->Location()->associate($location_id);
+                $locationplan->save();
             }
+            $LocationPlanVisitable=new LocationPlanVisitable;
+            $LocationPlanVisitable->LocationPlans()->associate($locationplan);
+            $LocationPlanVisitable->Visitable()->associate($$visitable_id);
+            $LocationPlanVisitable->save();
          }
+        //  foreach($values["location_id"] as $i=> $id)
+        //  {
+        //      $locationplan = new LocationPlan;
+        //      $locationplan->plans()->associate($plan);
+        //      $locationplan->Location()->associate($id);
+        //      $locationplan->save();
+        //     foreach($values["visitable_id"][$i] as $visitable_id){
+        //         $LocationPlanVisitable=new LocationPlanVisitable;
+        //         $LocationPlanVisitable->LocationPlans()->associate($locationplan);
+        //         $LocationPlanVisitable->Visitable()->associate($$visitable_id);
+        //         $LocationPlanVisitable->save();
+        //     }
+        //  }
          $msg='Great! Plan Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
 
