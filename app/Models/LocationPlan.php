@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class LocationPlan extends Model
 {
     use HasFactory;
+    public $timestamps=false;
     public function plans()
     {
         return $this->belongsTo(Plan::class, "plan_id");
