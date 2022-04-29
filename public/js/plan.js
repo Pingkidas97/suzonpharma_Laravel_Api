@@ -211,7 +211,7 @@ function showPlanFormData(mainContent)
     header.appendChild(img);
     div.appendChild(header);
 
-    var fieldDetails =createHtmlElement({tag:"div",id:'fieldDetails'});
+    var fieldDetails =createHtmlElement({tag:"div",id:'fieldDetails',style:"grid-column: 1 / 3;"});
     form.appendChild(fieldDetails);
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plan==undefined)?"Save":'Update'),});
@@ -225,7 +225,7 @@ function showPlanFormData(mainContent)
 
 function fieldDetailsContent(mainContent)
 {
-    let div =createHtmlElement({tag:"div",style:"grid-column: 1 / 3;"});
+    let div =createHtmlElement({tag:"div"});
    for (const key in mainContent.content) {
        if (Object.hasOwnProperty.call(mainContent.content, key)) {
            const element = mainContent.content[key];
