@@ -50,6 +50,7 @@ class PlanController extends Controller
             // 'plan_date'=>'date',
              ];
         $values = $request->validate($rules);
+        return response()->json([ $values],422);
         // $user = Auth::user();
         // if(get_class($user) == User::class)
         // {
