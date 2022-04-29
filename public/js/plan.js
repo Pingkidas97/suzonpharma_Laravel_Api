@@ -85,7 +85,7 @@ initialiseHideShow=()=>{
 
         });
     });
-    document.querySelectorAll(".visitable,.VisibleNam").forEach(element => {
+    document.querySelectorAll(".visitable,.VisibleName").forEach(element => {
         element.addEventListener('change',function(evt){
             let checkbox = evt.currentTarget;
             let visitableUl = checkbox.parentNode.parentNode;
@@ -98,7 +98,7 @@ initialiseHideShow=()=>{
                     allUnChecked = true;
                 }
             });
-             let visitabletypeCheckbox=checkbox.parentNode.parentNode.parentNode.nextSibling.querySelector("input");
+             let visitabletypeCheckbox=checkbox.parentNode.parentNode.parentNode.firstChild.querySelector("input");
             // let locationInput = locationul.firstChild.firstChild.querySelector("input");
             if(allChecked && allUnChecked){
                 visitabletypeCheckbox.checked = false;
