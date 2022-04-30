@@ -312,7 +312,26 @@ function fieldDetailsContent(mainContent)
                     break;
                 case "allPlanLocation":
                     for (let index = 0; index < mainContent.content.count; index++) {
-                        div.appendChild(createFieldSet({tag:"select",value:'',id:"location_id",name:"location_id",innerText:"Location",list:mainContent.content.allPlanLocation}));
+                        var id="location_ido";
+                        var name="location_id";
+                        var innerText="Location";
+                        if(mainContent.content.field==3)
+                        {
+                            div.class='grid';
+                            if(index==0)
+                            {
+                                id="location_idTo";
+                                name="location_idTo";
+                                innerText="To Location"
+                            }
+                            else
+                            {
+                                id="location_idFrom";
+                                name="location_idFrom";
+                                innerText="From Location";
+                            }
+                        }
+                        div.appendChild(createFieldSet({tag:"select",value:'',id:id,name:name,innerText:innerText,list:mainContent.content.allPlanLocation,}));
                     }
                     break;
                 default:
