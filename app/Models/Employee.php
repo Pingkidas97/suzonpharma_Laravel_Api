@@ -43,9 +43,6 @@ class Employee extends Model
     public function subordinates(){
         return $this->hasMany(Employee::class,"manager_id");
     }
-    // public function visitableLocation(){
-    //     return $this->headQuarter->getAllVisitableLocation();
-    // }
 
     public function getAllDoctors(){
         $allDoctors = collect();
@@ -114,7 +111,7 @@ class Employee extends Model
         return $emps;
     }
     public function getHq():\stdClass{
-        $loc = $this->headQuarte;
+        $loc = $this->headQuarter;
         $hq=new \stdClass();
         $hq->id = $loc->id;
         $hq->name = $loc->name;
