@@ -315,7 +315,7 @@ function fieldDetailsContent(mainContent)
                         var id="location_ido";
                         var name="location_id";
                         var innerText="Location";
-                        if(mainContent.content.field==3)
+                        if(mainContent.content.field=="3")
                         {
                             div.className='grid';
                             if(index==1)
