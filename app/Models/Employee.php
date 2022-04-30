@@ -113,6 +113,11 @@ class Employee extends Model
         $emps->srNo=$srNo;
         return $emps;
     }
-
+    public function getAllHq():Collection{
+        $loc = $this->getAlllocations()->filter(function ($value, $key) {
+            return $value['type']= 3;
+        });
+        return $loc;
+    }
 
 }

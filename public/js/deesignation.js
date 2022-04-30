@@ -14,7 +14,7 @@ function showDeesignationTable(mainContent){
         let deesignation = mainContent.deesignations[i];
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
-        img.dataset.url=mainContent.url+"/"+deesignation.id;
+        img.dataset.url=mainContent.editUrl;
         //end action
 
         var tr=createTableBody([deesignation.srNo,deesignation['name'],img]) ;
@@ -49,7 +49,7 @@ function showDeesignationTable(mainContent){
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Deesignation'});
-    input.dataset.url=mainContent.url+"/store";
+    input.dataset.url=mainContent.storeUrl;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
         showDesignationFormData({

@@ -21,7 +21,6 @@ class DeesignationApiController extends Controller
             $deesignations=Deesignation::all();
             if($search!=null){
                 $deesignations = $deesignations->filter(function($emp, $i)use($search){
-                    // dump($emp, $emp->headQuarter, $emp->designation, $emp->creator);
                     return strpos(strtolower($emp->name), $search)!==false;
                 });
             }
@@ -41,17 +40,12 @@ class DeesignationApiController extends Controller
             }
             $editUrl = "admin.deesignation.show";
 
-            return response()->json(["deesignations"=>$dees,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"deesignationList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.deesignation.show"),"search"=>$request->search,"csrf"=>csrf_token()],201);
+            return response()->json(["deesignations"=>$dees,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"deesignationList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.deesignation.show"),"storeUrl"=>route("admin.deesignation.store"),"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
         return response()->json(['deesignation'=>$deesignation,"type"=>"deesignation","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.deesignation.show"),"csrf"=>csrf_token()],201);
 
 
-        // if($deesignation==null)
-        // {
-        //     return response()->json(['designations'=>Deesignation::all()],201);
-        // }
-        // return response()->json(['designations'=>$deesignation],201);
     }
 
     public function storeDesignation(Request $request ,Deesignation $deesignation=null)

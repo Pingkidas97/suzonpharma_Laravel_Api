@@ -119,5 +119,3 @@ class Location extends Model
         }
         return $loc;
     }
-
-}

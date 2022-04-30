@@ -48,12 +48,6 @@ class WorkController extends Controller
         }
         return response()->json(['work'=>$work,"type"=>"work","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.work.show"),"csrf"=>csrf_token()],201);
 
-
-        // if($work==null)
-        // {
-        //     return response()->json(['designations'=>Work::all()],201);
-        // }
-        // return response()->json(['designations'=>$work],201);
     }
 
     public function storeWork(Request $request ,Work $work=null)
@@ -96,16 +90,11 @@ class WorkController extends Controller
     {
 
         $fieldworks=$work->fieldWork;
-        // $field=collect();
         $user = Auth::user();
-        foreach($fieldworks as $fieldwork){
-          //  $field=$field->concat([Utility::getFieldDetails($fieldwork->field)]);
-        //   $field=Fieldwork::getFieldDetails(($fieldwork->field));
+        foreach($fieldworks as $fieldwork)
+        {
           $data = $fieldwork->getDataForField($user);
-        //   dd($data);
-
           $field = $data["name"];
-        //   return response()->json([$field],201);
           $responseArray[$field]= $data["value"];
           $responseArray['h']= $data["value"];
         }

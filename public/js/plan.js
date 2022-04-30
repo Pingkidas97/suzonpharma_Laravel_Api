@@ -212,6 +212,11 @@ function showPlanFormData(mainContent)
     div.appendChild(header);
 
     var fieldDetails =createHtmlElement({tag:"div",id:'fieldDetails',style:"grid-column: 1 / 3;"});
+    if(mainContent.adminHQ!=undefined)
+    {
+        fieldDetails.appendChild(createFieldSet({tag:"select",value:'',id:"location_id",name:"location_id",innerText:"Headquater",list:mainContent.adminHQ}));
+
+    }
     form.appendChild(fieldDetails);
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plan==undefined)?"Save":'Update'),});
@@ -230,7 +235,7 @@ function fieldDetailsContent(mainContent)
        if (Object.hasOwnProperty.call(mainContent.content, key)) {
            const element = mainContent.content[key];
            switch (key) {
-               case "multilocation":
+                case "multilocation":
                     let outerUL =createHtmlElement({tag:"ul"});
                     for (const i in element)
                     {
@@ -296,7 +301,9 @@ function fieldDetailsContent(mainContent)
                     }
                     div.appendChild(outerUL);
                    break;
-
+                case "adminHQ":
+                    div.appendChild(createFieldSet({tag:"select",value:'',id:"location_id",name:"location_id",innerText:"Headquater",list:mainContent.adminHQ}));
+                    break;
                 default:
                    break;
            }

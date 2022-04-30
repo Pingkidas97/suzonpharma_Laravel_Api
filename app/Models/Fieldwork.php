@@ -38,19 +38,10 @@ class Fieldwork extends Model
                 foreach($locations as $locaction){
                     $locs = $locs->concat([$locaction->getRequiredDataForPlan("")]);
                 }
-                // $responseArray["locations"]=$locs;
-
-
-
-
-              return ["value" => $locs,
-                //   "value" => ($user->getAllLocations()->filter(function ($value, $key) {
-                //       return $value['type']> 2;
-                //     })->only(["name","id"])),
-                  "name"=>"multilocation"
-                ];
-                // break;
-
+              return ["value" => $locs,"name"=>"multilocation"];
+            case 2:
+                return ["value" => $user->getAllHq(),"name"=>"adminHQ"];
+                break;
             default:
                 # code...
                 return array();

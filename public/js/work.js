@@ -14,7 +14,7 @@ function showWorkTable(mainContent){
         let work = mainContent.works[i];
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
-        img.dataset.url=mainContent.url+"/"+work.id;
+        img.dataset.url=mainContent.editUrl;
         //end action
 
         var tr=createTableBody([work.srNo,work['name'],img]) ;
