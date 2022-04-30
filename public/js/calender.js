@@ -30,11 +30,13 @@ function initialiseCalender(mainContent)
                 td.dataset.showdate = JSON.stringify(showDate+' '+mainContent.month+','+mainContent.year) ;
                 td.dataset.works = JSON.stringify(mainContent.works) ;
                 td.dataset.durations = JSON.stringify(mainContent.durations) ;
+                td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
                 td.addEventListener("click", (evt)=>{
                     showPlanFormData({
                         url:evt.currentTarget.dataset.url,
                         works:JSON.parse(evt.currentTarget.dataset.works),
                         durations:JSON.parse(evt.currentTarget.dataset.durations),
+                        adminHQ:JSON.parse(evt.currentTarget.dataset.adminHQ),
                         date:JSON.parse(evt.currentTarget.dataset.date),
                         showdate:JSON.parse(evt.currentTarget.dataset.showdate),
                         csrf:evt.currentTarget.dataset.csrf});

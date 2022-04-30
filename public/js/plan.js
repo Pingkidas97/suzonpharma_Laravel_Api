@@ -211,7 +211,7 @@ function showPlanFormData(mainContent)
     header.appendChild(img);
     div.appendChild(header);
 
-    var fieldDetails =createHtmlElement({tag:"div",id:'fieldDetails',style:"grid-column: 1 / 3;"});
+    var fieldDetails =createHtmlElement({tag:"div",id:'FieldDetails',style:"grid-column: 1 / 3;"});
     if(mainContent.adminHQ!=undefined)
     {
         fieldDetails.appendChild(createFieldSet({tag:"select",value:'',id:"location_id",name:"location_id",innerText:"Headquater",list:mainContent.adminHQ}));
@@ -309,7 +309,7 @@ function fieldDetailsContent(mainContent)
            }
        }
    }
-
+   document.getElementById('fieldDetails').innerHTML='';
 
     document.getElementById('fieldDetails').appendChild(div);
 }
