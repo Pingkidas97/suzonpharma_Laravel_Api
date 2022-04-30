@@ -48,7 +48,7 @@ class PlanController extends Controller
         return response()->json(['plans'=>$employee->plans->pluck('plan_date')],201);
 
     }
-    public function StoreFieldWorkdata(Request $request)
+    public function StoreOnlyOneLocation(Request $request)
     {
             $rules=[
             // 'location_id'=>"required|array",
@@ -146,8 +146,12 @@ class PlanController extends Controller
         switch ($request->type_id) {
             case 1:
                 return $this->StoreAdmindata($request);
+            case 2:
+                return $this->StoreOnlyOneLocation($request);
             case 10:
-                return $this->StoreFieldWorkdata($request);
+                return $this->StoreOnlyOneLocation($request);
+            case 11:
+                return $this->StoreOnlyOneLocation($request);
             default:
                 # code...
                 break;
