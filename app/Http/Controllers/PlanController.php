@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Employee;
 use App\Models\Location;
 use App\Models\LocationPlan;
+use App\Models\LocationPlanTransit;
 use App\Models\LocationPlanVisitable;
 use App\Models\Plan;
 use App\Models\User;
@@ -106,7 +107,48 @@ class PlanController extends Controller
         return response()->json(['message'=>$msg,],201);
 
     }
+    public function StoreTransitLocation(Request $request)
+    {
+        $rules=[
+            "location_idTo"=>"required|integer|exists:locations,id|integer",
+            "location_idFrom"=>"required|integer|exists:locations,id|integer",
+        ];
+        $valueslocation_id = $request->validate($rules);
+        if($valueslocation_id['location_idTo']==$valueslocation_id['location_idFrom'])
+        {
+            return response()->json([
+                'message'=>"The given data was invalid.",
+                "errors"=>[
+                    "location_idTo"=>"You cannot select same location as a Destination",
+                ],],422);
+        }
 
+        $rules = $this->getPlanValidationRule($rules);
+        $values = $request->validate($rules);
+        $plan = $this->storePlanModel($values);
+
+        $locationplan = new LocationPlan;
+        $locationplan->plans()->associate($plan);
+        $locationplan->Location()->associate($valueslocation_id['location_idTo']);
+        $locationplan->save();
+        $LocationPlanTransit = new LocationPlanTransit;
+        $LocationPlanTransit->LocationPlans()->associate($locationplan);
+        $LocationPlanTransit->transitType='to';
+        $LocationPlanTransit->save();
+
+        $locationplan = new LocationPlan;
+        $locationplan->plans()->associate($plan);
+        $locationplan->Location()->associate($valueslocation_id['location_idFrom']);
+        $locationplan->save();
+        $LocationPlanTransit = new LocationPlanTransit;
+        $LocationPlanTransit->LocationPlans()->associate($locationplan);
+        $LocationPlanTransit->transitType='from';
+        $LocationPlanTransit->save();
+
+         $msg='Great! Plan Successfully Stored ';
+        return response()->json(['message'=>$msg,],201);
+
+    }
     public function StoreOnlyOneLocation(Request $request)
     {
         $rules=["location_id"=>"required|integer|exists:locations,id|integer"];
@@ -148,6 +190,8 @@ class PlanController extends Controller
                 return $this->StoreOnlyOneLocation($request);
             case 2:
                 return $this->StoreOnlyOneLocation($request);
+            case 3:
+                return $this->StoreTransitLocation($request);
             case 10:
                 return $this->StoreFieldWorkdata($request);
             case 11:

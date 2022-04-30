@@ -317,7 +317,7 @@ function fieldDetailsContent(mainContent)
                         var innerText="Location";
                         if(mainContent.content.field==3)
                         {
-                            div.class='grid';
+                            div.className='grid';
                             if(index==0)
                             {
                                 id="location_idTo";

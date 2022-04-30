@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class LocationPlanTransit extends Model
 {
     use HasFactory;
-    public function LocationPlan()
+    public function LocationPlans()
     {
         return $this->belongsTo(LocationPlan::class, "locationPlan_id");
     }
