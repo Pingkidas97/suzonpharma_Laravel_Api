@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Models;
-use Illuminate\Support\Str;
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -55,9 +55,9 @@ class Location extends Model
 
     public function getAllLocations():Collection
     {
-        $allLocations=str::of(collect([$this]));
+        $allLocations=collect([$this]);
         foreach($this->children as $child){
-            $allLocations = Str::of($allLocations->concat($child->getAllLocations()));
+            $allLocations = $allLocations->concat($child->getAllLocations());
         }
         return $allLocations;
     }
@@ -124,6 +124,22 @@ class Location extends Model
         $loc = new \stdClass();
         $loc->id = $this->id;
         $loc->name = $this->name;
+        $loc->doc = collect();
+        $loc->cip = collect();
+        foreach($this->vistables as $visitable){
+            $vis = new \stdClass();
+            $vis->id = $visitable->id;
+            $vis->name = $visitable->name;
+            $vis->phone = $visitable->phone;
+            if($visitable->doctor !=null){
+                $vis->speciality = $visitable->doctor->speciality;
+                $loc->doc = $loc->doc->concat([$vis]);
+            }
+            if($visitable->cip != null){
+                $vis->associated_hospital = $visitable->cip->associated_hospital;
+                $loc->cip = $loc->cip->concat([$vis]);
+            }
+        }
         return $loc;
     }
 
