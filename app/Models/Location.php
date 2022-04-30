@@ -120,4 +120,11 @@ class Location extends Model
         return $loc;
     }
 
+    public function getRequiredPlanData():\stdClass{
+        $loc = new \stdClass();
+        $loc->id = $this->id;
+        $loc->name = $this->name;
+        return $loc;
+    }
+
 }

@@ -302,7 +302,7 @@ function fieldDetailsContent(mainContent)
                     div.appendChild(outerUL);
                    break;
                 case "adminHQ":
-                    div.appendChild(createFieldSet({tag:"select",value:'',id:"location_id",name:"location_id",innerText:"Headquater",list:[mainContent.adminHQ]}));
+                    div.appendChild(createFieldSet({tag:"select",value:'',id:"location_id",name:"location_id",innerText:"Location",list:[mainContent.adminHQ]}));
                     break;
                 default:
                    break;

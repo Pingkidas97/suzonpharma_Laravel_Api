@@ -126,11 +126,15 @@ class Employee extends Model
         return $emps;
     }
     public function getHq():\stdClass{
-        $loc = $this->headQuarter;
-        $hq=new \stdClass();
-        $hq->id = $loc->id;
-        $hq->name = $loc->name;
-        return $hq;
+        return $this->headQuarter->getRequiredPlanData();
+    }
+    public function getAllPlanLocation():Collection{
+        $locations= $this->getAllLocations();
+        $loc= collect();
+        foreach($locations as $location){
+            $loc=$loc->concat([$location->getRequiredPlanData()]);
+        }
+        return $loc;
     }
 
 }
