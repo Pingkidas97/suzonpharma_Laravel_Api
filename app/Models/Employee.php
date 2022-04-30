@@ -101,6 +101,7 @@ class Employee extends Model
         $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-D");
         $endDate = Carbon::now()->addMonths(2)->setDay(1)->subDay()->format("Y-m-D");
         $plans=$this->plans->whereBetween("plan_date",[$startDate, $endDate]);
+        dd($startDate, $endDate, $plans);
         $retPlan = collect();
         foreach($plans as $plan){
             $pl = new \stdClass;
