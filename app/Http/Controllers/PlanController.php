@@ -50,13 +50,6 @@ class PlanController extends Controller
     }
     public function StoreFieldWorkdata(Request $request)
     {
-        // $user = Auth::user();
-
-        // if((get_class($user) == Employee::class))
-        // {
-            // dd($request);
-            // $size = $request->location_id;
-            // return response()->json(['size'=>$size],201);
             $rules=[
             // 'location_id'=>"required|array",
             // "location_id.*"=>"required|integer|exists:locations,id|integer",
@@ -109,6 +102,23 @@ class PlanController extends Controller
             $LocationPlanVisitable->Visitable()->associate($visitable_id);
             $LocationPlanVisitable->save();
          }
+         $msg='Great! Plan Successfully Stored ';
+        return response()->json(['message'=>$msg,],201);
+
+    }
+
+    public function StoreAdmindata(Request $request)
+    {
+        $rules=["location_id"=>"required|integer|exists:locations,id|integer"];
+        $valueslocation_id = $request->validate($rules);
+
+        $rules = $this->getPlanValidationRule($rules);
+        $values = $request->validate($rules);
+        $plan = $this->storePlanModel($values);
+        $locationplan = new LocationPlan;
+        $locationplan->plans()->associate($plan);
+        $locationplan->Location()->associate($valueslocation_id);
+        $locationplan->save();
          $msg='Great! Plan Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
 
