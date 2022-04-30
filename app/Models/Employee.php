@@ -113,11 +113,12 @@ class Employee extends Model
         $emps->srNo=$srNo;
         return $emps;
     }
-    public function getAllHq():Collection{
-        $loc = $this->getAlllocations()->filter(function ($value, $key) {
-            return $value['type']= 3;
-        });
-        return $loc;
+    public function getHq():\stdClass{
+        $loc = $this->headQuarte;
+        $hq=new \stdClass();
+        $hq->id = $loc->id;
+        $hq->name = $loc->name;
+        return $hq;
     }
 
 }

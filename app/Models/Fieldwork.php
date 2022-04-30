@@ -40,7 +40,7 @@ class Fieldwork extends Model
                 }
               return ["value" => $locs,"name"=>"multilocation"];
             case 2:
-                return ["value" => $user->getAllHq(),"name"=>"adminHQ"];
+                return ["value" => $user->getHq(),"name"=>"adminHQ"];
                 break;
             default:
                 # code...
