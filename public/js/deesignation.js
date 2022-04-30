@@ -14,7 +14,7 @@ function showDeesignationTable(mainContent){
         let deesignation = mainContent.deesignations[i];
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
-        img.dataset.url=mainContent.editUrl;
+        img.dataset.url=deesignation.editUrl;
         //end action
 
         var tr=createTableBody([deesignation.srNo,deesignation['name'],img]) ;
