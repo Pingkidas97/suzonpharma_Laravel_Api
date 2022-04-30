@@ -58,7 +58,7 @@ class Employee extends Model
 
     public function getAllLocations():Collection
     {
-        $allLocations=$this->headQuarter->getAllLocations();
+        $allLocations=str::of($this->headQuarter->getAllLocations())->__toString();
         foreach($this->subordinates as $subordinate){
             $allLocations = $allLocations->concat(str::of($subordinate->getAllLocations))->__toString();
         }
