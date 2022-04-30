@@ -55,7 +55,7 @@ class Location extends Model
 
     public function getAllLocations():Collection
     {
-        $allLocations=collect([$this]);
+        $allLocations=str::of(collect([$this]));
         foreach($this->children as $child){
             $allLocations = Str::of($allLocations->concat($child->getAllLocations()));
         }
