@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
@@ -94,6 +95,20 @@ class Employee extends Model
     public function plans()
     {
         return $this->hasMany(Plan::class);
+    }
+    public function getNextMonthPlan():Collection
+    {
+        $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-D");
+        $endDate = Carbon::now()->addMonths(2)->setDay(1)->subDay()->format("Y-m-D");
+        $plans=$this->plans->whereBetween("plan_date",[$startDate, $endDate]);
+        $retPlan = collect();
+        foreach($plans as $plan){
+            $pl = new \stdClass;
+            $pl->day = Carbon::createFromFormat("Y-m-d", $plan->plan_date)->format("D");
+            $pl->duration = $plan->duration;
+            $retPlan = $retPlan->concat([$pl]);
+        }
+        return $retPlan;
     }
     public function getRequiredData(string $editUrl, string $statusUrl,string $srNo):\stdClass{
         $emps = new \stdClass();
