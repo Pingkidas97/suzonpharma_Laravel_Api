@@ -91,7 +91,6 @@ class PlanController extends Controller
          $rules = $this->getPlanValidationRule($rules);
          $values = $request->validate($rules);
          $plan = $this->storePlanModel($values);
-        //  $old_location_id='';
          foreach($valuesvisitable_id["visitable_id"] as $id)
          {
             $idArray=explode("_",$id);
@@ -105,25 +104,11 @@ class PlanController extends Controller
                 $locationplan->Location()->associate($location_id);
                 $locationplan->save();
             }
-            // $old_location_id=$location_id;
             $LocationPlanVisitable=new LocationPlanVisitable;
             $LocationPlanVisitable->LocationPlans()->associate($locationplan);
             $LocationPlanVisitable->Visitable()->associate($visitable_id);
             $LocationPlanVisitable->save();
          }
-        //  foreach($values["location_id"] as $i=> $id)
-        //  {
-        //      $locationplan = new LocationPlan;
-        //      $locationplan->plans()->associate($plan);
-        //      $locationplan->Location()->associate($id);
-        //      $locationplan->save();
-        //     foreach($values["visitable_id"][$i] as $visitable_id){
-        //         $LocationPlanVisitable=new LocationPlanVisitable;
-        //         $LocationPlanVisitable->LocationPlans()->associate($locationplan);
-        //         $LocationPlanVisitable->Visitable()->associate($$visitable_id);
-        //         $LocationPlanVisitable->save();
-        //     }
-        //  }
          $msg='Great! Plan Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
 
@@ -140,7 +125,7 @@ class PlanController extends Controller
         $plan = new Plan;
         $plan->work()->associate($values["type_id"]);
         $plan->duration = $values["duration"];
-        $plan->plan_date = $values["plan_date"];
+        $plan->plan_date =Utility::getDurationName($values["plan_date"]);
         $plan->employee_id=Auth::user()->id;
         $plan->save();
         return $plan;
@@ -149,9 +134,10 @@ class PlanController extends Controller
     public function storePlan(Request $request )
     {
         switch ($request->type_id) {
+            case 1:
+                return $this->StoreAdmindata($request);
             case 10:
                 return $this->StoreFieldWorkdata($request);
-
             default:
                 # code...
                 break;
@@ -235,10 +221,5 @@ class PlanController extends Controller
         $totalDay=$carbon->daysInMonth;
         $plan=$user->plans;
         return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store"),"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"adminHQ"=>$user->getHq()]);
-        // return response()->json(['Reports'=>$user->getAllEmployees()],201);'locations'=>$user->getAllLocations()->filter(function ($value, $key) {
-        //     return $value['type']> 2;
-        // })
-        // return json_encode(Auth::user());'employees'=>$user->getAllEmployees(),
-    //    return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
-    }
+     }
 }
