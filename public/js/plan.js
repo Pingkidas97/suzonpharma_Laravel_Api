@@ -309,7 +309,7 @@ function fieldDetailsContent(mainContent)
            }
        }
    }
-   document.getElementById('fieldDetails').innerHTML='';
+   document.getElementById('FieldDetails').innerHTML='';
 
-    document.getElementById('fieldDetails').appendChild(div);
+    document.getElementById('FieldDetails').appendChild(div);
 }
