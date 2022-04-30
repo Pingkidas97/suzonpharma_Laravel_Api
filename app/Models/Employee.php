@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Carbon\Carbon;
+
+use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
@@ -58,7 +60,7 @@ class Employee extends Model
     {
         $allLocations=$this->headQuarter->getAllLocations();
         foreach($this->subordinates as $subordinate){
-            $allLocations = $allLocations->concat($subordinate->getAllLocations);
+            $allLocations = str::of($allLocations->concat($subordinate->getAllLocations))->camel()->__toString();
         }
         return $allLocations;
 
