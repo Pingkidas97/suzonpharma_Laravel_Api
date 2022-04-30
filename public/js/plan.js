@@ -318,13 +318,13 @@ function fieldDetailsContent(mainContent)
                         if(mainContent.content.field==3)
                         {
                             div.className='grid';
-                            if(index==0)
+                            if(index==1)
                             {
                                 id="location_idTo";
                                 name="location_idTo";
                                 innerText="To Location"
                             }
-                            else
+                            else if(index==0)
                             {
                                 id="location_idFrom";
                                 name="location_idFrom";
