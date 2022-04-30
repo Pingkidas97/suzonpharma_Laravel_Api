@@ -60,7 +60,7 @@ class Employee extends Model
     {
         $allLocations=$this->headQuarter->getAllLocations();
         foreach($this->subordinates as $subordinate){
-            $allLocations = str::of($allLocations->concat($subordinate->getAllLocations))->camel()->__toString();
+            $allLocations = str::of($allLocations->concat($subordinate->getAllLocations))->camel();
         }
         return $allLocations;
 
