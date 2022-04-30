@@ -57,7 +57,7 @@ class Location extends Model
     {
         $allLocations=collect([$this]);
         foreach($this->children as $child){
-            $allLocations = $allLocations->concat($child->getAllLocations());
+            $allLocations = Str::of($allLocations->concat($child->getAllLocations()));
         }
         return $allLocations;
     }
