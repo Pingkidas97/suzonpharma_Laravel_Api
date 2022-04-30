@@ -43,7 +43,7 @@ class Fieldwork extends Model
                 return ["value" => $user->getHq(),"name"=>"adminHQ"];
                 break;
             case 3:
-                return ["value" => $user->getAllPlanLocation(),"name"=>"cmePlace"];
+                return ["value" => $user->getAllPlanLocation(),"name"=>"allPlanLocation"];
                 break;
             case 4:
                 return ["value" => $user->getAllPlanLocation(),"name"=>"cycleMeetingPlace"];
