@@ -214,7 +214,7 @@ function showPlanFormData(mainContent)
     var fieldDetails =createHtmlElement({tag:"div",id:'FieldDetails',style:"grid-column: 1 / 3;"});
     if(mainContent.adminHQ!=undefined)
     {
-        fieldDetails.appendChild(createFieldSet({tag:"select",value:'',id:"location_id",name:"location_id",innerText:"Headquater",list:mainContent.adminHQ}));
+        fieldDetails.appendChild(createFieldSet({tag:"select",value:'',id:"location_id",name:"location_id",innerText:"Headquater",list:[mainContent.adminHQ]}));
 
     }
     form.appendChild(fieldDetails);
