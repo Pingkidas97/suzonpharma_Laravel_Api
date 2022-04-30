@@ -28,6 +28,13 @@ class Work extends Model
         }
         return $works;
     }
+    public static function getPlanWorks():Collection{
+        $works = Work::where('id', '!=', '9')->get(["id","name"]);
+        foreach($works as $work){
+            $work->url = route("employee.work.field", $work);
+        }
+        return $works;
+    }
     public function fieldWork()
     {
         return $this->hasMany(Fieldwork::class);
