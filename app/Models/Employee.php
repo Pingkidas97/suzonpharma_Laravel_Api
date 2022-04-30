@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Carbon\Carbon;
 
-use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
@@ -58,9 +57,9 @@ class Employee extends Model
 
     public function getAllLocations():Collection
     {
-        $allLocations=str::of($this->headQuarter->getAllLocations())->__toString();
+        $allLocations=$this->headQuarter->getAllLocations();
         foreach($this->subordinates as $subordinate){
-            $allLocations = $allLocations->concat(str::of($subordinate->getAllLocations))->__toString();
+            $allLocations = $allLocations->concat($subordinate->getAllLocations);
         }
         return $allLocations;
 

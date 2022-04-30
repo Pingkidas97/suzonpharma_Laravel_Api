@@ -132,7 +132,7 @@ class PlanController extends Controller
         $locationplan->Location()->associate($valueslocation_id['location_idTo']);
         $locationplan->save();
         $LocationPlanTransit = new LocationPlanTransit;
-        $LocationPlanTransit->LocationPlans()->associate($locationplan);
+        $LocationPlanTransit->LocationPlan()->associate($locationplan);
         $LocationPlanTransit->transitType='to';
         $LocationPlanTransit->save();
 
@@ -141,7 +141,7 @@ class PlanController extends Controller
         $locationplan->Location()->associate($valueslocation_id['location_idFrom']);
         $locationplan->save();
         $LocationPlanTransit = new LocationPlanTransit;
-        $LocationPlanTransit->LocationPlans()->associate($locationplan);
+        $LocationPlanTransit->LocationPlan()->associate($locationplan);
         $LocationPlanTransit->transitType='from';
         $LocationPlanTransit->save();
 
