@@ -117,7 +117,7 @@ class PlanController extends Controller
         $plan = $this->storePlanModel($values);
         $locationplan = new LocationPlan;
         $locationplan->plans()->associate($plan);
-        $locationplan->Location()->associate($valueslocation_id);
+        $locationplan->Location()->associate($valueslocation_id['location_id']);
         $locationplan->save();
          $msg='Great! Plan Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
