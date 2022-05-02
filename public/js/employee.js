@@ -180,5 +180,7 @@ function showMyProfile(mainContent)
     div.appendChild(header);
 
     div.appendChild(form);
-    document.getElementsByTagName("body")[0].appendChild(div);
+
+    document.querySelector("#mainSection").appendChild(div);
+    // document.getElementsByTagName("body")[0].appendChild(div);
 }
