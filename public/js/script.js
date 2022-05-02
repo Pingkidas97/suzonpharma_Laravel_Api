@@ -472,10 +472,10 @@ initialiseTableSearchBox =()=>{
 }
 initialiseMenubar =()=>{
         document.querySelectorAll('.sidebar_item, .adminDeshboardgrid').forEach((ele,i,arr)=>{
-        ele.addEventListener('click',changeSidebarSub);
+        ele.addEventListener('click',changeSidebar);
     });
         document.querySelectorAll('.sidebar_item_sub').forEach((ele,i,arr)=>{
-        ele.addEventListener('click',changeSidebar);
+        ele.addEventListener('click',changeSidebarSub);
     });
     document.querySelector('#logout').addEventListener('click',callForLogout);
     document.querySelectorAll('.tableSelectBox').forEach((ele,i,arr)=>{
