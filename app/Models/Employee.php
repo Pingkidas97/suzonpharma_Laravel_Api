@@ -111,6 +111,18 @@ class Employee extends Model
         }
         return $retPlan;
     }
+    public function getEmpDetails():\stdClass{
+        $emps = new \stdClass();
+        $emps->id = $this->id;
+        $emps->name = $this->name;
+        $emps->email = $this->email;
+        $emps->phone = $this->phone;
+        $emps->doj = $this->doj;
+        $emps->location = $this->headQuarter->name;
+        $emps->manager =$this->manager?$this->manager->name:"";
+        $emps->designation = $this->designation->name;
+        return $emps;
+    }
     public function getRequiredData(string $editUrl, string $statusUrl,string $srNo):\stdClass{
         $emps = new \stdClass();
         $emps->id = $this->id;
