@@ -194,6 +194,8 @@ class PlanController extends Controller
                 return $this->StoreTransitLocation($request);
             case 6:
                 return $this->StoreOnlyOneLocation($request);
+            case 8:
+                return $this->StoreOnlyOneLocation($request);
             case 10:
                 return $this->StoreFieldWorkdata($request);
             case 11:
