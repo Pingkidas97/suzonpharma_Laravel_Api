@@ -70,12 +70,7 @@ class EmployeeApiController extends Controller
                 'designation_id'=> 'required|exists:deesignations,id|integer',
                 'manager_id'=> 'required|exists:employees,id|integer',
                 'status'=> 'nullable',
-                ];
-            // $employeemsg=[
-            //     'name.required' => 'Name is required',
-            //     'role.required' => 'Role is required'
-            // ];
-            // $values = $request->validate($rules, $employeemsg);
+
             $values = $request->validate($rules);
             if($employee==null)
             {
@@ -171,7 +166,7 @@ class EmployeeApiController extends Controller
                 array('name' => 'Team', 'url' =>route("employee.subordinate"), 'iconId' => 'SubordinatesIcon');
             }
 
-        return response()->json(['sidebar'=>$employeeDashboard,"type"=>"sidebar","name"=>Auth::user()->name,"logoutUrl"=>route("employee.logout")]);
+        return response()->json(['sidebar'=>$employeeDashboard,"type"=>"sidebar","name"=>Auth::user()->name,"logoutUrl"=>route("employee.logout"),"profileUrl"=>route("admin.employee.show",Auth::user())]);
         // return response()->json(['Reports'=>$user->getAllEmployees()],201);
         // return json_encode(Auth::user());
     //    return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
