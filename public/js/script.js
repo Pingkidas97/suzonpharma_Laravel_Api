@@ -474,8 +474,6 @@ initialiseMenubar =()=>{
         document.querySelectorAll('.sidebar_item, .adminDeshboardgrid').forEach((ele,i,arr)=>{
         ele.addEventListener('click',changeSidebarSub);
     });
-
-    iseMenubar =()=>{
         document.querySelectorAll('.sidebar_item_sub').forEach((ele,i,arr)=>{
         ele.addEventListener('click',changeSidebar);
     });
