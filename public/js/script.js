@@ -158,8 +158,8 @@ function closePopUpForm()
         });
     });
     let element = createHtmlElement({tag:"a"});
-            element.dataset.url = window.sessionStorage.getItem("url");
-            CallForshowTable(element)
+    element.dataset.url = window.sessionStorage.getItem("url");
+    // CallForshowTable(element)
 
 }
 function callForStoreForm(element)
