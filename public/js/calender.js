@@ -14,12 +14,32 @@ function initialiseCalender(mainContent)
                 startdayposition = -1;
             }
             td.className='table_text';
+            var count=0;
             for (const key in  mainContent.plans) {
                 if (Object.hasOwnProperty.call(mainContent.plans, key)) {
                     const element = mainContent.plans[key];
                     if((element.day==showDate) &&(element.duration=='full'))
                     {
                         td.style="color:#a8f0a8;";
+                        break;
+                    }
+                    else{
+                        if((element.day==showDate) && (element.duration=='half') && (count==0))
+                        {
+                            td.style="color:#b09f9f;";
+                            count++;
+
+                        }
+                        else
+                        {
+                            if((element.day==showDate) && (element.duration=='half') && (count==1))
+                            {
+                                td.style="color:#a8f0a8;";
+                                break;
+
+                            }
+
+                        }
                     }
 
                 }
