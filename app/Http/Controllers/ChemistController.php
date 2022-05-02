@@ -110,7 +110,7 @@ class ChemistController extends Controller
                 'contact_person'=>'required|string|max:255',
                 'phone'=>'required|digits_between:10,15|unique:chemists,phone'.(isset($chemist)?",".$chemist->id:""),
                 'email'=>'required|email|max:255|unique:chemists,email'.(isset($chemist)?",".$chemist->id:""),
-                'amount'=>'required|integer|max:5|min:1',
+                'amount'=>'required|integer|max:6|min:1',
                 'location_id'=> 'required|exists:locations,id|integer',
                 'status'=>'nullable',
                 ];

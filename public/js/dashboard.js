@@ -42,21 +42,21 @@ function sidebarContainer(mainContent)
             var ArrowIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"ArrowIcon"});
             dropdown.appendChild(ArrowIcon);
             var dropdown_content=createHtmlElement({tag:"nav",className:"dropdown-content"});
-                var My_Profile=createHtmlElement({tag:"a",className:"sidebar_item"});
+                var My_Profile=createHtmlElement({tag:"a",className:"sidebar_item_sub"});
                 My_Profile.dataset.url=mainContent.profileUrl;
                     var ProfileIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"ProfileIcon"});
                     My_Profile.appendChild(ProfileIcon);
                     My_Profile.appendChild(document.createTextNode("My Profile"));
                 dropdown_content.appendChild(My_Profile);
 
-                var Change_Password=createHtmlElement({tag:"a",className:"sidebar_item"});
+                var Change_Password=createHtmlElement({tag:"a",className:"sidebar_item_sub"});
                 Change_Password.dataset.url='';
                     var ChangepasswordIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"ChangepasswordIcon"});
                     Change_Password.appendChild(ChangepasswordIcon);
                     Change_Password.appendChild(document.createTextNode("Change Password"));
                 dropdown_content.appendChild(Change_Password);
 
-                var logout=createHtmlElement({tag:"a",className:"sidebar_item",id:"logout"});
+                var logout=createHtmlElement({tag:"a",className:"sidebar_item_sub",id:"logout"});
                     var LogoutIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"LogoutIcon"});
                     logout.dataset.url=mainContent.logoutUrl;
                     logout.appendChild(LogoutIcon);

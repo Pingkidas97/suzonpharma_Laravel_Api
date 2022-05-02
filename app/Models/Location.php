@@ -33,6 +33,10 @@ class Location extends Model
     {
         return $this->belongsToMany(Visitable::class);
     }
+    public function chemists()
+    {
+        return $this->hasMany(Chemist::class);
+    }
     public function getAllDoctors():Collection
     {
         $allDoctors = $this->vistables->whereNotNull('doctor');

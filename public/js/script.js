@@ -427,6 +427,11 @@ function changeSidebar(evt)
     // alert(document.cookie );
 }
 
+function changeSidebarSub(evt)
+{
+    let ele = evt.currentTarget;
+    CallForshowTable(ele);
+}
 selectSidebar = ele =>{
     document.querySelectorAll(".sidebar_item.active").forEach((ele,i,arr)=>{
         ele.classList.remove("active");
@@ -467,6 +472,11 @@ initialiseTableSearchBox =()=>{
 }
 initialiseMenubar =()=>{
         document.querySelectorAll('.sidebar_item, .adminDeshboardgrid').forEach((ele,i,arr)=>{
+        ele.addEventListener('click',changeSidebarSub);
+    });
+
+    iseMenubar =()=>{
+        document.querySelectorAll('.sidebar_item_sub').forEach((ele,i,arr)=>{
         ele.addEventListener('click',changeSidebar);
     });
     document.querySelector('#logout').addEventListener('click',callForLogout);
