@@ -142,7 +142,7 @@ class PlanController extends Controller
             }
             $LocationPlanVisitable=new LocationPlanVisitable;
             $LocationPlanVisitable->LocationPlans()->associate($locationplan);
-            $LocationPlanVisitable->Visitable()->associate($visitable_id);
+            $LocationPlanVisitable->Visitable()->associate(Visitable::find($visitable_id));
             $LocationPlanVisitable->save();
          }
          foreach($valuesvisitable_id["chemist_id"] as $id)
