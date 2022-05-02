@@ -1,3 +1,10 @@
+initializeAmountTypeChange=()=>{
+    document.querySelector("#amount").addEventListener('change',function(evt){
+        let element = createHtmlElement({tag:"a"});
+            element.dataset.url = evt.target.selectedOptions[0].dataset.url;
+            CallForshowTable(element);
+        });
+
 function showChemistTable(mainContent){
     var table = createHtmlElement({
         tag:"table",

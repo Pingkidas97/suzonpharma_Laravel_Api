@@ -329,7 +329,7 @@ function displayMainSection(mainContent){
             break;
         case 'chemist':
             showChemistFormData(mainContent);
-            initializeTypeChange();
+            initializeAmountTypeChange();
             closePopUpForm();
             storePopUpForm();
             selectSidebar(document.querySelector("#Chemist"));
