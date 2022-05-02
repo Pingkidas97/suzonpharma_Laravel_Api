@@ -34,7 +34,7 @@ function sidebarContainer(mainContent)
 
         sidebar.appendChild(MenuItems);
 
-        var dropdown=createHtmlElement({tag:"section",className:"dropdown"});
+        var dropdown=createHtmlElement({tag:"section",className:"dropdown",id:"userSection"});
             var UserIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"UserIcon"});
             dropdown.appendChild(UserIcon);
             var UserName=createHtmlElement({tag:"span",id:"UserName",innerText:mainContent.name});
