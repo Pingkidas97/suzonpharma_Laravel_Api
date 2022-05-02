@@ -142,8 +142,7 @@ function showEmployeeFormData(mainContent)
 
 function showMyProfile(mainContent)
 {
-    console.log(mainContent);
-    var form = createHtmlElement({tag:"form",id:"employeeForm",className:'grid formDiv'});
+    var form = createHtmlElement({tag:"form",id:"employeeMyProfileForm",className:'grid formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.name,id:"Name",name:"name",type:"text",innerText:"Name",disabled:"true"}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.email,id:"Email",name:"email",type:"email",innerText:"Email Id",disabled:"true"}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.phone,id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
