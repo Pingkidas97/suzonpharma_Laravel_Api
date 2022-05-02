@@ -107,6 +107,7 @@ class Location extends Model
         $loc->name = $this->name;
         $loc->doc = collect();
         $loc->cip = collect();
+        $loc->chemist = collect();
         foreach($this->vistables as $visitable){
             $vis = new \stdClass();
             $vis->id = $visitable->id;
@@ -120,6 +121,14 @@ class Location extends Model
                 $vis->associated_hospital = $visitable->cip->associated_hospital;
                 $loc->cip = $loc->cip->concat([$vis]);
             }
+        }
+        foreach($this->chemists as $chemist){
+            $che = new \stdClass();
+            $che->id = $chemist->id;
+            $che->name = $chemist->name;
+            $che->phone = $chemist->phone;
+            $che->contact_person = $chemist->contact_person;
+
         }
         return $loc;
     }
