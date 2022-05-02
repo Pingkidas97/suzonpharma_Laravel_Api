@@ -77,7 +77,7 @@ function showChemistTable(mainContent){
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
         showChemistFormData({
-            url:evt.currentTarget.dataset.storeUrl,
+            storeUrl:evt.currentTarget.dataset.storeUrl,
             csrf:evt.currentTarget.dataset.csrf,
             locations:JSON.parse(evt.currentTarget.dataset.locations),
             amountoption:JSON.parse(evt.currentTarget.dataset.amountoption)});
