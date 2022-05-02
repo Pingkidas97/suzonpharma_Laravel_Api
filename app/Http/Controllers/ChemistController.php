@@ -53,7 +53,7 @@ class ChemistController extends Controller
             {
                 $editUrl = "admin.chemist.show";
                 $searchUrl=route("admin.chemist.show");
-                $storeUrl=route("admin.chemist.store",$chemist);
+                $storeUrl=route("admin.chemist.store");
                 $dashboardUrl=route("admin.dashboard");
                 $locations=Location::where('type','>','1')->get();
                 $locs = collect();
@@ -64,7 +64,7 @@ class ChemistController extends Controller
             else{
                 $editUrl = "employee.chemist.show";
                 $searchUrl=route("employee.chemist.show");
-                $storeUrl=route("employee.chemist.store",$chemist);
+                $storeUrl=route("employee.chemist.store");
                 $dashboardUrl=route("employee.dashboard");
                 $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
                     return $value['type']> 1;
@@ -83,7 +83,7 @@ class ChemistController extends Controller
         }
         if(get_class($user) == User::class)
         {
-            $storeUrl=route("admin.chemist.store");
+            $storeUrl=route("admin.chemist.store",$chemist);
             $locations=Location::where('type','>','1')->get();
             $locs = collect();
             foreach($locations as $locaction){
@@ -91,7 +91,7 @@ class ChemistController extends Controller
             }
         }
         else{
-            $storeUrl=route("employee.chemist.store");
+            $storeUrl=route("employee.chemist.store",$chemist);
             $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
                 return $value['type']> 1;
             });
