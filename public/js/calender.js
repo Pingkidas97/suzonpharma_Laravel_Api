@@ -15,8 +15,8 @@ function initialiseCalender(mainContent)
             }
             td.className='table_text';
             for (const key in  mainContent.plans) {
-                if (Object.hasOwnProperty.call(object, key)) {
-                    const element = object[key];
+                if (Object.hasOwnProperty.call(mainContent.plans, key)) {
+                    const element = mainContent.plans[key];
                     if((element.day==showDate) &&(element.duration=='full'))
                     {
                         td.style="color:green;";
