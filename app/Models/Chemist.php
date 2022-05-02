@@ -21,4 +21,9 @@ class Chemist extends Model
         $emps->srNo=$srNo;
         return $emps;
     }
+    public function headQuarter()
+    {
+        return $this->belongsTo(Location::class, "location_id");
+    }
+
 }

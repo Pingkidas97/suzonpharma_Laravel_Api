@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Chemist;
+use App\Models\Location;
 use App\Models\User;
 use App\Models\Utility;
 use Illuminate\Http\Request;
@@ -80,6 +81,7 @@ class ChemistController extends Controller
                 'phone'=>'required|digits_between:10,15|unique:chemists,phone'.(isset($chemist)?",".$chemist->id:""),
                 'email'=>'required|email|max:255|unique:chemists,email'.(isset($chemist)?",".$chemist->id:""),
                 'amount'=>'required|integer|max:5|min:1',
+                'location_id'=> 'required|exists:locations,id|integer',
                 'status'=>'nullable',
                 ];
 
@@ -93,7 +95,8 @@ class ChemistController extends Controller
             $chemist->contact_person = $values["contact_person"];
             $chemist->email = $values["email"];
             $chemist->amount = $values["amount"];
-            $chemist->status = $values["status"]??1;;
+            $chemist->status = $values["status"]??1;
+            $chemist->headQuarter()->associate(Location::find($values["location_id"]));
             $chemist->save();
             $msg='Great! Chemist Successfully Stored ';
             return response()->json(['message'=>$msg],201);
