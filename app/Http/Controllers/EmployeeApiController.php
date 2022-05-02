@@ -59,6 +59,11 @@ class EmployeeApiController extends Controller
         return response()->json(['employee'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::all(),"designations"=>Deesignation::all(),"managers"=>Employee::all(),"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
     }
 
+    public function myProfile(Request $request,Employee $employee)
+    {
+
+        return response()->json(['employee'=>$employee,"type"=>"myProfile"],201);
+    }
     public function storeEmployee(Request $request ,Employee $employee=null)
     {
             $rules=[

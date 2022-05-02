@@ -140,3 +140,43 @@ function showEmployeeFormData(mainContent)
     document.getElementsByTagName("body")[0].appendChild(div);
 }
 
+function showMyProfile(mainContent)
+{
+    console.log(mainContent);
+    var form = createHtmlElement({tag:"form",id:"employeeForm",className:'grid formDiv'});
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.name,id:"Name",name:"name",type:"text",innerText:"Name"}));
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.email,id:"Email",name:"email",type:"email",innerText:"Email Id"}));
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.phone,id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.doj,id:"Doj",name:"doj",type:"date",innerText:"Date Of Join"}));
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.dol,id:"Anniversary",name:"dol",type:"date",innerText:"Date Of Leave"}));
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.location_id,id:"Location",name:"location_id",type:"text",innerText:"Location Of Leave"}));
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.designation_id,id:"Designation",name:"designation_id",type:"text",innerText:"Designation"}));
+    if(mainContent.employee!=undefined)
+    {
+        form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.manager_id,id:"Manager",name:"manager_id",type:"text",innerText:"Manager"}));
+    }
+
+
+
+
+
+
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
+    input.dataset.url=((mainContent.employee==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.employee.id);
+    input.dataset.csrf = mainContent.csrf;
+    form.appendChild(input);
+
+
+
+    var div =createHtmlElement({tag:"div",id:'PopUpForm'});
+
+    var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
+    var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.employee==undefined)?"Add New Details":'Edit  Details')});
+    header.appendChild(header1);
+    header.appendChild(img);
+    div.appendChild(header);
+
+    div.appendChild(form);
+    document.getElementsByTagName("body")[0].appendChild(div);
+}

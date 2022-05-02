@@ -43,7 +43,7 @@ function sidebarContainer(mainContent)
             dropdown.appendChild(ArrowIcon);
             var dropdown_content=createHtmlElement({tag:"nav",className:"dropdown-content"});
                 var My_Profile=createHtmlElement({tag:"a",className:"sidebar_item"});
-                My_Profile.dataset.url='';
+                My_Profile.dataset.url=mainContent.profileUrl;
                     var ProfileIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"ProfileIcon"});
                     My_Profile.appendChild(ProfileIcon);
                     My_Profile.appendChild(document.createTextNode("My Profile"));

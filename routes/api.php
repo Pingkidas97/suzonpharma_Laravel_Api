@@ -161,7 +161,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
 
         //  EMPLOYEE ROUTES
         Route::prefix("employee")->group(function(){
-            Route::get('/{employee}',[EmployeeApiController::class,'showEmployee'])->name("employee.employee.show");
+            Route::get('/{employee}',[EmployeeApiController::class,'myProfile'])->name("employee.employee.show");
            });
         // EMPLOYEE LOGOUT
         Route::post('logout',[EmployeeApiController::class,'logout'])->name("employee.logout");

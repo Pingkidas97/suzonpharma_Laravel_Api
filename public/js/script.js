@@ -291,6 +291,11 @@ function displayMainSection(mainContent){
             storePopUpForm();
             selectSidebar(document.querySelector("#Employee"));
             break;
+        case 'myProfile':
+            showMyProfile(mainContent);
+            closePopUpForm();
+            selectSidebar(document.querySelector("#UserName"));
+            break;
         case 'employeerole':
             showEmployeeroleFormData(mainContent);
             closePopUpForm();
