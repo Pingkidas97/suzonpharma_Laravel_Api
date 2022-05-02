@@ -164,8 +164,8 @@ function showMyProfile(mainContent)
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
-    input.dataset.url=mainContent.url;
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:'Update'});
+    input.dataset.url=mainContent.updateUrl;
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
 
