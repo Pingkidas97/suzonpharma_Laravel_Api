@@ -153,13 +153,14 @@ function closePopUpForm()
                 document.querySelectorAll("#PopUpAlert").forEach((ele,i,arr)=>{
                     ele.remove();
                 });
+                let element = createHtmlElement({tag:"a"});
+                element.dataset.url = window.sessionStorage.getItem("url");
+                CallForshowTable(element);
             }
 
         });
     });
-    // let element = createHtmlElement({tag:"a"});
-    // element.dataset.url = window.sessionStorage.getItem("url");
-    // CallForshowTable(element)
+
 
 }
 function callForStoreForm(element)
