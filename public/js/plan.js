@@ -312,7 +312,7 @@ function fieldDetailsContent(mainContent)
                     break;
                 case "allPlanLocation":
                     for (let index = 0; index < mainContent.content.count; index++) {
-                        var id="location_ido";
+                        var id="location_id";
                         var name="location_id";
                         var innerText="Location";
                         if(mainContent.content.field=="3")
