@@ -157,8 +157,8 @@ function closePopUpForm()
 
         });
     });
-    let element = createHtmlElement({tag:"a"});
-    element.dataset.url = window.sessionStorage.getItem("url");
+    // let element = createHtmlElement({tag:"a"});
+    // element.dataset.url = window.sessionStorage.getItem("url");
     // CallForshowTable(element)
 
 }

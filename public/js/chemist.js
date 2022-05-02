@@ -63,13 +63,13 @@ function showChemistTable(mainContent){
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add chemist'});
-    input.dataset.url=mainContent.storeUrl;
+    input.dataset.storeUrl=mainContent.storeUrl;
     input.dataset.amountoption = JSON.stringify(mainContent.amountoption) ;
     input.dataset.locations = JSON.stringify(mainContent.locations) ;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
         showChemistFormData({
-            url:evt.currentTarget.dataset.url,
+            url:evt.currentTarget.dataset.storeUrl,
             csrf:evt.currentTarget.dataset.csrf,
             locations:JSON.parse(evt.currentTarget.dataset.locations),
             amountoption:JSON.parse(evt.currentTarget.dataset.amountoption)});
