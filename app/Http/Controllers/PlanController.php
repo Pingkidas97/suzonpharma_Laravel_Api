@@ -71,42 +71,59 @@ class PlanController extends Controller
                     "location_id[0]"=>"At least One Location is Required",
                 ],],422);
          }
-         foreach($valuesvisitable_id["visitable_id"] as $id)
+         if( $countvisitable_id!=0)
          {
-            $idArray=explode("_",$id);
-            $location_id=$idArray[0];
-            $visitable_id=$idArray[1];
-            if(Location::find($location_id)==Null)
-            {
-                return response()->json([
-                                'message'=>"The given data was invalid.",
-                                "errors"=>[
-                                    "location_id"=>"Supplied Location Id is invalid",
-                                ],],422);
-            }
-            if(Visitable::find($visitable_id)==Null)
-            {
-                return response()->json([
-                                'message'=>"The given data was invalid.",
-                                "errors"=>[
-                                    "location_id"=>"Supplied Doctor/Cip is invalid",
-                                ],],422);
-            }
-         }
-         foreach($valuesvisitable_id["chemist_id"] as $id)
-         {
-            $idArray=explode("_",$id);
-            $chemist_id=$idArray[1];
+            foreach($valuesvisitable_id["visitable_id"] as $id)
+                {
+                    $idArray=explode("_",$id);
+                    $location_id=$idArray[0];
+                    $visitable_id=$idArray[1];
+                    if(Location::find($location_id)==Null)
+                    {
+                        return response()->json([
+                                        'message'=>"The given data was invalid.",
+                                        "errors"=>[
+                                            "location_id"=>"Supplied Location Id is invalid",
+                                        ],],422);
+                    }
+                    if(Visitable::find($visitable_id)==Null)
+                    {
+                        return response()->json([
+                                        'message'=>"The given data was invalid.",
+                                        "errors"=>[
+                                            "location_id"=>"Supplied Doctor/Cip is invalid",
+                                        ],],422);
+                    }
+                }
 
-            if(Chemist::find($chemist_id)==Null)
-            {
-                return response()->json([
-                                'message'=>"The given data was invalid.",
-                                "errors"=>[
-                                    "location_id"=>"Supplied Chemist is invalid",
-                                ],],422);
-            }
+
          }
+         if($countchemist_id!=0)
+         {
+            foreach($valuesvisitable_id["chemist_id"] as $id)
+                {
+                    $idArray=explode("_",$id);
+                    $location_id=$idArray[0];
+                    $chemist_id=$idArray[1];
+                    if(Location::find($location_id)==Null)
+                    {
+                        return response()->json([
+                                        'message'=>"The given data was invalid.",
+                                        "errors"=>[
+                                            "location_id"=>"Supplied Location Id is invalid",
+                                        ],],422);
+                    }
+                    if(Chemist::find($chemist_id)==Null)
+                    {
+                        return response()->json([
+                                        'message'=>"The given data was invalid.",
+                                        "errors"=>[
+                                            "location_id"=>"Supplied Chemist is invalid",
+                                        ],],422);
+                    }
+                }
+         }
+
          $rules = $this->getPlanValidationRule($rules);
          $values = $request->validate($rules);
          $plan = $this->storePlanModel($values);
