@@ -166,9 +166,9 @@ class EmployeeApiController extends Controller
                 array('name' => 'Team', 'url' =>route("employee.subordinate"), 'iconId' => 'SubordinatesIcon');
             }
 
-        return response()->json(['sidebar'=>$employeeDashboard,"type"=>"sidebar","name"=>Auth::user()->name,"logoutUrl"=>route("employee.logout"),"profileUrl"=>route("employee.employee.show")]);
+        return response()->json(['sidebar'=>$employeeDashboard,"type"=>"sidebar","name"=>Auth::user()->name,"logoutUrl"=>route("employee.logout")]);
         // return response()->json(['Reports'=>$user->getAllEmployees()],201);
-        // return json_encode(Auth::user());
+        // return json_encode(Auth::user());,"profileUrl"=>route("employee.employee.show")
     //    return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
     }
     public function dashboard(){
