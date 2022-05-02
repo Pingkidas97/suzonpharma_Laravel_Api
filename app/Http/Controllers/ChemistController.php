@@ -55,9 +55,7 @@ class ChemistController extends Controller
                 $searchUrl=route("admin.chemist.show");
                 $storeUrl=route("admin.chemist.store");
                 $dashboardUrl=route("admin.dashboard");
-                $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
-                    return $value['type']> 1;
-                });
+                $locations=Location::where('type','>','1')->get();
                 $locs = collect();
                 foreach($locations as $locaction){
                     $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
@@ -68,7 +66,9 @@ class ChemistController extends Controller
                 $searchUrl=route("employee.chemist.show");
                 $storeUrl=route("employee.chemist.store");
                 $dashboardUrl=route("employee.dashboard");
-                $locations=Location::where('type','>','1')->get();
+                $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
+                    return $value['type']> 1;
+                });
                 $locs = collect();
                 foreach($locations as $locaction){
                     $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
