@@ -61,8 +61,8 @@ class PlanController extends Controller
             // "visitable_id.*.*"=>"required|integer|exists:visitables,id|integer",
          ];
          $valuesvisitable_id = $request->validate($rules);
-         $countchemist_id=count($valuesvisitable_id["chemist_id"]);
-         $countvisitable_id=count($valuesvisitable_id["visitable_id"]);
+         $countchemist_id=isset($valuesvisitable_id["chemist_id"])?count($valuesvisitable_id["chemist_id"]):0;
+         $countvisitable_id=isset($valuesvisitable_id["visitable_id"])?count($valuesvisitable_id["visitable_id"]):0;
          if($countchemist_id==0 && $countvisitable_id==0)
          {
             return response()->json([
