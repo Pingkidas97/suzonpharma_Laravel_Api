@@ -160,7 +160,7 @@ class PlanController extends Controller
             }
             $LocationPlanVisitable=new LocationPlanVisitable;
             $LocationPlanVisitable->LocationPlans()->associate($locationplan);
-            $LocationPlanVisitable->Visitable()->associate($visitable_id);
+            $LocationPlanVisitable->Visitable()->associate(Chemist::find($visitable_id));
             $LocationPlanVisitable->save();
          }
          $msg='Great! Plan Successfully Stored ';
