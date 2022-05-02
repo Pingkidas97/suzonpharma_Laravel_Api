@@ -104,7 +104,7 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.chemist==undefined)?"Save":'Update'),});
     // input.dataset.url=((mainContent.chemist==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.chemist.id);
-    input.dataset.url=((mainContent.chemist==undefined)?mainContent.url:mainContent.storeUrl);
+    input.dataset.url=mainContent.storeUrl;
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
 

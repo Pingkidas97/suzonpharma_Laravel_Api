@@ -99,7 +99,7 @@ class ChemistController extends Controller
                 $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
             }
         }
-        return response()->json(['chemist'=>$chemist,"type"=>"chemist","dashboardUrl"=>route("admin.dashboard"),"amountoption"=>Utility::getAmountArray(),"url"=>route("admin.chemist.store",$chemist),"csrf"=>csrf_token(),"locations"=>$locs],201);
+        return response()->json(['chemist'=>$chemist,"type"=>"chemist","dashboardUrl"=>route("admin.dashboard"),"amountoption"=>Utility::getAmountArray(),"storeUrl"=>route("admin.chemist.store",$chemist),"csrf"=>csrf_token(),"locations"=>$locs],201);
     }
 
     public function storeChemist(Request $request ,chemist $chemist=null)
