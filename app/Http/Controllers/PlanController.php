@@ -98,7 +98,7 @@ class PlanController extends Controller
             $idArray=explode("_",$id);
             $chemist_id=$idArray[1];
 
-            if(Chemist::find($visitable_id)==Null)
+            if(Chemist::find($chemist_id)==Null)
             {
                 return response()->json([
                                 'message'=>"The given data was invalid.",
