@@ -55,20 +55,28 @@ class ChemistController extends Controller
                 $searchUrl=route("admin.chemist.show");
                 $storeUrl=route("admin.chemist.store");
                 $dashboardUrl=route("admin.dashboard");
+                $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
+                    return $value['type']> 1;
+                });
+                $locs = collect();
+                foreach($locations as $locaction){
+                    $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
+                }
             }
             else{
                 $editUrl = "employee.chemist.show";
                 $searchUrl=route("employee.chemist.show");
                 $storeUrl=route("employee.chemist.store");
                 $dashboardUrl=route("employee.dashboard");
+                $locations=Location::all()->filter(function ($value, $key) {
+                    return $value['type']> 1;
+                });
+                $locs = collect();
+                foreach($locations as $locaction){
+                    $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
+                }
             }
-            $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
-                return $value['type']> 1;
-            });
-            $locs = collect();
-            foreach($locations as $locaction){
-                $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
-            }
+
             return response()->json(["chemists"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"chemistList","dashboardUrl"=>$dashboardUrl,"locations"=>$locs,"searchUrl"=>$searchUrl,"storeUrl"=>$storeUrl,"amountoption"=>Utility::getAmountArray(),"search"=>$request->search,"csrf"=>csrf_token()],200);
 
             // return response()->json(["chemists"=>($chemists->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($chemists->count() == 0)?0:intval($page),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.chemist.show"),"csrf"=>csrf_token(),"locations"=>Location::all(),"designations"=>Deesignation::all(),"managers"=>chemist::all(),"search"=> $request->search],201);
