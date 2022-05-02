@@ -297,7 +297,29 @@ function fieldDetailsContent(mainContent)
                                             cipLi.appendChild(visitablecipUL);
                                         locationLi.appendChild(visitableUL);
                                 }
-
+                                if(locationData.chemist.length>0)
+                                {
+                                    // let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+                                    let chemistLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi cipLi list"});
+                                        var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'cipheading'+locationData['id']});
+                                        chemistLi.appendChild(checkbox);
+                                        var label=createHtmlElement({tag:"label",innerText:'Chemist',className:"visitabletypename",for:'cipheading'+locationData['id']});
+                                        chemistLi.appendChild(label);
+                                        visitableUL.appendChild(chemistLi);
+                                        let visitablecipUL =createHtmlElement({tag:"ul"});
+                                            for (const iii in locationData.chemist)
+                                            {
+                                                let chemist=locationData.chemist[iii];
+                                                let chemistLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
+                                                    var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+chemist['id'],name:"visitable_id["+i+"][]",type:"checkbox",id:"cip"+cip['id'],className:"visitable"});
+                                                    chemistLi.appendChild(checkbox);
+                                                    var label=createHtmlElement({tag:"label",className:"VisibleName",for:"cip"+chemist['id'],innerText:chemist['name']+' ( '+chemist.contact_person+' ) - '+chemist.phone})
+                                                    chemistLi.appendChild(label);
+                                                visitablecipUL.appendChild(chemistLi);
+                                            }
+                                            chemistLi.appendChild(visitablecipUL);
+                                        locationLi.appendChild(visitableUL);
+                                }
 
                         }
                         div.appendChild(outerUL);

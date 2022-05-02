@@ -102,7 +102,6 @@ class Location extends Model
     }
 
     public function getRequiredDataForPlan():\stdClass{
-        dump($this->chemists);
         $loc = new \stdClass();
         $loc->id = $this->id;
         $loc->name = $this->name;
@@ -129,7 +128,7 @@ class Location extends Model
             $che->name = $chemist->name;
             $che->phone = $chemist->phone;
             $che->contact_person = $chemist->contact_person;
-
+            $loc->chemist =$loc->chemist->concat([$che]);
         }
         return $loc;
     }
