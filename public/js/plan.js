@@ -311,9 +311,9 @@ function fieldDetailsContent(mainContent)
                                             {
                                                 let chemist=locationData.chemist[iii];
                                                 let chemistLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
-                                                    var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+chemist['id'],name:"visitable_id["+i+"][]",type:"checkbox",id:"cip"+cip['id'],className:"visitable"});
+                                                    var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+chemist['id'],name:"visitable_id["+i+"][]",type:"checkbox",id:"chemist"+chemist['id'],className:"visitable"});
                                                     chemistLi.appendChild(checkbox);
-                                                    var label=createHtmlElement({tag:"label",className:"VisibleName",for:"cip"+chemist['id'],innerText:chemist['name']+' ( '+chemist.contact_person+' ) - '+chemist.phone})
+                                                    var label=createHtmlElement({tag:"label",className:"VisibleName",for:"chemist"+chemist['id'],innerText:chemist['name']+' ( '+chemist.contact_person+' ) - '+chemist.phone})
                                                     chemistLi.appendChild(label);
                                                 visitablecipUL.appendChild(chemistLi);
                                             }
