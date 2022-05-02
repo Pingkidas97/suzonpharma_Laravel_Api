@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Chemist;
 use App\Models\Employee;
 use App\Models\Location;
 use App\Models\LocationPlan;
@@ -55,6 +56,7 @@ class PlanController extends Controller
             // 'location_id'=>"required|array",
             // "location_id.*"=>"required|integer|exists:locations,id|integer",
             'visitable_id'=>"required|array",
+            'chemist_id'=>"required|array",
             // "visitable_id.*"=>"required|array|size:".$size,
             // "visitable_id.*.*"=>"required|integer|exists:visitables,id|integer",
          ];
@@ -82,10 +84,42 @@ class PlanController extends Controller
                                 ],],422);
             }
          }
+         foreach($valuesvisitable_id["visitable_id"] as $id)
+         {
+            $idArray=explode("_",$id);
+            $chemist_id=$idArray[1];
+
+            if(Chemist::find($visitable_id)==Null)
+            {
+                return response()->json([
+                                'message'=>"The given data was invalid.",
+                                "errors"=>[
+                                    "location_id"=>"Supplied Chemist is invalid",
+                                ],],422);
+            }
+         }
          $rules = $this->getPlanValidationRule($rules);
          $values = $request->validate($rules);
          $plan = $this->storePlanModel($values);
          foreach($valuesvisitable_id["visitable_id"] as $id)
+         {
+            $idArray=explode("_",$id);
+            $location_id=$idArray[0];
+            $visitable_id=$idArray[1];
+            $locationplan = LocationPlan::where("plan_id", $plan->id)->where("location_id", $location_id)->get()->first();
+            if($locationplan == null)
+            {
+                $locationplan = new LocationPlan;
+                $locationplan->plans()->associate($plan);
+                $locationplan->Location()->associate($location_id);
+                $locationplan->save();
+            }
+            $LocationPlanVisitable=new LocationPlanVisitable;
+            $LocationPlanVisitable->LocationPlans()->associate($locationplan);
+            $LocationPlanVisitable->Visitable()->associate($visitable_id);
+            $LocationPlanVisitable->save();
+         }
+         foreach($valuesvisitable_id["chemist_id"] as $id)
          {
             $idArray=explode("_",$id);
             $location_id=$idArray[0];
