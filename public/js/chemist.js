@@ -65,11 +65,13 @@ function showChemistTable(mainContent){
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add chemist'});
     input.dataset.url=mainContent.storeUrl;
     input.dataset.amountoption = JSON.stringify(mainContent.amountoption) ;
+    input.dataset.locations = JSON.stringify(mainContent.locations) ;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
         showChemistFormData({
             url:evt.currentTarget.dataset.url,
             csrf:evt.currentTarget.dataset.csrf,
+            locations:JSON.parse(evt.currentTarget.dataset.locations),
             amountoption:JSON.parse(evt.currentTarget.dataset.amountoption)});
         closePopUpForm();
         storePopUpForm();
