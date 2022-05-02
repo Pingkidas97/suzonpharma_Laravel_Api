@@ -14,6 +14,16 @@ function initialiseCalender(mainContent)
                 startdayposition = -1;
             }
             td.className='table_text';
+            for (const key in  mainContent.plans) {
+                if (Object.hasOwnProperty.call(object, key)) {
+                    const element = object[key];
+                    if((element.day==showDate) &&(element.duration=='full'))
+                    {
+                        td.style="color:green;";
+                    }
+
+                }
+            }
             if(day==showDate)
             {
                 td.classList.add('currentday');
