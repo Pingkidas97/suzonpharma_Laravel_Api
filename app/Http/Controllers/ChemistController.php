@@ -12,9 +12,9 @@ use Illuminate\Support\Facades\Auth;
 class ChemistController extends Controller
 {
     public function showChemist(Request $request,Chemist $chemist=null)
-    {
+    {$user = Auth::user();
         if($chemist==null)
-        {  $user = Auth::user();
+        {
             $page=$request->page;
             $search=strtolower ($request->search);
             if($page == null)$page = 1;
@@ -81,8 +81,25 @@ class ChemistController extends Controller
 
             //return response()->json(['chemists'=>chemist::all()],201);
         }
+        if(get_class($user) == User::class)
+        {
+            $locations=Location::where('type','>','1')->get();
+            $locs = collect();
+            foreach($locations as $locaction){
+                $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
+            }
+        }
+        else{
 
-        return response()->json(['chemist'=>$chemist,"type"=>"chemist","dashboardUrl"=>route("admin.dashboard"),"amountoption"=>Utility::getAmountArray(),"url"=>route("admin.chemist.show"),"csrf"=>csrf_token()],201);
+            $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
+                return $value['type']> 1;
+            });
+            $locs = collect();
+            foreach($locations as $locaction){
+                $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
+            }
+        }
+        return response()->json(['chemist'=>$chemist,"type"=>"chemist","dashboardUrl"=>route("admin.dashboard"),"amountoption"=>Utility::getAmountArray(),"url"=>route("admin.chemist.show"),"csrf"=>csrf_token(),"locations"=>$locs],201);
     }
 
     public function storeChemist(Request $request ,chemist $chemist=null)
