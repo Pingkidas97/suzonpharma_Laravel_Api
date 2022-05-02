@@ -14,6 +14,6 @@ class LocationPlanVisitable extends Model
     }
     public function Visitable()
     {
-        return $this->belongsTo(Visitable::class, "visitable_id");
+        return $this->morphTo();
     }
 }

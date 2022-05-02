@@ -25,5 +25,8 @@ class Chemist extends Model
     {
         return $this->belongsTo(Location::class, "location_id");
     }
+    public function locationPlanVisitable(){
+        return $this->morphMany(LocationPlanVisitable::class, "visitable");
+    }
 
 }

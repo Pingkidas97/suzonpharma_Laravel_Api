@@ -29,6 +29,9 @@ class Visitable extends Model
     {
         return $this->hasOne(Cip::class,'id');
     }
+    public function locationPlanVisitable(){
+        return $this->morphMany(LocationPlanVisitable::class, "visitable");
+    }
     public function report()
     {
         return $this->hasMany(Report::class,'id');
