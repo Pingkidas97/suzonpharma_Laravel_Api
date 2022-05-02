@@ -55,13 +55,22 @@ class PlanController extends Controller
             $rules=[
             // 'location_id'=>"required|array",
             // "location_id.*"=>"required|integer|exists:locations,id|integer",
-            'visitable_id'=>"required|array",
-            'chemist_id'=>"required|array",
+            'visitable_id'=>"nullable|array",
+            'chemist_id'=>"nullable|array",
             // "visitable_id.*"=>"required|array|size:".$size,
             // "visitable_id.*.*"=>"required|integer|exists:visitables,id|integer",
          ];
          $valuesvisitable_id = $request->validate($rules);
-
+         $countchemist_id=count($valuesvisitable_id["chemist_id"]);
+         $countvisitable_id=count($valuesvisitable_id["visitable_id"]);
+         if($countchemist_id==0 && $countvisitable_id==0)
+         {
+            return response()->json([
+                'message'=>"The given data was invalid.",
+                "errors"=>[
+                    "location_id[0]"=>"At least One Location is Required",
+                ],],422);
+         }
          foreach($valuesvisitable_id["visitable_id"] as $id)
          {
             $idArray=explode("_",$id);
@@ -84,7 +93,7 @@ class PlanController extends Controller
                                 ],],422);
             }
          }
-         foreach($valuesvisitable_id["visitable_id"] as $id)
+         foreach($valuesvisitable_id["chemist_id"] as $id)
          {
             $idArray=explode("_",$id);
             $chemist_id=$idArray[1];
