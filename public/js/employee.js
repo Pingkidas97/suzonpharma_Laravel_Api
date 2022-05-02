@@ -152,10 +152,10 @@ function showMyProfile(mainContent)
         form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.dol,id:"Anniversary",name:"dol",type:"date",innerText:"Date Of Leave",disabled:"true"}));
     }
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.location,id:"Location",name:"location_id",type:"text",innerText:"Location",disabled:"true"}));
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.designation,id:"Designation",name:"designation_id",type:"text",innerText:"Designation",disabled:"disabled"}));
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.designation,id:"Designation",name:"designation_id",type:"text",innerText:"Designation",disabled:true}));
     if(mainContent.employee.manager_id!=undefined)
     {
-        form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.manager,id:"Manager",name:"manager_id",type:"text",innerText:"Manager",disabled:"true"}));
+        form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.manager,id:"Manager",name:"manager_id",type:"text",innerText:"Manager",disabled:true}));
     }
 
 
