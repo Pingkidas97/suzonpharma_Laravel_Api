@@ -114,7 +114,6 @@ class ChemistController extends Controller
                 'location_id'=> 'required|exists:locations,id|integer',
                 'status'=>'nullable',
                 ];
-dd($rules);
             $values = $request->validate($rules);
             if($chemist==null)
             {
