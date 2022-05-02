@@ -102,6 +102,7 @@ class Location extends Model
     }
 
     public function getRequiredDataForPlan():\stdClass{
+        dd($this->chemists);
         $loc = new \stdClass();
         $loc->id = $this->id;
         $loc->name = $this->name;
