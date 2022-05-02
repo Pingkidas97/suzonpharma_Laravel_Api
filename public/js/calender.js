@@ -19,7 +19,7 @@ function initialiseCalender(mainContent)
                     const element = mainContent.plans[key];
                     if((element.day==showDate) &&(element.duration=='full'))
                     {
-                        td.style="color:green;";
+                        td.style="color:#a8f0a8;";
                     }
 
                 }
