@@ -83,6 +83,7 @@ class ChemistController extends Controller
         }
         if(get_class($user) == User::class)
         {
+            $storeUrl=route("admin.chemist.store");
             $locations=Location::where('type','>','1')->get();
             $locs = collect();
             foreach($locations as $locaction){
@@ -90,7 +91,7 @@ class ChemistController extends Controller
             }
         }
         else{
-
+            $storeUrl=route("employee.chemist.store");
             $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
                 return $value['type']> 1;
             });
@@ -99,7 +100,7 @@ class ChemistController extends Controller
                 $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
             }
         }
-        return response()->json(['chemist'=>$chemist,"type"=>"chemist","dashboardUrl"=>route("admin.dashboard"),"amountoption"=>Utility::getAmountArray(),"storeUrl"=>route("admin.chemist.store",$chemist),"csrf"=>csrf_token(),"locations"=>$locs],201);
+        return response()->json(['chemist'=>$chemist,"type"=>"chemist","dashboardUrl"=>route("admin.dashboard"),"amountoption"=>Utility::getAmountArray(),"storeUrl"=>$storeUrl,"csrf"=>csrf_token(),"locations"=>$locs],201);
     }
 
     public function storeChemist(Request $request ,chemist $chemist=null)
