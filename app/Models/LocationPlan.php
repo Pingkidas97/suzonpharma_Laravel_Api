@@ -23,6 +23,17 @@ class LocationPlan extends Model
     }
     public function locationPlanTransits()
     {
-        return $this->hasMany(LocationPlanTransit::class, "locationPlan_id");
+        return $this->hasOne(LocationPlanTransit::class, "locationPlan_id");
+    }
+    public function getRequiredData(){
+        $lp = new \stdClass();
+        $lp->location_id = $this->location_id;
+        $lp->visitables = collect();
+        foreach($this->locationPlanVisitables as $visitable){
+            $lp->visitables = $lp->vistables->concat([$visitable->getRequiredData()]);
+        }
+        $lp->transit = $this->locationPlanTransits->transit_type;
+
+        return $lp;
     }
 }

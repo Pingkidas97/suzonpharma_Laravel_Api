@@ -33,11 +33,9 @@ class Plan extends Model
         $pl->duration = $this->duration;
         $pl->showdate=date("d-M-Y", strtotime($this->plan_date));
         $pl->locplan = collect();
-        $pl->cip = collect();
+        // $pl->cip = collect();
         foreach($this->locationPlans as $locationPlan){
-            $lp = new \stdClass();
-            $lp->location_id = $locationPlan->location_id;
-            $pl->locplan = $pl->locplan->concat([$lp]);
+            $pl->locplan = $pl->locplan->concat([$locationPlan->getRequiredData()]);
         }
         return $pl;
     }

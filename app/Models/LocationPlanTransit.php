@@ -13,4 +13,5 @@ class LocationPlanTransit extends Model
     {
         return $this->belongsTo(LocationPlan::class, "locationPlan_id");
     }
+
 }

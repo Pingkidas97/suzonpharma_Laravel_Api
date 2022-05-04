@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use stdClass;
 
 class LocationPlanVisitable extends Model
 {
@@ -15,5 +16,11 @@ class LocationPlanVisitable extends Model
     public function Visitable()
     {
         return $this->morphTo();
+    }
+    public function getRequiredData(){
+        $visitable = new stdClass();
+        $visitable->id = $this->Visitable->id;
+        $visitable->class = get_class($this->Visitable);
+        return $visitable;
     }
 }
