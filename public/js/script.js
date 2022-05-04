@@ -296,7 +296,6 @@ function displayMainSection(mainContent){
             showMyProfile(mainContent);
             closePopUpForm();
             storePopUpForm();
-            editForm();
             selectSidebar(document.querySelector("#userSection"));
             break;
         case 'employeerole':
@@ -352,6 +351,7 @@ function displayMainSection(mainContent){
         case "plan":
             planContent(mainContent);
             initialiseCalender(mainContent);
+            editForm();
             selectSidebar(document.querySelector("#Plan"));
             break;
         case "fieldDetails":
