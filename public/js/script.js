@@ -354,6 +354,12 @@ function displayMainSection(mainContent){
             editForm();
             selectSidebar(document.querySelector("#Plan"));
             break;
+        case "planDateForm":
+            planContent(mainContent);
+            initialiseCalender(mainContent);
+            editForm();
+            selectSidebar(document.querySelector("#Plan"));
+            break;
         case "fieldDetails":
             fieldDetailsContent(mainContent);
             initialiseHideShow();
