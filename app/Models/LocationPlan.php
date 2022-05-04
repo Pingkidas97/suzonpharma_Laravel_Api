@@ -32,8 +32,9 @@ class LocationPlan extends Model
         foreach($this->locationPlanVisitables as $visitable){
             $lp->visitables = $lp->vistables->concat([$visitable->getRequiredData()]);
         }
-        $lp->transit = $this->locationPlanTransits->transit_type;
-
+        if($this->locationPlanTransits!=null){
+            $lp->transit = $this->locationPlanTransits->transit_type;
+        }
         return $lp;
     }
 }
