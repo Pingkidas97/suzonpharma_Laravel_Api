@@ -22,7 +22,7 @@ function initialiseCalender(mainContent)
                     {
                         td.style="color:#a8f0a8;";
                         td.dataset.url=element.storeUrl;
-                        td.className='editPlan';
+                        td.className='editPlan table_text';
                         count++;
                         break;
                     }
@@ -31,7 +31,7 @@ function initialiseCalender(mainContent)
                         {
                             td.style="color:#b09f9f;";
                             td.dataset.url=element.storeUrl;
-                            td.className='editPlan';
+                            td.className='editPlan table_text';
                             count++;
 
                         }
@@ -41,7 +41,7 @@ function initialiseCalender(mainContent)
                             {
                                 td.style="color:#a8f0a8;";
                                 td.dataset.url=element.storeUrl;
-                                td.className='editPlan';
+                                td.className='editPlan table_text';
                                 count++;
                                 break;
 
