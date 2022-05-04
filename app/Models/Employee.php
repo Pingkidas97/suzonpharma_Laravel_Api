@@ -97,7 +97,7 @@ class Employee extends Model
     {
         return $this->hasMany(Plan::class);
     }
-    public function getNextMonthPlan():Collection
+    public function getNextMonthPlan(string $storeUrl):Collection
     {
         $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-d");
         $endDate = Carbon::now()->addMonths(2)->setDay(1)->subDay()->format("Y-m-d");
@@ -107,6 +107,7 @@ class Employee extends Model
             $pl = new \stdClass;
             $pl->day = Carbon::createFromFormat("Y-m-d", $plan->plan_date)->format("d");
             $pl->duration = $plan->duration;
+            $pl->storeUrl=route($storeUrl,$this);
             $retPlan = $retPlan->concat([$pl]);
         }
         return $retPlan;

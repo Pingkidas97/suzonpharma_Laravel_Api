@@ -28,11 +28,11 @@ class PlanController extends Controller
         if(get_class($user) == User::class)
         {
 
-            if($employee==null)
-            {
-                return response()->json(['employees'=>Employee::all()],201);
-            }
-            return response()->json(['plans'=>$employee->plans->pluck('plan_date')],201);
+            // if($employee==null)
+            // {
+            //     return response()->json(['employees'=>Employee::all()],201);
+            // }
+            return response()->json(['plans'=>$employee->plans],201);
         }
         if($employee==null)
         {
@@ -343,7 +343,7 @@ class PlanController extends Controller
         $day=$carbon->firstOfMonth()->day;
         $firstday=$carbon->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
-        $plan=$user->getNextMonthPlan();
+        $plan=$user->getNextMonthPlan("employee.plan.show");
         return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store"),"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"adminHQ"=>$user->getHq()]);
      }
 }

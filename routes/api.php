@@ -225,7 +225,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
          Route::prefix("plan")->group(function(){
             Route::get('/',[PlanController::class,'nextMonthPlan'])->name("employee.plan.nextMonthPlan");
 
-            // Route::get('/{employee?}',[PlanController::class,'showPlan'])->name("employee.plan.show");
+            Route::get('/{plan}',[PlanController::class,'showPlan'])->name("employee.plan.show");
             // Route::get('employee/{employee}/{date}',[ReportController::class,'showDateReport']);
 
              //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
