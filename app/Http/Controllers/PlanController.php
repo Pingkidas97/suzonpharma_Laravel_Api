@@ -34,20 +34,20 @@ class PlanController extends Controller
             // }
             return response()->json(['plans'=>$user->plans],201);
         }
-        if($plan==null)
-        {
-            return response()->json(['employees'=>$user->plans],201);
+        // if($plan==null)
+        // {
+        //     return response()->json(['employees'=>$user->plans],201);
 
-        }
-        if(!$user->getAllEmployees()->pluck('id')->contains($employee->id)){
-            return response()->json([
-                'message'=>"The given data was invalid.",
-                "errors"=>[
-                    "Employee"=>"You cannot show this employee plan",
-                ],],422);
-        }
+        // }
+        // if(!$user->getAllEmployees()->pluck('id')->contains($employee->id)){
+        //     return response()->json([
+        //         'message'=>"The given data was invalid.",
+        //         "errors"=>[
+        //             "Employee"=>"You cannot show this employee plan",
+        //         ],],422);
+        // }
 
-        return response()->json(['plans'=>$employee->plans->pluck('plan_date')],201);
+        return response()->json(['plans'=>$user->plans],201);
 
     }
     public function StoreFieldWorkdata(Request $request)
