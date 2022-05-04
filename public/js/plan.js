@@ -7,6 +7,17 @@ initializeWorkTypeChange=()=>{
 
 
 }
+initialiseSelectField=(mainContent)=>{
+
+    var storeDatalocplan=mainContent.plans.locplan;
+    for (const key in storeDatalocplan) {
+        if (Object.hasOwnProperty.call(storeDatalocplan, key)) {
+            const element = storeDatalocplan[key];
+            alert(key);
+        }
+    }
+    // input[name*='chemist_id'][value='8_4']
+}
 initialiseHideShow=()=>{
     document.querySelectorAll(".locationLi").forEach(element => {
         element.addEventListener('click',function(evt){
@@ -254,13 +265,7 @@ function fieldDetailsContent(mainContent)
                                 locationLi.appendChild(gridDiv);
                             outerUL.appendChild(locationLi);
                                 let visitableUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
-                                var storeDatalocplan=mainContent.plans.locplan;
-                                for (const key in storeDatalocplan) {
-                                    if (Object.hasOwnProperty.call(storeDatalocplan, key)) {
-                                        const element = storeDatalocplan[key];
-                                        alert(element);
-                                    }
-                                }
+
                                 if(locationData.doc.length>0)
                                 {
                                     let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi doctorli list"});

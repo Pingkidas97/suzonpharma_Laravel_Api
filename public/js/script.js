@@ -360,6 +360,7 @@ function displayMainSection(mainContent){
             storePopUpForm();
             fieldDetailsContent(mainContent);
             initialiseHideShow();
+            initialiseSelectField(mainContent);
             selectSidebar(document.querySelector("#Plan"));
             break;
         case "fieldDetails":
