@@ -97,15 +97,19 @@ class EmployeeApiController extends Controller
 
             }
 
-            $employee->name = $values["name"];
+            $user = Auth::user();
+            if(get_class($user) == User::class){
+                $employee->name = $values["name"];
+                $employee->doj = $values["doj"];
+                $employee->email = $values["email"];
+                $employee->status = $values["status"]??1;
+                $employee->designation()->associate(Deesignation::find($values["designation_id"]));
+                $employee->manager()->associate(Employee::find($values["manager_id"]));
+                $employee->headQuarter()->associate(Location::find($values["location_id"]));
+                $employee->creator()->associate(Auth::user());
+            }
             $employee->phone = $values["phone"];
-            $employee->doj = $values["doj"];
-            $employee->email = $values["email"];
-            $employee->status = $values["status"]??1;
-            $employee->designation()->associate(Deesignation::find($values["designation_id"]));
-            $employee->manager()->associate(Employee::find($values["manager_id"]));
-            $employee->headQuarter()->associate(Location::find($values["location_id"]));
-            $employee->creator()->associate(Auth::user());
+
             $employee->save();
             $msg1='Mail Sent Successfully';
             $msg='Great! employee Successfully Stored ';
