@@ -21,4 +21,8 @@ class LocationPlan extends Model
     {
         return $this->hasMany(LocationPlanVisitable::class, "locationPlan_id");
     }
+    public function locationPlanTransits()
+    {
+        return $this->hasMany(LocationPlanTransit::class, "locationPlan_id");
+    }
 }

@@ -21,9 +21,23 @@ class Plan extends Model
         return $this->belongsTo(Work::class, "type_id");
     }
 
-    public function locationPlan()
+    public function locationPlans()
     {
         return $this->hasMany(LocationPlan::class, "plan_id");
+    }
+    public function getRequiredData():\stdClass{
+        $pl = new \stdClass();
+        $pl->id = $this->id;
+        $pl->plan_date = $this->plan_date;
+        $pl->locplan = collect();
+        $pl->cip = collect();
+        foreach($this->locationPlans as $locationPlan){
+            $lp = new \stdClass();
+            $lp->id = $locationPlan->id;
+            $lp->location_id = $locationPlan->location_id;
+            $pl->locplan = $pl->locplan->concat([$lp]);
+        }
+        return $pl;
     }
 
 }
