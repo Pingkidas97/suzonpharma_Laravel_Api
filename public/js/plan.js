@@ -13,7 +13,7 @@ initialiseSelectField=(mainContent)=>{
     for (const key in storeDatalocplan) {
         if (Object.hasOwnProperty.call(storeDatalocplan, key)) {
             const element = storeDatalocplan[key];
-            alert(key.location_id);
+            alert(element.location_id);
         }
     }
     // input[name*='chemist_id'][value='8_4']
