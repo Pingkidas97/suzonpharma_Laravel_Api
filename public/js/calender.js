@@ -41,6 +41,7 @@ function initialiseCalender(mainContent)
 
                         }
                     }
+                    td.dataset.showUrl=element.storeUrl;
 
                 }
             }
