@@ -73,7 +73,7 @@ function initialiseCalender(mainContent)
                 td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
                 td.addEventListener("click", (evt)=>{
                     showPlanFormData({
-                        storeUrl:evt.currentTarget.dataset.storeUrl,
+                        url:evt.currentTarget.dataset.storeUrl,
                         works:JSON.parse(evt.currentTarget.dataset.works),
                         durations:JSON.parse(evt.currentTarget.dataset.durations),
                         adminHQ:JSON.parse(evt.currentTarget.dataset.adminHQ),

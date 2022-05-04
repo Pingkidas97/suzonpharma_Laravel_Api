@@ -28,12 +28,13 @@ class Plan extends Model
     public function getRequiredData():\stdClass{
         $pl = new \stdClass();
         $pl->id = $this->id;
-        $pl->plan_date = $this->plan_date;
+        $pl->date = $this->plan_date;
+        $pl->field = $this->type_id;
+        $pl->showdate=date("d-M-Y", strtotime($this->plan_date));
         $pl->locplan = collect();
         $pl->cip = collect();
         foreach($this->locationPlans as $locationPlan){
             $lp = new \stdClass();
-            $lp->id = $locationPlan->id;
             $lp->location_id = $locationPlan->location_id;
             $pl->locplan = $pl->locplan->concat([$lp]);
         }
