@@ -21,14 +21,17 @@ function initialiseCalender(mainContent)
                     if((element.day==showDate) &&(element.duration=='full'))
                     {
                         td.style="color:#a8f0a8;";
-                        td.dataset.showUrl=element.storeUrl;
+                        td.dataset.url=element.storeUrl;
+                        td.className='editPlan';
+                        count++;
                         break;
                     }
                     else{
                         if((element.day==showDate) && (element.duration=='half') && (count==0))
                         {
                             td.style="color:#b09f9f;";
-                            td.dataset.showUrl=element.storeUrl;
+                            td.dataset.url=element.storeUrl;
+                            td.className='editPlan';
                             count++;
 
                         }
@@ -37,7 +40,9 @@ function initialiseCalender(mainContent)
                             if((element.day==showDate) && (element.duration=='half') && (count==1))
                             {
                                 td.style="color:#a8f0a8;";
-                                td.dataset.showUrl=element.storeUrl;
+                                td.dataset.url=element.storeUrl;
+                                td.className='editPlan';
+                                count++;
                                 break;
 
                             }
@@ -56,9 +61,9 @@ function initialiseCalender(mainContent)
             {
                 td.style="color:red;";
             }
-            else if(mainContent.type=='plan' && showDate!='')
+            else if(mainContent.type=='plan' && showDate!='' && count!=0)
             {
-                td.dataset.url=mainContent.storeUrl;
+                td.dataset.storeUrl=mainContent.storeUrl;
                 td.dataset.csrf=mainContent.csrf;
                 td.dataset.date = JSON.stringify(mainContent.year+'-'+mainContent.monthNo+'-'+showDate) ;
                 td.dataset.showdate = JSON.stringify(showDate+' '+mainContent.month+','+mainContent.year) ;
@@ -67,7 +72,7 @@ function initialiseCalender(mainContent)
                 td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
                 td.addEventListener("click", (evt)=>{
                     showPlanFormData({
-                        url:evt.currentTarget.dataset.url,
+                        storeUrl:evt.currentTarget.dataset.storeUrl,
                         works:JSON.parse(evt.currentTarget.dataset.works),
                         durations:JSON.parse(evt.currentTarget.dataset.durations),
                         adminHQ:JSON.parse(evt.currentTarget.dataset.adminHQ),
