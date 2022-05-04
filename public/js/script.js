@@ -99,7 +99,7 @@ function createHtmlElement(data)
    htmlTag.src=(data.src!= undefined) ? data.src : '';
    htmlTag.style=(data.style!= undefined) ? data.style : '';
    htmlTag.name=(data.name!= undefined) ? data.name : '';
-   htmlTag.readonly=(data.readonly!= undefined) ? data.readonly : '';
+   htmlTag.readOnly=(data.readOnly!= undefined) ? data.readOnly : '';
    htmlTag.disabled=(data.disabled!= undefined) ? data.disabled : '';
    htmlTag.placeholder=(data.placeholder!= undefined) ? data.placeholder : '';
    data.selected != undefined?htmlTag.selected="selected":"";
