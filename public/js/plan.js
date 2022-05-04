@@ -19,12 +19,14 @@ initialiseSelectField=(mainContent)=>{
                     const elementvisitables = element.visitables[key];
                     if(elementvisitables.class=="App\Models\Chemist"){
                       var inputfield="input[name*='chemist_id'][value='"+element.location_id+"_"+elementvisitables.id+"']";
+                      inputfield.checked=true;
                     }
                     else  if(elementvisitables.class=="App\Models\Visitable"){
                         var inputfield="input[name*='visitable_id'][value='"+element.location_id+"_"+elementvisitables.id+"']";
+                        inputfield.checked=true;
                       }
 
-                      inputfield.checked=true;
+
                 }
             }
         }
