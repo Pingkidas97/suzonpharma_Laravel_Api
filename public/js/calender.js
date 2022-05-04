@@ -41,7 +41,10 @@ function initialiseCalender(mainContent)
 
                         }
                     }
-                    td.dataset.showUrl=element.storeUrl;
+                    if(element.day==showDate)
+                    {
+                        td.dataset.showUrl=element.storeUrl;
+                    }
 
                 }
             }
