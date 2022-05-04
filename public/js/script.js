@@ -296,6 +296,7 @@ function displayMainSection(mainContent){
             showMyProfile(mainContent);
             closePopUpForm();
             storePopUpForm();
+            editForm();
             selectSidebar(document.querySelector("#userSection"));
             break;
         case 'employeerole':
