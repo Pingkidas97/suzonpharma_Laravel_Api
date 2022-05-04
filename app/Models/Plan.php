@@ -30,6 +30,7 @@ class Plan extends Model
         $pl->id = $this->id;
         $pl->date = $this->plan_date;
         $pl->field = $this->type_id;
+        $pl->duration = $this->duration;
         $pl->showdate=date("d-M-Y", strtotime($this->plan_date));
         $pl->locplan = collect();
         $pl->cip = collect();

@@ -198,8 +198,8 @@ function showPlanFormData(mainContent)
     form.appendChild(createHtmlElement({tag:"label",innerText:'Date : '+((mainContent.plans!=undefined)?mainContent.plans.showdate:mainContent.showdate),style:'grid-column: 1 / 3;'}));
     form.appendChild(createHtmlElement({tag:"input",value:mainContent.date,id:"plan_date",name:"plan_date",type:"hidden"}));
     form.appendChild(createHtmlElement({tag:"input",disabled:'',name:"checked",type:"hidden"}));
-    form.appendChild(createFieldSet({tag:"select",value:'',id:"type",name:"type_id",innerText:"Work Type",list:mainContent.works}));
-    form.appendChild(createFieldSet({tag:"select",value:'',id:"duration",name:"duration",innerText:"Duration",list:mainContent.durations}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.plans!=undefined)?mainContent.plans.field:''),id:"type",name:"type_id",innerText:"Work Type",list:mainContent.works}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.plans!=undefined)?mainContent.plans.duration:''),id:"duration",name:"duration",innerText:"Duration",list:mainContent.durations}));
 
 
     var div =createHtmlElement({tag:"div",id:'PopUpForm'});
