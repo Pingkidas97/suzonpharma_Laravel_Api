@@ -47,7 +47,7 @@ class PlanController extends Controller
         //         ],],422);
         // }
 
-        return response()->json(['plans'=>$plan,'type'=>'planDateForm'],201);
+        return response()->json(['plans'=>$plan->locationPlan,'type'=>'planDateForm'],201);
 
     }
     public function StoreFieldWorkdata(Request $request)
