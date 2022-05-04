@@ -254,6 +254,15 @@ function fieldDetailsContent(mainContent)
                                 locationLi.appendChild(gridDiv);
                             outerUL.appendChild(locationLi);
                                 let visitableUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+                                var storeDatalocplan=mainContent.plans.locplan;
+                                for (const key in storeDatalocplan) {
+                                    if (Object.hasOwnProperty.call(storeDatalocplan, key)) {
+                                        const element = storeDatalocplan[key];
+                                        alert(element);
+                                    }
+                                }
+                                if(locationData.doc.length>0)
+                                {
                                     let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi doctorli list"});
                                         var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'doctor'+locationData['id']});
                                         docLi.appendChild(checkbox);
@@ -267,13 +276,14 @@ function fieldDetailsContent(mainContent)
                                                 let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
                                                     var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"visitable_id["+i+"][]",type:"checkbox",id:"doc"+doc['id'],className:"visitable"});
                                                     docLi.appendChild(checkbox);
+
                                                     var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
                                                     docLi.appendChild(label);
                                                 visitabledocUL.appendChild(docLi);
                                             }
                                         docLi.appendChild(visitabledocUL);
                                     locationLi.appendChild(visitableUL);
-
+                                }
                                 if(locationData.cip.length>0)
                                 {
                                     // let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
