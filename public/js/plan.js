@@ -17,11 +17,11 @@ initialiseSelectField=(mainContent)=>{
             for (const key in element.visitables) {
                 if (Object.hasOwnProperty.call(element.visitables, key)) {
                     const elementvisitables = element.visitables[key];
-                    if(elementvisitables.class=="App\Models\Chemist"){
+                    if(elementvisitables.class.indexOf("Chemist")>-1){
                       var inputfield="input[name*='chemist_id'][value='"+element.location_id+"_"+elementvisitables.id+"']";
                       inputfield.checked=true;
                     }
-                    else  if(elementvisitables.class=="App\Models\Visitable"){
+                    else  if(elementvisitables.class.indexOf("Visitable")>-1){
                         var inputfield="input[name*='visitable_id'][value='"+element.location_id+"_"+elementvisitables.id+"']";
                         inputfield.checked=true;
                       }
