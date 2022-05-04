@@ -61,6 +61,7 @@ function initialiseCalender(mainContent)
             {
                 td.style="color:red;";
             }
+
             else if(mainContent.type=='plan' && showDate!='' && count==0)
             {
                 td.dataset.storeUrl=mainContent.storeUrl;

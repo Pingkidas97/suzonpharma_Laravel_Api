@@ -21,7 +21,7 @@ function edit_url(evt)
 
 function editForm()
 {
-    document.querySelectorAll(".editimg,.editPlan").forEach((ele,i,arr)=>{
+    document.querySelectorAll(".editimg",".editPlan").forEach((ele,i,arr)=>{
         ele.addEventListener('click',edit_url);
     });
 }
