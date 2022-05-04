@@ -14,9 +14,22 @@ initialiseSelectField=(mainContent)=>{
         if (Object.hasOwnProperty.call(storeDatalocplan, key)) {
             const element = storeDatalocplan[key];
             alert(element.location_id);
+            for (const key in element.visitables) {
+                if (Object.hasOwnProperty.call(element.visitables, key)) {
+                    const elementvisitables = element.visitables[key];
+                    if(elementvisitables.class=="App\Models\Chemist"){
+                      var inputfield="input[name*='chemist_id'][value='"+element.location_id+"_"+elementvisitables.id+"']";
+                    }
+                    else  if(elementvisitables.class=="App\Models\Visitable"){
+                        var inputfield="input[name*='visitable_id'][value='"+element.location_id+"_"+elementvisitables.id+"']";
+                      }
+
+                      document.querySelectorAll(inputfield).checkbox=true;
+                }
+            }
         }
     }
-    // input[name*='chemist_id'][value='8_4']
+    //
 }
 initialiseHideShow=()=>{
     document.querySelectorAll(".locationLi").forEach(element => {
