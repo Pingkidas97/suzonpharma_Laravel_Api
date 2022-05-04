@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Employee;
 use App\Models\Fieldwork;
 use App\Models\Utility;
 use App\Models\Work;
@@ -91,15 +92,15 @@ class WorkController extends Controller
 
         $fieldworks=$work->fieldWork;
         $user = Auth::user();
-        foreach($fieldworks as $fieldwork)
+        if(get_class($user) == Employee::class)
         {
-          $data = $fieldwork->getDataForField($user);
-          $field = $data["name"];
-          $responseArray[$field]= $data["value"];
-          $responseArray['count']= $fieldwork->count;
-          $responseArray['field']= $fieldwork->work_id;
+            $returnArray = Utility::getFieldWorkDetails($fieldworks,$user);
+            // $responseArray["type"]="fieldDetails";
+            return response()->json(["type"=>"fieldDetails","content"=>$returnArray],201);
         }
-        // $responseArray["type"]="fieldDetails";
-        return response()->json(["type"=>"fieldDetails","content"=>$responseArray],201);
+        else
+        {
+            return response('You Are Not Authorized To Create Plan')->json(401);
+        }
     }
 }

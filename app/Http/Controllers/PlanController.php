@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Chemist;
 use App\Models\Employee;
+use App\Models\Fieldwork;
 use App\Models\Location;
 use App\Models\LocationPlan;
 use App\Models\LocationPlanTransit;
@@ -46,8 +47,8 @@ class PlanController extends Controller
         //             "Employee"=>"You cannot show this employee plan",
         //         ],],422);
         // }
-
-        return response()->json(['plans'=>$plan->getRequiredData(),'type'=>'planDateForm',"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),],201);
+        $fieldworks=Fieldwork::where('work_id','=',$plan->type_id);
+        return response()->json(['plans'=>$plan->getRequiredData(),'type'=>'planDateForm',"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user)],201);
 
     }
     public function StoreFieldWorkdata(Request $request)

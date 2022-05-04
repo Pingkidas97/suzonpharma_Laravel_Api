@@ -94,6 +94,17 @@ class Utility{
                 return "";
         }
     }
-
+    public static function getFieldWorkDetails(Collection $fieldworks, $user):array{
+        $responseArray = array();
+        foreach($fieldworks as $fieldwork)
+        {
+          $data = $fieldwork->getDataForField($user);
+          $field = $data["name"];
+          $responseArray[$field]= $data["value"];
+          $responseArray['count']= $fieldwork->count;
+          $responseArray['field']= $fieldwork->work_id;
+        }
+        return $responseArray;
+    }
 
 }
