@@ -53,7 +53,7 @@ function initialiseCalender(mainContent)
 
                 }
             }
-            if(day==showDate)
+            if(mainContent.type=='dashboard' && day==showDate)
             {
                 td.classList.add('currentday');
             }
