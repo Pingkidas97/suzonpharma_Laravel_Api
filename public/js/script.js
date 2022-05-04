@@ -358,8 +358,8 @@ function displayMainSection(mainContent){
             showPlanFormData(mainContent);
             closePopUpForm();
             storePopUpForm();
-            // initialiseCalender(mainContent);
-            // editForm();
+            fieldDetailsContent(mainContent);
+            initialiseHideShow();
             selectSidebar(document.querySelector("#Plan"));
             break;
         case "fieldDetails":
