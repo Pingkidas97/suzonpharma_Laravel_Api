@@ -47,7 +47,7 @@ class PlanController extends Controller
         //             "Employee"=>"You cannot show this employee plan",
         //         ],],422);
         // }
-        $fieldworks=Fieldwork::where('work_id','=',$plan->type_id);
+        $fieldworks=Fieldwork::where('work_id','=',$plan->type_id)->get();
         return response()->json(['plans'=>$plan->getRequiredData(),'type'=>'planDateForm',"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user)],201);
 
     }
