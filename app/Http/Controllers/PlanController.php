@@ -22,7 +22,7 @@ use phpDocumentor\Reflection\Types\Null_;
 
 class PlanController extends Controller
 {
-    public function showPlan(Employee $employee=null)
+    public function showPlan(Plan $plan=null)
     {
         $user = Auth::user();
         if(get_class($user) == User::class)
@@ -32,7 +32,7 @@ class PlanController extends Controller
             // {
             //     return response()->json(['employees'=>Employee::all()],201);
             // }
-            return response()->json(['plans'=>$employee->plans],201);
+            return response()->json(['plans'=>$user->plans],201);
         }
         if($employee==null)
         {
