@@ -34,9 +34,9 @@ class PlanController extends Controller
             // }
             return response()->json(['plans'=>$user->plans],201);
         }
-        if($employee==null)
+        if($plan==null)
         {
-            return response()->json(['employees'=>$user->getAllEmployees()],201);
+            return response()->json(['employees'=>$user->plans],201);
 
         }
         if(!$user->getAllEmployees()->pluck('id')->contains($employee->id)){
