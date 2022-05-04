@@ -18,12 +18,12 @@ initialiseSelectField=(mainContent)=>{
                 if (Object.hasOwnProperty.call(element.visitables, key)) {
                     const elementvisitables = element.visitables[key];
                     if(elementvisitables.class.indexOf("Chemist")>-1){
-                      var inputfield="input[name*='chemist_id'][value='"+element.location_id+"_"+elementvisitables.id+"']";
-                      inputfield.checked=true;
+                      document.querySelector("input[name*='chemist_id'][value='"+element.location_id+"_"+elementvisitables.id+"']").checked = true;
+                    //   inputfield.checked=true;
                     }
                     else  if(elementvisitables.class.indexOf("Visitable")>-1){
-                        var inputfield="input[name*='visitable_id'][value='"+element.location_id+"_"+elementvisitables.id+"']";
-                        inputfield.checked=true;
+                        document.querySelector("input[name*='visitable_id'][value='"+element.location_id+"_"+elementvisitables.id+"']").checked = true;
+                        // inputfield.checked=true;
                       }
 
 
