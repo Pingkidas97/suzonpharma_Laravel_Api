@@ -21,12 +21,14 @@ function initialiseCalender(mainContent)
                     if((element.day==showDate) &&(element.duration=='full'))
                     {
                         td.style="color:#a8f0a8;";
+                        td.dataset.showUrl=element.storeUrl;
                         break;
                     }
                     else{
                         if((element.day==showDate) && (element.duration=='half') && (count==0))
                         {
                             td.style="color:#b09f9f;";
+                            td.dataset.showUrl=element.storeUrl;
                             count++;
 
                         }
@@ -35,16 +37,14 @@ function initialiseCalender(mainContent)
                             if((element.day==showDate) && (element.duration=='half') && (count==1))
                             {
                                 td.style="color:#a8f0a8;";
+                                td.dataset.showUrl=element.storeUrl;
                                 break;
 
                             }
 
                         }
                     }
-                    if(element.day==showDate)
-                    {
-                        td.dataset.showUrl=element.storeUrl;
-                    }
+
 
                 }
             }
