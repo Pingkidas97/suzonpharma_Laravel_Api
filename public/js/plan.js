@@ -24,7 +24,7 @@ initialiseSelectField=(mainContent)=>{
                         var inputfield="input[name*='visitable_id'][value='"+element.location_id+"_"+elementvisitables.id+"']";
                       }
 
-                      document.querySelectorAll(inputfield).checkbox=true;
+                      inputfield.checked=true;
                 }
             }
         }
