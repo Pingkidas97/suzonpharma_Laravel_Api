@@ -355,9 +355,9 @@ function displayMainSection(mainContent){
             selectSidebar(document.querySelector("#Plan"));
             break;
         case "planDateForm":
-            planContent(mainContent);
-            initialiseCalender(mainContent);
-            editForm();
+            showPlanFormData(mainContent);
+            // initialiseCalender(mainContent);
+            // editForm();
             selectSidebar(document.querySelector("#Plan"));
             break;
         case "fieldDetails":
