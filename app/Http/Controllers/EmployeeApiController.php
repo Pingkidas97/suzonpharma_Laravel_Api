@@ -133,7 +133,7 @@ class EmployeeApiController extends Controller
             'confirm_password' => 'required_with:new_password|same:new_password|max:255|min:8',
             ];
         $values = $request->validate($rules);
-        dd(["database"=>$employee->password,'client'=>Hash::make($values["old_password"])]);
+        // dd(["database"=>$employee->password,'client'=>Hash::make($values["old_password"])]);
         // dd(["email"=>Auth::user()->email,"password"=>$values["old_password"], "hash"=>Hash::make($values["old_password"]), "database_password"=>Auth::user()->password]);
         // $database_old_pass=$employee->password;
 
