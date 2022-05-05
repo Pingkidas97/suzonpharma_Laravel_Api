@@ -74,7 +74,7 @@ class Utility{
             $pagination["previousPage"]=Utility::getPaginationPage($parmeters, $page-1, $routeName);
         }
         $details = new \stdClass();
-        $details->page = $page;
+        $details->page =( $lastPage==0)?0: $page;
         $details->last = $lastPage;
         $pagination["currentPage"]=$details;
 
