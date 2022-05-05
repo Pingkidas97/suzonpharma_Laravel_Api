@@ -133,11 +133,7 @@ class EmployeeApiController extends Controller
             'confirm_password' => 'required_with:new_password|same:new_password|max:255|min:8',
             ];
         $values = $request->validate($rules);
-        // dd(["database"=>$employee->password,'client'=>Hash::make($values["old_password"])]);
-        // dd(["email"=>Auth::user()->email,"password"=>$values["old_password"], "hash"=>Hash::make($values["old_password"]), "database_password"=>Auth::user()->password]);
-        // $database_old_pass=$employee->password;
 
-        // if(Auth::validate(["email"=>Auth::user()->email,"password"=>$values["old_password"]]))
       if(!Hash::check($values["old_password"],$employee->password))
         {return response()->json([
             'message'=>"The given data was invalid.",
@@ -145,17 +141,7 @@ class EmployeeApiController extends Controller
                 "old_password"=>"Old Password Is Not Equal.Please Provide Correct Password",
             ],],422);
 
-            // if($values['new_password']==$values['confirm_password'])
-            // {
 
-            // }
-            // else{
-            //     return response()->json([
-            //         'message'=>"The given data was invalid.",
-            //         "errors"=>[
-            //             "pass"=>"New Password & Confirm password Are Not Equal",
-            //         ],],422);
-            // }
         }
         else{
             Auth::user()->password=Hash::make($values['confirm_password']);

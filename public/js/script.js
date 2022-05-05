@@ -384,7 +384,9 @@ function displayMainSection(mainContent){
         case "locationParents":
             updateparent(mainContent);
             break;
-
+        case "logoutPopup":
+            logoutPopup();
+            break;
 
 
 
