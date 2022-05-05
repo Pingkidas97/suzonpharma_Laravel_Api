@@ -139,8 +139,8 @@ class EmployeeApiController extends Controller
             {
                 $employee->password=Hash::make($values['confirm_password']);
                 $employee->save();
-                $msg='Great! employee Successfully Stored ';
-                return response()->json(['message'=>$msg],201);
+                $msg='Great! employee Successfully Stored';
+                return response()->json(['message'=>$msg,'type'=>'logoutPopup'],201);
             }
             else{
                 return response()->json([
