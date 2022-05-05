@@ -8,8 +8,9 @@ let showError = (element, error)=>{
     span.innerText = error;
     element.insertAdjacentElement("afterend", span);
 };
-function successAlert(message)
+function successAlert(mainContent)
 {
+    message=mainContent.message
     var div =createHtmlElement({tag:"div",id:"PopUpAlert"});
     var PopUpAlertMessage =createHtmlElement({tag:"div",id:"PopUpAlertMessage"});
 
@@ -20,6 +21,10 @@ function successAlert(message)
     PopUpAlertMessage.appendChild(h3);
 
     var button =createHtmlElement({tag:"button",type:'button',id:'PopUpAlertButton',innerText:'Ok',});
+    if(mainContent.logoutUrl!=undefined)
+    {
+        button.url=mainContent.logoutUrl;
+    }
     PopUpAlertMessage.appendChild(button);
 
     div.appendChild(PopUpAlertMessage);
@@ -391,7 +396,7 @@ function displayMainSection(mainContent){
     }
 
     if(mainContent.message != undefined){
-        successAlert(mainContent.message);
+        successAlert(mainContent);
         closePopUpForm();
     }
 }

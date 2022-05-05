@@ -147,7 +147,7 @@ class EmployeeApiController extends Controller
             Auth::user()->password=Hash::make($values['confirm_password']);
             Auth::user()->save();
             $msg='Great! Password Successfully Changed';
-            return response()->json(['message'=>$msg],201);
+            return response()->json(['message'=>$msg,"logoutUrl"=>route("employee.logout")],201);
         }
     }
     public function statusEmployee(Employee $employee)
