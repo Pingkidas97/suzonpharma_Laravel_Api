@@ -7,6 +7,73 @@ initializeWorkTypeChange=()=>{
 
 
 }
+let visitableChangeFunction = checkbox =>{
+    let visitableUl = checkbox.parentNode.parentNode;
+    let allChecked = false;
+    let allUnChecked = false;
+    visitableUl.querySelectorAll("input").forEach(e=>{
+        if(e.checked){
+            allChecked = true;
+        }else{
+            allUnChecked = true;
+        }
+    });
+     let visitabletypeCheckbox=checkbox.parentNode.parentNode.parentNode.querySelector(".visitabletype");
+    let locationInput = checkbox.parentNode.parentNode.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input");
+    if(allChecked && allUnChecked){
+        visitabletypeCheckbox.checked = false;
+        visitabletypeCheckbox.indeterminate = true;
+    }else if(!allChecked && allUnChecked){
+        visitabletypeCheckbox.checked = false;
+        visitabletypeCheckbox.indeterminate = false;
+    }else if(allChecked && !allUnChecked){
+        visitabletypeCheckbox.checked = true;
+        visitabletypeCheckbox.indeterminate = false;
+    }
+
+
+    let allChecked1 = false;
+    let allUnChecked1 = false;
+    let allIndeterminate=false;
+    checkbox.parentNode.parentNode.parentNode.parentNode.parentNode.querySelectorAll(".visitabletype").forEach(e=>{
+        if(e.checked){
+            allChecked1 = true;
+        }else{
+            if(e.indeterminate)
+            {
+                allIndeterminate=true;
+            }
+            else
+            {
+                allUnChecked1 = true;
+            }
+        }
+    });
+    if(allChecked1 && allUnChecked1){
+         locationInput.checked = false;
+        locationInput.indeterminate = true;
+    }else if(!allChecked1 && allUnChecked1 && allIndeterminate){
+
+        locationInput.checked = false;
+        locationInput.indeterminate = true;
+    }else if(!allChecked1 && allUnChecked1 && !allIndeterminate){
+
+        locationInput.checked = false;
+        locationInput.indeterminate = false;
+    }else if(allChecked1 && !allUnChecked1 && allIndeterminate){
+        locationInput.checked = false;
+        locationInput.indeterminate = true;
+    }
+    else if(!allChecked1 && !allUnChecked1 && allIndeterminate){
+        locationInput.checked = false;
+        locationInput.indeterminate = true;
+    }
+    else if(allChecked1 && !allUnChecked1 && !allIndeterminate){
+        locationInput.checked =true;
+        locationInput.indeterminate = false;
+    }
+};
+
 initialiseSelectField=(mainContent)=>{
 
     var storeDatalocplan=mainContent.plans.locplan;
@@ -18,11 +85,15 @@ initialiseSelectField=(mainContent)=>{
                 if (Object.hasOwnProperty.call(element.visitables, key)) {
                     const elementvisitables = element.visitables[key];
                     if(elementvisitables.class.indexOf("Chemist")>-1){
-                      document.querySelector("input[name*='chemist_id'][value='"+element.location_id+"_"+elementvisitables.id+"']").checked = true;
+                        let checkbox = document.querySelector("input[name*='chemist_id'][value='"+element.location_id+"_"+elementvisitables.id+"']");
+                        checkbox.checked = true;
+                        visitableChangeFunction(checkbox);
                     //   inputfield.checked=true;
                     }
                     else  if(elementvisitables.class.indexOf("Visitable")>-1){
-                        document.querySelector("input[name*='visitable_id'][value='"+element.location_id+"_"+elementvisitables.id+"']").checked = true;
+                        let checkbox = document.querySelector("input[name*='visitable_id'][value='"+element.location_id+"_"+elementvisitables.id+"']");
+                        checkbox.checked = true;
+                        visitableChangeFunction(checkbox);
                         // inputfield.checked=true;
                       }
 
@@ -33,6 +104,12 @@ initialiseSelectField=(mainContent)=>{
     }
     //
 }
+
+
+let visitableClicked = (evt)=>{
+    visitableChangeFunction(evt.currentTarget);
+};
+
 initialiseHideShow=()=>{
     document.querySelectorAll(".locationLi").forEach(element => {
         element.addEventListener('click',function(evt){
@@ -110,74 +187,7 @@ initialiseHideShow=()=>{
         });
     });
     document.querySelectorAll(".visitable,.VisibleName").forEach(element => {
-        element.addEventListener('change',function(evt){
-            let checkbox = evt.currentTarget;
-            let visitableUl = checkbox.parentNode.parentNode;
-            let allChecked = false;
-            let allUnChecked = false;
-            visitableUl.querySelectorAll("input").forEach(e=>{
-                if(e.checked){
-                    allChecked = true;
-                }else{
-                    allUnChecked = true;
-                }
-            });
-             let visitabletypeCheckbox=checkbox.parentNode.parentNode.parentNode.querySelector(".visitabletype");
-            let locationInput = checkbox.parentNode.parentNode.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input");
-            if(allChecked && allUnChecked){
-                visitabletypeCheckbox.checked = false;
-                visitabletypeCheckbox.indeterminate = true;
-            }else if(!allChecked && allUnChecked){
-                visitabletypeCheckbox.checked = false;
-                visitabletypeCheckbox.indeterminate = false;
-            }else if(allChecked && !allUnChecked){
-                visitabletypeCheckbox.checked = true;
-                visitabletypeCheckbox.indeterminate = false;
-            }
-
-
-            let allChecked1 = false;
-            let allUnChecked1 = false;
-            let allIndeterminate=false;
-            checkbox.parentNode.parentNode.parentNode.parentNode.parentNode.querySelectorAll(".visitabletype").forEach(e=>{
-                if(e.checked){
-                    allChecked1 = true;
-                }else{
-                    if(e.indeterminate)
-                    {
-                        allIndeterminate=true;
-                    }
-                    else
-                    {
-                        allUnChecked1 = true;
-                    }
-                }
-            });
-            if(allChecked1 && allUnChecked1){
-                 locationInput.checked = false;
-                locationInput.indeterminate = true;
-            }else if(!allChecked1 && allUnChecked1 && allIndeterminate){
-
-                locationInput.checked = false;
-                locationInput.indeterminate = true;
-            }else if(!allChecked1 && allUnChecked1 && !allIndeterminate){
-
-                locationInput.checked = false;
-                locationInput.indeterminate = false;
-            }else if(allChecked1 && !allUnChecked1 && allIndeterminate){
-                locationInput.checked = false;
-                locationInput.indeterminate = true;
-            }
-            else if(!allChecked1 && !allUnChecked1 && allIndeterminate){
-                locationInput.checked = false;
-                locationInput.indeterminate = true;
-            }
-            else if(allChecked1 && !allUnChecked1 && !allIndeterminate){
-                locationInput.checked =true;
-                locationInput.indeterminate = false;
-            }
-
-        });
+        element.addEventListener('change',visitableClicked);
     });
 }
 function planContent(mainContent){
