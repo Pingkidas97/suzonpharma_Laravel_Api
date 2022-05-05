@@ -62,6 +62,7 @@ initialise = ()=>{
             ele.addEventListener("keypress", evt=>{
                 if (evt.key=== 'Enter')
                 {
+                    evt=document.getElementById("#loginBtn");
                     callForStoreForm(evt.currentTarget);
                 }
             });
