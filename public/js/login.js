@@ -58,11 +58,13 @@ initialise = ()=>{
         document.querySelector("#loginBtn").addEventListener('click',function(evt){
             callForStoreForm(evt.currentTarget);
         });
-        document.querySelector("#email,#password").addEventListener("keypress", evt=>{
-            if (evt.key=== 'Enter')
-            {
-                 callForStoreForm(evt.currentTarget);
-            }
+        document.querySelectorAll("#email,#password").forEach((ele,i,arr)=>{
+            ele.addEventListener("keypress", evt=>{
+                if (evt.key=== 'Enter')
+                {
+                    callForStoreForm(evt.currentTarget);
+                }
+            });
         });
     };
 
