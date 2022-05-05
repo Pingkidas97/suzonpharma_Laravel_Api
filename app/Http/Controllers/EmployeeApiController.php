@@ -150,6 +150,13 @@ class EmployeeApiController extends Controller
                     ],],422);
             }
         }
+        else{
+            return response()->json([
+                'message'=>"The given data was invalid.",
+                "errors"=>[
+                    "pass"=>"Old Password Is Not Equal.Please Provide Correct Password",
+                ],],422);
+        }
     }
     public function statusEmployee(Employee $employee)
     {
