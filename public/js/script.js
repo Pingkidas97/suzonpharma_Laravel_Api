@@ -361,6 +361,7 @@ function displayMainSection(mainContent){
             fieldDetailsContent(mainContent);
             initialiseHideShow();
             initialiseSelectField(mainContent);
+            initializeWorkTypeChange();
             selectSidebar(document.querySelector("#Plan"));
             break;
         case "fieldDetails":
