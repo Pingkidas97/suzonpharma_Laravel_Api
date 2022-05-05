@@ -23,7 +23,8 @@ function successAlert(mainContent)
     var button =createHtmlElement({tag:"button",type:'button',id:'PopUpAlertButton',innerText:'Ok',});
     if(mainContent.logoutUrl!=undefined)
     {
-        button.url=mainContent.logoutUrl;
+        button.dataset.url=mainContent.logoutUrl;
+        button.innerText='Logout';
     }
     PopUpAlertMessage.appendChild(button);
 
