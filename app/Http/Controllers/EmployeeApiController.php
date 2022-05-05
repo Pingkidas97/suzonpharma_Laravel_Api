@@ -138,15 +138,16 @@ class EmployeeApiController extends Controller
         // $database_old_pass=$employee->password;
 
         // if(Auth::validate(["email"=>Auth::user()->email,"password"=>$values["old_password"]]))
-      if(Hash::check( $employee->password , $values["old_password"]))
-        {
+      if(!Hash::check( $employee->password , $values["old_password"]))
+        {return response()->json([
+            'message'=>"The given data was invalid.",
+            "errors"=>[
+                "old_password"=>"Old Password Is Not Equal.Please Provide Correct Password",
+            ],],422);
 
             // if($values['new_password']==$values['confirm_password'])
             // {
-                Auth::user()->password=Hash::make($values['confirm_password']);
-                Auth::user()->save();
-                $msg='Great! employee Successfully Stored';
-                return response()->json(['message'=>$msg,'type'=>'logoutPopup'],201);
+
             // }
             // else{
             //     return response()->json([
@@ -157,11 +158,10 @@ class EmployeeApiController extends Controller
             // }
         }
         else{
-            return response()->json([
-                'message'=>"The given data was invalid.",
-                "errors"=>[
-                    "old_password"=>"Old Password Is Not Equal.Please Provide Correct Password",
-                ],],422);
+            Auth::user()->password=Hash::make($values['confirm_password']);
+            Auth::user()->save();
+            $msg='Great! employee Successfully Stored';
+            return response()->json(['message'=>$msg,'type'=>'logoutPopup'],201);
         }
     }
     public function statusEmployee(Employee $employee)
