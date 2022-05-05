@@ -32,11 +32,15 @@ function successAlert(mainContent)
 
     div.appendChild(PopUpAlertMessage);
     document.getElementsByTagName("body")[0].appendChild(div);
-    document.querySelector("#PopUpAlertButtonLogout").addEventListener('click',function(evt){
-        let element = createHtmlElement({tag:"a"});
-        element.dataset.url = evt.currentTarget.dataset.url;
-        CallForshowTable(element);
-    });
+    // document.querySelector("#PopUpAlertButtonLogout").addEventListener('click',function(evt){
+    //     let element = createHtmlElement({tag:"a"});
+    //     element.dataset.url = evt.currentTarget.dataset.url;
+    //     CallForshowTable(element);
+    // });
+    if(mainContent.logoutUrl!=undefined)
+    {
+        document.querySelector('#PopUpAlertButtonLogout').addEventListener('click',callForLogout);
+    }
 }
 function formload(evt){
     if(evt.target.status == 200){
