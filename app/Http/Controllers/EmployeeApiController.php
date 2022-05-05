@@ -132,6 +132,7 @@ class EmployeeApiController extends Controller
             'confirm_password' => 'required_with:new_password|same:new_password|max:255|min:8',
             ];
         $values = $request->validate($rules);
+        dd(["email"=>Auth::user()->email,"password"=>$values["old_password"]]);
         // $database_old_pass=$employee->password;
         if(Auth::validate(["email"=>Auth::user()->email,"password"=>$values["old_password"]]))
         {
