@@ -127,9 +127,9 @@ class EmployeeApiController extends Controller
     public function changePasswordEmployee(Request $request ,Employee $employee)
     {
         $rules=[
-            'old_pass' => 'required|string|max:255',
-            'pass1' => 'required|string|max:255',
-            'pass2' => 'required|string|max:255',
+            'old_pass' => 'required|string|max:255|min:8',
+            'pass1' => 'required|string|max:255|min:8',
+            'pass2' => 'required_with:pass1|same:pass1|string|max:255|min:8',
             ];
         $values = $request->validate($rules);
         $database_old_pass=$employee->password;

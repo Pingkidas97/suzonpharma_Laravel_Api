@@ -49,7 +49,7 @@ function sidebarContainer(mainContent)
                     My_Profile.appendChild(document.createTextNode("My Profile"));
                 dropdown_content.appendChild(My_Profile);
 
-                var Change_Password=createHtmlElement({tag:"a",className:"sidebar_item_sub"});
+                var Change_Password=createHtmlElement({tag:"a",className:"sidebar_item_sub_changepassword"});
                 Change_Password.dataset.url=mainContent.changePasswordUrl;
                     var ChangepasswordIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"ChangepasswordIcon"});
                     Change_Password.appendChild(ChangepasswordIcon);
