@@ -25,6 +25,7 @@ function successAlert(mainContent)
     {
         button.dataset.url=mainContent.logoutUrl;
         button.innerText='Logout';
+        button.id='PopUpAlertButtonLogout';
     }
     PopUpAlertMessage.appendChild(button);
 
@@ -166,6 +167,12 @@ function closePopUpForm()
 
         });
     });
+    document.querySelector("#PopUpAlertButtonLogout").addEventListener('click',function(evt){
+        let element = createHtmlElement({tag:"a"});
+        element.dataset.url = evt.currentTarget.dataset.url;
+        CallForshowTable(element);
+    });
+
 
 
 }
