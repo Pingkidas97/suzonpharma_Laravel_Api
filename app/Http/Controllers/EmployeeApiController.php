@@ -124,7 +124,7 @@ class EmployeeApiController extends Controller
 
     }
 
-    public function changePasswordEmployee(Request $request ,Employee $employee)
+    public function changePasswordEmployee(Request $request )
     {
         $rules=[
             'old_password' => 'required|max:255|min:8',
@@ -132,8 +132,8 @@ class EmployeeApiController extends Controller
             'confirm_password' => 'required_with:new_password|same:new_password|max:255|min:8',
             ];
         $values = $request->validate($rules);
-        $database_old_pass=$employee->password;
-        if($database_old_pass==Hash::make($values['old_password']))
+        // $database_old_pass=$employee->password;
+        if(Auth::validate(["email"=>Auth::user()->email,"password"=>$values["old_password"]]))
         {
             // if($values['new_password']==$values['confirm_password'])
             // {
@@ -154,7 +154,7 @@ class EmployeeApiController extends Controller
             return response()->json([
                 'message'=>"The given data was invalid.",
                 "errors"=>[
-                    "pass"=>"Old Password Is Not Equal.Please Provide Correct Password",
+                    "old_password"=>"Old Password Is Not Equal.Please Provide Correct Password",
                 ],],422);
         }
     }
