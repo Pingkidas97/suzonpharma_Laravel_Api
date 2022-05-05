@@ -124,6 +124,33 @@ class EmployeeApiController extends Controller
 
     }
 
+    public function changePasswordEmployee(Request $request ,Employee $employee)
+    {
+        $rules=[
+            'old_pass' => 'required|string|max:255',
+            'pass1' => 'required|string|max:255',
+            'pass2' => 'required|string|max:255',
+            ];
+        $values = $request->validate($rules);
+        $database_old_pass=$employee->password;
+        if($database_old_pass==Hash::make($values['old_pass']))
+        {
+            if($values['pass1']==$values['pass2'])
+            {
+                $employee->password=Hash::make($values['pass2']);
+                $employee->save();
+                $msg='Great! employee Successfully Stored ';
+                return response()->json(['message'=>$msg],201);
+            }
+            else{
+                return response()->json([
+                    'message'=>"The given data was invalid.",
+                    "errors"=>[
+                        "pass"=>"New Password & Confirm password Are Not Equal",
+                    ],],422);
+            }
+        }
+    }
     public function statusEmployee(Employee $employee)
     {
         $employee->status=($employee->status=='1')? '0':'1';
@@ -186,7 +213,7 @@ class EmployeeApiController extends Controller
                 array('name' => 'Team', 'url' =>route("employee.subordinate"), 'iconId' => 'SubordinatesIcon');
             }
 
-        return response()->json(['sidebar'=>$employeeDashboard,"type"=>"sidebar","name"=>Auth::user()->name,"logoutUrl"=>route("employee.logout"),"profileUrl"=>route("employee.employee.show",Auth::user())]);
+        return response()->json(['sidebar'=>$employeeDashboard,"type"=>"sidebar","name"=>Auth::user()->name,"logoutUrl"=>route("employee.logout"),"csrf"=>csrf_token(),"changePasswordUrl"=>route("employee.employee.changePassword",Auth::user()),"profileUrl"=>route("employee.employee.show",Auth::user())]);
         // return response()->json(['Reports'=>$user->getAllEmployees()],201);
         // return json_encode(Auth::user());
     //    return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);

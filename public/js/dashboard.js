@@ -50,10 +50,15 @@ function sidebarContainer(mainContent)
                 dropdown_content.appendChild(My_Profile);
 
                 var Change_Password=createHtmlElement({tag:"a",className:"sidebar_item_sub"});
-                Change_Password.dataset.url='';
+                Change_Password.dataset.url=mainContent.changePasswordUrl;
                     var ChangepasswordIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"ChangepasswordIcon"});
                     Change_Password.appendChild(ChangepasswordIcon);
                     Change_Password.appendChild(document.createTextNode("Change Password"));
+                    Change_Password.addEventListener("click", (evt)=>{
+                        showChangePasswordFormData({url:evt.currentTarget.dataset.url,csrf:evt.currentTarget.dataset.csrf});
+                        closePopUpForm();
+                        storePopUpForm();
+                    });
                 dropdown_content.appendChild(Change_Password);
 
                 var logout=createHtmlElement({tag:"a",className:"sidebar_item_sub",id:"logout"});
@@ -107,4 +112,30 @@ function dashboardContent(mainContent){
     document.querySelector("#mainSection").appendChild(maindiv);
 
 
+}
+function showChangePasswordFormData(mainContent)
+{
+    var form = createHtmlElement({tag:"form",id:"changePasswordForm",className:'formDiv'});
+    form.appendChild(createFieldSet({tag:"input",value:'',id:"old_pass",name:"old_pass",type:"password",innerText:"Old Password"}));
+    form.appendChild(createFieldSet({tag:"input",value:'',id:"pass1",name:"pass1",type:"password",innerText:"New Password"}));
+    form.appendChild(createFieldSet({tag:"input",value:'',id:"pass2",name:"pass2",type:"password",innerText:"Confirm Password"}));
+
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:'Update',});
+    input.dataset.url=mainContent.url;
+    input.dataset.csrf = mainContent.csrf;
+    form.appendChild(input);
+
+
+
+    var div =createHtmlElement({tag:"div",id:'PopUpForm'});
+
+    var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
+    var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
+    var header1=createHtmlElement({tag:"h3",innerText:'Change Password'});
+    header.appendChild(header1);
+    header.appendChild(img);
+    div.appendChild(header);
+
+    div.appendChild(form);
+    document.getElementsByTagName("body")[0].appendChild(div);
 }
