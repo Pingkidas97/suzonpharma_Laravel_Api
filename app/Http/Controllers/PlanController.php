@@ -45,13 +45,13 @@ class PlanController extends Controller
         //         'message'=>"The given data was invalid.",
         //         "errors"=>[
         //             "Employee"=>"You cannot show this employee plan",
-        //         ],],422);
+        //         ],],422);'storeUrl'=>route("employee.plan.store")
         // }
         $fieldworks=Fieldwork::where('work_id','=',$plan->type_id)->get();
-        return response()->json(['plans'=>$plan->getRequiredData(),'type'=>'planDateForm',"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user)],201);
+        return response()->json(['plans'=>$plan->getRequiredData("employee.plan.store"),'type'=>'planDateForm',"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user)],201);
 
     }
-    public function StoreFieldWorkdata(Request $request)
+    public function StoreFieldWorkdata(Request $request,Plan $plan)
     {
             $rules=[
             // 'location_id'=>"required|array",
@@ -127,7 +127,7 @@ class PlanController extends Controller
 
          $rules = $this->getPlanValidationRule($rules);
          $values = $request->validate($rules);
-         $plan = $this->storePlanModel($values);
+         $plan = $this->storePlanModel($values,$plan);
          foreach($valuesvisitable_id["visitable_id"] as $id)
          {
             $idArray=explode("_",$id);
@@ -168,7 +168,7 @@ class PlanController extends Controller
         return response()->json(['message'=>$msg,],201);
 
     }
-    public function StoreTransitLocation(Request $request)
+    public function StoreTransitLocation(Request $request,Plan $plan)
     {
         $rules=[
             "location_idTo"=>"required|integer|exists:locations,id|integer",
@@ -186,7 +186,7 @@ class PlanController extends Controller
 
         $rules = $this->getPlanValidationRule($rules);
         $values = $request->validate($rules);
-        $plan = $this->storePlanModel($values);
+        $plan = $this->storePlanModel($values,$plan);
 
         $locationplan = new LocationPlan;
         $locationplan->plans()->associate($plan);
@@ -210,14 +210,14 @@ class PlanController extends Controller
         return response()->json(['message'=>$msg,],201);
 
     }
-    public function StoreOnlyOneLocation(Request $request)
+    public function StoreOnlyOneLocation(Request $request,Plan $plan)
     {
         $rules=["location_id"=>"required|integer|exists:locations,id|integer"];
         $valueslocation_id = $request->validate($rules);
 
         $rules = $this->getPlanValidationRule($rules);
         $values = $request->validate($rules);
-        $plan = $this->storePlanModel($values);
+        $plan = $this->storePlanModel($values,$plan);
         $locationplan = new LocationPlan;
         $locationplan->plans()->associate($plan);
         $locationplan->Location()->associate($valueslocation_id['location_id']);
@@ -234,8 +234,9 @@ class PlanController extends Controller
         return $rules;
     }
 
-    private function storePlanModel(array $values):Plan{
-        $plan = new Plan;
+    private function storePlanModel(array $values,Plan $plan):Plan{
+        if($plan==null)
+           {  $plan = new Plan;}
         $plan->work()->associate($values["type_id"]);
         $plan->duration = Utility::getDurationName($values["duration"]);
         $plan->plan_date =$values["plan_date"];
@@ -244,25 +245,25 @@ class PlanController extends Controller
         return $plan;
     }
 
-    public function storePlan(Request $request )
+    public function storePlan(Request $request ,Plan $plan=null )
     {
         switch ($request->type_id) {
             case 1:
-                return $this->StoreOnlyOneLocation($request);
+                return $this->StoreOnlyOneLocation($request,$plan);
             case 2:
-                return $this->StoreOnlyOneLocation($request);
+                return $this->StoreOnlyOneLocation($request,$plan);
             case 3:
-                return $this->StoreTransitLocation($request);
+                return $this->StoreTransitLocation($request,$plan);
             case 5:
-                return $this->StoreOnlyOneLocation($request);
+                return $this->StoreOnlyOneLocation($request,$plan);
             case 6:
-                return $this->StoreOnlyOneLocation($request);
+                return $this->StoreOnlyOneLocation($request,$plan);
             case 8:
-                return $this->StoreOnlyOneLocation($request);
+                return $this->StoreOnlyOneLocation($request,$plan);
             case 10:
-                return $this->StoreFieldWorkdata($request);
+                return $this->StoreFieldWorkdata($request,$plan);
             case 11:
-                return $this->StoreOnlyOneLocation($request);
+                return $this->StoreOnlyOneLocation($request,$plan);
             default:
                 # code...
                 break;

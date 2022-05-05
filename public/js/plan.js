@@ -242,7 +242,7 @@ function showPlanFormData(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.plan==undefined)?"Add New Details":'Edit  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.plans==undefined)?"Add New Details":'Edit  Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
@@ -255,8 +255,8 @@ function showPlanFormData(mainContent)
     }
     form.appendChild(fieldDetails);
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plan==undefined)?"Save":'Update'),});
-    input.dataset.url=((mainContent.plan==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.plan.id);
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plans==undefined)?"Save":'Update'),});
+    input.dataset.url=((mainContent.plans==undefined)?mainContent.url:mainContent.plans.url);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
 
