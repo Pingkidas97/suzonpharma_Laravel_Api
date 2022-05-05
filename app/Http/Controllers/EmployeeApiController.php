@@ -138,7 +138,7 @@ class EmployeeApiController extends Controller
         // $database_old_pass=$employee->password;
 
         // if(Auth::validate(["email"=>Auth::user()->email,"password"=>$values["old_password"]]))
-      if(!Hash::check( $employee->password , $values["old_password"]))
+      if(!Hash::check($values["old_password"],$employee->password))
         {return response()->json([
             'message'=>"The given data was invalid.",
             "errors"=>[
