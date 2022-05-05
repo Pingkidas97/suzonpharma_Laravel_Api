@@ -127,17 +127,17 @@ class EmployeeApiController extends Controller
     public function changePasswordEmployee(Request $request ,Employee $employee)
     {
         $rules=[
-            'old_pass' => 'required|max:255|min:8',
-            'pass1' => 'required|max:255|min:8',
-            'pass2' => 'required_with:pass1|same:pass1|max:255|min:8',
+            'old_password' => 'required|max:255|min:8',
+            'new_password' => 'required|max:255|min:8',
+            'confirm_password' => 'required_with:new_password|same:new_password|max:255|min:8',
             ];
         $values = $request->validate($rules);
         $database_old_pass=$employee->password;
-        if($database_old_pass==Hash::make($values['old_pass']))
+        if($database_old_pass==Hash::make($values['old_password']))
         {
-            if($values['pass1']==$values['pass2'])
+            if($values['new_password']==$values['confirm_password'])
             {
-                $employee->password=Hash::make($values['pass2']);
+                $employee->password=Hash::make($values['confirm_password']);
                 $employee->save();
                 $msg='Great! employee Successfully Stored ';
                 return response()->json(['message'=>$msg],201);

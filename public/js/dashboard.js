@@ -116,9 +116,9 @@ function dashboardContent(mainContent){
 function showChangePasswordFormData(mainContent)
 {
     var form = createHtmlElement({tag:"form",id:"changePasswordForm",className:'formDiv'});
-    form.appendChild(createFieldSet({tag:"input",value:'',id:"old_pass",name:"old_pass",type:"password",innerText:"Old Password"}));
-    form.appendChild(createFieldSet({tag:"input",value:'',id:"pass1",name:"pass1",type:"password",innerText:"New Password"}));
-    form.appendChild(createFieldSet({tag:"input",value:'',id:"pass2",name:"pass2",type:"password",innerText:"Confirm Password"}));
+    form.appendChild(createFieldSet({tag:"input",value:'',id:"old_password",name:"old_password",type:"password",innerText:"Old Password"}));
+    form.appendChild(createFieldSet({tag:"input",value:'',id:"new_password",name:"new_password",type:"password",innerText:"New Password"}));
+    form.appendChild(createFieldSet({tag:"input",value:'',id:"confirm_password",name:"confirm_password",type:"password",innerText:"Confirm Password"}));
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:'Update',});
     input.dataset.url=mainContent.url;
