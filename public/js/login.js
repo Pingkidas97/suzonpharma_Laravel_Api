@@ -58,7 +58,7 @@ initialise = ()=>{
         document.querySelector("#loginBtn").addEventListener('click',function(evt){
             callForStoreForm(evt.currentTarget);
         });
-        document.getElementById("#loginBtn,#password").addEventListener("keypress", evt=>{
+        document.querySelector("#email,#password").addEventListener("keypress", evt=>{
             callForStoreForm(evt.currentTarget);
         });
     };
