@@ -126,20 +126,22 @@ class EmployeeApiController extends Controller
 
     public function changePasswordEmployee(Request $request )
     {
+        $employee=Auth::user();
         $rules=[
             'old_password' => 'required|max:255|min:8',
             'new_password' => 'required|max:255|min:8',
             'confirm_password' => 'required_with:new_password|same:new_password|max:255|min:8',
             ];
         $values = $request->validate($rules);
-        dd(["email"=>Auth::user()->email,"password"=>$values["old_password"], "hash"=>Hash::make($values["old_password"]), "database_password"=>Auth::user()->password]);
+        dd(["database"=>$employee->password,'client'=>Hash::make($values["old_password"])]);
+        // dd(["email"=>Auth::user()->email,"password"=>$values["old_password"], "hash"=>Hash::make($values["old_password"]), "database_password"=>Auth::user()->password]);
         // $database_old_pass=$employee->password;
         if(Auth::validate(["email"=>Auth::user()->email,"password"=>$values["old_password"]]))
         {
             // if($values['new_password']==$values['confirm_password'])
             // {
-            //     $employee->password=Hash::make($values['confirm_password']);
-                $employee->save();
+                Auth::user()->password=Hash::make($values['confirm_password']);
+                Auth::user()->save();
                 $msg='Great! employee Successfully Stored';
                 return response()->json(['message'=>$msg,'type'=>'logoutPopup'],201);
             // }
