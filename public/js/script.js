@@ -26,16 +26,17 @@ function successAlert(mainContent)
         button.dataset.url=mainContent.logoutUrl;
         button.innerText='Logout';
         button.id='PopUpAlertButtonLogout';
-        document.querySelector("#PopUpAlertButtonLogout").addEventListener('click',function(evt){
-            let element = createHtmlElement({tag:"a"});
-            element.dataset.url = evt.currentTarget.dataset.url;
-            CallForshowTable(element);
-        });
+
     }
     PopUpAlertMessage.appendChild(button);
 
     div.appendChild(PopUpAlertMessage);
     document.getElementsByTagName("body")[0].appendChild(div);
+    document.querySelector("#PopUpAlertButtonLogout").addEventListener('click',function(evt){
+        let element = createHtmlElement({tag:"a"});
+        element.dataset.url = evt.currentTarget.dataset.url;
+        CallForshowTable(element);
+    });
 }
 function formload(evt){
     if(evt.target.status == 200){
