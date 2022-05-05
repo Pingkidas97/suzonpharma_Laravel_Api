@@ -59,7 +59,10 @@ initialise = ()=>{
             callForStoreForm(evt.currentTarget);
         });
         document.querySelector("#email,#password").addEventListener("keypress", evt=>{
-            callForStoreForm(evt.currentTarget);
+            if (evt.key=== 'Enter')
+            {
+                 callForStoreForm(evt.currentTarget);
+            }
         });
     };
 
