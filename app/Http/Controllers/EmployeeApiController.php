@@ -135,20 +135,20 @@ class EmployeeApiController extends Controller
         $database_old_pass=$employee->password;
         if($database_old_pass==Hash::make($values['old_password']))
         {
-            if($values['new_password']==$values['confirm_password'])
-            {
-                $employee->password=Hash::make($values['confirm_password']);
+            // if($values['new_password']==$values['confirm_password'])
+            // {
+            //     $employee->password=Hash::make($values['confirm_password']);
                 $employee->save();
                 $msg='Great! employee Successfully Stored';
                 return response()->json(['message'=>$msg,'type'=>'logoutPopup'],201);
-            }
-            else{
-                return response()->json([
-                    'message'=>"The given data was invalid.",
-                    "errors"=>[
-                        "pass"=>"New Password & Confirm password Are Not Equal",
-                    ],],422);
-            }
+            // }
+            // else{
+            //     return response()->json([
+            //         'message'=>"The given data was invalid.",
+            //         "errors"=>[
+            //             "pass"=>"New Password & Confirm password Are Not Equal",
+            //         ],],422);
+            // }
         }
         else{
             return response()->json([
