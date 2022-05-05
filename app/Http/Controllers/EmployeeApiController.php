@@ -136,8 +136,11 @@ class EmployeeApiController extends Controller
         dd(["database"=>$employee->password,'client'=>Hash::make($values["old_password"])]);
         // dd(["email"=>Auth::user()->email,"password"=>$values["old_password"], "hash"=>Hash::make($values["old_password"]), "database_password"=>Auth::user()->password]);
         // $database_old_pass=$employee->password;
-        if(Auth::validate(["email"=>Auth::user()->email,"password"=>$values["old_password"]]))
+
+        // if(Auth::validate(["email"=>Auth::user()->email,"password"=>$values["old_password"]]))
+      if(Hash::check( $employee->password , $values["old_password"]))
         {
+
             // if($values['new_password']==$values['confirm_password'])
             // {
                 Auth::user()->password=Hash::make($values['confirm_password']);
