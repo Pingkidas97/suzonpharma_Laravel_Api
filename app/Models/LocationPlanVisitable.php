@@ -9,6 +9,8 @@ use stdClass;
 class LocationPlanVisitable extends Model
 {
     use HasFactory;
+
+    protected $primaryKey = ["visitable_id", "locationPlan_id"];
     public function LocationPlans()
     {
         return $this->belongsTo(LocationPlan::class, "locationPlan_id");
