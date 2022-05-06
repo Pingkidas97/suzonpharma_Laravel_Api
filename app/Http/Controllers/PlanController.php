@@ -249,21 +249,16 @@ class PlanController extends Controller
     {
         switch ($request->type_id) {
             case 1:
-                return $this->StoreOnlyOneLocation($request,$plan);
             case 2:
+            case 5:
+            case 6:
+            case 8:
+            case 11:
                 return $this->StoreOnlyOneLocation($request,$plan);
             case 3:
                 return $this->StoreTransitLocation($request,$plan);
-            case 5:
-                return $this->StoreOnlyOneLocation($request,$plan);
-            case 6:
-                return $this->StoreOnlyOneLocation($request,$plan);
-            case 8:
-                return $this->StoreOnlyOneLocation($request,$plan);
             case 10:
                 return $this->StoreFieldWorkdata($request,$plan);
-            case 11:
-                return $this->StoreOnlyOneLocation($request,$plan);
             default:
                 # code...
                 break;
