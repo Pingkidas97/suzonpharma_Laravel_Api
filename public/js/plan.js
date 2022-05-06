@@ -396,7 +396,7 @@ function fieldDetailsContent(mainContent)
                                 var value=((mainContent.plans==undefined)?'':mainContent.plans.locplan[1].location_id);
                             }
                         }
-                        div.appendChild(createFieldSet({tag:"select",value:'',id:id,name:name,innerText:innerText,list:mainContent.content.allPlanLocation,}));
+                        div.appendChild(createFieldSet({tag:"select",value:value,id:id,name:name,innerText:innerText,list:mainContent.content.allPlanLocation,}));
                     }
                     break;
                 default:
