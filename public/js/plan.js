@@ -377,6 +377,7 @@ function fieldDetailsContent(mainContent)
                         var id="location_id";
                         var name="location_id";
                         var innerText="Location";
+                        var value=((mainContent.plans==undefined)?'':mainContent.plans.locplan[0].location_id);
                         if(mainContent.content.field=="3")
                         {
                             div.className='grid';
@@ -384,13 +385,15 @@ function fieldDetailsContent(mainContent)
                             {
                                 id="location_idTo";
                                 name="location_idTo";
-                                innerText="To Location"
+                                innerText="To Location";
+                                var value=((mainContent.plans==undefined)?'':mainContent.plans.locplan[0].location_id);
                             }
                             else if(index==0)
                             {
                                 id="location_idFrom";
                                 name="location_idFrom";
                                 innerText="From Location";
+                                var value=((mainContent.plans==undefined)?'':mainContent.plans.locplan[1].location_id);
                             }
                         }
                         div.appendChild(createFieldSet({tag:"select",value:'',id:id,name:name,innerText:innerText,list:mainContent.content.allPlanLocation,}));
