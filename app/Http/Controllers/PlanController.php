@@ -283,7 +283,7 @@ class PlanController extends Controller
         //             $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_id"]);
         //         }
         //     }
-        }
+        // }
 
         // $locationplan = new LocationPlan;
         // $locationplan->plans()->associate($plan);
