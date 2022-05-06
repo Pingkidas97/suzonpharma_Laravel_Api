@@ -188,23 +188,120 @@ class PlanController extends Controller
         $values = $request->validate($rules);
         $plan = $this->storePlanModel($values,$plan);
 
-        $locationplan = new LocationPlan;
-        $locationplan->plans()->associate($plan);
-        $locationplan->Location()->associate($valueslocation_id['location_idTo']);
-        $locationplan->save();
-        $LocationPlanTransit = new LocationPlanTransit;
-        $LocationPlanTransit->LocationPlan()->associate($locationplan);
-        $LocationPlanTransit->transitType='to';
-        $LocationPlanTransit->save();
 
-        $locationplan = new LocationPlan;
-        $locationplan->plans()->associate($plan);
-        $locationplan->Location()->associate($valueslocation_id['location_idFrom']);
-        $locationplan->save();
-        $LocationPlanTransit = new LocationPlanTransit;
-        $LocationPlanTransit->LocationPlan()->associate($locationplan);
-        $LocationPlanTransit->transitType='from';
-        $LocationPlanTransit->save();
+        $locationplans = $plan->locationPlans;
+        $count = $locationplans->count()<2?1:$locationplans->count()-1;
+        for(;$count>-1;$count--){
+            if($count > 1){
+                $locationplans[$count]->delete();
+            }else{
+                $locationTypeName = ($count == 0)?"location_idTo":"location_idFrom";
+                $locationType = ($count == 0)? "to":"from";
+                $locationPlan = $locationplans[$count]??new LocationPlan();
+                $locationPlan->deleteVisitables();
+                $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id[$locationTypeName]);
+                $locationPlanTransit = $locationPlan->locationPlanTransits??new LocationPlanTransit();
+                $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,$locationType);
+            }
+        }
+        // if($locationplans->count() == 0)
+        // {
+        //     $locationPlan = new LocationPlan;
+        //     $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_idTo"]);
+        //     $locationPlanTransit = new LocationPlanTransit;
+        //     $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,'to');
+
+        //     $locationPlan = new LocationPlan;
+        //     $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_idFrom"]);
+        //     $locationPlanTransit = new LocationPlanTransit;
+        //     $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,'from');
+        // }
+        // else if($locationplans->count() == 1)
+        // {
+        //     // $locationPlan = new LocationPlan;
+
+        //     $this->storeLocationPlan($locationPlans[0], $plan, $valueslocation_id["location_idTo"]);
+        //     $locationPlanTransit = new LocationPlanTransit;
+        //     $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,'to');
+
+
+        //     $locationPlan = new LocationPlan;
+        //     $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_idFrom"]);
+        //     $locationPlanTransit = new LocationPlanTransit;
+        //     $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,'from');
+        // }
+        // else if($locationplans->count() == 2)
+        // {
+        //     // $locationPlan = new LocationPlan;
+        //     foreach($locationplans as $i => $locationPlan){
+        //         if($i==0)
+        //         {
+        //             $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_idTo"]);
+        //             $locationPlanTransits=$locationPlan->locationPlanTransits;
+        //             if($locationPlanTransits->count()==0)
+        //             {
+        //                 $locationPlanTransit = new LocationPlanTransit;
+        //                 $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,'to');
+        //             }
+        //             else
+        //             {
+        //                 $this->storeLocationPlanTransit($locationPlanTransits[0],$locationPlan,'to');
+        //             }
+        //         }
+        //         if($i==1)
+        //         {
+        //             $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_idFrom"]);
+        //             $locationPlanTransits=$locationPlan->locationPlanTransits;
+        //             if($locationPlanTransits->count()==0)
+        //             {
+        //                 $locationPlanTransit = new LocationPlanTransit;
+        //                 $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,'from');
+        //             }
+        //             else
+        //             {
+        //                 $this->storeLocationPlanTransit($locationPlanTransits[0],$locationPlan,'from');
+        //             }
+        //         }
+
+        //     }
+
+        //     // $locationPlan = new LocationPlan;
+        //     // $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_idFrom"]);
+        //     // $locationPlanTransit = new LocationPlanTransit;
+        //     // $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,'from');
+        // }
+        // else{
+        //     foreach($locationplans as $i => $locationPlan){
+        //         if($i==1)
+        //         [
+        //             $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_idTo"]);
+
+        //         ]
+        //         if($i > 1){
+        //             $locationPlan->delete();
+        //         }else{
+        //             $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_id"]);
+        //         }
+        //     }
+        }
+
+        // $locationplan = new LocationPlan;
+        // $locationplan->plans()->associate($plan);
+        // $locationplan->Location()->associate($valueslocation_id['location_idTo']);
+        // $locationplan->save();
+        // $LocationPlanTransit = new LocationPlanTransit;
+        // $LocationPlanTransit->LocationPlan()->associate($locationplan);
+        // $LocationPlanTransit->transitType='to';
+        // $LocationPlanTransit->save();
+
+        // $locationplan = new LocationPlan;
+        // $locationplan->plans()->associate($plan);
+        // $locationplan->Location()->associate($valueslocation_id['location_idFrom']);
+        // $locationplan->save();
+        // $LocationPlanTransit = new LocationPlanTransit;
+        // $LocationPlanTransit->LocationPlan()->associate($locationplan);
+        // $LocationPlanTransit->transitType='from';
+        // $LocationPlanTransit->save();
 
          $msg='Great! Plan Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
@@ -218,13 +315,33 @@ class PlanController extends Controller
         $rules = $this->getPlanValidationRule($rules);
         $values = $request->validate($rules);
         $plan = $this->storePlanModel($values,$plan);
-        $locationplan = new LocationPlan;
-        $locationplan->plans()->associate($plan);
-        $locationplan->Location()->associate($valueslocation_id['location_id']);
-        $locationplan->save();
-         $msg='Great! Plan Successfully Stored ';
+        $locationplans = $plan->locationPlans;
+        if($locationplans->count() == 0)
+        {
+            $locationPlan = new LocationPlan;
+            $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_id"]);
+        }else{
+            foreach($locationplans as $i => $locationPlan){
+                if($i != 0){
+                    $locationPlan->delete();
+                }else{
+                    $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_id"]);
+                }
+            }
+        }
+        $msg='Great! Plan Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
 
+    }
+    private function storeLocationPlanTransit(LocationPlanTransit $LocationPlanTransit,LocationPlan $locationPlan, string $transitType){
+        $LocationPlanTransit->LocationPlan()->associate($locationPlan);
+        $LocationPlanTransit->transitType=$transitType;
+        $LocationPlanTransit->save();
+    }
+    private function storeLocationPlan(LocationPlan $locationPlan, Plan $plan, int $locationId){
+        $locationPlan->plans()->associate($plan);
+        $locationPlan->Location()->associate($locationId);
+        $locationPlan->save();
     }
 
     private function getPlanValidationRule(array $rules):array{

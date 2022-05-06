@@ -25,6 +25,25 @@ class LocationPlan extends Model
     {
         return $this->hasOne(LocationPlanTransit::class, "locationPlan_id");
     }
+
+    public function deleteVisitables(){
+        foreach($this->locationPlanVisitables as $visitable){
+            $visitable->delete();
+        }
+    }
+
+    public function deleteTransits(){
+        foreach($this->locationPlanTransits as $transit){
+            $transit->delete();
+        }
+    }
+
+    public function delete()
+    {
+        $this->deleteTransits();
+        $this->deleteVisitables();
+        parent::delete();
+    }
     public function getRequiredData(){
         $lp = new \stdClass();
         $lp->location_id = $this->location_id;
