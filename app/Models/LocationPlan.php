@@ -52,7 +52,7 @@ class LocationPlan extends Model
             $lp->visitables = $lp->visitables->concat([$visitable->getRequiredData()]);
         }
         if($this->locationPlanTransits!=null){
-            $lp->transit = $this->locationPlanTransits->transit_type;
+            $lp->transit = $this->locationPlanTransits->transitType;
         }
         return $lp;
     }
