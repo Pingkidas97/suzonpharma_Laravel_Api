@@ -51,7 +51,7 @@ class PlanController extends Controller
         return response()->json(['plans'=>$plan->getRequiredData("employee.plan.store"),'type'=>'planDateForm',"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user)],201);
 
     }
-    public function StoreFieldWorkdata(Request $request,Plan $plan)
+    public function StoreFieldWorkdata(Request $request,Plan $plan =null)
     {
             $rules=[
             // 'location_id'=>"required|array",
