@@ -10,7 +10,15 @@ class LocationPlanVisitable extends Model
 {
     use HasFactory;
 
-    protected $primaryKey = ["visitable_id", "locationPlan_id"];
+    protected function setKeysForSaveQuery($query)
+    {
+        $query
+            ->where("visitable_id", '=', $this->getAttribute("visitable_id"))
+            ->where("locationPlan_id", '=', $this->getAttribute("locationPlan_id"));
+
+        return $query;
+    }
+
     public function LocationPlans()
     {
         return $this->belongsTo(LocationPlan::class, "locationPlan_id");
