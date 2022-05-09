@@ -15,6 +15,7 @@ use App\Models\Utility;
 use App\Models\Visitable;
 use App\Models\Work;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
@@ -51,7 +52,7 @@ class PlanController extends Controller
         return response()->json(['plans'=>$plan->getRequiredData("employee.plan.store"),'type'=>'planDateForm',"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user)],201);
 
     }
-    public function StoreFieldWorkdata(Request $request,Plan $plan =null)
+    public function StoreFieldWorkdata(Request $request,Plan $plan)
     {
             $rules=[
             // 'location_id'=>"required|array",
@@ -125,45 +126,72 @@ class PlanController extends Controller
                 }
          }
 
-         $rules = $this->getPlanValidationRule($rules);
-         $values = $request->validate($rules);
-         $plan = $this->storePlanModel($values,$plan);
-         foreach($valuesvisitable_id["visitable_id"] as $id)
-         {
-            $idArray=explode("_",$id);
-            $location_id=$idArray[0];
-            $visitable_id=$idArray[1];
-            $locationplan = LocationPlan::where("plan_id", $plan->id)->where("location_id", $location_id)->get()->first();
-            if($locationplan == null)
-            {
-                $locationplan = new LocationPlan;
-                $locationplan->plans()->associate($plan);
-                $locationplan->Location()->associate($location_id);
-                $locationplan->save();
+        $rules = $this->getPlanValidationRule($rules);
+        $values = $request->validate($rules);
+        $plan = $this->storePlanModel($values,$plan);
+
+        $visiableIds = array();
+        foreach($values["visitable_id"] as $visitable_id){
+        $ids = explode("_", $visitable_id);
+        $visiableIds[$ids[0]][] = $ids[1];
+        }
+        $chemistIds = array();
+        foreach($values["chemist_id"] as $chemist_id){
+        $ids = explode("_", $chemist_id);
+        $chemistIds[$ids[0]][] = $ids[1];
+        }
+        $locationIds = collect($visiableIds)->keys()->concat(collect($chemistIds)->keys())->unique();
+
+        $count = ($locationIds->count() > $plan->locationPlans->count())?$locationIds->count()-1:$plan->locationPlans->count()-1;
+        for(;$count>=0;$count--){
+            if($locationIds[$count]== null && $plan->locationPlans[$plan] != null){
+                $plan->locationPlans[$count]->delete();
+            }else if($plan->locationPlans[$count] == null && $locationIds[$count] != null){
+                $this->storeLocationPlanWithVisitables(new LocationPlan(), $plan, $locationIds[$count], $visiableIds[$locationIds[$count]], $chemistIds[$locationIds[$count]]);
+            }else{
+                $locationPlan = $plan->locationPlans[$count];
+                $locationPlan->deleteTransits();
+                $locationPlan->deleteVisitables();
+                $this->storeLocationPlanWithVisitables($locationPlan, $plan, $locationIds[$count], $visiableIds[$locationIds[$count]], $chemistIds[$locationIds[$count]]);
             }
-            $LocationPlanVisitable=new LocationPlanVisitable;
-            $LocationPlanVisitable->LocationPlans()->associate($locationplan);
-            $LocationPlanVisitable->Visitable()->associate(Visitable::find($visitable_id));
-            $LocationPlanVisitable->save();
-         }
-         foreach($valuesvisitable_id["chemist_id"] as $id)
-         {
-            $idArray=explode("_",$id);
-            $location_id=$idArray[0];
-            $visitable_id=$idArray[1];
-            $locationplan = LocationPlan::where("plan_id", $plan->id)->where("location_id", $location_id)->get()->first();
-            if($locationplan == null)
-            {
-                $locationplan = new LocationPlan;
-                $locationplan->plans()->associate($plan);
-                $locationplan->Location()->associate($location_id);
-                $locationplan->save();
-            }
-            $LocationPlanVisitable=new LocationPlanVisitable;
-            $LocationPlanVisitable->LocationPlans()->associate($locationplan);
-            $LocationPlanVisitable->Visitable()->associate(Chemist::find($visitable_id));
-            $LocationPlanVisitable->save();
-         }
+        }
+
+        //  foreach($valuesvisitable_id["visitable_id"] as $id)
+        //  {
+        //     $idArray=explode("_",$id);
+        //     $location_id=$idArray[0];
+        //     $visitable_id=$idArray[1];
+        //     $locationplan = LocationPlan::where("plan_id", $plan->id)->where("location_id", $location_id)->get()->first();
+        //     if($locationplan == null)
+        //     {
+        //         $locationplan = new LocationPlan;
+        //         $locationplan->plans()->associate($plan);
+        //         $locationplan->Location()->associate($location_id);
+        //         $locationplan->save();
+        //     }
+        //     $LocationPlanVisitable=new LocationPlanVisitable;
+        //     $LocationPlanVisitable->LocationPlans()->associate($locationplan);
+        //     $LocationPlanVisitable->Visitable()->associate(Visitable::find($visitable_id));
+        //     $LocationPlanVisitable->save();
+        //  }
+        //  foreach($valuesvisitable_id["chemist_id"] as $id)
+        //  {
+        //     $idArray=explode("_",$id);
+        //     $location_id=$idArray[0];
+        //     $visitable_id=$idArray[1];
+        //     $locationplan = LocationPlan::where("plan_id", $plan->id)->where("location_id", $location_id)->get()->first();
+        //     if($locationplan == null)
+        //     {
+        //         $locationplan = new LocationPlan;
+        //         $locationplan->plans()->associate($plan);
+        //         $locationplan->Location()->associate($location_id);
+        //         $locationplan->save();
+        //     }
+        //     $LocationPlanVisitable=new LocationPlanVisitable;
+        //     $LocationPlanVisitable->LocationPlans()->associate($locationplan);
+        //     $LocationPlanVisitable->Visitable()->associate(Chemist::find($visitable_id));
+        //     $LocationPlanVisitable->save();
+        //  }
          $msg='Great! Plan Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
 
@@ -172,17 +200,17 @@ class PlanController extends Controller
     {
         $rules=[
             "location_idTo"=>"required|integer|exists:locations,id|integer",
-            "location_idFrom"=>"required|integer|exists:locations,id|integer",
+            "location_idFrom"=>"required|integer|exists:locations,id|integer|different:location_idTo",
         ];
-        $valueslocation_id = $request->validate($rules);
-        if($valueslocation_id['location_idTo']==$valueslocation_id['location_idFrom'])
-        {
-            return response()->json([
-                'message'=>"The given data was invalid.",
-                "errors"=>[
-                    "location_idTo"=>"You cannot select same location as a Destination",
-                ],],422);
-        }
+        // $valueslocation_id = $request->validate($rules);
+        // if($valueslocation_id['location_idTo']==$valueslocation_id['location_idFrom'])
+        // {
+        //     return response()->json([
+        //         'message'=>"The given data was invalid.",
+        //         "errors"=>[
+        //             "location_idTo"=>"You cannot select same location as a Destination",
+        //         ],],422);
+        // }
 
         $rules = $this->getPlanValidationRule($rules);
         $values = $request->validate($rules);
@@ -342,6 +370,20 @@ class PlanController extends Controller
         $locationPlan->plans()->associate($plan);
         $locationPlan->Location()->associate($locationId);
         $locationPlan->save();
+    }
+
+    private function storeLocationPlanWithVisitables(LocationPlan $locationPlan, Plan $plan, int $locationId, array $visiableIds, array $chemistIds){
+        $this->storeLocationPlan($locationPlan, $plan, $locationId);
+        foreach($visiableIds as $visitableId){
+            $this->storeLocationPlanVisitable($locationPlan, Visitable::find($visitableId));
+        }
+        foreach($chemistIds as $chemistId){
+            $this->storeLocationPlanVisitable($locationPlan, Chemist::find($chemistId));
+        }
+    }
+
+    private function storeLocationPlanVisitable(LocationPlan $locationPlan, Model $visitable){
+        $locationPlan->attach($visitable);
     }
 
     private function getPlanValidationRule(array $rules):array{
