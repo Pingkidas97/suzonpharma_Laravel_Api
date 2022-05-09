@@ -39,6 +39,7 @@
         </section> --}}
         <script>
             var url = "{{route("commonUrl")}}";
+            alert(url);
             var sidebarUrl='';
         </script>
         <script src="js/script.js"></script>
