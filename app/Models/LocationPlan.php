@@ -33,9 +33,7 @@ class LocationPlan extends Model
     }
 
     public function deleteTransits(){
-        foreach($this->locationPlanTransits as $transit){
-            $transit->delete();
-        }
+        $this->locationPlanTransits->delete();
     }
 
     public function delete()
