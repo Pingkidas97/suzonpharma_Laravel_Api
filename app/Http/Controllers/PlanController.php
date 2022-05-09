@@ -143,11 +143,11 @@ class PlanController extends Controller
         $locationIds = collect($visiableIds)->keys()->concat(collect($chemistIds)->keys())->unique();
 
         $count = ($locationIds->count() > $plan->locationPlans->count())?($locationIds->count()-1):($plan->locationPlans->count()-1);
-        dd($locationIds, $chemistIds, $visiableIds, $count,$plan->locationPlans->count());
+        // dd($locationIds, $chemistIds, $visiableIds, $count,$plan->locationPlans->count());
         for(;$count>=0;$count--){
-            if($locationIds[$count]== null && $plan->locationPlans[$plan] != null){
+            if(empty($locationIds[$count]) && isset($plan->locationPlans[$plan])){
                 $plan->locationPlans[$count]->delete();
-            }else if($plan->locationPlans[$count] == null && $locationIds[$count] != null){
+            }else if(empty($plan->locationPlans[$count]) && isset($locationIds[$count])){
                 $this->storeLocationPlanWithVisitables(new LocationPlan(), $plan, $locationIds[$count], $visiableIds[$locationIds[$count]], $chemistIds[$locationIds[$count]]);
             }else{
                 $locationPlan = $plan->locationPlans[$count];
