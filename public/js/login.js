@@ -121,12 +121,12 @@ function loginContainer(mainContent)
 
                     var psw=createHtmlElement({tag:"span",id:'psw',className:"psw",innerText:"Forgot password?"});
                     psw.dataset.FPurl=mainContent.employeeFPUrl;
-                    psw.addEventListener("click", showForgotPasswordFormData);
+                    // psw.addEventListener("click", showForgotPasswordFormData);
 
                     psw.dataset.url=mainContent.employeeFPUrl;
                     psw.dataset.csrf=mainContent.csrf;
                     psw.addEventListener("click", (evt)=>{
-                        showDoctorFormData({
+                        showForgotPasswordFormData({
                             url:evt.currentTarget.dataset.url,
                             csrf:evt.currentTarget.dataset.csrf});
                     });
