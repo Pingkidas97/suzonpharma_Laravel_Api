@@ -118,9 +118,14 @@ function loginContainer(mainContent)
                     loginForm.appendChild(loginBtn);
 
                     var psw=createHtmlElement({tag:"span",className:"psw",innerText:"Forgot password?"});
+                    psw.addEventListener("click", showForgotPasswordFormData);
                 loginForm.appendChild(psw);
             form_border.appendChild(loginForm);
         form_section.appendChild(form_border);
     LoginContrainer.appendChild(form_section);
     document.querySelector('body').appendChild(LoginContrainer);
+}
+function showForgotPasswordFormData()
+{
+    document.getElementById('loginForm').innerHTML='';
 }
