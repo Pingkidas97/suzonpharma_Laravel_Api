@@ -38,6 +38,8 @@ class CommonController extends Controller
             return response()->json([
                 'adminUrl' => route("admin.login"),
                 'employeeUrl' => route("employee.login"),
+                'adminUrl' => route("admin.login"),
+                'employeeUrl' => route("employee.login"),
                 'csrf'=>csrf_token(),'type'=>'login'
             ]);
         }

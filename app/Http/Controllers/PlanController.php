@@ -398,8 +398,8 @@ class PlanController extends Controller
     }
 
     private function storePlanModel(array $values,Plan $plan):Plan{
-        if($plan==null)
-           {  $plan = new Plan;}
+        // if($plan==null)
+        //    {  $plan = new Plan;}
         $plan->work()->associate($values["type_id"]);
         $plan->duration = Utility::getDurationName($values["duration"]);
         $plan->plan_date =$values["plan_date"];
@@ -410,6 +410,9 @@ class PlanController extends Controller
 
     public function storePlan(Request $request ,Plan $plan=null )
     {
+        if($plan == null){
+            $plan = new Plan();
+        }
         switch ($request->type_id) {
             case 1:
             case 2:
