@@ -45,7 +45,7 @@ function successAlert(mainContent)
     {
         document.querySelector('#PopUpAlertButtonLogout').addEventListener('click',callForLogout);
     }
-    if(mainContent.type!='forgotPassword')
+    if(mainContent.type=='forgotPassword')
     {
         document.querySelector('#PopUpAlertButtonLogin').addEventListener("click", (evt)=>{
 
