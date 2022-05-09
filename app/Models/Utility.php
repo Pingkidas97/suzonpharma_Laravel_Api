@@ -93,6 +93,16 @@ class Utility{
                 return "";
         }
     }
+    public static function getDurationId(string $duration):string{
+        switch($duration){
+            case 'full':
+                return 1;
+            case 'half':
+                return 2;
+            default:
+                return "";
+        }
+    }
     public static function getFieldWorkDetails(Collection $fieldworks, $user):array{
         $responseArray = array();
         foreach($fieldworks as $fieldwork)
