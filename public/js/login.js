@@ -7,6 +7,7 @@ function chooseemployee(evt)
         button_area.nextElementSibling.classList.add('disabled');
         document.getElementById("showEmail").innerText='Employee Id';
         document.getElementById("loginBtn").dataset.url=button_area.dataset.url;
+        document.getElementById("psw").dataset.url=button_area.dataset.FPurl;
     }
 }
 
@@ -18,6 +19,7 @@ function chooseadmin(evt)
         button_area.previousElementSibling.classList.add('disabled');
         document.getElementById("showEmail").innerText='Admin Id';
         document.getElementById("loginBtn").dataset.url=button_area.dataset.url;
+        document.getElementById("psw").dataset.url=button_area.dataset.FPurl;
     }
 }
 
@@ -120,7 +122,7 @@ function loginContainer(mainContent)
                     loginForm.appendChild(loginBtn);
 
                     var psw=createHtmlElement({tag:"span",id:'psw',className:"psw",innerText:"Forgot password?"});
-                    // psw.dataset.FPurl=mainContent.employeeFPUrl;
+                     psw.dataset.loginurl=mainContent.employeeUrl;
                     // psw.addEventListener("click", showForgotPasswordFormData);
 
                     psw.dataset.url=mainContent.employeeFPUrl;
@@ -148,7 +150,7 @@ function showForgotPasswordFormData(mainContent)
     loginForm.appendChild(email);
 
     var loginBtn=createHtmlElement({tag:"button",type:"button",id:"loginBtn",innerText:"Send Mail"});
-        loginBtn.dataset.url=mainContent.employeeUrl;
+        loginBtn.dataset.url=mainContent.url;
         // loginBtn.dataset.csrf = mainContent.csrf;
         loginForm.appendChild(loginBtn);
 
