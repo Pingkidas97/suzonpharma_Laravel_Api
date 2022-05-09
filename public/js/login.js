@@ -106,7 +106,7 @@ function loginContainer(mainContent)
                     var email=createHtmlElement({tag:"input",type:"email",id:"email",name:"email",value:""});
                     loginForm.appendChild(email);
 
-                    var showpassword=createHtmlElement({tag:"label",for:"password",innerText:"Password"});
+                    var showpassword=createHtmlElement({tag:"label",for:"password",innerText:"Password" , id:"passwordLevel"});
                     loginForm.appendChild(showpassword);
 
                     var password=createHtmlElement({tag:"input",type:"password",id:"password",name:"password",value:""});
@@ -117,7 +117,7 @@ function loginContainer(mainContent)
                     // loginBtn.dataset.csrf = mainContent.csrf;
                     loginForm.appendChild(loginBtn);
 
-                    var psw=createHtmlElement({tag:"span",className:"psw",innerText:"Forgot password?"});
+                    var psw=createHtmlElement({tag:"span",id:'psw',className:"psw",innerText:"Forgot password?"});
                     psw.addEventListener("click", showForgotPasswordFormData);
                 loginForm.appendChild(psw);
             form_border.appendChild(loginForm);
@@ -127,5 +127,8 @@ function loginContainer(mainContent)
 }
 function showForgotPasswordFormData()
 {
-    document.getElementById('loginForm').innerHTML='';
+    document.getElementById('passwordLevel').innerHTML='';
+    document.getElementById('password').innerHTML='';
+    document.getElementById('loginBtn').innerText='Send Mail';
+    document.getElementById('psw').innerText='Login';
 }
