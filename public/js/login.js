@@ -128,7 +128,7 @@ function loginContainer(mainContent)
 function showForgotPasswordFormData()
 {
     document.getElementById('passwordLevel').innerHTML='';
-    document.getElementById('password').innerHTML='';
+    document.getElementById('password').style.display = 'none';
     document.getElementById('loginBtn').innerText='Send Mail';
     document.getElementById('psw').innerText='Login';
 }
