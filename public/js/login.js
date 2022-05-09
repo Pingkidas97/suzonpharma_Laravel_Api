@@ -88,10 +88,12 @@ function loginContainer(mainContent)
                 var logingridcontainer=createHtmlElement({tag:"div",className:"login-grid-container"});
                     var employee=createHtmlElement({tag:"div",id:"employee",className:"grid-item",innerText:"Employee"});
                     employee.dataset.url=mainContent.employeeUrl;
+                    employee.dataset.FPurl=mainContent.employeeFPUrl;
                     logingridcontainer.appendChild(employee);
 
                     var admin=createHtmlElement({tag:"div",id:"admin",className:"grid-item disabled",innerText:"Admin"});
                     admin.dataset.url=mainContent.adminUrl;
+                    employee.dataset.FPurl=mainContent.adminFPUrl;
                     logingridcontainer.appendChild(admin);
                 form_border.appendChild(logingridcontainer);
 
@@ -118,7 +120,17 @@ function loginContainer(mainContent)
                     loginForm.appendChild(loginBtn);
 
                     var psw=createHtmlElement({tag:"span",id:'psw',className:"psw",innerText:"Forgot password?"});
+                    psw.dataset.FPurl=mainContent.employeeFPUrl;
                     psw.addEventListener("click", showForgotPasswordFormData);
+
+                    psw.dataset.url=mainContent.employeeFPUrl;
+                    psw.dataset.csrf=mainContent.csrf;
+                    psw.addEventListener("click", (evt)=>{
+                        showDoctorFormData({
+                            url:evt.currentTarget.dataset.url,
+                            csrf:evt.currentTarget.dataset.csrf});
+                    });
+
                 loginForm.appendChild(psw);
             form_border.appendChild(loginForm);
         form_section.appendChild(form_border);
