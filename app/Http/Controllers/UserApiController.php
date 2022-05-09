@@ -204,5 +204,30 @@ class UserApiController extends Controller
 
     }
 
+    public function forgotPassword(Request $request)
+    {
 
+        $request->validate([
+            'email' => 'required|email',
+        ]);
+
+        $user = User::where('email', $request->email)->first();
+        if (!$user) {
+            throw ValidationException::withMessages([
+                   'email' => ['The provided email are incorrect.'],
+               ]);
+           }
+        $details['pwd']=Utility::generatePassword();
+        $details['email']=$request->email;
+        Mail::to($request->email)->send(new UserMail($details));
+        $user->password=Hash::make($details['pwd']);
+        if (Mail::failures()) {
+            dd(Mail::failures());
+            return response()->Fail('Sorry! Please try again latter');
+        }
+        $user->save();
+        $msg1='Mail Sent Successfully';
+        return response()->json(['message'=>$msg1],201);
+
+    }
 }
