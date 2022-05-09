@@ -33,7 +33,9 @@ class LocationPlan extends Model
     }
 
     public function deleteTransits(){
-        $this->locationPlanTransits->delete();
+        if($this->locationPlanTransits!=null){
+            $this->locationPlanTransits->delete();
+        }
     }
 
     public function delete()
