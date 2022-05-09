@@ -148,12 +148,12 @@ class PlanController extends Controller
             if(empty($locationIds[$count]) && isset($plan->locationPlans[$count])){
                 $plan->locationPlans[$count]->delete();
             }else if(empty($plan->locationPlans[$count]) && isset($locationIds[$count])){
-                $this->storeLocationPlanWithVisitables(new LocationPlan(), $plan, $locationIds[$count], $visiableIds[$locationIds[$count]], $chemistIds[$locationIds[$count]]);
+                $this->storeLocationPlanWithVisitables(new LocationPlan(), $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
             }else{
                 $locationPlan = $plan->locationPlans[$count];
                 $locationPlan->deleteTransits();
                 $locationPlan->deleteVisitables();
-                $this->storeLocationPlanWithVisitables($locationPlan, $plan, $locationIds[$count], $visiableIds[$locationIds[$count]], $chemistIds[$locationIds[$count]]);
+                $this->storeLocationPlanWithVisitables($locationPlan, $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
             }
         }
 
