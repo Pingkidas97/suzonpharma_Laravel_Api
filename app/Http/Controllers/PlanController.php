@@ -384,7 +384,10 @@ class PlanController extends Controller
     }
 
     private function storeLocationPlanVisitable(LocationPlan $locationPlan, Model $visitable){
-        $locationPlan->attach($visitable);
+        $locationPlanVisitable = new LocationPlanVisitable();
+        $locationPlanVisitable->LocationPlans()->associate($locationPlan);
+        $locationPlanVisitable->Visitable()->associate($visitable);
+        $locationPlanVisitable->save();
     }
 
     private function getPlanValidationRule(array $rules):array{
