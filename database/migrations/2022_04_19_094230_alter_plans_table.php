@@ -14,9 +14,9 @@ class AlterPlansTable extends Migration
     public function up()
     {
         Schema::table('plans', function (Blueprint $table) {
+            $table->dropUnique("plans_plan_date_planable_id_employee_id_unique");
             $table->dropColumn("planable_id");
             $table->dropColumn("planable_type");
-            $table->dropUnique(["plan_date","planable_id", "plan_date"]);
             $table->foreignId('type_id')->constrained('works')->nullable();
             $table->enum('duration', ['half', 'full'])->default('full');
         });
