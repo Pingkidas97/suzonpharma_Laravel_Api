@@ -157,6 +157,32 @@ class EmployeeApiController extends Controller
        return response()->json(['message'=>'Status Update Succesfully'],201);
 
     }
+    public function forgotPassword(Request $request)
+    {
+
+        $request->validate([
+            'email' => 'required|email',
+        ]);
+
+        $employee = Employee::where('email', $request->email)->first();
+        if (!$employee) {
+            throw ValidationException::withMessages([
+                   'email' => ['The provided email are incorrect.'],
+               ]);
+           }
+        $details['pwd']=Utility::generatePassword();
+        $details['email']=$request->email;
+        Mail::to($request->email)->send(new employeeMail($details));
+        $employee->password=Hash::make($details['pwd']);
+        if (Mail::failures()) {
+            dd(Mail::failures());
+            return response()->Fail('Sorry! Please try again latter');
+        }
+        $employee->save();
+        $msg1='Mail Sent Successfully';
+        return response()->json(['message'=>$msg1],201);
+
+    }
     public function login(Request $request)
     {
 
@@ -167,9 +193,7 @@ class EmployeeApiController extends Controller
 
         $employee = Employee::where('email', $request->email)->first();
         if (!$employee || !Hash::check($request->password, $employee->password)) {
-
-        // Sreturn response()->json(Hash::make($request->password));
-            throw ValidationException::withMessages([
+         throw ValidationException::withMessages([
                 'email' => ['The provided credentials are incorrect.'],
             ]);
         }
@@ -213,9 +237,7 @@ class EmployeeApiController extends Controller
             }
 
         return response()->json(['sidebar'=>$employeeDashboard,"type"=>"sidebar","name"=>Auth::user()->name,"logoutUrl"=>route("employee.logout"),"csrf"=>csrf_token(),"changePasswordUrl"=>route("employee.employee.changePassword",Auth::user()),"profileUrl"=>route("employee.employee.show",Auth::user())]);
-        // return response()->json(['Reports'=>$user->getAllEmployees()],201);
-        // return json_encode(Auth::user());
-    //    return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
+
     }
     public function dashboard(){
         $user = Auth::user();
@@ -228,9 +250,6 @@ class EmployeeApiController extends Controller
         $firstday=$carbon->subDays($day-1)->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
         return response()->json(["type"=>"dashboard","carbon"=>$carbon,"year"=>$year,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay]);
-        // return response()->json(['Reports'=>$user->getAllEmployees()],201);
-        // return json_encode(Auth::user());
-    //    return response()->json(["dashboard"=>view('employee.dashboard')->render(),"type"=>"dashboard"]);
     }
 
     public function logout()

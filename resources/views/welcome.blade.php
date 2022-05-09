@@ -15,31 +15,9 @@
         <link rel="stylesheet" href="css/status.css">
     </head>
     <body >
-        {{-- <section id="LoginContrainer">
-            <section class="login_form">
-            </section>
-            <div class="form_section">
-                <img src="image/suzan_pharma_logo.svg" alt="Suzan Pharma" class="login_logo">
-                <section class="form_border ">
-                    <div class="login-grid-container ">
-                        <div data-url="{{ route('employee.login') }}" class="grid-item" id="employee">Employee</div>
-                        <div data-url="{{ route('admin.login') }}" class="grid-item disabled" id="admin">Admin</div>
-                    </div>
-                    <form action="" id="loginForm">
-                        @csrf
-                        <label for="email" id="showEmail">Employee Id</label>
-                        <input type="email" value="" id="email" name="email">
-                        <label for="password">Password</label></label>
-                        <input type="password" value="" id="password" name="password">
-                        <button type="button" id="loginBtn">Login</button>
-                        <span class="psw" >Forgot password?</span>
-                    </form>
-                </section>
-            </div>
-        </section> --}}
+
         <script>
             var url = "{{route("commonUrl")}}";
-            alert(url);
             var sidebarUrl='';
         </script>
         <script src="js/script.js"></script>
