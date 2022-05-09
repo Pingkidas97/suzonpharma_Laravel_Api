@@ -8,6 +8,7 @@ function chooseemployee(evt)
         document.getElementById("showEmail").innerText='Employee Id';
         document.getElementById("loginBtn").dataset.url=button_area.dataset.url;
         document.getElementById("psw").dataset.url=button_area.dataset.fpurl;
+        document.getElementById("psw").dataset.loginurl=button_area.dataset.url;
     }
 }
 
@@ -20,6 +21,7 @@ function chooseadmin(evt)
         document.getElementById("showEmail").innerText='Admin Id';
         document.getElementById("loginBtn").dataset.url=button_area.dataset.url;
         document.getElementById("psw").dataset.url=button_area.dataset.fpurl;
+        document.getElementById("psw").dataset.loginurl=button_area.dataset.url;
     }
 }
 
@@ -95,7 +97,7 @@ function loginContainer(mainContent)
 
                     var admin=createHtmlElement({tag:"div",id:"admin",className:"grid-item disabled",innerText:"Admin"});
                     admin.dataset.url=mainContent.adminUrl;
-                    employee.dataset.fpurl=mainContent.adminFPUrl;
+                    admin.dataset.fpurl=mainContent.adminFPUrl;
                     logingridcontainer.appendChild(admin);
                 form_border.appendChild(logingridcontainer);
 
