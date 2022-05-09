@@ -139,8 +139,30 @@ function loginContainer(mainContent)
 }
 function showForgotPasswordFormData()
 {
-    document.getElementById('passwordLevel').innerHTML='';
-    document.getElementById('password').style.display = 'none';
-    document.getElementById('loginBtn').innerText='Send Mail';
-    document.getElementById('psw').innerText='Login';
+    document.getElementById('loginForm').innerHTML='';
+    var loginForm= document.getElementById('loginForm');
+    var showEmail=createHtmlElement({tag:"label",for:"email",id:"showEmail",innerText:"Employee Id"});
+    loginForm.appendChild(showEmail);
+
+    var email=createHtmlElement({tag:"input",type:"email",id:"email",name:"email",value:""});
+    loginForm.appendChild(email);
+
+    var loginBtn=createHtmlElement({tag:"button",type:"button",id:"loginBtn",innerText:"Send Mail"});
+        loginBtn.dataset.url=mainContent.employeeUrl;
+        // loginBtn.dataset.csrf = mainContent.csrf;
+        loginForm.appendChild(loginBtn);
+
+        var psw=createHtmlElement({tag:"span",id:'psw',className:"psw",innerText:"Login"});
+        psw.dataset.url=mainContent.url;
+        // psw.addEventListener("click", showForgotPasswordFormData);
+
+        // psw.dataset.url=mainContent.employeeFPUrl;
+        psw.dataset.csrf=mainContent.csrf;
+        psw.addEventListener("click", (evt)=>{
+            showLoginFormData({
+                url:evt.currentTarget.dataset.url,
+                csrf:evt.currentTarget.dataset.csrf});
+        });
+
+    loginForm.appendChild(psw);
 }
