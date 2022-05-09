@@ -137,7 +137,7 @@ function loginContainer(mainContent)
     LoginContrainer.appendChild(form_section);
     document.querySelector('body').appendChild(LoginContrainer);
 }
-function showForgotPasswordFormData()
+function showForgotPasswordFormData(mainContent)
 {
     document.getElementById('loginForm').innerHTML='';
     var loginForm= document.getElementById('loginForm');
