@@ -245,3 +245,7 @@ Route::get("/",[CommonController::class,"checkForLogin"])->name("commonUrl");
 Route::post('admin/login',[UserApiController::class,"login"])->name("admin.login");
 //post api for login
 Route::post('employee/login',[EmployeeApiController::class,'login'])->name("employee.login");
+//post api for forgotPassword
+Route::post('admin/forgotPassword',[UserApiController::class,"forgotPassword"])->name("admin.forgotPassword");
+//post api for forgotPassword
+Route::post('employee/forgotPassword',[EmployeeApiController::class,'forgotPassword'])->name("employee.forgotPassword");
