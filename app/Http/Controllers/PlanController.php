@@ -142,7 +142,7 @@ class PlanController extends Controller
         }
         $locationIds = collect($visiableIds)->keys()->concat(collect($chemistIds)->keys())->unique();
 
-        $count = ($locationIds->count() > $plan->locationPlans->count())?$locationIds->count()-1:$plan->locationPlans->count()-1;
+        $count = ($locationIds->count() > $plan->locationPlans->count())?($locationIds->count()-1):($plan->locationPlans->count()-1);
         dd($locationIds, $chemistIds, $visiableIds, $count);
         for(;$count>=0;$count--){
             if($locationIds[$count]== null && $plan->locationPlans[$plan] != null){
