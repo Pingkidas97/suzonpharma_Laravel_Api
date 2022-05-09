@@ -133,6 +133,7 @@ function loginContainer(mainContent)
                         showForgotPasswordFormData({
                             url:evt.currentTarget.dataset.url,
                             csrf:evt.currentTarget.dataset.csrf});
+                            initialise();
                     });
 
                 loginForm.appendChild(psw);
