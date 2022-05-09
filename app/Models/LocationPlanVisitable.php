@@ -14,7 +14,8 @@ class LocationPlanVisitable extends Model
     {
         $query
             ->where("visitable_id", '=', $this->getAttribute("visitable_id"))
-            ->where("locationPlan_id", '=', $this->getAttribute("locationPlan_id"));
+            ->where("locationPlan_id", '=', $this->getAttribute("locationPlan_id"))
+            ->where("visitable_type", "=", $this->getAttribute("visitable_type"));
 
         return $query;
     }
