@@ -26,7 +26,11 @@ function successAlert(mainContent)
         button.dataset.url=mainContent.logoutUrl;
         button.innerText='Logout';
         button.id='PopUpAlertButtonLogout';
-
+    }
+    if(mainContent.type=='forgotPassword')
+    {
+        button.innerText='Back To Login';
+        button.id='PopUpAlertButtonLogin';
     }
     PopUpAlertMessage.appendChild(button);
 
@@ -40,6 +44,14 @@ function successAlert(mainContent)
     if(mainContent.logoutUrl!=undefined)
     {
         document.querySelector('#PopUpAlertButtonLogout').addEventListener('click',callForLogout);
+    }
+    if(mainContent.type!='forgotPassword')
+    {
+        document.querySelector('#PopUpAlertButtonLogin').addEventListener("click", (evt)=>{
+
+        window.location.reload();
+        });
+
     }
 }
 function formload(evt){
@@ -404,7 +416,7 @@ function displayMainSection(mainContent){
             updateparent(mainContent);
             break;
     }
-    if(mainContent.type!="login")
+    if(mainContent.type!="login" && mainContent.type!='forgotPassword')
     {
         initialiseMenubar();
     }

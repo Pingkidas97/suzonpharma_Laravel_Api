@@ -180,7 +180,7 @@ class EmployeeApiController extends Controller
         }
         $employee->save();
         $msg1='Mail Sent Successfully';
-        return response()->json(['message'=>$msg1],201);
+        return response()->json(['message'=>$msg1,'type'=>'forgotPassword'],201);
 
     }
     public function login(Request $request)
