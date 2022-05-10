@@ -129,6 +129,7 @@ function loginContainer(mainContent)
                     psw.addEventListener("click", (evt)=>{
                         showForgotPasswordFormData({
                             url:evt.currentTarget.dataset.url,
+                            loginurl:evt.currentTarget.dataset.loginurl,
                             csrf:evt.currentTarget.dataset.csrf});
                             initialise();
                     });
