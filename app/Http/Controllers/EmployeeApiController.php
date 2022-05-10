@@ -67,12 +67,13 @@ class EmployeeApiController extends Controller
     public function storeEmployee(Request $request ,Employee $employee=null)
     {
 
-        $rules='';
+
         $user = Auth::user();
         if(get_class($user) == Employee::class){
             $rules=[
                 'phone' => 'required|digits_between:10,15|unique:employees,phone'.(isset($employee)?",".$employee->id:"")."|prohibits:name,email,doj,location_id,designation_id,manager_id,status",
                 ];
+            $values = $request->validate($rules);
         }
         if(get_class($user) == User::class){
             $rules=[
@@ -85,13 +86,14 @@ class EmployeeApiController extends Controller
                 'manager_id'=> 'required|exists:employees,id|integer',
                 'status'=> 'nullable',
                 ];
+            $values = $request->validate($rules);
         }
             // $employeemsg=[
             //     'name.required' => 'Name is required',
             //     'role.required' => 'Role is required'
             // ];
             // $values = $request->validate($rules, $employeemsg);
-            $values = $request->validate($rules);
+
             if($employee==null)
             {
                 $employee = new employee;
