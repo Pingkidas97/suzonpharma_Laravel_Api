@@ -23,15 +23,17 @@ class PermissionController extends Controller
             $count = 6;
             $permissions=Permission::all();
             if($search!=null){
-                $permissions = $permissions->filter(function($emp, $i)use($search){
-                    // dump($emp, $emp->headQuarter, $emp->designation, $emp->creator);
-                    return strpos(strtolower($emp->sectionName), $search)!==false||strpos(strtolower($emp->startDate), $search)!==false||strpos(strtolower($emp->valid), $search)!==false||strpos(strtolower($emp->endDate), $search)!==false||strpos($emp->employee->pluck("name")->all(), $search)!==false||strpos($emp->user->pluck("name")->all(), $search)!==false;
+                $permissions = $permissions->filter(function($per, $i)use($search){
+                    // dump($per, $per->headQuarter, $per->designation, $per->creator);
+                    return strpos(strtolower($per->sectionName), $search)!==false||strpos(strtolower($per->startDate), $search)!==false||strpos(strtolower($per->valid), $search)!==false||strpos(strtolower($per->endDate), $search)!==false
+                    // ||strpos($per->employee->pluck("name")->all(), $search)!==false||strpos($per->user->pluck("name")->all(), $search)!==false
+                    ;
                 });
             }
             $lastPage = ($permissions->count()%$count == 0)? intdiv($permissions->count(), $count):intdiv($permissions->count(), $count)+1;
 
             $permissions=$permissions->values()->skip(($page-1)*$count)->take($count)->all();
-            $emps = collect();
+            $pers = collect();
             $lastno=($page-1)*$count;
             foreach($permissions as $Permission){
                 $lastno++;
@@ -44,7 +46,7 @@ class PermissionController extends Controller
                 //     $editUrl = "employee.Permission.show";
                 //     $statusUrl = "employee.Permission.status";
                 // }
-                $emps=$emps->concat([$Permission->getRequiredData($editUrl,$statusUrl,$lastno)]);
+                $pers=$pers->concat([$Permission->getRequiredData($editUrl,$statusUrl,$lastno)]);
             }
 
             $parameters = array();
@@ -77,7 +79,7 @@ class PermissionController extends Controller
                 // }
             }
 
-            return response()->json(["permissions"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"permissionList","dashboardUrl"=>$dashboardUrl,
+            return response()->json(["permissions"=>$pers,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"permissionList","dashboardUrl"=>$dashboardUrl,
             // "locations"=>$locs,
             "searchUrl"=>$searchUrl,
             "storeUrl"=>$storeUrl,"amountoption"=>Utility::getAmountArray(),"search"=>$request->search,"csrf"=>csrf_token()],200);

@@ -16,4 +16,17 @@ class Permission extends Model
     {
         return $this->belongsTo(User::class, "user_id");
     }
+    public function getRequiredData(string $editUrl,string $statusUrl,string $srNo):\stdClass{
+        $doc = new \stdClass();
+            $doc->sectionName = $this->sectionName;
+            $doc->employee = $this->employee->name;
+            $doc->user = $this->user->name;
+            $doc->valid = $this->valid;
+            $doc->startDate = $this->doctor->startDate;
+            $doc->endDate = $this->doctor->endDate;
+            $doc->editUrl = route($editUrl,$this);
+            $doc->statusUrl = route($statusUrl,$this);
+            $doc->srNo=$srNo;
+        return $doc;
+    }
 }

@@ -39,7 +39,7 @@ function showPermissionTable(mainContent){
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=permission.editUrl;
         //end action
-        var tr=createTableBody([permission.srNo,permission['sectionName'],permission['employee_id'],permission['user_id'],permission.startDate,permission['endDate'],permission['valid'],,img]) ;
+        var tr=createTableBody([permission.srNo,permission['sectionName'],permission['employee'],permission['user'],permission.startDate,permission['endDate'],permission['valid'],,img]) ;
 
         tbody.appendChild(tr);
     }
