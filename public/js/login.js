@@ -103,9 +103,6 @@ function loginContainer(mainContent)
 
                 var loginForm=createHtmlElement({tag:"form",id:"loginForm"});
 
-                    // var csrf=createHtmlElement({tag:"input",type:"hidden", name:"_token",value:mainContent.csrf});
-                    // loginForm.appendChild(csrf);
-
                     var showEmail=createHtmlElement({tag:"label",for:"email",id:"showEmail",innerText:"Employee Id"});
                     loginForm.appendChild(showEmail);
 
@@ -157,17 +154,54 @@ function showForgotPasswordFormData(mainContent)
         // loginBtn.dataset.csrf = mainContent.csrf;
         loginForm.appendChild(loginBtn);
 
-        var psw=createHtmlElement({tag:"span",id:'psw',className:"psw",innerText:"Login"});
-        psw.dataset.url=mainContent.url;
+        var psw=createHtmlElement({tag:"span",id:'psw',className:"psw",innerText:"Back To Login"});
+        psw.dataset.url=mainContent.loginurl;
         // psw.addEventListener("click", showForgotPasswordFormData);
 
-        // psw.dataset.url=mainContent.employeeFPUrl;
+        psw.dataset.employeeFPUrl=mainContent.url;
         psw.dataset.csrf=mainContent.csrf;
         psw.addEventListener("click", (evt)=>{
             showLoginFormData({
-                url:evt.currentTarget.dataset.url,
+                employeeUrl:evt.currentTarget.dataset.url,
+                employeeFPUrl:evt.currentTarget.dataset.employeeFPUrl,
                 csrf:evt.currentTarget.dataset.csrf});
         });
 
     loginForm.appendChild(psw);
+}
+function showForgotPasswordFormData(mainContent)
+{
+    document.getElementById('loginForm').innerHTML='';
+    var loginForm= document.getElementById('loginForm');
+    var showEmail=createHtmlElement({tag:"label",for:"email",id:"showEmail",innerText:"Employee Id"});
+    loginForm.appendChild(showEmail);
+
+    var email=createHtmlElement({tag:"input",type:"email",id:"email",name:"email",value:""});
+    loginForm.appendChild(email);
+
+    var showpassword=createHtmlElement({tag:"label",for:"password",innerText:"Password" , id:"passwordLevel"});
+    loginForm.appendChild(showpassword);
+
+    var password=createHtmlElement({tag:"input",type:"password",id:"password",name:"password",value:""});
+    loginForm.appendChild(password);
+
+    var loginBtn=createHtmlElement({tag:"button",type:"button",id:"loginBtn",innerText:"Login"});
+    loginBtn.dataset.url=mainContent.employeeUrl;
+    // loginBtn.dataset.csrf = mainContent.csrf;
+    loginForm.appendChild(loginBtn);
+
+    var psw=createHtmlElement({tag:"span",id:'psw',className:"psw",innerText:"Forgot password?"});
+        psw.dataset.loginurl=mainContent.employeeUrl;
+    // psw.addEventListener("click", showForgotPasswordFormData);
+
+    psw.dataset.url=mainContent.employeeFPUrl;
+    psw.dataset.csrf=mainContent.csrf;
+    psw.addEventListener("click", (evt)=>{
+        showForgotPasswordFormData({
+            url:evt.currentTarget.dataset.url,
+            csrf:evt.currentTarget.dataset.csrf});
+            initialise();
+    });
+
+loginForm.appendChild(psw);
 }
