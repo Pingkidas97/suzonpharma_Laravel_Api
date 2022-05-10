@@ -80,7 +80,7 @@ function showPermissionTable(mainContent){
             storeUrl:evt.currentTarget.dataset.storeUrl,
             csrf:evt.currentTarget.dataset.csrf,
             employees:JSON.parse(evt.currentTarget.dataset.employee),
-            type:JSON.parse(evt.currentTarget.dataset.type)
+            permissiontype:JSON.parse(evt.currentTarget.dataset.permissiontype)
         });
         closePopUpForm();
         storePopUpForm();
@@ -103,7 +103,7 @@ function showPermissionFormData(mainContent)
 {
 var form = createHtmlElement({tag:"form",id:"PermissionForm",className:'grid formDiv'});
 
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.permission==undefined)?"":mainContent.permission.amount),id:"type",name:"sectionName",innerText:"Permission Type",list:mainContent.type}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.permission==undefined)?"":mainContent.permission.amount),id:"type",name:"sectionName",innerText:"Permission Type",list:mainContent.permissiontype}));
     form.appendChild(createFieldSet({tag:"select",value:((mainContent.permission==undefined)?"":mainContent.permission.amount),id:"employee",name:"employee_id",innerText:"Employee",list:mainContent.employee}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.permission==undefined)?"":mainContent.permission.startDate),id:"startDate",name:"startDate",type:"date",innerText:"Start Date"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.permission==undefined)?"":mainContent.permission.endDate),id:"endDate",name:"endDate",type:"date",innerText:"End Date"}));

@@ -54,7 +54,7 @@ class PermissionController extends Controller
                    $emp=$emp->concat([$employee->getEmpPermissionDetails()]);
                 }
             return response()->json(["permissions"=>$pers,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"permissionList","dashboardUrl"=>$dashboardUrl, "searchUrl"=>$searchUrl,
-            "storeUrl"=>$storeUrl,"employee"=>$emp,"search"=>$request->search,"csrf"=>csrf_token(),"type"=>Utility::getPermissionType()],200);
+            "storeUrl"=>$storeUrl,"employee"=>$emp,"search"=>$request->search,"csrf"=>csrf_token(),"permissiontype"=>Utility::getPermissionType()],200);
 
 
         }
