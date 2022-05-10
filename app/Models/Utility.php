@@ -104,6 +104,7 @@ class Utility{
         }
     }
     public static function getFieldWorkDetails(Collection $fieldworks, $user):array{
+        dd($fieldworks);
         $responseArray = array();
         foreach($fieldworks as $fieldwork)
         {
