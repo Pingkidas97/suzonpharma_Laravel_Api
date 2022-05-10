@@ -122,6 +122,7 @@ fieldset > label
 .psw{
     margin-top: 18px;
     display: block;
+    cursor: pointer;
 }
 #FormHeader
 {
