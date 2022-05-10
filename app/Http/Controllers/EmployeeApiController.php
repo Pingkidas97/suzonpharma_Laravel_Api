@@ -76,11 +76,12 @@ class EmployeeApiController extends Controller
             $values = $request->validate($rules);
         }
         if(get_class($user) == User::class){
+              $date = Carbon::now()->format("Y-m-d");
             $rules=[
                 'name' => 'required|string|max:255',
                 'phone' => 'required|digits_between:10,15|unique:employees,phone'.(isset($employee)?",".$employee->id:""),
                 'email' => 'required|email|max:255|unique:employees,email'.(isset($employee)?",".$employee->id:""),
-                'doj'=> 'required|date',
+                'doj'=> 'required|date|before:'.$date,
                 'location_id'=> 'required|exists:locations,id|integer',
                 'designation_id'=> 'required|exists:deesignations,id|integer',
                 'manager_id'=> 'required|exists:employees,id|integer',
