@@ -104,7 +104,7 @@ function showPermissionFormData(mainContent)
 var form = createHtmlElement({tag:"form",id:"PermissionForm",className:'grid formDiv'});
 
     form.appendChild(createFieldSet({tag:"select",value:((mainContent.permission==undefined)?"":mainContent.permission.amount),id:"type",name:"sectionName",innerText:"Permission Type",list:mainContent.permissiontype}));
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.permission==undefined)?"":mainContent.permission.amount),id:"employee",name:"employee_id",innerText:"Employee",list:mainContent.employee}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.permission==undefined)?"":mainContent.permission.employee),id:"employee",name:"employee_id",innerText:"Employee",list:mainContent.employee}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.permission==undefined)?"":mainContent.permission.startDate),id:"startDate",name:"startDate",type:"date",innerText:"Start Date"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.permission==undefined)?"":mainContent.permission.endDate),id:"endDate",name:"endDate",type:"date",innerText:"End Date"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.permission==undefined)?"":mainContent.permission.valid),id:"valid",name:"valid",type:"date",innerText:"Valid Date"}));
