@@ -83,6 +83,9 @@ class Utility{
     public static function getDuration():array{
         return([['id'=>'1','name'=>"Full Day"],['id'=>'2','name'=>'Half Day']]);
     }
+    public static function getPermissionType():array{
+        return([['id'=>'1','name'=>"Planning"],['id'=>'2','name'=>'Reporting']]);
+    }
     public static function getDurationName(int $duration):string{
         switch($duration){
             case 1:
