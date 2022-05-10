@@ -2,14 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StorePermissionRequest;
-use App\Http\Requests\UpdatePermissionRequest;
+
 use App\Models\Employee;
 use App\Models\Permission;
 use App\Models\User;
 use App\Models\Utility;
 use GuzzleHttp\Psr7\Request;
-use Illuminate\Support\Facades\Auth;
 
 class PermissionController extends Controller
 {
