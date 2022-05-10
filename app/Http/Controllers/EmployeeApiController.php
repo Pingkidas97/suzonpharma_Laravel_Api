@@ -115,12 +115,15 @@ class EmployeeApiController extends Controller
                 $employee->doj = $values["doj"];
                 $employee->email = $values["email"];
                 $employee->status = $values["status"]??1;
+                $employee->phone = $values["phone"];
                 $employee->designation()->associate(Deesignation::find($values["designation_id"]));
                 $employee->manager()->associate(Employee::find($values["manager_id"]));
                 $employee->headQuarter()->associate(Location::find($values["location_id"]));
                 $employee->creator()->associate(Auth::user());
             }
+            if(get_class($user) == Employee::class){
             $employee->phone = $values["phone"];
+            }
 
             $employee->save();
             $msg1='Mail Sent Successfully';
