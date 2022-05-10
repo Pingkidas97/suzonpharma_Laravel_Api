@@ -23,9 +23,7 @@ class PermissionController extends Controller
             $permissions=Permission::all();
             if($search!=null){
                 $permissions = $permissions->filter(function($per, $i)use($search){
-                    // dump($per, $per->headQuarter, $per->designation, $per->creator);
-                    return strpos(strtolower($per->sectionName), $search)!==false||strpos(strtolower($per->startDate), $search)!==false||strpos(strtolower($per->valid), $search)!==false||strpos(strtolower($per->endDate), $search)!==false
-                    // ||strpos($per->employee->pluck("name")->all(), $search)!==false||strpos($per->user->pluck("name")->all(), $search)!==false
+                     return strpos(strtolower($per->sectionName), $search)!==false||strpos(strtolower($per->startDate), $search)!==false||strpos(strtolower($per->valid), $search)!==false||strpos(strtolower($per->endDate), $search)!==false
                     ;
                 });
             }
@@ -36,15 +34,8 @@ class PermissionController extends Controller
             $lastno=($page-1)*$count;
             foreach($permissions as $Permission){
                 $lastno++;
-                // if(get_class($user) == User::class)
-                // {
                     $editUrl = "admin.permission.show";
                     $statusUrl = "admin.permission.status";
-                // }
-                // else{
-                //     $editUrl = "employee.Permission.show";
-                //     $statusUrl = "employee.Permission.status";
-                // }
                 $pers=$pers->concat([$Permission->getRequiredData($editUrl,$statusUrl,$lastno)]);
             }
 
@@ -52,40 +43,20 @@ class PermissionController extends Controller
             if(!empty($search)){
                 $parameters["search"] = $search;
             }
-            // if(get_class($user) == User::class)
-            // {
                 $editUrl = "admin.permission.show";
                 $searchUrl=route("admin.permission.show");
                 $storeUrl=route("admin.permission.store");
                 $dashboardUrl=route("admin.dashboard");
-                // // $locations=Location::where('type','>','1')->get();
-                // $locs = collect();
-                // foreach($locations as $locaction){
-                //     $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
-                // }
-            // }
-            // else{
-            //     $editUrl = "employee.Permission.show";
-            //     $searchUrl=route("employee.Permission.show");
-            //     $storeUrl=route("employee.Permission.store");
-            //     $dashboardUrl=route("employee.dashboard");
-                // $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
-                //     return $value['type']> 1;
-                // });
-                // $locs = collect();
-                // foreach($locations as $locaction){
-                //     $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
-                // }
-            // }
 
-            return response()->json(["permissions"=>$pers,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"permissionList","dashboardUrl"=>$dashboardUrl,
-            // "locations"=>$locs,
-            "searchUrl"=>$searchUrl,
-            "storeUrl"=>$storeUrl,"amountoption"=>Utility::getAmountArray(),"search"=>$request->search,"csrf"=>csrf_token()],200);
+                $employees=Employee::all();
+                $emp = collect();
+                foreach ($employees as $employee) {
+                   $emp=$emp->concat([$employee->getEmpPermissionDetails()]);
+                }
+            return response()->json(["permissions"=>$pers,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"permissionList","dashboardUrl"=>$dashboardUrl, "searchUrl"=>$searchUrl,
+            "storeUrl"=>$storeUrl,"employee"=>$emp,"search"=>$request->search,"csrf"=>csrf_token()],200);
 
-            // return response()->json(["permissions"=>($permissions->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($permissions->count() == 0)?0:intval($page),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.Permission.show"),"csrf"=>csrf_token(),"locations"=>Location::all(),"designations"=>Deesignation::all(),"managers"=>Permission::all(),"search"=> $request->search],201);
 
-            //return response()->json(['permissions'=>Permission::all()],201);
         }
        $storeUrl=route("admin.permission.show",$Permission);
             // $locations=Location::where('type','>','1')->get();

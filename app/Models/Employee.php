@@ -153,5 +153,12 @@ class Employee extends Model
         }
         return $loc;
     }
+    public function getEmpPermissionDetails():\stdClass{
+        $emps = new \stdClass();
+        $emps->id = $this->id;
+        $emps->name = $this->name;
+        $emps->email = $this->email;
+        return $emps;
+    }
 
 }
