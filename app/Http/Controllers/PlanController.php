@@ -228,7 +228,7 @@ class PlanController extends Controller
                 $locationType = ($count == 0)? "to":"from";
                 $locationPlan = $locationplans[$count]??new LocationPlan();
                 $locationPlan->deleteVisitables();
-                $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id[$locationTypeName]);
+                $this->storeLocationPlan($locationPlan, $plan, $values[$locationTypeName]);
                 $locationPlanTransit = $locationPlan->locationPlanTransits??new LocationPlanTransit();
                 $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,$locationType);
             }
