@@ -6,6 +6,7 @@ use App\Mail\employeeMail;
 use App\Models\Deesignation;
 use App\Models\Employee;
 use App\Models\Location;
+use App\Models\User;
 use App\Models\Utility;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -110,7 +111,7 @@ class EmployeeApiController extends Controller
 
             }
 
-            $user = Auth::user();
+            // $user = Auth::user();
             if(get_class($user) == User::class){
                 $employee->name = $values["name"];
                 $employee->doj = $values["doj"];
