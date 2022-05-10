@@ -26,6 +26,8 @@ function successAlert(mainContent)
         button.dataset.url=mainContent.logoutUrl;
         button.innerText='Logout';
         button.id='PopUpAlertButtonLogout';
+        button.addEventListener("click", callForLogout);
+        setTimeout(()=>{button.click();}, 2000);
     }
     if(mainContent.type=='forgotPassword')
     {
@@ -41,11 +43,11 @@ function successAlert(mainContent)
     //     element.dataset.url = evt.currentTarget.dataset.url;
     //     CallForshowTable(element);
     // });
-    if(mainContent.logoutUrl!=undefined)
-    {
-        setTimeout(callForLogout, 2000);
-        document.querySelector('#PopUpAlertButtonLogout').addEventListener('click',callForLogout);
-    }
+    // if(mainContent.logoutUrl!=undefined)
+    // {
+    //     setTimeout(callForLogout, 2000);
+    //     document.querySelector('#PopUpAlertButtonLogout').addEventListener('click',callForLogout);
+    // }
     if(mainContent.type=='forgotPassword')
     {
         document.querySelector('#PopUpAlertButtonLogin').addEventListener("click", (evt)=>{
