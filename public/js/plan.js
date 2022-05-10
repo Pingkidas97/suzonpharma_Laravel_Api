@@ -80,7 +80,6 @@ initialiseSelectField=(mainContent)=>{
     for (const key in storeDatalocplan) {
         if (Object.hasOwnProperty.call(storeDatalocplan, key)) {
             const element = storeDatalocplan[key];
-            alert(element.location_id);
             for (const key in element.visitables) {
                 if (Object.hasOwnProperty.call(element.visitables, key)) {
                     const elementvisitables = element.visitables[key];
