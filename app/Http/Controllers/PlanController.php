@@ -131,14 +131,20 @@ class PlanController extends Controller
         $plan = $this->storePlanModel($values,$plan);
 
         $visiableIds = array();
-        foreach($values["visitable_id"] as $visitable_id){
-        $ids = explode("_", $visitable_id);
-        $visiableIds[$ids[0]][] = $ids[1];
+        if( $countvisitable_id!=0)
+        {
+            foreach($values["visitable_id"] as $visitable_id){
+            $ids = explode("_", $visitable_id);
+            $visiableIds[$ids[0]][] = $ids[1];
+            }
         }
         $chemistIds = array();
-        foreach($values["chemist_id"] as $chemist_id){
-        $ids = explode("_", $chemist_id);
-        $chemistIds[$ids[0]][] = $ids[1];
+        if($countchemist_id!=0)
+        {
+            foreach($values["chemist_id"] as $chemist_id){
+            $ids = explode("_", $chemist_id);
+            $chemistIds[$ids[0]][] = $ids[1];
+            }
         }
         $locationIds = collect($visiableIds)->keys()->concat(collect($chemistIds)->keys())->unique();
 
@@ -157,42 +163,7 @@ class PlanController extends Controller
             }
         }
 
-        //  foreach($valuesvisitable_id["visitable_id"] as $id)
-        //  {
-        //     $idArray=explode("_",$id);
-        //     $location_id=$idArray[0];
-        //     $visitable_id=$idArray[1];
-        //     $locationplan = LocationPlan::where("plan_id", $plan->id)->where("location_id", $location_id)->get()->first();
-        //     if($locationplan == null)
-        //     {
-        //         $locationplan = new LocationPlan;
-        //         $locationplan->plans()->associate($plan);
-        //         $locationplan->Location()->associate($location_id);
-        //         $locationplan->save();
-        //     }
-        //     $LocationPlanVisitable=new LocationPlanVisitable;
-        //     $LocationPlanVisitable->LocationPlans()->associate($locationplan);
-        //     $LocationPlanVisitable->Visitable()->associate(Visitable::find($visitable_id));
-        //     $LocationPlanVisitable->save();
-        //  }
-        //  foreach($valuesvisitable_id["chemist_id"] as $id)
-        //  {
-        //     $idArray=explode("_",$id);
-        //     $location_id=$idArray[0];
-        //     $visitable_id=$idArray[1];
-        //     $locationplan = LocationPlan::where("plan_id", $plan->id)->where("location_id", $location_id)->get()->first();
-        //     if($locationplan == null)
-        //     {
-        //         $locationplan = new LocationPlan;
-        //         $locationplan->plans()->associate($plan);
-        //         $locationplan->Location()->associate($location_id);
-        //         $locationplan->save();
-        //     }
-        //     $LocationPlanVisitable=new LocationPlanVisitable;
-        //     $LocationPlanVisitable->LocationPlans()->associate($locationplan);
-        //     $LocationPlanVisitable->Visitable()->associate(Chemist::find($visitable_id));
-        //     $LocationPlanVisitable->save();
-        //  }
+
          $msg='Great! Plan Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
 
@@ -203,15 +174,7 @@ class PlanController extends Controller
             "location_idTo"=>"required|integer|exists:locations,id|integer",
             "location_idFrom"=>"required|integer|exists:locations,id|integer|different:location_idTo",
         ];
-        // $valueslocation_id = $request->validate($rules);
-        // if($valueslocation_id['location_idTo']==$valueslocation_id['location_idFrom'])
-        // {
-        //     return response()->json([
-        //         'message'=>"The given data was invalid.",
-        //         "errors"=>[
-        //             "location_idTo"=>"You cannot select same location as a Destination",
-        //         ],],422);
-        // }
+
 
         $rules = $this->getPlanValidationRule($rules);
         $values = $request->validate($rules);
@@ -233,104 +196,7 @@ class PlanController extends Controller
                 $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,$locationType);
             }
         }
-        // if($locationplans->count() == 0)
-        // {
-        //     $locationPlan = new LocationPlan;
-        //     $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_idTo"]);
-        //     $locationPlanTransit = new LocationPlanTransit;
-        //     $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,'to');
 
-        //     $locationPlan = new LocationPlan;
-        //     $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_idFrom"]);
-        //     $locationPlanTransit = new LocationPlanTransit;
-        //     $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,'from');
-        // }
-        // else if($locationplans->count() == 1)
-        // {
-        //     // $locationPlan = new LocationPlan;
-
-        //     $this->storeLocationPlan($locationPlans[0], $plan, $valueslocation_id["location_idTo"]);
-        //     $locationPlanTransit = new LocationPlanTransit;
-        //     $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,'to');
-
-
-        //     $locationPlan = new LocationPlan;
-        //     $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_idFrom"]);
-        //     $locationPlanTransit = new LocationPlanTransit;
-        //     $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,'from');
-        // }
-        // else if($locationplans->count() == 2)
-        // {
-        //     // $locationPlan = new LocationPlan;
-        //     foreach($locationplans as $i => $locationPlan){
-        //         if($i==0)
-        //         {
-        //             $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_idTo"]);
-        //             $locationPlanTransits=$locationPlan->locationPlanTransits;
-        //             if($locationPlanTransits->count()==0)
-        //             {
-        //                 $locationPlanTransit = new LocationPlanTransit;
-        //                 $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,'to');
-        //             }
-        //             else
-        //             {
-        //                 $this->storeLocationPlanTransit($locationPlanTransits[0],$locationPlan,'to');
-        //             }
-        //         }
-        //         if($i==1)
-        //         {
-        //             $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_idFrom"]);
-        //             $locationPlanTransits=$locationPlan->locationPlanTransits;
-        //             if($locationPlanTransits->count()==0)
-        //             {
-        //                 $locationPlanTransit = new LocationPlanTransit;
-        //                 $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,'from');
-        //             }
-        //             else
-        //             {
-        //                 $this->storeLocationPlanTransit($locationPlanTransits[0],$locationPlan,'from');
-        //             }
-        //         }
-
-        //     }
-
-        //     // $locationPlan = new LocationPlan;
-        //     // $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_idFrom"]);
-        //     // $locationPlanTransit = new LocationPlanTransit;
-        //     // $this->storeLocationPlanTransit($locationPlanTransit,$locationPlan,'from');
-        // }
-        // else{
-        //     foreach($locationplans as $i => $locationPlan){
-        //         if($i==1)
-        //         [
-        //             $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_idTo"]);
-
-        //         ]
-        //         if($i > 1){
-        //             $locationPlan->delete();
-        //         }else{
-        //             $this->storeLocationPlan($locationPlan, $plan, $valueslocation_id["location_id"]);
-        //         }
-        //     }
-        // }
-
-        // $locationplan = new LocationPlan;
-        // $locationplan->plans()->associate($plan);
-        // $locationplan->Location()->associate($valueslocation_id['location_idTo']);
-        // $locationplan->save();
-        // $LocationPlanTransit = new LocationPlanTransit;
-        // $LocationPlanTransit->LocationPlan()->associate($locationplan);
-        // $LocationPlanTransit->transitType='to';
-        // $LocationPlanTransit->save();
-
-        // $locationplan = new LocationPlan;
-        // $locationplan->plans()->associate($plan);
-        // $locationplan->Location()->associate($valueslocation_id['location_idFrom']);
-        // $locationplan->save();
-        // $LocationPlanTransit = new LocationPlanTransit;
-        // $LocationPlanTransit->LocationPlan()->associate($locationplan);
-        // $LocationPlanTransit->transitType='from';
-        // $LocationPlanTransit->save();
 
          $msg='Great! Plan Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
