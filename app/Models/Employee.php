@@ -45,7 +45,10 @@ class Employee extends Model
     public function subordinates(){
         return $this->hasMany(Employee::class,"manager_id");
     }
-
+    public function permission()
+    {
+        return $this->hasMany(Permission::class);
+    }
     public function getAllDoctors(){
         $allDoctors = collect();
         $allDoctors = $allDoctors->concat($this->headQuarter->getAllDoctors());

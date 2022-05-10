@@ -46,6 +46,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Role::class);
     }
+    public function permission()
+    {
+        return $this->hasMany(Permission::class);
+    }
 
     public function role()
     {

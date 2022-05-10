@@ -38,5 +38,6 @@
         <script src="js/plan.js"></script>
         <script src="js/work.js"></script>
         <script src="js/chemist.js"></script>
+        <script src="js/permission.js"></script>
     </body>
  </html>

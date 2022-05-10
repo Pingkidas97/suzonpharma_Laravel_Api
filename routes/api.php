@@ -145,6 +145,13 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
             Route::get('/{chemist}/status',[ChemistController::class,'statusChemist'])->name("admin.chemist.status");
         });
 
+        Route::prefix("permission")->group(function(){
+            Route::get('/{permission?}',[ChemistController::class,'showChemist'])->name("admin.permission.show");
+
+            //FOR STORING NEW USER AND UPDATING STORING USER
+            Route::post('/store/{permission?}',[ChemistController::class,'storeChemist'])->name("admin.permission.store");
+            Route::get('/{permission}/status',[ChemistController::class,'statusChemist'])->name("admin.permission.status");
+        });
         //LOGOUT
         Route::post('logout',[UserApiController::class,'logout'])->name("admin.logout");
         Route::get("dashboard", [UserApiController::class,'dashboard'])->name("admin.dashboard");
@@ -207,11 +214,11 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
 
         });
         Route::prefix("chemist")->group(function(){
-            Route::get('/{chemist?}',[ChemistController::class,'showChemist'])->name("employee.chemist.show");
+            Route::get('/{chemist?}',[ChemistController::class,'showPermission'])->name("employee.chemist.show");
 
             //FOR STORING NEW USER AND UPDATING STORING USER
-            Route::post('/store/{chemist?}',[ChemistController::class,'storeChemist'])->name("employee.chemist.store");
-            Route::get('/{chemist}/status',[ChemistController::class,'statusChemist'])->name("employee.chemist.status");
+            Route::post('/store/{chemist?}',[ChemistController::class,'storePermission'])->name("employee.chemist.store");
+            Route::get('/{chemist}/status',[ChemistController::class,'statusPermission'])->name("employee.chemist.status");
         });
          //WORK ROLE ROUTES
          Route::prefix("work")->group(function(){
