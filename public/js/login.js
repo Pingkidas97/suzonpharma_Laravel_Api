@@ -169,7 +169,7 @@ function showForgotPasswordFormData(mainContent)
 
     loginForm.appendChild(psw);
 }
-function showForgotPasswordFormData(mainContent)
+function showLoginFormData(mainContent)
 {
     document.getElementById('loginForm').innerHTML='';
     var loginForm= document.getElementById('loginForm');
