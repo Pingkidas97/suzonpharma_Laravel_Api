@@ -166,6 +166,7 @@ function showForgotPasswordFormData(mainContent)
                 employeeUrl:evt.currentTarget.dataset.url,
                 employeeFPUrl:evt.currentTarget.dataset.employeeFPUrl,
                 csrf:evt.currentTarget.dataset.csrf});
+                initialise();
         });
 
     loginForm.appendChild(psw);
