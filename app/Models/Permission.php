@@ -22,8 +22,8 @@ class Permission extends Model
             $doc->employee = $this->employee->name;
             $doc->user = $this->user->name;
             $doc->valid = $this->valid;
-            $doc->startDate = $this->doctor->startDate;
-            $doc->endDate = $this->doctor->endDate;
+            $doc->startDate = $this->startDate;
+            $doc->endDate = $this->endDate;
             $doc->editUrl = route($editUrl,$this);
             $doc->statusUrl = route($statusUrl,$this);
             $doc->srNo=$srNo;
