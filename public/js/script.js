@@ -259,6 +259,13 @@ function displayMainSection(mainContent){
             initialiseTableSearchBox();
             selectSidebar(document.querySelector("#Chemist"));
             break;
+        case 'permissionList':
+            showPermissionTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Permission"));
+            break;
         case 'cipList':
             showCipTable(mainContent);
             addEventTotoggle_button();
