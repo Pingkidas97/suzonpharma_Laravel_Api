@@ -66,11 +66,14 @@ class EmployeeApiController extends Controller
     }
     public function storeEmployee(Request $request ,Employee $employee=null)
     {
-        $rules=[
-            'phone' => 'required|digits_between:10,15|unique:employees,phone'.(isset($employee)?",".$employee->id:"")."|prohibits:name,email,doj,location_id,designation_id,manager_id,status",
-            ];
+
 
         $user = Auth::user();
+        if(get_class($user) == Employee::class){
+            $rules=[
+                'phone' => 'required|digits_between:10,15|unique:employees,phone'.(isset($employee)?",".$employee->id:"")."|prohibits:name,email,doj,location_id,designation_id,manager_id,status",
+                ];
+        }
         if(get_class($user) == User::class){
             $rules=[
                 'name' => 'required|string|max:255',
