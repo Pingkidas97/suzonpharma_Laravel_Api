@@ -73,7 +73,7 @@ function showPermissionTable(mainContent){
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Permission'});
     input.dataset.storeUrl=mainContent.storeUrl;
     input.dataset.employee = JSON.stringify(mainContent.employee) ;
-    input.dataset.type = JSON.stringify(mainContent.type) ;
+    input.dataset.permissiontype = JSON.stringify(mainContent.permissiontype) ;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
         showPermissionFormData({
