@@ -7,7 +7,7 @@ use App\Models\Employee;
 use App\Models\Permission;
 use App\Models\User;
 use App\Models\Utility;
-use GuzzleHttp\Psr7\Request;
+use Illuminate\Http\Request;
 
 class PermissionController extends Controller
 {
@@ -36,11 +36,11 @@ class PermissionController extends Controller
             $lastno=($page-1)*$count;
             foreach($permissions as $Permission){
                 $lastno++;
-                if(get_class($user) == User::class)
-                {
+                // if(get_class($user) == User::class)
+                // {
                     $editUrl = "admin.Permission.show";
                     $statusUrl = "admin.Permission.status";
-                }
+                // }
                 // else{
                 //     $editUrl = "employee.Permission.show";
                 //     $statusUrl = "employee.Permission.status";
@@ -52,8 +52,8 @@ class PermissionController extends Controller
             if(!empty($search)){
                 $parameters["search"] = $search;
             }
-            if(get_class($user) == User::class)
-            {
+            // if(get_class($user) == User::class)
+            // {
                 $editUrl = "admin.Permission.show";
                 $searchUrl=route("admin.Permission.show");
                 $storeUrl=route("admin.Permission.store");
@@ -63,12 +63,12 @@ class PermissionController extends Controller
                 // foreach($locations as $locaction){
                 //     $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
                 // }
-            }
-            else{
-                $editUrl = "employee.Permission.show";
-                $searchUrl=route("employee.Permission.show");
-                $storeUrl=route("employee.Permission.store");
-                $dashboardUrl=route("employee.dashboard");
+            // }
+            // else{
+            //     $editUrl = "employee.Permission.show";
+            //     $searchUrl=route("employee.Permission.show");
+            //     $storeUrl=route("employee.Permission.store");
+            //     $dashboardUrl=route("employee.dashboard");
                 // $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
                 //     return $value['type']> 1;
                 // });
@@ -76,7 +76,7 @@ class PermissionController extends Controller
                 // foreach($locations as $locaction){
                 //     $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
                 // }
-            }
+            // }
 
             return response()->json(["permissions"=>$pers,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"permissionList","dashboardUrl"=>$dashboardUrl,
             // "locations"=>$locs,
