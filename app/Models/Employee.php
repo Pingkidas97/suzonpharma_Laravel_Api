@@ -156,7 +156,7 @@ class Employee extends Model
     public function getEmpPermissionDetails():\stdClass{
         $emps = new \stdClass();
         $emps->id = $this->id;
-        $emps->name = $this->name.'_'.$this->email;
+        $emps->name = $this->name.'('.$this->email.')';
         return $emps;
     }
 
