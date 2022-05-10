@@ -8,6 +8,7 @@ use App\Models\Permission;
 use App\Models\User;
 use App\Models\Utility;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PermissionController extends Controller
 {
@@ -75,7 +76,6 @@ class PermissionController extends Controller
             $rules=[
                 'sectionName'=>'required|string|max:255',
                 'employee_id'=> 'required|exists:employees,id|integer',
-                'user_id'=> 'required|exists:users,id|integer',
                 'startDate'=>'required|date',
                 'endDate'=>'required|date',
                 'valid'=>'required|date',
@@ -91,7 +91,7 @@ class PermissionController extends Controller
             $Permission->endDate = $values["endDate"];
             $Permission->valid = $values["valid"]??1;
             $Permission->employee()->associate(Employee::find($values["employee_id"]));
-            $Permission->user()->associate(User::find($values["user_id"]));
+            $Permission->user()->associate(Auth::user());
             $Permission->save();
             $msg='Great! Permission Successfully Stored ';
             return response()->json(['message'=>$msg],201);
