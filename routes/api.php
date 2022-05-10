@@ -10,6 +10,7 @@ use App\Http\Controllers\EmployeeApiController;
 use App\Http\Controllers\EmployeeRoleApiController;
 use App\Http\Controllers\LocationApiController;
 use App\Http\Controllers\MedicineController;
+use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\PlanController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\UserApiController;
