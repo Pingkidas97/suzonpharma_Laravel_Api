@@ -48,6 +48,9 @@ function successAlert(mainContent)
     if(mainContent.type=='forgotPassword')
     {
         document.querySelector('#PopUpAlertButtonLogin').addEventListener("click", (evt)=>{
+            document.querySelectorAll("#PopUpAlert").forEach((ele,i,arr)=>{
+                ele.remove();
+            });
             document.getElementById('psw').click();
         // window.location.reload();
         });
