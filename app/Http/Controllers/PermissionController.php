@@ -38,8 +38,8 @@ class PermissionController extends Controller
                 $lastno++;
                 // if(get_class($user) == User::class)
                 // {
-                    $editUrl = "admin.Permission.show";
-                    $statusUrl = "admin.Permission.status";
+                    $editUrl = "admin.permission.show";
+                    $statusUrl = "admin.permission.status";
                 // }
                 // else{
                 //     $editUrl = "employee.Permission.show";
@@ -54,9 +54,9 @@ class PermissionController extends Controller
             }
             // if(get_class($user) == User::class)
             // {
-                $editUrl = "admin.Permission.show";
-                $searchUrl=route("admin.Permission.show");
-                $storeUrl=route("admin.Permission.store");
+                $editUrl = "admin.permission.show";
+                $searchUrl=route("admin.permission.show");
+                $storeUrl=route("admin.permission.store");
                 $dashboardUrl=route("admin.dashboard");
                 // // $locations=Location::where('type','>','1')->get();
                 // $locs = collect();
@@ -87,7 +87,7 @@ class PermissionController extends Controller
 
             //return response()->json(['permissions'=>Permission::all()],201);
         }
-       $storeUrl=route("admin.Permission.store",$Permission);
+       $storeUrl=route("admin.permission.show",$Permission);
             // $locations=Location::where('type','>','1')->get();
             // $locs = collect();
             // foreach($locations as $locaction){
