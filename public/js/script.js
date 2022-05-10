@@ -25,40 +25,26 @@ function successAlert(mainContent)
     {
         button.dataset.url=mainContent.logoutUrl;
         button.innerText='Logout';
-        button.id='PopUpAlertButtonLogout';
+        // button.id='PopUpAlertButtonLogout';
         button.addEventListener("click", callForLogout);
         setTimeout(()=>{button.click();}, 2000);
     }
     if(mainContent.type=='forgotPassword')
     {
         button.innerText='Back To Login';
-        button.id='PopUpAlertButtonLogin';
+        button.addEventListener("click", (evt)=>{
+            document.querySelectorAll("#PopUpAlert").forEach((ele,i,arr)=>{
+                ele.remove();
+            });
+            document.getElementById('psw').click();
+        });
     }
     PopUpAlertMessage.appendChild(button);
 
     div.appendChild(PopUpAlertMessage);
     document.getElementsByTagName("body")[0].appendChild(div);
-    // document.querySelector("#PopUpAlertButtonLogout").addEventListener('click',function(evt){
-    //     let element = createHtmlElement({tag:"a"});
-    //     element.dataset.url = evt.currentTarget.dataset.url;
-    //     CallForshowTable(element);
-    // });
-    // if(mainContent.logoutUrl!=undefined)
-    // {
-    //     setTimeout(callForLogout, 2000);
-    //     document.querySelector('#PopUpAlertButtonLogout').addEventListener('click',callForLogout);
-    // }
-    if(mainContent.type=='forgotPassword')
-    {
-        document.querySelector('#PopUpAlertButtonLogin').addEventListener("click", (evt)=>{
-            document.querySelectorAll("#PopUpAlert").forEach((ele,i,arr)=>{
-                ele.remove();
-            });
-            document.getElementById('psw').click();
-        // window.location.reload();
-        });
 
-    }
+
 }
 function formload(evt){
     if(evt.target.status == 200){
