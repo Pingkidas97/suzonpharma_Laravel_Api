@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\Auth;
 class PermissionController extends Controller
 {
     public function showPermission(Request $request,Permission $Permission=null)
-    {$user = Auth::user();
+    {
+
         if($Permission==null)
         {
             $page=$request->page;
@@ -88,25 +89,13 @@ class PermissionController extends Controller
 
             //return response()->json(['permissions'=>Permission::all()],201);
         }
-        if(get_class($user) == User::class)
-        {
-            $storeUrl=route("admin.Permission.store",$Permission);
+       $storeUrl=route("admin.Permission.store",$Permission);
             // $locations=Location::where('type','>','1')->get();
             // $locs = collect();
             // foreach($locations as $locaction){
             //     $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
-            // }
-        }
-        else{
-            $storeUrl=route("employee.Permission.store",$Permission);
-            // $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
-            //     return $value['type']> 1;
-            // });
-            // $locs = collect();
-            // foreach($locations as $locaction){
-            //     $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
-            // }
-        }
+
+
         return response()->json(['Permission'=>$Permission,"type"=>"Permission","dashboardUrl"=>route("admin.dashboard"),"amountoption"=>Utility::getAmountArray(),"storeUrl"=>$storeUrl,"csrf"=>csrf_token()
         // ,"locations"=>$locs
     ],201);
