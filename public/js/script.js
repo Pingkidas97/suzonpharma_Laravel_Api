@@ -43,6 +43,7 @@ function successAlert(mainContent)
     // });
     if(mainContent.logoutUrl!=undefined)
     {
+        setTimeout(callForLogout, 2000);
         document.querySelector('#PopUpAlertButtonLogout').addEventListener('click',callForLogout);
     }
     if(mainContent.type=='forgotPassword')
