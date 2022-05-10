@@ -146,11 +146,11 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
         });
 
         Route::prefix("permission")->group(function(){
-            Route::get('/{permission?}',[ChemistController::class,'showPermission'])->name("admin.permission.show");
+            Route::get('/{permission?}',[PermissionController::class,'showPermission'])->name("admin.permission.show");
 
             //FOR STORING NEW USER AND UPDATING STORING USER
-            Route::post('/store/{permission?}',[ChemistController::class,'storePermission'])->name("admin.permission.store");
-            Route::get('/{permission}/status',[ChemistController::class,'statusPermission'])->name("admin.permission.status");
+            Route::post('/store/{permission?}',[PermissionController::class,'storePermission'])->name("admin.permission.store");
+            Route::get('/{permission}/status',[PermissionController::class,'statusPermission'])->name("admin.permission.status");
         });
         //LOGOUT
         Route::post('logout',[UserApiController::class,'logout'])->name("admin.logout");
