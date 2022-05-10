@@ -67,7 +67,7 @@ class EmployeeApiController extends Controller
     public function storeEmployee(Request $request ,Employee $employee=null)
     {
 
-
+       $values=[];
         $user = Auth::user();
         if(get_class($user) == Employee::class){
             $rules=[
