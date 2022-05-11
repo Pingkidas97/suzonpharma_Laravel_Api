@@ -298,7 +298,7 @@ class PlanController extends Controller
 
 
     }
-    private function getcalenderDetails(string $carbon)
+    private function getcalenderDetails($carbon)
     {
 
         $user = Auth::user();
