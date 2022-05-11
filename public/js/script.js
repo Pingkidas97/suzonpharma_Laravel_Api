@@ -387,8 +387,8 @@ function displayMainSection(mainContent){
             break;
         case "plan":
             planContent(mainContent);
-            initializeCalenderevent(mainContent);
             initialiseCalender(mainContent);
+            initializeCalenderevent(mainContent);
             editForm();
             selectSidebar(document.querySelector("#Plan"));
             break;
