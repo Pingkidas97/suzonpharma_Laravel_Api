@@ -12,14 +12,22 @@ use Illuminate\Support\Facades\Auth;
 class ChemistController extends Controller
 {
     public function showChemist(Request $request,Chemist $chemist=null)
-    {$user = Auth::user();
+    {
+        $user = Auth::user();
+
         if($chemist==null)
         {
             $page=$request->page;
             $search=strtolower ($request->search);
             if($page == null)$page = 1;
             $count = 6;
-            $chemists=Chemist::all();
+            if(get_class($user) == User::class)
+            {
+                $chemists=Chemist::all();
+            }
+            else{
+                $chemists=$user->getAllChemists();
+            }
             if($search!=null){
                 $chemists = $chemists->filter(function($emp, $i)use($search){
                     // dump($emp, $emp->headQuarter, $emp->designation, $emp->creator);

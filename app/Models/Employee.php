@@ -76,6 +76,14 @@ class Employee extends Model
         return $allCips->unique('id');
     }
 
+    public function getAllChemists():Collection{
+        $allChemists = $this->headQuarter->chemists();
+        foreach($this->subordinates as $subordinate){
+            $allChemists = $allChemists->concat($subordinate->getAllChemists);
+        }
+        return $allChemists->unique('id');
+    }
+
     public function getAllEmployees():Collection
     {
         $allEmployees=collect([$this]);
