@@ -210,9 +210,13 @@ function planContent(mainContent){
         var calenderTable=createHtmlElement({tag:"table",id:"calenderTable"});
             var thead=createHtmlElement({tag:"thead"});
                 var tr=createHtmlElement({tag:"tr"});
+                    var th=createHtmlElement({tag:"th",className:"preCalenderIcon"});
+                    tr.appendChild(th);
                     var th=createHtmlElement({tag:"th",innerText:mainContent.month+", "+mainContent.year});
-                    th.colSpan="7";
-                tr.appendChild(th);
+                    th.colSpan="5";
+                    tr.appendChild(th);
+                    var th=createHtmlElement({tag:"th",className:"nextCalenderIcon"});
+                    tr.appendChild(th);
             thead.appendChild(tr);
                  var tr=createTableHeader(['mon','tue','wed','thu','fri','sat','sun']);
             thead.appendChild(tr);
