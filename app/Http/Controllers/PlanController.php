@@ -375,10 +375,11 @@ class PlanController extends Controller
         $carbon=$today->addMonth();
         $year=$carbon->year;
         $month=$carbon->englishMonth;
+        $monthYear= $month.'/'.$year;
         $day=$carbon->firstOfMonth()->day;
         $firstday=$carbon->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
         $plan=$user->getNextMonthPlan("employee.plan.show");
-        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store"),"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.plan.showPreviousCalender"),"nextMnUrl"=>route("employee.plan.showNextCalender"),"adminHQ"=>$user->getHq()]);
+        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store",),"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.plan.showPreviousCalender",$monthYear),"nextMnUrl"=>route("employee.plan.showNextCalender",$monthYear),"adminHQ"=>$user->getHq()]);
      }
 }
