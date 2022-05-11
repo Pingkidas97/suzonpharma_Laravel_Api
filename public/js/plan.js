@@ -4,7 +4,13 @@ initializeWorkTypeChange=()=>{
             element.dataset.url = evt.target.selectedOptions[0].dataset.url;
             CallForshowTable(element);
         });
-
+    }
+initializeCalenderevent=()=>{
+    document.querySelector("#calenderevent").addEventListener('click',function(evt){
+        let element = createHtmlElement({tag:"a"});
+            element.dataset.url = evt.target.selectedOptions[0].dataset.url;
+            CallForshowTable(element);
+        });
 
 }
 let visitableChangeFunction = checkbox =>{
@@ -210,7 +216,7 @@ function planContent(mainContent){
         var calenderTable=createHtmlElement({tag:"table",id:"calenderTable"});
             var thead=createHtmlElement({tag:"thead"});
                 var tr=createHtmlElement({tag:"tr"});
-                    var th=createHtmlElement({tag:"th",className:"preCalenderIcon"});
+                    var th=createHtmlElement({tag:"th",className:"preCalenderIcon calenderevent"});
                     th.dataset.url=mainContent.preMnUrl;
                     tr.appendChild(th);
                     var th=createHtmlElement({tag:"th",innerText:mainContent.month+", "+mainContent.year});
