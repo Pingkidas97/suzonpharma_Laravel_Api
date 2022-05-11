@@ -166,7 +166,7 @@ function createFieldSet(data){
 }
 function closePopUpForm()
 {
-    document.querySelectorAll("#PopUpForm,#PopUpClose,#PopUpAlertButton").forEach((ele,i,arr)=>{
+    document.querySelectorAll("#PopUpForm,#PopUpClose,#PopUpAlertButton,#PopUpFormhalfplan").forEach((ele,i,arr)=>{
         ele.addEventListener('click',function(evt){
             if(evt.target === ele){
                 document.querySelectorAll("#PopUpForm").forEach((ele,i,arr)=>{
