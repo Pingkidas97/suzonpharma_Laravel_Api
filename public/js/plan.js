@@ -7,7 +7,7 @@ initializeWorkTypeChange=()=>{
     }
 initializeCalenderevent=()=>{
     document.querySelectorAll(".calenderevent").forEach((ele,i,arr)=>{
-        ele..addEventListener('click',function(evt){
+        ele.addEventListener('click',function(evt){
             let element = createHtmlElement({tag:"a"});
                 element.dataset.url = evt.currentTarget.dataset.url;
                 CallForshowTable(element);
