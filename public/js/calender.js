@@ -27,11 +27,14 @@ function initialiseCalender(mainContent)
                         break;
                     }
                     else{
+                        var firstUrl='';
+                        var secondUrl='';
                         if((element.day==showDate) && (element.duration=='half') && (count==0))
                         {
                             td.style="color:#b09f9f;";
-                            td.dataset.url=element.storeUrl;
-                            td.className='editPlan table_text';
+                            firstUrl=element.storeUrl;
+                            secondUrl=mainContent.storeUrl;
+                            td.className='editHalfPlan table_text';
                             count++;
 
                         }
@@ -40,14 +43,23 @@ function initialiseCalender(mainContent)
                             if((element.day==showDate) && (element.duration=='half') && (count==1))
                             {
                                 td.style="color:#a8f0a8;";
-                                td.dataset.url=element.storeUrl;
-                                td.className='editPlan table_text';
+                                secondUrl=element.storeUrl;
+                                td.className='editHalfPlan table_text';
                                 count++;
                                 break;
 
                             }
 
                         }
+                        td.addEventListener("click", (evt)=>{
+                            showhalfPlanFormData({
+                                firstUrl:firstUrl,
+                                secondUrl:secondUrl,
+                                csrf:mainContent.csrf});
+                                // initializeWorkTypeChange();
+                            closePopUpForm();
+                            // storePopUpForm();
+                        });
                     }
 
 
@@ -103,3 +115,43 @@ function initialiseCalender(mainContent)
     } while (showDate!='');
 }
 
+
+function showhalfPlanFormData(mainContent)
+{
+    var form = createHtmlElement({tag:"form",id:"planForm",className:'formDiv grid halfPlanPopup',style:'text-align:center;'});
+    // form.appendChild(createHtmlElement({tag:"label",innerText:'Date : '+((mainContent.plans!=undefined)?mainContent.plans.showdate:mainContent.showdate),style:'grid-column: 1 / 3;'}));
+    // form.appendChild(createHtmlElement({tag:"input",value:((mainContent.plans!=undefined)?mainContent.plans.date:mainContent.date),id:"plan_date",name:"plan_date",type:"hidden"}));
+    // form.appendChild(createHtmlElement({tag:"input",disabled:'',name:"checked",type:"hidden"}));
+    // form.appendChild(createFieldSet({tag:"select",value:((mainContent.plans!=undefined)?mainContent.plans.field:''),id:"type",name:"type_id",innerText:"Work Type",list:mainContent.works}));
+    // form.appendChild(createFieldSet({tag:"select",value:((mainContent.plans!=undefined)?mainContent.plans.duration:''),id:"duration",name:"duration",innerText:"Duration",list:mainContent.durations}));
+
+
+    var div =createHtmlElement({tag:"div",id:'PopUpForm'});
+
+    var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
+    var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
+    // var header1=createHtmlElement({tag:"h3",innerText:((mainContent.plans==undefined)?"Add New Details":'Edit  Details')});
+    // header.appendChild(header1);
+    header.appendChild(img);
+    div.appendChild(header);
+
+    var fieldDetails =createHtmlElement({tag:"div",id:'FieldDetails',style:"grid-column: 1 / 3;"});
+    if(mainContent.adminHQ!=undefined)
+    {
+        fieldDetails.appendChild(createFieldSet({tag:"select",value:'',id:"location_id",name:"location_id",innerText:"Location",list:[mainContent.adminHQ]}));
+
+    }
+    form.appendChild(fieldDetails);
+
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plans==undefined)?"Save":'Update'),});
+    // input.dataset.url=((mainContent.plans==undefined)?mainContent.url:mainContent.plans.url);
+    input.dataset.csrf = mainContent.csrf;
+    form.appendChild(input);
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plans==undefined)?"Save":'Update'),});
+    // input.dataset.url=((mainContent.plans==undefined)?mainContent.url:mainContent.plans.url);
+    input.dataset.csrf = mainContent.csrf;
+    form.appendChild(input);
+
+    div.appendChild(form);
+    document.getElementsByTagName("body")[0].appendChild(div);
+}
