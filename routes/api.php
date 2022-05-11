@@ -177,9 +177,9 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
         Route::post('logout',[EmployeeApiController::class,'logout'])->name("employee.logout");
         Route::get("dashboard", [EmployeeApiController::class,'dashboard'])->name("employee.dashboard");
 
-        Route::get('dashboardCalender/{monthYear}',[EmployeeApiController::class,'showPreviousCalender'])->name("employee.dashboard.showPreviousCalender");
+        Route::get('dashboardpreCalender/{monthYear}',[EmployeeApiController::class,'showPreviousCalender'])->name("employee.dashboard.showPreviousCalender");
 
-        Route::get('dashboardCalender/{monthYear}',[EmployeeApiController::class,'showNextCalender'])->name("employee.dashboard.showNextCalender");
+        Route::get('dashboardnextCalender/{monthYear}',[EmployeeApiController::class,'showNextCalender'])->name("employee.dashboard.showNextCalender");
 
         Route::get("sidebar", [EmployeeApiController::class,'sidebar'])->name("employee.sidebar");
         Route::get("subordinate", [EmployeeApiController::class,'subordinate'])->name("employee.subordinate");
