@@ -296,70 +296,22 @@ class PlanController extends Controller
                 break;
         }
 
-        // $user = Auth::user();
-        // if(get_class($user) == User::class)
-        // {
-        //     return response()->json([
-        //         'message'=>"The given data was invalid.",
-        //         "errors"=>[
-        //             "Employee"=>"You cannot craete a plan",
-        //         ],],422);
-        // }
-        // $table=($user->subordinates->count()=='0')?"locations":"employees";
-        // $rules=[
-        //     'checked'=> 'required|array',
-        //     'plan_date'=>'date',
-        //      ];
-        // $values = $request->validate($rules);
-        // if($table=="locations")
-        // {
-        //     if(!$user->getAllLocations()->pluck("id")->contains($values["planable_id"])){
-        //         return response()->json([
-        //             'message'=>"The given data was invalid.",
-        //             "errors"=>[
-        //                 "location_id"=>"You cannot use this location ",
-        //             ],],422);
-        //     }
-        //     $planable=Location::find($values["planable_id"]);
-        // }
-        // else{
-        //     if(!$user->getAllEmployees()->pluck("id")->contains($values["planable_id"])){
-        //         return response()->json([
-        //             'message'=>"The given data was invalid.",
-        //             "errors"=>[
-        //                 "location_id"=>"You cannot use this employee ",
-        //             ],],422);
-        //     }
-        //     $planable=Employee::find($values["planable_id"]);
-        // }
-
-        // $planCollection=Plan::where('plan_date','=',$values["plan_date"])
-        //                 ->where('planable_id','=',$values["planable_id"])
-        //                 ->where('employee_id','=',$user->id)
-        //                 ->get()->count();
-        // if($planCollection>0){
-        //     return response()->json([
-        //         'message'=>"The given data was invalid.",
-        //         "errors"=>[
-        //             "Plan"=>"Your Plan exists ",
-        //         ],],422);
-        // }
-
-        // $plan= new Plan;
-        // $plan->planable()->associate($planable);
-        // $plan->employee()->associate(Auth::user());
-        // $plan->plan_date = $values["plan_date"];
-        // $plan->save();
-
-
-        // $msg='Great! Plan Successfully Store ';
-        // return response()->json(['message'=>$msg,],201);
-
-
-
-
 
     }
+    private function getcalenderDetails(string $carbon)
+    {
+
+        $user = Auth::user();
+        $year=$carbon->year;
+        $month=$carbon->englishMonth;
+        $monthYear= $month.'-'.$year;
+        $day=$carbon->firstOfMonth()->day;
+        $firstday=$carbon->dayOfWeekIso;
+        $totalDay=$carbon->daysInMonth;
+        $plan=$user->getNextMonthPlan("employee.plan.show");
+        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store",),"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.plan.showPreviousCalender",$monthYear),"nextMnUrl"=>route("employee.plan.showNextCalender",$monthYear),"adminHQ"=>$user->getHq()]);
+    }
+
     public function showPreviousCalender($monthYear){
 
     }
@@ -369,17 +321,9 @@ class PlanController extends Controller
     }
 
     public function nextMonthPlan(){
-        $user = Auth::user();
 
         $today=Carbon::today();
         $carbon=$today->addMonth();
-        $year=$carbon->year;
-        $month=$carbon->englishMonth;
-        $monthYear= $month.'-'.$year;
-        $day=$carbon->firstOfMonth()->day;
-        $firstday=$carbon->dayOfWeekIso;
-        $totalDay=$carbon->daysInMonth;
-        $plan=$user->getNextMonthPlan("employee.plan.show");
-        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store",),"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.plan.showPreviousCalender",$monthYear),"nextMnUrl"=>route("employee.plan.showNextCalender",$monthYear),"adminHQ"=>$user->getHq()]);
+        return $this->getcalenderDetails($carbon);
      }
 }
