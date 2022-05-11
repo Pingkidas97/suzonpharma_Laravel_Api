@@ -592,3 +592,11 @@ fieldset > label
 	padding: 0.7em;
 	grid-column: 1 / 3;
 }
+#PopUpFormhalfplan{
+    position: fixed;
+    top: 0;
+    /* background: rgba(22, 22, 22, 0.6); */
+    left: 0;
+    right: 0;
+    bottom: 0;
+}

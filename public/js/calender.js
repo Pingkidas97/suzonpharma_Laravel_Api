@@ -122,14 +122,14 @@ function showhalfPlanFormData(mainContent)
     var form = createHtmlElement({tag:"form",id:"planForm",className:'grid halfPlanPopup',style:'text-align:center;'});
 
 
-    var div =createHtmlElement({tag:"div",id:'PopUpForm'});
+    var div =createHtmlElement({tag:"div",id:'PopUpFormhalfplan'});
 
-    var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
-    var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose',style:"grid-column: 1 / 3;"});
-    // var header1=createHtmlElement({tag:"h3",innerText:((mainContent.plans==undefined)?"Add New Details":'Edit  Details')});
-    // header.appendChild(header1);
-    header.appendChild(img);
-    div.appendChild(header);
+    // var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
+    // var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose',style:"grid-column: 1 / 3;"});
+    // // var header1=createHtmlElement({tag:"h3",innerText:((mainContent.plans==undefined)?"Add New Details":'Edit  Details')});
+    // // header.appendChild(header1);
+    // header.appendChild(img);
+    // div.appendChild(header);
 
 
 
