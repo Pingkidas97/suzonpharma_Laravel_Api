@@ -367,6 +367,13 @@ function displayMainSection(mainContent){
             storePopUpForm();
             selectSidebar(document.querySelector("#Chemist"));
             break;
+        case 'Permission':
+            showPermissionFormData(mainContent);
+            initializeAmountTypeChange();
+            closePopUpForm();
+            storePopUpForm();
+            selectSidebar(document.querySelector("#Chemist"));
+            break;
         case "sidebar":
             sidebarContainer(mainContent);
             let element = createHtmlElement({tag:"a"});
