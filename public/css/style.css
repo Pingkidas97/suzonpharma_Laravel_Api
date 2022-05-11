@@ -576,7 +576,17 @@ fieldset > label
 }
 .halfPlanPopup
 {
-
+    position: fixed;
+	left: 30px;
+	margin-top: 2em;
+	border-radius: 10px;
+	background: #f2f2f2;
+	color: #1D2C59;
+	right: 30px;
+	top: 30px;
+	bottom: 30px;
+	scrollbar-width: thin;
+    overflow-y: scroll;
 }
 #PopUpButtonSlot
 {

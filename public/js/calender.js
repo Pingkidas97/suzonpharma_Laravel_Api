@@ -119,7 +119,7 @@ function initialiseCalender(mainContent)
 
 function showhalfPlanFormData(mainContent)
 {
-    var form = createHtmlElement({tag:"form",id:"planForm",className:'formDiv grid halfPlanPopup',style:'text-align:center;'});
+    var form = createHtmlElement({tag:"form",id:"planForm",className:'grid halfPlanPopup',style:'text-align:center;'});
 
 
     var div =createHtmlElement({tag:"div",id:'PopUpForm'});
