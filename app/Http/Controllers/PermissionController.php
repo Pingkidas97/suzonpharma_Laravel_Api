@@ -59,14 +59,14 @@ class PermissionController extends Controller
 
 
         }
-       $storeUrl=route("admin.permission.show",$Permission);
-            // $locations=Location::where('type','>','1')->get();
-            // $locs = collect();
-            // foreach($locations as $locaction){
-            //     $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
+        $storeUrl=route("admin.permission.show",$Permission);
+        $employees=Employee::all();
+        $emp = collect();
+        foreach ($employees as $employee) {
+            $emp=$emp->concat([$employee->getEmpPermissionDetails()]);
+        }
 
-
-        return response()->json(['Permission'=>$Permission,"type"=>"Permission","dashboardUrl"=>route("admin.dashboard"),"permissiontype"=>Utility::getPermissionType(),"storeUrl"=>$storeUrl,"csrf"=>csrf_token()
+        return response()->json(['Permission'=>$Permission,"type"=>"Permission","employee"=>$emp,"dashboardUrl"=>route("admin.dashboard"),"permissiontype"=>Utility::getPermissionType(),"storeUrl"=>$storeUrl,"csrf"=>csrf_token()
         // ,"locations"=>$locs
     ],201);
     }
