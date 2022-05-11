@@ -66,7 +66,7 @@ class PermissionController extends Controller
             //     $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
 
 
-        return response()->json(['Permission'=>$Permission,"type"=>"Permission","dashboardUrl"=>route("admin.dashboard"),"amountoption"=>Utility::getAmountArray(),"storeUrl"=>$storeUrl,"csrf"=>csrf_token()
+        return response()->json(['Permission'=>$Permission,"type"=>"Permission","dashboardUrl"=>route("admin.dashboard"),"permissiontype"=>Utility::getPermissionType(),"storeUrl"=>$storeUrl,"csrf"=>csrf_token()
         // ,"locations"=>$locs
     ],201);
     }
