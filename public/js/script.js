@@ -382,6 +382,7 @@ function displayMainSection(mainContent){
         case "dashboard":
             dashboardContent(mainContent);
             initialiseCalender(mainContent);
+            initializeCalenderevent(mainContent);
             selectSidebar(document.querySelector("#Dashboard"));
             // dashboardBody(mainContent.dashboard);
             break;
