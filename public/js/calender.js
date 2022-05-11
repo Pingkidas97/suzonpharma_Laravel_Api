@@ -15,6 +15,8 @@ function initialiseCalender(mainContent)
             }
             td.className='table_text';
             var count=0;
+            var FirstUrl='';
+            var SecondUrl='';
             for (const key in  mainContent.plans) {
                 if (Object.hasOwnProperty.call(mainContent.plans, key)) {
                     const element = mainContent.plans[key];
@@ -27,8 +29,7 @@ function initialiseCalender(mainContent)
                         break;
                     }
                     else{
-                        var FirstUrl='';
-                        var SecondUrl='';
+
                         if((element.day==showDate) && (element.duration=='half') && (count==0))
                         {
                             td.style="color:#b09f9f;";
@@ -118,10 +119,10 @@ function initialiseCalender(mainContent)
 
 function showhalfPlanFormData(mainContent)
 {
-    var form = createHtmlElement({tag:"form",id:"planForm",className:'formDiv grid ',style:'text-align:center;'});
+    var form = createHtmlElement({tag:"form",id:"planForm",className:'formDiv grid halfPlanPopup',style:'text-align:center;'});
 
 
-    var div =createHtmlElement({tag:"div",id:'PopUpForm',className:'halfPlanPopup'});
+    var div =createHtmlElement({tag:"div",id:'PopUpForm'});
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose',style:"grid-column: 1 / 3;"});
