@@ -77,7 +77,7 @@ class Employee extends Model
     }
 
     public function getAllChemists():Collection{
-        $allChemists = $this->headQuarter->chemists;
+        $allChemists = $this->headQuarter->getAllChemists();
         foreach($this->subordinates as $subordinate){
             $allChemists = $allChemists->concat($subordinate->getAllChemists());
         }
@@ -95,7 +95,7 @@ class Employee extends Model
     public function getAllVisitables():Collection{
         $allVisitables = $this->headQuarter->getAllVisitables();
         foreach($this->subordinates as $subordinate){
-            $allVisitables = $allVisitables->concat($subordinate->getAllVisitables);
+            $allVisitables = $allVisitables->concat($subordinate->getAllVisitables());
         }
         return $allVisitables->unique('id');
     }

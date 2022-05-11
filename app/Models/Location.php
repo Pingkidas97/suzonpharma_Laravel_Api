@@ -37,6 +37,13 @@ class Location extends Model
     {
         return $this->hasMany(Chemist::class);
     }
+    public function getAllChemist():Collection{
+        $allChemists = $this->chemists;
+        foreach($this->children as $child){
+            $allChemists = $allChemists->concat($child->getAllChemist());
+        }
+        return $allChemists;
+    }
     public function getAllDoctors():Collection
     {
         $allDoctors = $this->vistables->whereNotNull('doctor');
