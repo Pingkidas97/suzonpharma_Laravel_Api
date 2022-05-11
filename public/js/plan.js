@@ -6,11 +6,13 @@ initializeWorkTypeChange=()=>{
         });
     }
 initializeCalenderevent=()=>{
-    document.querySelector(".calenderevent").addEventListener('click',function(evt){
-        let element = createHtmlElement({tag:"a"});
-            element.dataset.url = evt.currentTarget.dataset.url;
-            CallForshowTable(element);
-        });
+    document.querySelectorAll(".calenderevent").forEach((ele,i,arr)=>{
+        ele..addEventListener('click',function(evt){
+            let element = createHtmlElement({tag:"a"});
+                element.dataset.url = evt.currentTarget.dataset.url;
+                CallForshowTable(element);
+            });
+    });
 
 }
 let visitableChangeFunction = checkbox =>{
