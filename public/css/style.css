@@ -438,7 +438,7 @@ fieldset > label
 	max-width: fit-content;
     animation: zoom 1s ease-out;
 }
-#PopUpAlertButton , #PopUpAlertButtonLogout ,#PopUpAlertButtonLogin,#PopUpButtonSlot
+#PopUpAlertButton , #PopUpAlertButtonLogout ,#PopUpAlertButtonLogin
 {
 	background: #1d2c59;
 	border: 0;
@@ -575,6 +575,10 @@ fieldset > label
     grid-column: 2 / 3;
 }
 .halfPlanPopup
+{
+
+}
+#PopUpButtonSlot
 {
 
 }
