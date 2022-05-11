@@ -250,14 +250,8 @@ class EmployeeApiController extends Controller
         return response()->json(['sidebar'=>$employeeDashboard,"type"=>"sidebar","name"=>Auth::user()->name,"logoutUrl"=>route("employee.logout"),"csrf"=>csrf_token(),"changePasswordUrl"=>route("employee.employee.changePassword",Auth::user()),"profileUrl"=>route("employee.employee.show",Auth::user())]);
 
     }
-    public function showPreviousCalender($monthYear){
-        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->subMonth());
-    }
 
-    public function showNextCalender($monthYear){
-        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->addMonth());
-    }
-    public function getcalenderDetails($carbon){
+    private function getcalenderDetails($carbon){
 
         $year=$carbon->year;
         $month=$carbon->englishMonth;
@@ -268,8 +262,15 @@ class EmployeeApiController extends Controller
         return response()->json(["type"=>"dashboard","carbon"=>$carbon,"year"=>$year,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"preMnUrl"=>route("employee.dashboard.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.dashboard.showNextCalender",$carbon),"totalDay"=>$totalDay]);
     }
 
+    public function showPreviousCalender($monthYear){
+        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->subMonth());
+    }
+
+    public function showNextCalender($monthYear){
+        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->addMonth());
+    }
+
     public function dashboard(){
-        $user = Auth::user();
 
         $carbon=new Carbon();
 
