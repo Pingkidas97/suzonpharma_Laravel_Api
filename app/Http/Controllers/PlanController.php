@@ -313,11 +313,11 @@ class PlanController extends Controller
     }
 
     public function showPreviousCalender($monthYear){
-        return $this->getcalenderDetails($monthYear->subMonth());
+        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->subMonth());
     }
 
     public function showNextCalender($monthYear){
-        return $this->getcalenderDetails($monthYear->addMonth());
+        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->addMonth());
     }
 
     public function nextMonthPlan(){
