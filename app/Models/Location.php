@@ -37,10 +37,10 @@ class Location extends Model
     {
         return $this->hasMany(Chemist::class);
     }
-    public function getAllChemist():Collection{
+    public function getAllChemists():Collection{
         $allChemists = $this->chemists;
         foreach($this->children as $child){
-            $allChemists = $allChemists->concat($child->getAllChemist());
+            $allChemists = $allChemists->concat($child->getAllChemists());
         }
         return $allChemists;
     }
