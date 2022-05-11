@@ -259,7 +259,9 @@ class EmployeeApiController extends Controller
         $day=$carbon->day;
         $firstday=$carbon->subDays($day-1)->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
-        return response()->json(["type"=>"dashboard","carbon"=>$carbon,"year"=>$year,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"preMnUrl"=>route("employee.dashboard.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.dashboard.showNextCalender",$carbon),"totalDay"=>$totalDay]);
+        return response()->json(["type"=>"dashboard","carbon"=>$carbon,"year"=>$year,"month"=>$month,"day"=>$day,"firstday"=>$firstday,
+        // "preMnUrl"=>route("employee.dashboard.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.dashboard.showNextCalender",$carbon),
+        "totalDay"=>$totalDay]);
     }
 
     public function showPreviousCalender($monthYear){
