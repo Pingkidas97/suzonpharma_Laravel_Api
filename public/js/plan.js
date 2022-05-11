@@ -8,7 +8,7 @@ initializeWorkTypeChange=()=>{
 initializeCalenderevent=()=>{
     document.querySelector(".calenderevent").addEventListener('click',function(evt){
         let element = createHtmlElement({tag:"a"});
-            element.dataset.url = evt.target.selectedOptions[0].dataset.url;
+            element.dataset.url = evt.currentTarget.dataset.url;
             CallForshowTable(element);
         });
 
