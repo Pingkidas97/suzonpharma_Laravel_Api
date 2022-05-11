@@ -25,13 +25,14 @@ function successAlert(mainContent)
     {
         button.dataset.url=mainContent.logoutUrl;
         button.innerText='Logout';
-        // button.id='PopUpAlertButtonLogout';
+        button.id='PopUpAlertButtonLogout';
         button.addEventListener("click", callForLogout);
         setTimeout(()=>{button.click();}, 2000);
     }
     if(mainContent.type=='forgotPassword')
     {
         button.innerText='Back To Login';
+        button.id='PopUpAlertButtonLogin';
         button.addEventListener("click", (evt)=>{
             document.querySelectorAll("#PopUpAlert").forEach((ele,i,arr)=>{
                 ele.remove();
