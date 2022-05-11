@@ -147,7 +147,13 @@ a:hover #LogoutIcon {
 }
 .preCalenderIcon {
     background: url(../image/preCalender.svg) no-repeat;
+    height: 1.5em;
+    display: inline-block;
+    width: 1.5em;
   }
 .nextCalenderIcon {
-background: url(../image/nextCalender.svg) no-repeat;
+    background: url(../image/nextCalender.svg) no-repeat;
+    height: 1.5em;
+    display: inline-block;
+    width: 1.5em;
 }
