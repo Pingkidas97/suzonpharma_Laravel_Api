@@ -24,7 +24,7 @@ class PermissionController extends Controller
             $permissions=Permission::all();
             if($search!=null){
                 $permissions = $permissions->filter(function($per, $i)use($search){
-                     return strpos(strtolower($per->sectionName), $search)!==false||strpos(strtolower($per->startDate), $search)!==false||strpos(strtolower($per->valid), $search)!==false||strpos(strtolower($per->endDate), $search)!==false
+                     return strpos(strtolower($per->sectionName), $search)!==false||strpos(strtolower($per->startDate), $search)!==false||strpos(strtolower($per->valid), $search)!==false||strpos(strtolower($per->endDate), $search)!==false||strpos(strtolower($per->employee->name), $search)!==false||strpos(strtolower($per->user->name), $search)!==false
                     ;
                 });
             }
