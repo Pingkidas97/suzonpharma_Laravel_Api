@@ -176,6 +176,8 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
         // EMPLOYEE LOGOUT
         Route::post('logout',[EmployeeApiController::class,'logout'])->name("employee.logout");
         Route::get("dashboard", [EmployeeApiController::class,'dashboard'])->name("employee.dashboard");
+        Route::get('dashboard/{monthYear}',[EmployeeApiController::class,'showPreviousCalender'])->name("employee.dashboard.showPreviousCalender");
+        Route::get('dashboard/{monthYear}',[EmployeeApiController::class,'showNextCalender'])->name("employee.dashboard.showNextCalender");
 
         Route::get("sidebar", [EmployeeApiController::class,'sidebar'])->name("employee.sidebar");
         Route::get("subordinate", [EmployeeApiController::class,'subordinate'])->name("employee.subordinate");
