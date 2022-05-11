@@ -131,7 +131,6 @@ function showhalfPlanFormData(mainContent)
     div.appendChild(header);
 
 
-    form.appendChild(fieldDetails);
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButtonSlot',innerText:((mainContent.plans==undefined)?"Save":'Update'),});
     input.dataset.url=mainContent.firstUrl;
