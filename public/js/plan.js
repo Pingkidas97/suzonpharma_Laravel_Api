@@ -222,7 +222,7 @@ function planContent(mainContent){
                     var th=createHtmlElement({tag:"th",innerText:mainContent.month+", "+mainContent.year});
                     th.colSpan="5";
                     tr.appendChild(th);
-                    var th=createHtmlElement({tag:"th",className:"nextCalenderIcon"});
+                    var th=createHtmlElement({tag:"th",className:"nextCalenderIcon calenderevent"});
                     th.dataset.url=mainContent.nextMnUrl;
                     tr.appendChild(th);
             thead.appendChild(tr);
