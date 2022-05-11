@@ -96,6 +96,16 @@ class Utility{
                 return "";
         }
     }
+    public static function getPermissionTypeName(int $duration):string{
+        switch($duration){
+            case 1:
+                return "Planning";
+            case 2:
+                return "Reporting";
+            default:
+                return "";
+        }
+    }
     public static function getDurationId(string $duration):string{
         switch($duration){
             case 'full':

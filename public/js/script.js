@@ -369,10 +369,9 @@ function displayMainSection(mainContent){
             break;
         case 'Permission':
             showPermissionFormData(mainContent);
-            initializeAmountTypeChange();
             closePopUpForm();
             storePopUpForm();
-            selectSidebar(document.querySelector("#Chemist"));
+            selectSidebar(document.querySelector("#Permission"));
             break;
         case "sidebar":
             sidebarContainer(mainContent);

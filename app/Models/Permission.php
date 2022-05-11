@@ -18,7 +18,7 @@ class Permission extends Model
     }
     public function getRequiredData(string $editUrl,string $statusUrl,string $srNo):\stdClass{
         $doc = new \stdClass();
-            $doc->sectionName = $this->sectionName;
+            $doc->sectionName =Utility::getPermissionTypeName($this->sectionName) ;
             $doc->employee = $this->employee->name;
             $doc->user = $this->user->name;
             $doc->valid = $this->valid;
