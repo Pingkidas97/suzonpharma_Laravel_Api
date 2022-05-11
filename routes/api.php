@@ -134,7 +134,6 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
         //PLAN ROUTES
         Route::prefix("plan")->group(function(){
             Route::get('/{employee?}',[PlanController::class,'showPlan'])->name("admin.plan.show");
-            // Route::get('employee/{employee}/{date}',[ReportController::class,'showDateReport']);
 
         });
 
@@ -235,6 +234,8 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
             Route::get('/',[PlanController::class,'nextMonthPlan'])->name("employee.plan.nextMonthPlan");
 
             Route::get('/{plan}',[PlanController::class,'showPlan'])->name("employee.plan.show");
+            Route::get('previouscalender/{monthYear}',[PlanController::class,'showPreviousCalender'])->name("employee.plan.showPreviousCalender");
+            Route::get('nextcalender/{monthYear}',[PlanController::class,'showNextCalender'])->name("employee.plan.showNextCalender");
             // Route::get('employee/{employee}/{date}',[ReportController::class,'showDateReport']);
 
              //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
