@@ -317,7 +317,7 @@ class PlanController extends Controller
     }
 
     public function showNextCalender($monthYear){
-
+        return $this->getcalenderDetails($monthYear->addMonth());
     }
 
     public function nextMonthPlan(){
