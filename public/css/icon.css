@@ -146,14 +146,8 @@ a:hover #LogoutIcon {
 	margin-left: 0.4em;
 }
 .preCalenderIcon {
-    background: url(../image/preCalender.svg) no-repeat;
-    height: 1.5em;
-    display: inline-block;
-    width: 1.5em;
+    background: center center / 1em 1em no-repeat url(../image/preCalender.svg);
   }
 .nextCalenderIcon {
-    background: url(../image/nextCalender.svg) no-repeat;
-    height: 1.5em;
-    display: inline-block;
-    width: 1.5em;
+    background: center center / 1em 1em no-repeat url(../image/nextCalender.svg);
 }
