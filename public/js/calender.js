@@ -64,6 +64,9 @@ function initialiseCalender(mainContent)
 
             else if(mainContent.type=='plan' && showDate!='' && count==0)
             {
+
+                td.dataset.preMnUrl=mainContent.preMnUrl;
+                td.dataset.nextMnUrl=mainContent.nextMnUrl;
                 td.dataset.storeUrl=mainContent.storeUrl;
                 td.dataset.csrf=mainContent.csrf;
                 td.dataset.date = JSON.stringify(mainContent.year+'-'+mainContent.monthNo+'-'+showDate) ;
@@ -73,6 +76,8 @@ function initialiseCalender(mainContent)
                 td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
                 td.addEventListener("click", (evt)=>{
                     showPlanFormData({
+                        preMnUrl:evt.currentTarget.dataset.preMnUrl,
+                        nextMnUrl:evt.currentTarget.dataset.nextMnUrl,
                         url:evt.currentTarget.dataset.storeUrl,
                         works:JSON.parse(evt.currentTarget.dataset.works),
                         durations:JSON.parse(evt.currentTarget.dataset.durations),

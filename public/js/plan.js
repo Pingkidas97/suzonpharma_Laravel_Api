@@ -211,11 +211,13 @@ function planContent(mainContent){
             var thead=createHtmlElement({tag:"thead"});
                 var tr=createHtmlElement({tag:"tr"});
                     var th=createHtmlElement({tag:"th",className:"preCalenderIcon"});
+                    th.dataset.url=mainContent.preMnUrl;
                     tr.appendChild(th);
                     var th=createHtmlElement({tag:"th",innerText:mainContent.month+", "+mainContent.year});
                     th.colSpan="5";
                     tr.appendChild(th);
                     var th=createHtmlElement({tag:"th",className:"nextCalenderIcon"});
+                    th.dataset.url=mainContent.nextMnUrl;
                     tr.appendChild(th);
             thead.appendChild(tr);
                  var tr=createTableHeader(['mon','tue','wed','thu','fri','sat','sun']);

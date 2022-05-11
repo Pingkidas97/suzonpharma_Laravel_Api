@@ -375,7 +375,7 @@ class PlanController extends Controller
         $carbon=$today->addMonth();
         $year=$carbon->year;
         $month=$carbon->englishMonth;
-        $monthYear= $month.'/'.$year;
+        $monthYear= $month.'-'.$year;
         $day=$carbon->firstOfMonth()->day;
         $firstday=$carbon->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
