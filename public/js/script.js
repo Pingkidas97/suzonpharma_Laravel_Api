@@ -174,9 +174,9 @@ function closePopUpForm()
                 document.querySelectorAll("#PopUpForm").forEach((ele,i,arr)=>{
                     ele.remove();
                 });
-                document.querySelectorAll("#PopUpFormhalfplan").forEach((ele,i,arr)=>{
-                    ele.remove();
-                });
+                // document.querySelectorAll("#PopUpFormhalfplan").forEach((ele,i,arr)=>{
+                //     ele.remove();
+                // });
                 document.querySelectorAll("#PopUpAlert").forEach((ele,i,arr)=>{
                     ele.remove();
                 });
