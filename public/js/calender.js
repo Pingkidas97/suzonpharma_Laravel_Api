@@ -48,9 +48,9 @@ function initialiseCalender(mainContent)
                 case 1:
                     td.dataset.storeUrl=mainContent.storeUrl;
                     td.dataset.csrf=mainContent.csrf;
-                    td.dataset.date = JSON.stringify(mainContent.year+'-'+mainContent.monthNo+'-'+showDate) ;
-                    td.dataset.showdate = JSON.stringify(showDate+' '+mainContent.month+','+mainContent.year) ;
-                    td.dataset.works = JSON.stringify(mainContent.works) ;
+                    td.dataset.date = mainContent.year+'-'+mainContent.monthNo+'-'+showDate;
+                    td.dataset.showdate = showDate+' '+mainContent.month+','+mainContent.year;
+                    td.dataset.works = JSON.stringify(mainContent.works);
                     td.dataset.durations = JSON.stringify(mainContent.durations) ;
                     td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
                     td.classList.add("new_plan");
@@ -66,8 +66,8 @@ function initialiseCalender(mainContent)
                     td.dataset.FirstUrl=visits[0].storeUrl;
                     td.dataset.SecondUrl=mainContent.storeUrl;
                     td.dataset.csrf=mainContent.csrf;
-                    td.dataset.date = JSON.stringify(mainContent.year+'-'+mainContent.monthNo+'-'+showDate) ;
-                    td.dataset.showdate = JSON.stringify(showDate+' '+mainContent.month+','+mainContent.year) ;
+                    td.dataset.date = mainContent.year+'-'+mainContent.monthNo+'-'+showDate;
+                    td.dataset.showdate = showDate+' '+mainContent.month+','+mainContent.year;
                     td.dataset.works = JSON.stringify(mainContent.works) ;
                     td.dataset.durations = JSON.stringify(mainContent.durations) ;
                     td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
@@ -198,14 +198,16 @@ function showhalfPlanFormData(mainContent)
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButtonSlot',innerText:'Second Half',className:mainContent.SecondClass});
-    input.dataset.url=mainContent.secondUrl;
     input.dataset.csrf = mainContent.csrf;
     if(mainContent.works != undefined){
+        input.dataset.storeurl=mainContent.secondUrl;
         input.dataset.works = mainContent.works;
         input.dataset.adminHQ = mainContent.adminHQ;
         input.dataset.date = mainContent.date;
         input.dataset.showdate = mainContent.showdate;
         input.dataset.durations = mainContent.durations;
+    }else{
+        input.dataset.url=mainContent.secondUrl;
     }
 
     form.appendChild(input);
