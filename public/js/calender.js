@@ -86,7 +86,10 @@ function initialiseCalender(mainContent)
                         td.dataset.csrf=mainContent.csrf;
                 }
             }
-
+            if(mainContent.type=='dashboard' && day==showDate)
+            {
+                td.classList.add('currentday');
+            }
 
             // for (const key in  mainContent.plans) {
             //     if (Object.hasOwnProperty.call(mainContent.plans, key)) {
