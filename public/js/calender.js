@@ -36,6 +36,8 @@ function initialiseCalender(mainContent)
                             FirstUrl=element.storeUrl;
                             SecondUrl=mainContent.storeUrl;
                             td.className='editHalfPlan table_text';
+                            td.dataset.FirstUrl=FirstUrl;
+                            td.dataset.SecondUrl=SecondUrl;
                             count++;
 
                         }
@@ -46,6 +48,8 @@ function initialiseCalender(mainContent)
                                 td.style="color:#a8f0a8;";
                                 SecondUrl=element.storeUrl;
                                 td.className='editHalfPlan table_text';
+                                td.dataset.FirstUrl=FirstUrl;
+                                td.dataset.SecondUrl=SecondUrl;
                                 count++;
                                 break;
 
@@ -54,8 +58,8 @@ function initialiseCalender(mainContent)
                         }
                         td.addEventListener("click", (evt)=>{
                             showhalfPlanFormData({
-                                firstUrl:FirstUrl,
-                                secondUrl:SecondUrl,
+                                firstUrl:evt.currentTarget.dataset.FirstUrl,
+                                secondUrl:evt.currentTarget.dataset.SecondUrl,
                                 csrf:mainContent.csrf});
                                 // initializeWorkTypeChange();
                             closePopUpForm();
@@ -133,11 +137,11 @@ function showhalfPlanFormData(mainContent)
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButtonSlot',innerText:((mainContent.plans==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButtonSlot',innerText:'First Half',});
     input.dataset.url=mainContent.firstUrl;
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButtonSlot',innerText:((mainContent.plans==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButtonSlot',innerText:'Second Half',});
     input.dataset.url=mainContent.secondUrl;
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
