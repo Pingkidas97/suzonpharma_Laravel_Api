@@ -128,6 +128,7 @@ class PlanController extends Controller
 
         $rules = $this->getPlanValidationRule($rules);
         $values = $request->validate($rules);
+        $this->checkForDoublePlan($values,$plan);
         $plan = $this->storePlanModel($values,$plan);
 
         $visiableIds = array();
@@ -178,6 +179,7 @@ class PlanController extends Controller
 
         $rules = $this->getPlanValidationRule($rules);
         $values = $request->validate($rules);
+        $this->checkForDoublePlan($values,$plan);
         $plan = $this->storePlanModel($values,$plan);
 
 
@@ -209,6 +211,7 @@ class PlanController extends Controller
 
         $rules = $this->getPlanValidationRule($rules);
         $values = $request->validate($rules);
+        $this->checkForDoublePlan($values,$plan);
         $plan = $this->storePlanModel($values,$plan);
         $locationplans = $plan->locationPlans;
         if($locationplans->count() == 0)
@@ -226,7 +229,15 @@ class PlanController extends Controller
         }
         $msg='Great! Plan Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
-
+    }
+    private function checkForDoublePlan(array $values,Plan $plan)
+    {
+        if($values["duration"]==1){
+            $plans = Plan::where("plan_date", $values["plan_date"])->where("id", "<>", $plan->id)->get();
+            foreach($plans as $plan){
+                $plan->delete();
+            }
+        }
     }
     private function storeLocationPlanTransit(LocationPlanTransit $LocationPlanTransit,LocationPlan $locationPlan, string $transitType){
         $LocationPlanTransit->LocationPlan()->associate($locationPlan);

@@ -42,4 +42,12 @@ class Plan extends Model
         return $pl;
     }
 
+    public function delete()
+    {
+        foreach($this->locationPlans as $locationPlan){
+            $locationPlan->delete();
+        }
+        parent::delete();
+    }
+
 }
