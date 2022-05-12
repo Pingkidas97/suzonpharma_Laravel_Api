@@ -166,17 +166,16 @@ function createFieldSet(data){
 }
 function closePopUpForm()
 {
-    document.querySelector("#PopUpFormhalfplan").addEventListener('click',function(evt){
-        evt.remove()});
+
     document.querySelectorAll("#PopUpForm,#PopUpClose,#PopUpAlertButton,#PopUpFormhalfplan,#PopUpButtonSlot").forEach((ele,i,arr)=>{
         ele.addEventListener('click',function(evt){
             if(evt.target === ele){
                 document.querySelectorAll("#PopUpForm").forEach((ele,i,arr)=>{
                     ele.remove();
                 });
-                // document.querySelectorAll("#PopUpFormhalfplan").forEach((ele,i,arr)=>{
-                //     ele.remove();
-                // });
+                document.querySelectorAll("#PopUpFormhalfplan").forEach((ele,i,arr)=>{
+                    ele.remove();
+                });
                 document.querySelectorAll("#PopUpAlert").forEach((ele,i,arr)=>{
                     ele.remove();
                 });
