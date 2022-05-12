@@ -3,6 +3,10 @@ function initialiseCalender(mainContent)
     var startdayposition=mainContent.firstday;
     var totalNoDay=mainContent.totalDay;
     var day=parseInt(mainContent.day);
+    let holidays = mainContent.holidays;
+    if(holidays == undefined){
+        holidays = array();
+    }
     console.log(day);
     var showDate='';
     do {
@@ -17,102 +21,147 @@ function initialiseCalender(mainContent)
             var count=0;
             var FirstUrl='';
             var SecondUrl='';
-            for (const key in  mainContent.plans) {
-                if (Object.hasOwnProperty.call(mainContent.plans, key)) {
-                    const element = mainContent.plans[key];
-                    if((element.day==showDate) &&(element.duration=='full'))
-                    {
-                        td.style="color:#a8f0a8;";
-                        td.dataset.url=element.storeUrl;
-                        td.className='editPlan table_text';
-                        count++;
-                        break;
-                    }
-                    else{
-
-                        if((element.day==showDate) && (element.duration=='half') && (count==0))
-                        {
-                            td.style="color:#b09f9f;";
-                            FirstUrl=element.storeUrl;
-                            SecondUrl=mainContent.storeUrl;
-                            td.className='editHalfPlan table_text';
-                            td.dataset.FirstUrl=FirstUrl;
-                            td.dataset.SecondUrl=SecondUrl;
-                            td.dataset.FirstClass='editPlan';
-                            td.dataset.SecondClass='';
-                            count++;
-
-                        }
-                        else
-                        {
-                            if((element.day==showDate) && (element.duration=='half') && (count==1))
-                            {
-                                td.style="color:#a8f0a8;";
-                                SecondUrl=element.storeUrl;
-                                td.className='editHalfPlan table_text';
-                                td.dataset.FirstUrl=FirstUrl;
-                                td.dataset.SecondUrl=SecondUrl;
-                                td.dataset.SecondClass='editPlan';
-                                count++;
-                                break;
-
-                            }
-
-                        }
-                        td.addEventListener("click", (evt)=>{
-                            showhalfPlanFormData({
-                                firstUrl:evt.currentTarget.dataset.FirstUrl,
-                                secondUrl:evt.currentTarget.dataset.SecondUrl,
-                                FirstClass:evt.currentTarget.dataset.FirstClass,
-                                SecondClass:evt.currentTarget.dataset.SecondClass,
-                                csrf:mainContent.csrf});
-                                // initializeWorkTypeChange();
-                            closePopUpForm();
-                            editForm();
-                            // storePopUpForm();
-                        });
-                    }
-
-
+            let visits = array();
+            let work = 0; // Default holiday
+            mainContent.plans.forEach(element => {
+                if(element.day == showDate){
+                    visits.concat([element]);
+                }
+            });
+            if(index != 7 && holidays.indexOf(showDate) == -1){
+                if(visits.length == 0){
+                    work = 1; //No plan found
+                }else if(visits[0].duration == "full"){
+                    work = 2; // Full day found
+                }else if(visits[1] == undefined){
+                    work = 3; // One Half day found
+                }else{
+                    work = 4; // Two Half day found
                 }
             }
-            if(mainContent.type=='dashboard' && day==showDate)
-            {
-                td.classList.add('currentday');
-            }
-            if(index=='7')
-            {
-                td.style="color:red;";
+            switch(work){
+                default:
+                case 0:
+                    td.style="color:red;";
+                    break;
+                case 1:
+                    td.dataset.storeUrl=mainContent.storeUrl;
+                    td.dataset.csrf=mainContent.csrf;
+                    td.dataset.date = JSON.stringify(mainContent.year+'-'+mainContent.monthNo+'-'+showDate) ;
+                    td.dataset.showdate = JSON.stringify(showDate+' '+mainContent.month+','+mainContent.year) ;
+                    td.dataset.works = JSON.stringify(mainContent.works) ;
+                    td.dataset.durations = JSON.stringify(mainContent.durations) ;
+                    td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
+                    td.classList.add("new_plan");
+                    break;
+                case 2:
+                    td.style="color:#a8f0a8;";
+                    td.dataset.url=element.storeUrl;
+                    td.classList.add("editPlan");
+                    break;
+                case 3:
+                    td.style="color:#b09f9f;";
+                    td.classList.add("editHalfPlan");
+                    td.dataset.FirstUrl=visits[0].storeUrl;
+                    td.dataset.SecondUrl=mainContent.storeUrl;
+                    td.dataset.csrf=mainContent.csrf;
+                    td.dataset.date = JSON.stringify(mainContent.year+'-'+mainContent.monthNo+'-'+showDate) ;
+                    td.dataset.showdate = JSON.stringify(showDate+' '+mainContent.month+','+mainContent.year) ;
+                    td.dataset.works = JSON.stringify(mainContent.works) ;
+                    td.dataset.durations = JSON.stringify(mainContent.durations) ;
+                    td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
+                    td.dataset.FirstClass='editPlan';
+                    td.dataset.SecondClass='new_plan';
+                    break;
+                case 4:
+                    td.style="color:#a8f0a8;";
+                    td.classList.add("editHalfPlan");
+                    td.dataset.FirstUrl=visits[0].storeUrl;
+                    td.dataset.SecondUrl=visits[1].storeUrl;
+                    td.dataset.FirstClass='editPlan';
+                    td.dataset.SecondClass='editPlan';
+                    td.dataset.csrf=mainContent.csrf;
             }
 
-            else if(mainContent.type=='plan' && showDate!='' && count==0)
-            {
+            // for (const key in  mainContent.plans) {
+            //     if (Object.hasOwnProperty.call(mainContent.plans, key)) {
+            //         const element = mainContent.plans[key];
+            //         if((element.day==showDate) &&(element.duration=='full'))
+            //         {
+            //             td.style="color:#a8f0a8;";
+            //             td.dataset.url=element.storeUrl;
+            //             td.className='editPlan table_text';
+            //             count++;
+            //             break;
+            //         }else{
 
-                td.dataset.preMnUrl=mainContent.preMnUrl;
-                td.dataset.nextMnUrl=mainContent.nextMnUrl;
-                td.dataset.storeUrl=mainContent.storeUrl;
-                td.dataset.csrf=mainContent.csrf;
-                td.dataset.date = JSON.stringify(mainContent.year+'-'+mainContent.monthNo+'-'+showDate) ;
-                td.dataset.showdate = JSON.stringify(showDate+' '+mainContent.month+','+mainContent.year) ;
-                td.dataset.works = JSON.stringify(mainContent.works) ;
-                td.dataset.durations = JSON.stringify(mainContent.durations) ;
-                td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
-                td.addEventListener("click", (evt)=>{
-                    showPlanFormData({
-                        preMnUrl:evt.currentTarget.dataset.preMnUrl,
-                        nextMnUrl:evt.currentTarget.dataset.nextMnUrl,
-                        url:evt.currentTarget.dataset.storeUrl,
-                        works:JSON.parse(evt.currentTarget.dataset.works),
-                        durations:JSON.parse(evt.currentTarget.dataset.durations),
-                        adminHQ:JSON.parse(evt.currentTarget.dataset.adminHQ),
-                        date:JSON.parse(evt.currentTarget.dataset.date),
-                        showdate:JSON.parse(evt.currentTarget.dataset.showdate),
-                        csrf:evt.currentTarget.dataset.csrf});
-                        initializeWorkTypeChange();
-                    closePopUpForm();
-                    storePopUpForm();
-                });
-            }
+            //             if((element.day==showDate) && (element.duration=='half') && (count==0))
+            //             {
+            //                 td.style="color:#b09f9f;";
+            //                 FirstUrl=element.storeUrl;
+            //                 SecondUrl=mainContent.storeUrl;
+            //                 td.className='editHalfPlan table_text';
+            //                 td.dataset.FirstUrl=FirstUrl;
+            //                 td.dataset.SecondUrl=SecondUrl;
+            //                 td.dataset.FirstClass='editPlan';
+            //                 td.dataset.SecondClass='';
+            //                 count++;
+
+            //             }
+            //             else
+            //             {
+            //                 if((element.day==showDate) && (element.duration=='half') && (count==1))
+            //                 {
+            //                     td.style="color:#a8f0a8;";
+            //                     SecondUrl=element.storeUrl;
+            //                     td.className='editHalfPlan table_text';
+            //                     td.dataset.FirstUrl=FirstUrl;
+            //                     td.dataset.SecondUrl=SecondUrl;
+            //                     td.dataset.SecondClass='editPlan';
+            //                     count++;
+            //                     break;
+
+            //                 }
+
+            //             }
+            //         }
+
+
+            //     }
+            // }
+            // if(mainContent.type=='dashboard' && day==showDate)
+            // {
+            //     td.classList.add('currentday');
+            // }
+            // if(index=='7'){
+            //     td.style="color:red;";
+            // }else if(mainContent.type=='plan' && showDate!='' && count==0){
+
+            //     // td.dataset.preMnUrl=mainContent.preMnUrl;
+            //     // td.dataset.nextMnUrl=mainContent.nextMnUrl;
+            //     td.dataset.storeUrl=mainContent.storeUrl;
+            //     td.dataset.csrf=mainContent.csrf;
+            //     td.dataset.date = JSON.stringify(mainContent.year+'-'+mainContent.monthNo+'-'+showDate) ;
+            //     td.dataset.showdate = JSON.stringify(showDate+' '+mainContent.month+','+mainContent.year) ;
+            //     td.dataset.works = JSON.stringify(mainContent.works) ;
+            //     td.dataset.durations = JSON.stringify(mainContent.durations) ;
+            //     td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
+            //     td.addEventListener("click", (evt)=>{
+            //         showPlanFormData({
+            //             // preMnUrl:evt.currentTarget.dataset.preMnUrl,
+            //             // nextMnUrl:evt.currentTarget.dataset.nextMnUrl,
+            //             url:evt.currentTarget.dataset.storeUrl,
+            //             works:JSON.parse(evt.currentTarget.dataset.works),
+            //             durations:JSON.parse(evt.currentTarget.dataset.durations),
+            //             adminHQ:JSON.parse(evt.currentTarget.dataset.adminHQ),
+            //             date:JSON.parse(evt.currentTarget.dataset.date),
+            //             showdate:JSON.parse(evt.currentTarget.dataset.showdate),
+            //             csrf:evt.currentTarget.dataset.csrf});
+            //             initializeWorkTypeChange();
+            //         closePopUpForm();
+            //         storePopUpForm();
+            //     });
+            // }
             td.innerText=showDate;
             tr.appendChild(td);
             if (showDate!='' && showDate<=totalNoDay) {

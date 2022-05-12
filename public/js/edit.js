@@ -24,5 +24,36 @@ function editForm()
     document.querySelectorAll(".editimg,.editPlan").forEach((ele,i,arr)=>{
         ele.addEventListener('click',edit_url);
     });
+    document.querySelectorAll(".new_plan").forEach((ele,i,arr)=>{
+        ele.addEventListener("click", (evt)=>{
+            showPlanFormData({
+                url:evt.currentTarget.dataset.storeUrl,
+                works:JSON.parse(evt.currentTarget.dataset.works),
+                durations:JSON.parse(evt.currentTarget.dataset.durations),
+                adminHQ:JSON.parse(evt.currentTarget.dataset.adminHQ),
+                date:JSON.parse(evt.currentTarget.dataset.date),
+                showdate:JSON.parse(evt.currentTarget.dataset.showdate),
+                csrf:evt.currentTarget.dataset.csrf
+            });
+            initializeWorkTypeChange();
+            closePopUpForm();
+            storePopUpForm();
+        });
+    });
+    document.querySelectorAll(".").forEach((ele,i,arr)=>{
+        ele.addEventListener("click", (evt)=>{
+            showhalfPlanFormData({
+                firstUrl:evt.currentTarget.dataset.FirstUrl,
+                secondUrl:evt.currentTarget.dataset.SecondUrl,
+                FirstClass:evt.currentTarget.dataset.FirstClass,
+                SecondClass:evt.currentTarget.dataset.SecondClass,
+                csrf:evt.currentTarget.dataset.csrf});
+                // initializeWorkTypeChange();
+            closePopUpForm();
+            editForm();
+            // storePopUpForm();
+        });
+
+    });
 }
 
