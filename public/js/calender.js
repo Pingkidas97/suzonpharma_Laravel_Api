@@ -200,7 +200,7 @@ function showhalfPlanFormData(mainContent)
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButtonSlot',innerText:'Second Half',className:mainContent.SecondClass});
     input.dataset.csrf = mainContent.csrf;
     if(mainContent.works != undefined){
-        input.dataset.storeurl=mainContent.secondUrl;
+        input.dataset.storeUrl=mainContent.secondUrl;
         input.dataset.works = mainContent.works;
         input.dataset.adminHQ = mainContent.adminHQ;
         input.dataset.date = mainContent.date;
