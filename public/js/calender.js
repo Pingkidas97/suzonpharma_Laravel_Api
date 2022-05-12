@@ -23,66 +23,70 @@ function initialiseCalender(mainContent)
             var SecondUrl='';
             let visits = Array();
             let work = 0; // Default holiday
-            mainContent.plans.forEach(element => {
-                if(element.day == showDate){
-                    visits = visits.concat([element]);
+            if(mainContent.type=='plan')
+            {
+                    mainContent.plans.forEach(element => {
+                    if(element.day == showDate){
+                        visits = visits.concat([element]);
+                    }
+                });
+                console.log(visits);
+                if(index != 7 && holidays.indexOf(showDate) == -1){
+                    if(visits.length == 0){
+                        work = 1; //No plan found
+                    }else if(visits[0].duration == "full"){
+                        work = 2; // Full day found
+                    }else if(visits[1] == undefined){
+                        work = 3; // One Half day found
+                    }else{
+                        work = 4; // Two Half day found
+                    }
                 }
-            });
-            console.log(visits);
-            if(index != 7 && holidays.indexOf(showDate) == -1){
-                if(visits.length == 0){
-                    work = 1; //No plan found
-                }else if(visits[0].duration == "full"){
-                    work = 2; // Full day found
-                }else if(visits[1] == undefined){
-                    work = 3; // One Half day found
-                }else{
-                    work = 4; // Two Half day found
+                switch(work){
+                    default:
+                    case 0:
+                        td.style="color:red;";
+                        break;
+                    case 1:
+                        td.dataset.storeUrl=mainContent.storeUrl;
+                        td.dataset.csrf=mainContent.csrf;
+                        td.dataset.date = mainContent.year+'-'+mainContent.monthNo+'-'+showDate;
+                        td.dataset.showdate = showDate+' '+mainContent.month+','+mainContent.year;
+                        td.dataset.works = JSON.stringify(mainContent.works);
+                        td.dataset.durations = JSON.stringify(mainContent.durations) ;
+                        td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
+                        td.classList.add("new_plan");
+                        break;
+                    case 2:
+                        td.style="color:#a8f0a8;";
+                        td.dataset.url=visits[0].storeUrl;
+                        td.classList.add("editPlan");
+                        break;
+                    case 3:
+                        td.style="color:#b09f9f;";
+                        td.classList.add("editHalfPlan");
+                        td.dataset.FirstUrl=visits[0].storeUrl;
+                        td.dataset.SecondUrl=mainContent.storeUrl;
+                        td.dataset.csrf=mainContent.csrf;
+                        td.dataset.date = mainContent.year+'-'+mainContent.monthNo+'-'+showDate;
+                        td.dataset.showdate = showDate+' '+mainContent.month+','+mainContent.year;
+                        td.dataset.works = JSON.stringify(mainContent.works) ;
+                        td.dataset.durations = JSON.stringify(mainContent.durations) ;
+                        td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
+                        td.dataset.FirstClass='editPlan';
+                        td.dataset.SecondClass='new_plan';
+                        break;
+                    case 4:
+                        td.style="color:#a8f0a8;";
+                        td.classList.add("editHalfPlan");
+                        td.dataset.FirstUrl=visits[0].storeUrl;
+                        td.dataset.SecondUrl=visits[1].storeUrl;
+                        td.dataset.FirstClass='editPlan';
+                        td.dataset.SecondClass='editPlan';
+                        td.dataset.csrf=mainContent.csrf;
                 }
             }
-            switch(work){
-                default:
-                case 0:
-                    td.style="color:red;";
-                    break;
-                case 1:
-                    td.dataset.storeUrl=mainContent.storeUrl;
-                    td.dataset.csrf=mainContent.csrf;
-                    td.dataset.date = mainContent.year+'-'+mainContent.monthNo+'-'+showDate;
-                    td.dataset.showdate = showDate+' '+mainContent.month+','+mainContent.year;
-                    td.dataset.works = JSON.stringify(mainContent.works);
-                    td.dataset.durations = JSON.stringify(mainContent.durations) ;
-                    td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
-                    td.classList.add("new_plan");
-                    break;
-                case 2:
-                    td.style="color:#a8f0a8;";
-                    td.dataset.url=visits[0].storeUrl;
-                    td.classList.add("editPlan");
-                    break;
-                case 3:
-                    td.style="color:#b09f9f;";
-                    td.classList.add("editHalfPlan");
-                    td.dataset.FirstUrl=visits[0].storeUrl;
-                    td.dataset.SecondUrl=mainContent.storeUrl;
-                    td.dataset.csrf=mainContent.csrf;
-                    td.dataset.date = mainContent.year+'-'+mainContent.monthNo+'-'+showDate;
-                    td.dataset.showdate = showDate+' '+mainContent.month+','+mainContent.year;
-                    td.dataset.works = JSON.stringify(mainContent.works) ;
-                    td.dataset.durations = JSON.stringify(mainContent.durations) ;
-                    td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
-                    td.dataset.FirstClass='editPlan';
-                    td.dataset.SecondClass='new_plan';
-                    break;
-                case 4:
-                    td.style="color:#a8f0a8;";
-                    td.classList.add("editHalfPlan");
-                    td.dataset.FirstUrl=visits[0].storeUrl;
-                    td.dataset.SecondUrl=visits[1].storeUrl;
-                    td.dataset.FirstClass='editPlan';
-                    td.dataset.SecondClass='editPlan';
-                    td.dataset.csrf=mainContent.csrf;
-            }
+
 
             // for (const key in  mainContent.plans) {
             //     if (Object.hasOwnProperty.call(mainContent.plans, key)) {
@@ -183,15 +187,6 @@ function showhalfPlanFormData(mainContent)
 
 
     var div =createHtmlElement({tag:"div",id:'PopUpFormhalfplan'});
-
-    // var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
-    // var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose',style:"grid-column: 1 / 3;"});
-    // // var header1=createHtmlElement({tag:"h3",innerText:((mainContent.plans==undefined)?"Add New Details":'Edit  Details')});
-    // // header.appendChild(header1);
-    // header.appendChild(img);
-    // div.appendChild(header);
-
-
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButtonSlot',innerText:'First Half',className:mainContent.FirstClass});
     input.dataset.url=mainContent.firstUrl;
