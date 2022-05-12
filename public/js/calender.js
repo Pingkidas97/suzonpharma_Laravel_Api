@@ -38,6 +38,8 @@ function initialiseCalender(mainContent)
                             td.className='editHalfPlan table_text';
                             td.dataset.FirstUrl=FirstUrl;
                             td.dataset.SecondUrl=SecondUrl;
+                            td.dataset.FirstClass='editPlan';
+                            td.dataset.SecondClass='';
                             count++;
 
                         }
@@ -50,6 +52,7 @@ function initialiseCalender(mainContent)
                                 td.className='editHalfPlan table_text';
                                 td.dataset.FirstUrl=FirstUrl;
                                 td.dataset.SecondUrl=SecondUrl;
+                                td.dataset.SecondClass='editPlan';
                                 count++;
                                 break;
 
@@ -60,6 +63,8 @@ function initialiseCalender(mainContent)
                             showhalfPlanFormData({
                                 firstUrl:evt.currentTarget.dataset.FirstUrl,
                                 secondUrl:evt.currentTarget.dataset.SecondUrl,
+                                FirstClass:evt.currentTarget.dataset.FirstClass,
+                                SecondClass:evt.currentTarget.dataset.SecondClass,
                                 csrf:mainContent.csrf});
                                 // initializeWorkTypeChange();
                             closePopUpForm();
@@ -137,11 +142,11 @@ function showhalfPlanFormData(mainContent)
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButtonSlot',innerText:'First Half',});
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButtonSlot',innerText:'First Half',className:mainContent.FirstClass});
     input.dataset.url=mainContent.firstUrl;
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButtonSlot',innerText:'Second Half',});
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButtonSlot',innerText:'Second Half',className:mainContent.SecondClass});
     input.dataset.url=mainContent.secondUrl;
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
