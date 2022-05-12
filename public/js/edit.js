@@ -42,12 +42,22 @@ function editForm()
     });
     document.querySelectorAll(".editHalfPlan").forEach((ele,i,arr)=>{
         ele.addEventListener("click", (evt)=>{
-            showhalfPlanFormData({
+            let mainContent = {
                 firstUrl:evt.currentTarget.dataset.FirstUrl,
                 secondUrl:evt.currentTarget.dataset.SecondUrl,
                 FirstClass:evt.currentTarget.dataset.FirstClass,
                 SecondClass:evt.currentTarget.dataset.SecondClass,
-                csrf:evt.currentTarget.dataset.csrf});
+                csrf:evt.currentTarget.dataset.csrf,
+
+            };
+            if(evt.currentTarget.dataset.works != undefined){
+                mainContent.works = JSON.parse(evt.currentTarget.dataset.works);
+                mainContent.adminHQ = JSON.parse(evt.currentTarget.dataset.adminHQ);
+                mainContent.date = JSON.parse(evt.currentTarget.dataset.date);
+                mainContent.showdate = JSON.parse(evt.currentTarget.dataset.showdate);
+                mainContent.durations = JSON.parse(evt.currentTarget.dataset.durations);
+            }
+            showhalfPlanFormData(mainContent);
                 // initializeWorkTypeChange();
             closePopUpForm();
             editForm();
