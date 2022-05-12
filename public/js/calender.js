@@ -204,7 +204,7 @@ function showhalfPlanFormData(mainContent)
         input.dataset.works = mainContent.works;
         input.dataset.adminHQ = mainContent.adminHQ;
         input.dataset.date = mainContent.date;
-        input.dataset.showDate = mainContent.showdate;
+        input.dataset.showdate = mainContent.showdate;
         input.dataset.durations = mainContent.durations;
     }
 
