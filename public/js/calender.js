@@ -5,7 +5,7 @@ function initialiseCalender(mainContent)
     var day=parseInt(mainContent.day);
     let holidays = mainContent.holidays;
     if(holidays == undefined){
-        holidays = array();
+        holidays = Array();
     }
     console.log(day);
     var showDate='';
@@ -21,7 +21,7 @@ function initialiseCalender(mainContent)
             var count=0;
             var FirstUrl='';
             var SecondUrl='';
-            let visits = array();
+            let visits = Array();
             let work = 0; // Default holiday
             mainContent.plans.forEach(element => {
                 if(element.day == showDate){

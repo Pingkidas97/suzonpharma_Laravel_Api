@@ -40,7 +40,7 @@ function editForm()
             storePopUpForm();
         });
     });
-    document.querySelectorAll(".").forEach((ele,i,arr)=>{
+    document.querySelectorAll(".editHalfPlan").forEach((ele,i,arr)=>{
         ele.addEventListener("click", (evt)=>{
             showhalfPlanFormData({
                 firstUrl:evt.currentTarget.dataset.FirstUrl,
