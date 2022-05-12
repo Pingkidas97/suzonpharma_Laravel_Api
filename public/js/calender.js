@@ -57,7 +57,7 @@ function initialiseCalender(mainContent)
                     break;
                 case 2:
                     td.style="color:#a8f0a8;";
-                    td.dataset.url=element.storeUrl;
+                    td.dataset.url=visits[0].storeUrl;
                     td.classList.add("editPlan");
                     break;
                 case 3:
