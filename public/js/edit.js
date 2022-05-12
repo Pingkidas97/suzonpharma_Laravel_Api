@@ -51,11 +51,11 @@ function editForm()
 
             };
             if(evt.currentTarget.dataset.works != undefined){
-                mainContent.works = JSON.parse(evt.currentTarget.dataset.works);
-                mainContent.adminHQ = JSON.parse(evt.currentTarget.dataset.adminHQ);
-                mainContent.date = JSON.parse(evt.currentTarget.dataset.date);
-                mainContent.showdate = JSON.parse(evt.currentTarget.dataset.showdate);
-                mainContent.durations = JSON.parse(evt.currentTarget.dataset.durations);
+                mainContent.works = evt.currentTarget.dataset.works;
+                mainContent.adminHQ = evt.currentTarget.dataset.adminHQ;
+                mainContent.date = evt.currentTarget.dataset.date;
+                mainContent.showdate = evt.currentTarget.dataset.showdate;
+                mainContent.durations = evt.currentTarget.dataset.durations;
             }
             showhalfPlanFormData(mainContent);
                 // initializeWorkTypeChange();
