@@ -25,7 +25,7 @@ function initialiseCalender(mainContent)
             let work = 0; // Default holiday
             mainContent.plans.forEach(element => {
                 if(element.day == showDate){
-                    visits.concat([element]);
+                    visits = visits.concat([element]);
                 }
             });
             console.log(visits);
