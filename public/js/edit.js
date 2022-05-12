@@ -31,8 +31,8 @@ function editForm()
                 works:JSON.parse(evt.currentTarget.dataset.works),
                 durations:JSON.parse(evt.currentTarget.dataset.durations),
                 adminHQ:JSON.parse(evt.currentTarget.dataset.adminHQ),
-                date:JSON.parse(evt.currentTarget.dataset.date),
-                showdate:JSON.parse(evt.currentTarget.dataset.showdate),
+                date:evt.currentTarget.dataset.date,
+                showdate:evt.currentTarget.dataset.showdate,
                 csrf:evt.currentTarget.dataset.csrf
             });
             initializeWorkTypeChange();
