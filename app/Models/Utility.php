@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
 class Utility{
@@ -127,6 +128,18 @@ class Utility{
           $responseArray['field']= $fieldwork->work_id;
         }
         return $responseArray;
+    }
+
+    public static function isDisabled(Carbon $date, Collection $permissions):bool{
+        foreach($permissions as $permission){
+            // dump($permission->startDate, $permission->endDate, $firstDate->format("Y-m-d"));
+            if(Carbon::createFromFormat("Y-m-d H:i:s",$permission->startDate." 00:00:00")->lessThanOrEqualTo($date) && Carbon::createFromFormat("Y-m-d H:i:s",$permission->endDate." 00:00:00")->greaterThanOrEqualTo($firstDate)){
+                // dump($firstDate->day, $firstDate);
+                return false;
+                break;
+            }
+            return true;
+        }
     }
 
 }

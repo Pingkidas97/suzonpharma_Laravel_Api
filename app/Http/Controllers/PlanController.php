@@ -51,8 +51,10 @@ class PlanController extends Controller
         //             "Employee"=>"You cannot show this employee plan",
         //         ],],422);'storeUrl'=>route("employee.plan.store")
         // }
+        $permissions = Permission::where("valid",">=",Carbon::now())->where("endDate",">=", $plan->plan_date)->where("startDate","<=",$plan->plan_date)->get();
+
         $fieldworks=Fieldwork::where('work_id','=',$plan->type_id)->get();
-        return response()->json(['plans'=>$plan->getRequiredData("employee.plan.store"),'type'=>'planDateForm',"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user)],201);
+        return response()->json(['plans'=>$plan->getRequiredData("employee.plan.store"),'type'=>'planDateForm',"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user), "disabled"=>Utility::isDisabled(Carbon::createFromFormat("Y-m-d",$plan->plan_date), $permissions)],201);
 
     }
     public function StoreFieldWorkdata(Request $request,Plan $plan)
@@ -338,16 +340,7 @@ class PlanController extends Controller
         if(($currentDate->day > 25 && $firstDate.lessThanOrEqualTo($currentDate->clone()->addMonth()->firstOfMonth()))||$firstDate->lessThanOrEqualTo($currentDate)){
             $returnValue = [];
             while($firstDate->lessThanOrEqualTo($endDate)){
-                $disabled = true;
-                foreach($permissions as $permission){
-                    // dump($permission->startDate, $permission->endDate, $firstDate->format("Y-m-d"));
-                    if(Carbon::createFromFormat("Y-m-d H:i:s",$permission->startDate." 00:00:00")->lessThanOrEqualTo($firstDate) && Carbon::createFromFormat("Y-m-d H:i:s",$permission->endDate." 00:00:00")->greaterThanOrEqualTo($firstDate)){
-                        // dump($firstDate->day, $firstDate);
-                        $disabled = false;
-                        break;
-                    }
-                }
-                if($disabled){
+                if(Utility::isDisabled($firstDate, $permissions)){
                     $returnValue[] = $firstDate->day;
                 }
                 $firstDate->addDay();
