@@ -342,7 +342,7 @@ class PlanController extends Controller
         $endDate = $firstDate->clone();
         $endDate->addMonth()->subDay();
         $currentDate = Carbon::now();
-        $permissions = Permission::where("valid",">=",$currentDate)->where("endDate",">=", $firstDate)->where("startDate","<=",$endDate)->get();
+        $permissions = Permission::where("valid",">=",$currentDate)->where("endDate",">=", $firstDate)->where("sectionName","=", '1')->where("startDate","<=",$endDate)->get();
         if(Utility::checkDisallowedDate($firstDate)){
             $returnValue = [];
             while($firstDate->lessThanOrEqualTo($endDate)){

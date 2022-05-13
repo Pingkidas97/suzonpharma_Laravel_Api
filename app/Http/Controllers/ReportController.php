@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
+use App\Models\Permission;
 use App\Models\Report;
 use App\Models\Reportcallnotes;
 use App\Models\Reportlocations;
 use App\Models\User;
 use App\Models\Utility;
+use App\Models\Work;
 use Carbon\Carbon;
 use DateTime;
 use Illuminate\Http\Request;
@@ -280,4 +282,59 @@ class ReportController extends Controller
 
 
     }
+
+
+    private function getcalenderDetails($carbon)
+    {
+
+        $user = Auth::user();
+        $year=$carbon->year;
+        $month=$carbon->englishMonth;
+        $day=$carbon->firstOfMonth()->day;
+        $firstday=$carbon->dayOfWeekIso;
+        $totalDay=$carbon->daysInMonth;
+        // $plan=$user->getNextMonthPlan("employee.plan.show", $carbon);
+        return response()->json(["type"=>"reportCalender","csrf"=>csrf_token(),
+        // "plans"=>$plan,
+        "carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.report.store",),"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.report.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.report.showNextCalender",$carbon),
+        // "adminHQ"=>$user->getHq(),
+        "disabled"=>$this->getPermissions($carbon->firstOfMonth())
+    ]);
+    }
+
+    private function getPermissions(Carbon $firstDate):array{
+        $endDate = $firstDate->clone();
+        $endDate->addMonth()->subDay();
+        $currentDate = Carbon::now();
+        $permissions = Permission::where("valid",">=",$currentDate)->where("endDate",">=", $firstDate)->where("sectionName","=", '2')->where("startDate","<=",$endDate)->get();
+        if(Utility::checkDisallowedDate($firstDate)){
+            $returnValue = [];
+            while($firstDate->lessThanOrEqualTo($endDate)){
+                if(Utility::isDisabled($firstDate, $permissions)){
+                    $returnValue[] = $firstDate->day;
+                }
+                $firstDate->addDay();
+            }
+            // dd($returnValue);
+            return $returnValue;
+        }else{
+            // dd($firstDate,$endDate,$currentDate);
+            return [];
+        }
+    }
+
+    public function showPreviousCalender($monthYear){
+        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->subMonth());
+    }
+
+    public function showNextCalender($monthYear){
+        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->addMonth());
+    }
+
+    public function nextMonthReport(){
+
+        $today=Carbon::today();
+        $carbon=$today->addMonth();
+        return $this->getcalenderDetails($carbon);
+     }
 }
