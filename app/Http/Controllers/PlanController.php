@@ -332,8 +332,9 @@ class PlanController extends Controller
         $endDate = $firstDate->addMonth()->subDay();
         $currentDate = Carbon::now();
         $permissions = Permission::where("valid",">=",$currentDate)->where("endDate",">=", $firstDate)->where("startDate","<=",$endDate)->get();
-        dd($permissions);
+        // dd($permissions);
         if($currentDate->day > 25 && $firstDate.lessThanOrEqualTo($currentDate->addMonth()->firstOfMonth())){
+            dd("inside disabled");
             $returnValue = [];
             while($firstDate->lessThanOrEqualTo($endDate)){
                 $disabled = true;
