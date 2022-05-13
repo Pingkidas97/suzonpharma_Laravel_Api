@@ -340,6 +340,7 @@ class PlanController extends Controller
             while($firstDate->lessThanOrEqualTo($endDate)){
                 $disabled = true;
                 foreach($permissions as $permission){
+                    dump($permission->startDate, $permission->endDate, $firstDate);
                     if($permission->startDate <= $firstDate || $permission->endDate >= $firstDate ){
                         $disabled = false;
                         break;
@@ -350,6 +351,7 @@ class PlanController extends Controller
                 }
                 $firstDate->addDay();
             }
+            dd($returnValue);
             return $returnValue;
         }else{
             // dd($firstDate,$endDate,$currentDate);
