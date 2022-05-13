@@ -10,6 +10,7 @@ initializeCalenderevent=()=>{
         ele.addEventListener('click',function(evt){
             let element = createHtmlElement({tag:"a"});
                 element.dataset.url = evt.currentTarget.dataset.url;
+                window.sessionStorage.setItem("url", evt.currentTarget.dataset.url);
                 CallForshowTable(element);
             });
     });
