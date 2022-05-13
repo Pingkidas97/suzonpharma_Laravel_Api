@@ -390,6 +390,13 @@ function displayMainSection(mainContent){
             selectSidebar(document.querySelector("#Dashboard"));
             // dashboardBody(mainContent.dashboard);
             break;
+        case "reportCalender":
+            reportContent(mainContent);
+            initialiseCalender(mainContent);
+            initializeCalenderevent(mainContent);
+            editForm();
+            selectSidebar(document.querySelector("#Report"));
+            break;
         case "plan":
             planContent(mainContent);
             initialiseCalender(mainContent);
