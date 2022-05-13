@@ -130,6 +130,11 @@ class Utility{
         return $responseArray;
     }
 
+    public static function checkDisallowedDate(Carbon $firstDate):bool{
+        $currentDate = Carbon::now();
+        return ($currentDate->day > 25 && $firstDate.lessThanOrEqualTo($currentDate->clone()->addMonth()->firstOfMonth()))||$firstDate->lessThanOrEqualTo($currentDate);
+    }
+
     public static function isDisabled(Carbon $date, Collection $permissions):bool{
         foreach($permissions as $permission){
             // dump($permission->startDate, $permission->endDate, $firstDate->format("Y-m-d"));

@@ -52,9 +52,15 @@ class PlanController extends Controller
         //         ],],422);'storeUrl'=>route("employee.plan.store")
         // }
         $permissions = Permission::where("valid",">=",Carbon::now())->where("endDate",">=", $plan->plan_date)->where("startDate","<=",$plan->plan_date)->get();
+        $disabled = false;
+        if(Utility::checkDisallowedDate(Carbon::createFromFormat("Y-m-d",$plan->plan_date))){
+            if(Utility::isDisabled(Carbon::createFromFormat("Y-m-d",$plan->plan_date), $permissions)){
+                $disabled = true;
+            }
+        }
 
         $fieldworks=Fieldwork::where('work_id','=',$plan->type_id)->get();
-        return response()->json(['plans'=>$plan->getRequiredData("employee.plan.store"),'type'=>'planDateForm',"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user), "disabled"=>Utility::isDisabled(Carbon::createFromFormat("Y-m-d",$plan->plan_date), $permissions)],201);
+        return response()->json(['plans'=>$plan->getRequiredData("employee.plan.store"),'type'=>'planDateForm',"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user), "disabled"=>$disabled],201);
 
     }
     public function StoreFieldWorkdata(Request $request,Plan $plan)
@@ -337,7 +343,7 @@ class PlanController extends Controller
         $endDate->addMonth()->subDay();
         $currentDate = Carbon::now();
         $permissions = Permission::where("valid",">=",$currentDate)->where("endDate",">=", $firstDate)->where("startDate","<=",$endDate)->get();
-        if(($currentDate->day > 25 && $firstDate.lessThanOrEqualTo($currentDate->clone()->addMonth()->firstOfMonth()))||$firstDate->lessThanOrEqualTo($currentDate)){
+        if(Utility::checkDisallowedDate($firstDate)){
             $returnValue = [];
             while($firstDate->lessThanOrEqualTo($endDate)){
                 if(Utility::isDisabled($firstDate, $permissions)){
