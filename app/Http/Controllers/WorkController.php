@@ -103,4 +103,20 @@ class WorkController extends Controller
             return response('You Are Not Authorized To Create Plan')->json(401);
         }
     }
+    public function getWorkDetailsReport(Work $work)
+    {
+
+        $fieldworks=$work->fieldWork;
+        $user = Auth::user();
+        if(get_class($user) == Employee::class)
+        {
+            $returnArray = Utility::getFieldWorkDetails($fieldworks,$user);
+            // $responseArray["type"]="fieldDetails";
+            return response()->json(["type"=>"fieldDetails","content"=>$returnArray],201);
+        }
+        else
+        {
+            return response('You Are Not Authorized To Create Plan')->json(401);
+        }
+    }
 }

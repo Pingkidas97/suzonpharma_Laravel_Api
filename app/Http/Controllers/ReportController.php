@@ -296,7 +296,7 @@ class ReportController extends Controller
         $plan=$user->getNextMonthPlanReport("employee.plan.showPlanReport", $carbon);
         return response()->json(["type"=>"reportCalender","csrf"=>csrf_token(),
         "plans"=>$plan,
-        "carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.report.store",),"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.report.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.report.showNextCalender",$carbon),
+        "carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.report.store",),"works"=>Work::getReportWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.report.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.report.showNextCalender",$carbon),
         // "adminHQ"=>$user->getHq(),
         "disabled"=>$this->getPermissions($carbon->firstOfMonth())
     ]);
