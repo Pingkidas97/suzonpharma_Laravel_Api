@@ -400,7 +400,9 @@ function displayMainSection(mainContent){
         case "planDateForm":
             showPlanFormData(mainContent);
             closePopUpForm();
-            storePopUpForm();
+            if(!mainContent.disabled)    {
+                storePopUpForm();
+            }
             fieldDetailsContent(mainContent);
             initialiseHideShow();
             initialiseSelectField(mainContent);
