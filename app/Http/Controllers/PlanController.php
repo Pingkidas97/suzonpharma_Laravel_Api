@@ -331,7 +331,8 @@ class PlanController extends Controller
     }
 
     private function getPermissions(Carbon $firstDate):array{
-        $endDate = $firstDate->addMonth()->subDay();
+        $endDate = $firstDate;
+        $endDate->addMonth()->subDay();
         $currentDate = Carbon::now();
         $permissions = Permission::where("valid",">=",$currentDate)->where("endDate",">=", $firstDate)->where("startDate","<=",$endDate)->get();
         dd($firstDate);
@@ -349,7 +350,7 @@ class PlanController extends Controller
                 if($disabled){
                     $returnValue[] = $firstDate->day;
                 }
-                $firstDate = $firstDate->addDay();
+                $firstDate->addDay();
             }
             return $returnValue;
         }else{
