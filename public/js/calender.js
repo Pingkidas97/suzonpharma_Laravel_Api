@@ -23,7 +23,7 @@ function initialiseCalender(mainContent)
             var SecondUrl='';
             let visits = Array();
             let work = 0; // Default holiday
-            if(mainContent.type=='plan')
+            if(mainContent.type=='plan' && mainContent.type=='reportCalender')
             {
                     mainContent.plans.forEach(element => {
                     if(element.day == showDate){
