@@ -137,8 +137,8 @@ class Utility{
                 // dump($firstDate->day, $firstDate);
                 return false;
             }
-            return true;
         }
+        return true;
     }
 
 }
