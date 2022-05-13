@@ -268,11 +268,14 @@ function showPlanFormData(mainContent)
 
     }
     form.appendChild(fieldDetails);
+    if(!mainContent.disabled)
+    {
+        var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plans==undefined)?"Save":'Update'),});
+        input.dataset.url=((mainContent.plans==undefined)?mainContent.url:mainContent.plans.url);
+        input.dataset.csrf = mainContent.csrf;
+        form.appendChild(input);
+    }
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plans==undefined)?"Save":'Update'),});
-    input.dataset.url=((mainContent.plans==undefined)?mainContent.url:mainContent.plans.url);
-    input.dataset.csrf = mainContent.csrf;
-    form.appendChild(input);
 
     div.appendChild(form);
     document.getElementsByTagName("body")[0].appendChild(div);
