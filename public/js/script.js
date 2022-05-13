@@ -404,6 +404,19 @@ function displayMainSection(mainContent){
             editForm();
             selectSidebar(document.querySelector("#Plan"));
             break;
+
+        case "reportDateForm":
+            showPlanFormData(mainContent);
+            closePopUpForm();
+            if(!mainContent.disabled)    {
+                storePopUpForm();
+            }
+            fieldDetailsContent(mainContent);
+            initialiseHideShow();
+            initialiseSelectField(mainContent);
+            initializeWorkTypeChange();
+            selectSidebar(document.querySelector("#Report"));
+            break;
         case "planDateForm":
             showPlanFormData(mainContent);
             closePopUpForm();
