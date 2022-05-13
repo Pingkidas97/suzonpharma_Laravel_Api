@@ -23,6 +23,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use phpDocumentor\Reflection\Types\Null_;
 
+use function PHPUnit\Framework\lessThanOrEqual;
+
 class PlanController extends Controller
 {
     public function showPlan(Plan $plan=null)
@@ -333,7 +335,7 @@ class PlanController extends Controller
         $currentDate = Carbon::now();
         $permissions = Permission::where("valid",">=",$currentDate)->where("endDate",">=", $firstDate)->where("startDate","<=",$endDate)->get();
         // dd($permissions);
-        if($currentDate->day > 25 && $firstDate.lessThanOrEqualTo($currentDate->addMonth()->firstOfMonth())){
+        if(($currentDate->day > 25 && $firstDate.lessThanOrEqualTo($currentDate->addMonth()->firstOfMonth()))||$firstDate.lessThanOrEqual($currentDate)){
             dd("inside disabled");
             $returnValue = [];
             while($firstDate->lessThanOrEqualTo($endDate)){
