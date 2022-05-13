@@ -174,7 +174,7 @@ function reportContent(mainContent){
     var span = createHtmlElement({tag:"span",innerText:'Dashboard',className:'sidebar_item'});
     span.dataset.url=mainContent.dashboardUrl;
     div.appendChild(span);
-    var span = createHtmlElement({tag:"span",innerText:' > Plan',});
+    var span = createHtmlElement({tag:"span",innerText:' > Report',});
     div.appendChild(span);
     header.appendChild(div);
     var main=document.getElementById("mainSection");
