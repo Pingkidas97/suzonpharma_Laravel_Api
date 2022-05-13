@@ -123,6 +123,24 @@ class Employee extends Model
         }
         return $retPlan;
     }
+
+
+    public function getNextMonthPlanReport(string $storeUrl, Carbon $startDate):Collection
+    {
+        // $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-d");
+        $endDate = $startDate->clone()->addMonth()->subDay()->format("Y-m-d");
+        $plans=$this->plans->whereBetween("plan_date",[$startDate, $endDate]);
+        $retPlan = collect();
+        foreach($plans as $plan){
+            $pl = new \stdClass;
+            $pl->day = Carbon::createFromFormat("Y-m-d", $plan->plan_date)->format("d");
+            $pl->duration = $plan->duration;
+            $pl->storeUrl=route($storeUrl, $plan->id);
+            $retPlan = $retPlan->concat([$pl]);
+        }
+        return $retPlan;
+    }
+
     public function getEmpDetails():\stdClass{
         $emps = new \stdClass();
         $emps->id = $this->id;

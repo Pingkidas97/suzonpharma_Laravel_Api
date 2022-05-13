@@ -39,18 +39,7 @@ class PlanController extends Controller
             // }
             return response()->json(['plans'=>$user->plans],201);
         }
-        // if($plan==null)
-        // {
-        //     return response()->json(['employees'=>$user->plans],201);
 
-        // }
-        // if(!$user->getAllEmployees()->pluck('id')->contains($employee->id)){
-        //     return response()->json([
-        //         'message'=>"The given data was invalid.",
-        //         "errors"=>[
-        //             "Employee"=>"You cannot show this employee plan",
-        //         ],],422);'storeUrl'=>route("employee.plan.store")
-        // }
         $permissions = Permission::where("valid",">=",Carbon::now())->where("endDate",">=", $plan->plan_date)->where("startDate","<=",$plan->plan_date)->get();
         $disabled = false;
         if(Utility::checkDisallowedDate(Carbon::createFromFormat("Y-m-d",$plan->plan_date))){
@@ -61,6 +50,22 @@ class PlanController extends Controller
 
         $fieldworks=Fieldwork::where('work_id','=',$plan->type_id)->get();
         return response()->json(['plans'=>$plan->getRequiredData("employee.plan.store"),'type'=>'planDateForm',"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user), "disabled"=>$disabled],201);
+
+    }
+    public function showPlanReport(Plan $plan=null)
+    {
+        $user = Auth::user();
+
+        $permissions = Permission::where("valid",">=",Carbon::now())->where("endDate",">=", $plan->plan_date)->where("startDate","<=",$plan->plan_date)->get();
+        $disabled = false;
+        if(Utility::checkDisallowedDate(Carbon::createFromFormat("Y-m-d",$plan->plan_date))){
+            if(Utility::isDisabled(Carbon::createFromFormat("Y-m-d",$plan->plan_date), $permissions)){
+                $disabled = true;
+            }
+        }
+
+        $fieldworks=Fieldwork::where('work_id','=',$plan->type_id)->get();
+        return response()->json(['plans'=>$plan->getRequiredData("employee.plan.store"),'type'=>'reportDateForm',"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user), "disabled"=>$disabled],201);
 
     }
     public function StoreFieldWorkdata(Request $request,Plan $plan)
