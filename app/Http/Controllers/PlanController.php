@@ -9,6 +9,7 @@ use App\Models\Location;
 use App\Models\LocationPlan;
 use App\Models\LocationPlanTransit;
 use App\Models\LocationPlanVisitable;
+use App\Models\Permission;
 use App\Models\Plan;
 use App\Models\User;
 use App\Models\Utility;
@@ -211,6 +212,7 @@ class PlanController extends Controller
 
         $rules = $this->getPlanValidationRule($rules);
         $values = $request->validate($rules);
+        $this->checkForSubmitPermissionPlan($values);
         $this->checkForDoublePlan($values,$plan);
         $plan = $this->storePlanModel($values,$plan);
         $locationplans = $plan->locationPlans;
@@ -238,6 +240,10 @@ class PlanController extends Controller
                 $plan->delete();
             }
         }
+    }
+    private function checkForSubmitPermissionPlan(array $values)
+    {
+        $today=Carbon::today();
     }
     private function storeLocationPlanTransit(LocationPlanTransit $LocationPlanTransit,LocationPlan $locationPlan, string $transitType){
         $LocationPlanTransit->LocationPlan()->associate($locationPlan);
@@ -319,7 +325,32 @@ class PlanController extends Controller
         $firstday=$carbon->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
         $plan=$user->getNextMonthPlan("employee.plan.show");
-        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store",),"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.plan.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.plan.showNextCalender",$carbon),"adminHQ"=>$user->getHq()]);
+        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store",),"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.plan.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.plan.showNextCalender",$carbon),"adminHQ"=>$user->getHq(),"disabled"=>$this->getPermissions($firstday)]);
+    }
+
+    private function getPermissions(Carbon $firstDate):array{
+        $endDate = $firstDate->addMonth()->subDay();
+        $currentDate = Carbon::now();
+        $permissions = Permission::where("valid",">=",$currentDate)->where("endDate",">=", $firstDate)->where("startDate","<=",$endDate)->get();
+        if($currentDate->day() > 25 && $firstDate.lessThanOrEqualTo($currentDate->addMonth()->firstOfMonth())){
+            $returnValue = [];
+            while($firstDate->lessThanOrEqualTo($endDate)){
+                $disabled = true;
+                foreach($permissions as $permission){
+                    if($permission->startDate <= $firstDate || $permission->endDate >= $firstDate ){
+                        $disabled = false;
+                        break;
+                    }
+                }
+                if($disabled){
+                    $returnValue[] = $firstDate->day();
+                }
+                $firstDate = $firstDate->addDay();
+            }
+            return $returnValue;
+        }else{
+            return [];
+        }
     }
 
     public function showPreviousCalender($monthYear){
