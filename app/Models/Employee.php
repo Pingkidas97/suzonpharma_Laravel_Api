@@ -108,10 +108,10 @@ class Employee extends Model
     {
         return $this->hasMany(Plan::class);
     }
-    public function getNextMonthPlan(string $storeUrl):Collection
+    public function getNextMonthPlan(string $storeUrl, Carbon $startDate):Collection
     {
-        $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-d");
-        $endDate = Carbon::now()->addMonths(2)->setDay(1)->subDay()->format("Y-m-d");
+        // $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-d");
+        $endDate = $startDate->clone()->addMonth()->subDay()->format("Y-m-d");
         $plans=$this->plans->whereBetween("plan_date",[$startDate, $endDate]);
         $retPlan = collect();
         foreach($plans as $plan){
