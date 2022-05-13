@@ -133,10 +133,9 @@ class Utility{
     public static function isDisabled(Carbon $date, Collection $permissions):bool{
         foreach($permissions as $permission){
             // dump($permission->startDate, $permission->endDate, $firstDate->format("Y-m-d"));
-            if(Carbon::createFromFormat("Y-m-d H:i:s",$permission->startDate." 00:00:00")->lessThanOrEqualTo($date) && Carbon::createFromFormat("Y-m-d H:i:s",$permission->endDate." 00:00:00")->greaterThanOrEqualTo($firstDate)){
+            if(Carbon::createFromFormat("Y-m-d H:i:s",$permission->startDate." 00:00:00")->lessThanOrEqualTo($date) && Carbon::createFromFormat("Y-m-d H:i:s",$permission->endDate." 00:00:00")->greaterThanOrEqualTo($date)){
                 // dump($firstDate->day, $firstDate);
                 return false;
-                break;
             }
             return true;
         }
