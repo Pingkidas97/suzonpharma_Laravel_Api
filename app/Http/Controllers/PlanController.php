@@ -340,9 +340,9 @@ class PlanController extends Controller
             while($firstDate->lessThanOrEqualTo($endDate)){
                 $disabled = true;
                 foreach($permissions as $permission){
-                    dump($permission->startDate, $permission->endDate, $firstDate->format("Y-m-d"));
+                    // dump($permission->startDate, $permission->endDate, $firstDate->format("Y-m-d"));
                     if(Carbon::createFromFormat("Y-m-d H:i:s",$permission->startDate." 00:00:00")->lessThanOrEqualTo($firstDate) && Carbon::createFromFormat("Y-m-d H:i:s",$permission->endDate." 00:00:00")->greaterThanOrEqualTo($firstDate)){
-                        dump($firstDate->day, $firstDate);
+                        // dump($firstDate->day, $firstDate);
                         $disabled = false;
                         break;
                     }
@@ -352,7 +352,7 @@ class PlanController extends Controller
                 }
                 $firstDate->addDay();
             }
-            dd($returnValue);
+            // dd($returnValue);
             return $returnValue;
         }else{
             // dd($firstDate,$endDate,$currentDate);
