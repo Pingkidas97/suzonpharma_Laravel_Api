@@ -341,7 +341,7 @@ class PlanController extends Controller
                 $disabled = true;
                 foreach($permissions as $permission){
                     // dump($permission->startDate, $permission->endDate, $firstDate);
-                    if(Carbon::createFromFormat("Y-m-d",$permission->startDate)->lessThanOrEqualTo($firstDate) || Carbon::createFromFormat($permission->endDate)->greaterThanOrEqualTo($firstDate)){
+                    if(Carbon::createFromFormat("Y-m-d",$permission->startDate)->lessThanOrEqualTo($firstDate) || Carbon::createFromFormat("Y-m-d",$permission->endDate)->greaterThanOrEqualTo($firstDate)){
                         $disabled = false;
                         break;
                     }
