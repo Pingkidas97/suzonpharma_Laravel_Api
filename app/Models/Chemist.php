@@ -14,6 +14,7 @@ class Chemist extends Model
         $emps->name = $this->name;
         $emps->email = $this->email;
         $emps->phone = $this->phone;
+        $emps->status = $this->status;
         $emps->contact_person = $this->contact_person;
         $emps->amount = Utility::getAmountRatioName($this->amount);
         $emps->editUrl = route($editUrl,$this);
