@@ -47,4 +47,9 @@ class Work extends Model
     {
         return $this->hasMany(Fieldwork::class);
     }
+
+    public function reportFieldWork()
+    {
+        return $this->hasMany(reportFieldWork::class);
+    }
 }

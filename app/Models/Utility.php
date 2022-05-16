@@ -119,7 +119,7 @@ class Utility{
     }
     public static function getFieldWorkDetails(Collection $fieldworks, $user):array{
        $responseArray = array();
-       dd($fieldworks);
+    //    dd($fieldworks);
         foreach($fieldworks as $fieldwork)
         {
           $data = $fieldwork->getDataForField($user);

@@ -106,7 +106,7 @@ class WorkController extends Controller
     public function getWorkDetailsReport(Work $work)
     {
 
-        $fieldworks=$work->fieldWork;
+        $fieldworks=$work->reportFieldWork;
         $user = Auth::user();
         if(get_class($user) == Employee::class)
         {
