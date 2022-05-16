@@ -113,7 +113,7 @@ class WorkController extends Controller
         {
             $returnArray = Utility::getFieldWorkReportDetails($fieldworks,$user);
             // $responseArray["type"]="fieldDetails";
-            return response()->json(["type"=>"fieldDetails","content"=>$returnArray],201);
+            return response()->json(["type"=>"reportfieldDetails","content"=>$returnArray],201);
         }
         else
         {

@@ -433,6 +433,10 @@ function displayMainSection(mainContent){
             fieldDetailsContent(mainContent);
             initialiseHideShow();
             break;
+        case "reportfieldDetails":
+            fieldDetailsContentReport(mainContent);
+            initialiseHideShow();
+            break;
         case "admin_dashboard":
             admindashboard(mainContent);
             break;
