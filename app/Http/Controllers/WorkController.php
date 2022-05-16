@@ -107,6 +107,7 @@ class WorkController extends Controller
     {
 
         $fieldworks=$work->reportFieldWork;
+        dd($work,$work->reportFieldWork);
         $user = Auth::user();
         if(get_class($user) == Employee::class)
         {
