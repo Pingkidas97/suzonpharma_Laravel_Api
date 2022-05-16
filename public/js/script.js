@@ -411,7 +411,7 @@ function displayMainSection(mainContent){
             if(!mainContent.disabled)    {
                 storePopUpForm();
             }
-            fieldDetailsContent(mainContent);
+            fieldDetailsContentReport(mainContent);
             initialiseHideShow();
             initialiseSelectField(mainContent);
             initializeWorkTypeChange();

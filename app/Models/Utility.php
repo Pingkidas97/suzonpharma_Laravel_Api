@@ -120,12 +120,12 @@ class Utility{
     public static function getFieldWorkDetails(Collection $fieldworks, $user):array{
        $responseArray = array();
     //    dd($fieldworks);
-        foreach($fieldworks as $fieldwork)
+        foreach($fieldworks as $i=> $fieldwork)
         {
           $data = $fieldwork->getDataForField($user);
           $field = $data["name"];
-          $responseArray[$field]= $data["value"];
-          $responseArray[$field.'count']= $fieldwork->count;
+          $responseArray[$i][$field]= $data["value"];
+          $responseArray[$i]['count']= $fieldwork->count;
         //   $responseArray['field']= $fieldwork->work_id;
         }
         return $responseArray;

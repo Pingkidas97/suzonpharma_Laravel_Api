@@ -248,3 +248,152 @@ function showReportFormData(mainContent)
     div.appendChild(form);
     document.getElementsByTagName("body")[0].appendChild(div);
 }
+function fieldDetailsContentReport(mainContent)
+{
+    let div =createHtmlElement({tag:"div"});
+   for (const key in mainContent.content) {
+       if (Object.hasOwnProperty.call(mainContent.content, key)) {
+           const element = mainContent.content[key];
+           switch (key) {
+                case "multilocation":
+                    for (let index = 0; index < mainContent.content.multilocationcount; index++) {
+                        let outerUL =createHtmlElement({tag:"ul"});
+                        for (const i in element)
+                        {
+                            let locationData=element[i];
+                            let locationLi =createHtmlElement({tag:"li",className:"locationLi list"});
+                                let gridDiv =createHtmlElement({tag:"div",className:"grid"});
+                                    var firstdiv=createHtmlElement({tag:"div",});
+                                        var checkbox=createHtmlElement({tag:"input",value:locationData['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+locationData['id'],className:"location"});
+                                        firstdiv.appendChild(checkbox);
+                                        var label=createHtmlElement({tag:"label",for:"location"+locationData['id'],innerText:locationData['name']});
+                                        firstdiv.appendChild(label);
+                                    gridDiv.appendChild(firstdiv);
+                                    var img=createHtmlElement({tag:"span",className:'downArrow'});
+                                    gridDiv.appendChild(img);
+                                locationLi.appendChild(gridDiv);
+                            outerUL.appendChild(locationLi);
+                                let visitableUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+
+                                if(locationData.doc.length>0)
+                                {
+                                    let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi doctorli list"});
+                                        var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'doctor'+locationData['id']});
+                                        docLi.appendChild(checkbox);
+                                        var label=createHtmlElement({tag:"label",innerText:'Doctor',className:"visitabletypename",for:('doctor'+locationData['id'])});
+                                        docLi.appendChild(label);
+                                        visitableUL.appendChild(docLi);
+                                        let visitabledocUL =createHtmlElement({tag:"ul"});
+                                            for (const ii in locationData.doc)
+                                            {
+                                                let doc=locationData.doc[ii];
+                                                let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
+                                                    var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"visitable_id["+i+"][]",type:"checkbox",id:"doc"+doc['id'],className:"visitable"});
+                                                    docLi.appendChild(checkbox);
+
+                                                    var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
+                                                    docLi.appendChild(label);
+                                                visitabledocUL.appendChild(docLi);
+                                            }
+                                        docLi.appendChild(visitabledocUL);
+                                    locationLi.appendChild(visitableUL);
+                                }
+                                if(locationData.cip.length>0)
+                                {
+                                    // let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+                                    let cipLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi cipLi list"});
+                                        var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'cipheading'+locationData['id']});
+                                        cipLi.appendChild(checkbox);
+                                        var label=createHtmlElement({tag:"label",innerText:'Cip',className:"visitabletypename",for:'cipheading'+locationData['id']});
+                                        cipLi.appendChild(label);
+                                        visitableUL.appendChild(cipLi);
+                                        let visitablecipUL =createHtmlElement({tag:"ul"});
+                                            for (const iii in locationData.cip)
+                                            {
+                                                let cip=locationData.cip[iii];
+                                                let cipLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
+                                                    var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+cip['id'],name:"visitable_id["+i+"][]",type:"checkbox",id:"cip"+cip['id'],className:"visitable"});
+                                                    cipLi.appendChild(checkbox);
+                                                    var label=createHtmlElement({tag:"label",className:"VisibleName",for:"cip"+cip['id'],innerText:cip['name']+' ( '+cip.associated_hospital+' Hospital ) - '+cip.phone})
+                                                    cipLi.appendChild(label);
+                                                visitablecipUL.appendChild(cipLi);
+                                            }
+                                            cipLi.appendChild(visitablecipUL);
+                                        locationLi.appendChild(visitableUL);
+                                }
+                                if(locationData.chemist.length>0)
+                                {
+                                    // let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+                                    let chemistLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi cipLi list"});
+                                        var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'cipheading'+locationData['id']});
+                                        chemistLi.appendChild(checkbox);
+                                        var label=createHtmlElement({tag:"label",innerText:'Chemist',className:"visitabletypename",for:'cipheading'+locationData['id']});
+                                        chemistLi.appendChild(label);
+                                        visitableUL.appendChild(chemistLi);
+                                        let visitablecipUL =createHtmlElement({tag:"ul"});
+                                            for (const iii in locationData.chemist)
+                                            {
+                                                let chemist=locationData.chemist[iii];
+                                                let chemistLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
+                                                    var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+chemist['id'],name:"chemist_id["+i+"][]",type:"checkbox",id:"chemist"+chemist['id'],className:"visitable"});
+                                                    chemistLi.appendChild(checkbox);
+                                                    var label=createHtmlElement({tag:"label",className:"VisibleName",for:"chemist"+chemist['id'],innerText:chemist['name']+' ( '+chemist.contact_person+' ) - '+chemist.phone})
+                                                    chemistLi.appendChild(label);
+                                                visitablecipUL.appendChild(chemistLi);
+                                            }
+                                            chemistLi.appendChild(visitablecipUL);
+                                        locationLi.appendChild(visitableUL);
+                                }
+
+                        }
+                        div.appendChild(outerUL);
+                    }
+
+                   break;
+                case "adminHQ":
+                    for (let index = 0; index < mainContent.content.adminHQcount; index++) {
+                        div.appendChild(createFieldSet({tag:"select",value:'',id:"location_id",name:"location_id",innerText:"Location",list:[mainContent.content.adminHQ]}));
+                    }
+
+                    break;
+                case "allPlanLocation":
+                    for (let index = 0; index < mainContent.content.allPlanLocationcount; index++) {
+                        var id="location_id";
+                        var name="location_id";
+                        var innerText="Location";
+                        var value=((mainContent.plans==undefined)?'':mainContent.plans.locplan[0].location_id);
+                        if(mainContent.content.field=="3")
+                        {
+                            div.className='grid';
+                            if(index==1)
+                            {
+                                id="location_idTo";
+                                name="location_idTo";
+                                innerText="To Location";
+                                var value=((mainContent.plans==undefined)?'':mainContent.plans.locplan[0].location_id);
+                            }
+                            else if(index==0)
+                            {
+                                id="location_idFrom";
+                                name="location_idFrom";
+                                innerText="From Location";
+                                var value=((mainContent.plans==undefined)?'':mainContent.plans.locplan[1].location_id);
+                            }
+                        }
+                        div.appendChild(createFieldSet({tag:"select",value:value,id:id,name:name,innerText:innerText,list:mainContent.content.allPlanLocation,}));
+                    }
+                    break;
+                case "textarea":
+                    for (let index = 0; index < mainContent.content.textareacount; index++) {
+
+                        div.appendChild(createFieldSet({tag:"textarea",value:value,id:'remarks',name:'remarks',innerText:innerText,list:mainContent.content.allPlanLocation,}));
+                    }
+                default:
+                   break;
+           }
+       }
+   }
+   document.getElementById('FieldDetails').innerHTML='';
+
+    document.getElementById('FieldDetails').appendChild(div);
+}
