@@ -29,9 +29,11 @@ class ReportFieldwork extends Model
                 return ["value" => $user->getAllPlanLocation(),"name"=>"allPlanLocation"];
                 break;
             case 4:
-                return ["value" => '',"name"=>"textarea"];
+                return ["value" => '',"name"=>"remarks"];
                 break;
-
+            case 5:
+                return ["value" => '',"name"=>"purpose"];
+                break;
             default:
                 # code...
                 return array();

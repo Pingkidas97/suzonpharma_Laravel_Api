@@ -250,7 +250,7 @@ function showReportFormData(mainContent)
 }
 function fieldDetailsContentReport(mainContent)
 {
-    let div =createHtmlElement({tag:"div"});
+    let div =createHtmlElement({tag:"div",className:"grid"});
 
    for (let index = 0; index < mainContent.content.length; index++) {
        const element1 = mainContent.content[index];
@@ -387,10 +387,16 @@ function fieldDetailsContentReport(mainContent)
                             div.appendChild(createFieldSet({tag:"select",value:value,id:id,name:name,innerText:innerText,list:element1.allPlanLocation,}));
                         }
                         break;
-                    case "textarea":
+                    case "remarks":
                         for (let index = 0; index < element1.count; index++) {
                             div.appendChild(createFieldSet({tag:"textarea",value:value,id:'remarks',name:'remarks',innerText:'Remarks'}));
                         }
+                        break;
+                    case "purpose":
+                        for (let index = 0; index < element1.count; index++) {
+                            div.appendChild(createFieldSet({tag:"textarea",value:value,id:'purpose',name:'purpose',innerText:'Purpose'}));
+                        }
+                        break;
                     default:
                     break;
                 }
