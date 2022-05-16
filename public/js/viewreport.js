@@ -257,7 +257,7 @@ function fieldDetailsContentReport(mainContent)
         for (const key in element1) {
             if (Object.hasOwnProperty.call(element1, key)) {
                 const element = element1[key];
-                switch (element)
+                switch (key)
                 {
                     case "multilocation":
                         for (let index = 0; index < element1.count; index++) {
