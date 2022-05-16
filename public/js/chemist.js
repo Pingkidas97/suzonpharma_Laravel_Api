@@ -70,7 +70,7 @@ function showChemistTable(mainContent){
     document.getElementById("mainSection").innerHTML='';
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
-    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add chemist'});
+    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Chemist'});
     input.dataset.storeUrl=mainContent.storeUrl;
     input.dataset.amountoption = JSON.stringify(mainContent.amountoption) ;
     input.dataset.locations = JSON.stringify(mainContent.locations) ;
@@ -122,7 +122,7 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.doctor==undefined)?"Add New Details":'Edit  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.doctor==undefined)?"Add New chemist Details":'Edit chemist Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);

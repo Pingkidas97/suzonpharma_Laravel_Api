@@ -159,7 +159,7 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.doctor==undefined)?"Add New Details":'Edit  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.doctor==undefined)?"Add New Cip Details":'Cip Edit Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
