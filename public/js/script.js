@@ -406,7 +406,7 @@ function displayMainSection(mainContent){
             break;
 
         case "reportDateForm":
-            showPlanFormData(mainContent);
+            showReportFormData(mainContent);
             closePopUpForm();
             if(!mainContent.disabled)    {
                 storePopUpForm();
