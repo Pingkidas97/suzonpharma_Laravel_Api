@@ -254,7 +254,7 @@ function fieldDetailsContentReport(mainContent)
    for (const key in mainContent.content) {
        if (Object.hasOwnProperty.call(mainContent.content, key)) {
            const element = mainContent.content[key];
-           switch (key) {
+           switch (element) {
                 case "multilocation":
                     for (let index = 0; index < mainContent.content.count; index++) {
                         let outerUL =createHtmlElement({tag:"ul"});
