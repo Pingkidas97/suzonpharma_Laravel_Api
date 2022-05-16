@@ -334,7 +334,7 @@ class ReportController extends Controller
     public function nextMonthReport(){
 
         $today=Carbon::today();
-        $carbon=$today->addMonth();
-        return $this->getcalenderDetails($carbon);
+        // $carbon=$today->addMonth();
+        return $this->getcalenderDetails($today);
      }
 }
