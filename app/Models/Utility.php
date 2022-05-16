@@ -125,8 +125,8 @@ class Utility{
           $data = $fieldwork->getDataForField($user);
           $field = $data["name"];
           $responseArray[$field]= $data["value"];
-          $responseArray['count']= $fieldwork->count;
-          $responseArray['field']= $fieldwork->work_id;
+          $responseArray[$field.'count']= $fieldwork->count;
+        //   $responseArray['field']= $fieldwork->work_id;
         }
         return $responseArray;
     }
