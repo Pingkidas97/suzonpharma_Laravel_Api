@@ -15,7 +15,8 @@ class CreateLocationReportsTable extends Migration
     {
         Schema::create('location_reports', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('report_id')->constrained('reports');
+            $table->foreignId('location_id')->constrained('locations');
         });
     }
 

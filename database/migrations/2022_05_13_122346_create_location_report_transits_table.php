@@ -14,8 +14,9 @@ class CreateLocationReportTransitsTable extends Migration
     public function up()
     {
         Schema::create('location_report_transits', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+            $table->foreignId('location_report_id')->constrained('location_reports');
+            $table->enum('transitType', ['to', 'from']);
+            $table->primary("location_report_id");
         });
     }
 

@@ -236,6 +236,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
             Route::get('/fieldForReport/{work}',[WorkController::class,'getWorkDetailsReport'])->name("employee.work.fieldForReport");
 
             Route::get('/field/{work}',[WorkController::class,'getWorkDetails'])->name("employee.work.field");
+             Route::post('/store/{work?}',[WorkController::class,"storeWork"])->name("employee.work.store");
 
 
         });
