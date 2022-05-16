@@ -50,6 +50,6 @@ class Work extends Model
 
     public function reportFieldWork()
     {
-        return $this->hasMany(reportFieldWork::class);
+        return $this->hasMany(ReportFieldworks::class);
     }
 }
