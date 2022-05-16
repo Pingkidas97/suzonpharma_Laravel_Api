@@ -356,7 +356,7 @@ function fieldDetailsContentReport(mainContent)
                     break;
                     case "adminHQ":
                         for (let index = 0; index < element1.count; index++) {
-                            div.appendChild(createFieldSet({tag:"select",value:'',id:"location_id",name:"location_id",innerText:"Location",list:[mainContent.content.adminHQ]}));
+                            div.appendChild(createFieldSet({tag:"select",value:'',id:"location_id",name:"location_id",innerText:"Location",list:[element1.adminHQ]}));
                         }
 
                         break;
@@ -366,7 +366,7 @@ function fieldDetailsContentReport(mainContent)
                             var name="location_id";
                             var innerText="Location";
                             var value=((mainContent.plans==undefined)?'':mainContent.plans.locplan[0].location_id);
-                            if(mainContent.content.field=="3")
+                            if(element1.field=="3")
                             {
                                 div.className='grid';
                                 if(index==1)
@@ -384,7 +384,7 @@ function fieldDetailsContentReport(mainContent)
                                     var value=((mainContent.plans==undefined)?'':mainContent.plans.locplan[1].location_id);
                                 }
                             }
-                            div.appendChild(createFieldSet({tag:"select",value:value,id:id,name:name,innerText:innerText,list:mainContent.content.allPlanLocation,}));
+                            div.appendChild(createFieldSet({tag:"select",value:value,id:id,name:name,innerText:innerText,list:element1.allPlanLocation,}));
                         }
                         break;
                     case "textarea":
