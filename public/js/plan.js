@@ -289,7 +289,7 @@ function fieldDetailsContent(mainContent)
            const element = mainContent.content[key];
            switch (key) {
                 case "multilocation":
-                    for (let index = 0; index < mainContent.content.multilocationcount; index++) {
+                    for (let index = 0; index < mainContent.content.count; index++) {
                         let outerUL =createHtmlElement({tag:"ul"});
                         for (const i in element)
                         {
@@ -384,13 +384,13 @@ function fieldDetailsContent(mainContent)
 
                    break;
                 case "adminHQ":
-                    for (let index = 0; index < mainContent.content.adminHQcount; index++) {
+                    for (let index = 0; index < mainContent.content.count; index++) {
                         div.appendChild(createFieldSet({tag:"select",value:'',id:"location_id",name:"location_id",innerText:"Location",list:[mainContent.content.adminHQ]}));
                     }
 
                     break;
                 case "allPlanLocation":
-                    for (let index = 0; index < mainContent.content.allPlanLocationcount; index++) {
+                    for (let index = 0; index < mainContent.content.count; index++) {
                         var id="location_id";
                         var name="location_id";
                         var innerText="Location";
