@@ -389,8 +389,7 @@ function fieldDetailsContentReport(mainContent)
                         break;
                     case "textarea":
                         for (let index = 0; index < element1.count; index++) {
-
-                            div.appendChild(createFieldSet({tag:"textarea",value:value,id:'remarks',name:'remarks',innerText:innerText,list:mainContent.content.allPlanLocation,}));
+                            div.appendChild(createFieldSet({tag:"textarea",value:value,id:'remarks',name:'remarks',innerText:Remarks}));
                         }
                     default:
                     break;
