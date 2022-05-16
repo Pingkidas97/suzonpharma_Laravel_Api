@@ -126,7 +126,7 @@ class Utility{
           $field = $data["name"];
           $responseArray[$field]= $data["value"];
           $responseArray[$field.'count']= $fieldwork->count;
-        //   $responseArray['field']= $fieldwork->work_id;
+          $responseArray['field']= $fieldwork->work_id;
         }
         return $responseArray;
     }
