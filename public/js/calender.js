@@ -30,7 +30,6 @@ function initialiseCalender(mainContent)
                         visits = visits.concat([element]);
                     }
                 });
-                // console.log(visits);
                 if(index != 7 && holidays.indexOf(showDate) == -1){
                     if(visits.length == 0){
                         work = 1; //No plan found
