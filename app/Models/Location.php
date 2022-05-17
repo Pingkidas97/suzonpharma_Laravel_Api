@@ -46,7 +46,15 @@ class Location extends Model
     }
     public function getLocationDoctors():Collection
     {
-        return $this->vistables->whereNotNull('doctor')->pluck('id', 'name');
+        $docs = $this->vistables->whereNotNull('doctor');
+        $doctors = collect();
+        foreach($docs as $doc){
+            $doctor = new \stdClass;
+            $doctor->name = $doc->name;
+            $doctor->id = $doc->id;
+            $doctors = $doctors->concat([$doctor]);
+        }
+        return $doctors;
     }
     public function getAllDoctors():Collection
     {
