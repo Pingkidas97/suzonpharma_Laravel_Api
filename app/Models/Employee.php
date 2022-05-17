@@ -186,4 +186,12 @@ class Employee extends Model
         return $emps;
     }
 
+    public function getAllPlanDoctorLocation():Collection{
+        $locations= $this->headQuarter->getAllLocations();
+        $loc= collect();
+        foreach($locations as $location){
+            $loc=$loc->concat([$location->getRequiredDataForVisitable("employee.location.getLocationDoctors")]);
+        }
+        return $loc;
+    }
 }

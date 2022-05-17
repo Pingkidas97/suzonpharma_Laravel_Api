@@ -186,6 +186,8 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
         //LOCATION ROUTES
         Route::prefix("location")->group(function(){
             Route::get('/{location?}',[LocationApiController::class,'showLocation'])->name("employee.location.show");
+
+            Route::get('getLocationDoctors/{location?}',[LocationApiController::class,'getLocationDoctors'])->name("employee.location.getLocationDoctors");
         });
 
 

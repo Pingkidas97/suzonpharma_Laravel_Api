@@ -409,6 +409,16 @@ function fieldDetailsContentReport(mainContent)
                             div.appendChild(createFieldSet({tag:"input",value:value,id:'cost',name:'cost',innerText:'Cost ( Tentative )'}));
                         }
                         break;
+                    case "km":
+                        for (let index = 0; index < element1.count; index++) {
+                            div.appendChild(createFieldSet({tag:"input",value:value,id:'km',name:'km',innerText:'Km Travellled'}));
+                        }
+                        break;
+                    case "mode":
+                        for (let index = 0; index < element1.count; index++) {
+                            div.appendChild(createFieldSet({tag:"input",value:value,id:'mode',name:'mode',innerText:'Mode of Transportation'}));
+                        }
+                        break;
                     default:
                     break;
                 }

@@ -130,7 +130,12 @@ class Utility{
             $responseArray[$i][$field]= $data["value"];
            $responseArray[$i]['count']= $fieldwork->count;
            $responseArray[$i]['field']= $fieldwork->work_id;
+           if($responseArray[$i]['field']=='8')
+            {
+                $responseArray[$i]['location']=$user->location_id;
+            }
         }
+
         return $responseArray;
     }
     public static function getFieldWorkReportDetails(Collection $fieldworks, $user):array{

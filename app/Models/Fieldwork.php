@@ -28,10 +28,12 @@ class Fieldwork extends Model
             case 3:
                 return ["value" => $user->getAllPlanLocation(),"name"=>"allPlanLocation"];
                 break;
-            case 4:
-                return ["value" => '',"name"=>"textarea"];
+            case 10:
+                return ["value" => $user->headQuarter->getLocationDoctors(),"name"=>"allDoctor"];
                 break;
-
+            case 11:
+                return ["value" => $user->getAllPlanDoctorLocation(),"name"=>"allDoctorLocation"];
+                break;
             default:
                 # code...
                 return array();

@@ -40,6 +40,18 @@ class ReportFieldwork extends Model
             case 7:
                 return ["value" => '',"name"=>"cost"];
                 break;
+            case 8:
+                return ["value" => '',"name"=>"km"];
+                break;
+            case 9:
+                return ["value" => '',"name"=>"mode"];
+                break;
+            case 10:
+                return ["value" => $user->headQuarter->getLocationDoctors(),"name"=>"allDoctor"];
+                break;
+            case 11:
+                return ["value" => $user->getAllPlanDoctorLocation(),"name"=>"allDoctorLocation"];
+                break;
             default:
                 # code...
                 return array();

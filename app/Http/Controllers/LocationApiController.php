@@ -168,4 +168,8 @@ class LocationApiController extends Controller
         return ["locations"=>$locs,"pagination"=>Utility::getPagination($page, $lastPage, $parmeters, $routeName)];
     }
 
+    public function getLocationDoctors(Location $location){
+        return $location->getLocationDoctors();
+    }
+
 }

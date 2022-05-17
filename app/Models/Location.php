@@ -44,6 +44,10 @@ class Location extends Model
         }
         return $allChemists;
     }
+    public function getLocationDoctors():Collection
+    {
+        return $this->vistables->whereNotNull('doctor');
+    }
     public function getAllDoctors():Collection
     {
         $allDoctors = $this->vistables->whereNotNull('doctor');
@@ -162,5 +166,7 @@ class Location extends Model
         }
         return $loc;
     }
+
+
 
 }
