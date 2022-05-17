@@ -169,7 +169,8 @@ class LocationApiController extends Controller
     }
 
     public function getLocationDoctors(Location $location){
-        return $location->getLocationDoctors();
+        return response()->json(['Doctors'=>$location->getLocationDoctors(),"type"=>"locationDoctor"],200);
+        return ;
     }
 
 }

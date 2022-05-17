@@ -448,3 +448,8 @@ function fieldDetailsContent(mainContent)
             CallForshowTable(element);
         });
 }
+function locationDoctorData(mainContent){
+    alert('jhxfh');
+    document.getElementById('visitable_id').innerHTML=createHtmlElement({tag:"select",id:"visitable_id",name:"visitable_id",value:'',list:mainContent.Doctors});
+
+}

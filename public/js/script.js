@@ -450,6 +450,9 @@ function displayMainSection(mainContent){
         case "locationDoctorPopup":
             locationDoctorPopupForm(mainContent);
             break;
+        case "locationDoctor":
+            locationDoctorData(mainContent)
+            break;
         case "locationCipPopup":
             locationCipPopupForm(mainContent);
             break;
