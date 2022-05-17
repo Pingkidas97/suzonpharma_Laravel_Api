@@ -4,6 +4,11 @@ initializeWorkTypeChange=()=>{
             element.dataset.url = evt.target.selectedOptions[0].dataset.url;
             CallForshowTable(element);
         });
+    document.querySelector("#location_id").addEventListener('change',function(evt){
+        let element = createHtmlElement({tag:"a"});
+            element.dataset.url = evt.target.selectedOptions[0].dataset.url;
+            CallForshowTable(element);
+        });
     }
 initializeCalenderevent=()=>{
     document.querySelectorAll(".calenderevent").forEach((ele,i,arr)=>{
