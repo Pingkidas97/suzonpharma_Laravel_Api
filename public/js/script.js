@@ -154,6 +154,9 @@ function createFieldSet(data){
                 if(object[key].url !== undefined){
                     option.dataset.url = object[key].url;
                 }
+                if(object[key].editUrl !== undefined){
+                    option.dataset.url = object[key].editUrl;
+                }
                 field.appendChild(option);
 
             }
