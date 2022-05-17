@@ -34,6 +34,12 @@ class ReportFieldwork extends Model
             case 5:
                 return ["value" => '',"name"=>"purpose"];
                 break;
+            case 6:
+                return ["value" => '',"name"=>"noOf"];
+                break;
+            case 7:
+                return ["value" => '',"name"=>"cost"];
+                break;
             default:
                 # code...
                 return array();

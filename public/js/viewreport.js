@@ -399,6 +399,16 @@ function fieldDetailsContentReport(mainContent)
                             div.appendChild(createFieldSet({tag:"textarea",value:value,id:'purpose',name:'purpose',innerText:'Purpose'}));
                         }
                         break;
+                    case "noOf":
+                        for (let index = 0; index < element1.count; index++) {
+                            div.appendChild(createFieldSet({tag:"input",value:value,id:'noOf',name:'noOf',innerText:'Total no. Of Dr / CIP visited'}));
+                        }
+                        break;
+                    case "cost":
+                        for (let index = 0; index < element1.count; index++) {
+                            div.appendChild(createFieldSet({tag:"input",value:value,id:'cost',name:'cost',innerText:'Cost ( Tentative )'}));
+                        }
+                        break;
                     default:
                     break;
                 }

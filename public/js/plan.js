@@ -420,16 +420,6 @@ function fieldDetailsContent(mainContent)
                             div.appendChild(createFieldSet({tag:"select",value:value,id:id,name:name,innerText:innerText,list:element1.allPlanLocation,}));
                         }
                         break;
-                    case "remarks":
-                        for (let index = 0; index < element1.count; index++) {
-                            div.appendChild(createFieldSet({tag:"textarea",value:value,id:'remarks',name:'remarks',innerText:'Remarks'}));
-                        }
-                        break;
-                    case "purpose":
-                        for (let index = 0; index < element1.count; index++) {
-                            div.appendChild(createFieldSet({tag:"textarea",value:value,id:'purpose',name:'purpose',innerText:'Purpose'}));
-                        }
-                        break;
                     default:
                     break;
                 }
