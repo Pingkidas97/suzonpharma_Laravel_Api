@@ -46,7 +46,7 @@ class Location extends Model
     }
     public function getLocationDoctors():Collection
     {
-        return $this->vistables->whereNotNull('doctor')->only(['id', 'name']);
+        return $this->vistables->whereNotNull('doctor')/*->only(['id', 'name'])*/;
     }
     public function getAllDoctors():Collection
     {
