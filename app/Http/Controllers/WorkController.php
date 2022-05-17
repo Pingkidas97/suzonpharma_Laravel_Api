@@ -111,7 +111,7 @@ class WorkController extends Controller
         $user = Auth::user();
         if(get_class($user) == Employee::class)
         {
-            $returnArray = Utility::getFieldWorkReportDetails($fieldworks,$user);
+            $returnArray = Utility::getFieldWorkDetails($fieldworks,$user);
             // $responseArray["type"]="fieldDetails";
             return response()->json(["type"=>"reportfieldDetails","content"=>$returnArray],201);
         }
