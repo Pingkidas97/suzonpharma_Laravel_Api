@@ -250,7 +250,7 @@ function showReportFormData(mainContent)
 }
 function fieldDetailsContentReport(mainContent)
 {
-    let div =createHtmlElement({tag:"div",className:"grid"});
+    let div =createHtmlElement({tag:"div"});
 
    for (let index = 0; index < mainContent.content.length; index++) {
        const element1 = mainContent.content[index];
@@ -260,7 +260,7 @@ function fieldDetailsContentReport(mainContent)
                 switch (key)
                 {
                     case "multilocation":
-                        div.className="";
+
                         for (let index = 0; index < element1.count; index++) {
                             let outerUL =createHtmlElement({tag:"ul"});
                             for (const i in element)
@@ -369,6 +369,7 @@ function fieldDetailsContentReport(mainContent)
                             var value=((mainContent.plans==undefined)?'':mainContent.plans.locplan[0].location_id);
                             if(element1.field=="3")
                             {
+
                                 div.className='grid';
                                 if(index==1)
                                 {
