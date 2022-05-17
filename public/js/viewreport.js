@@ -260,6 +260,7 @@ function fieldDetailsContentReport(mainContent)
                 switch (key)
                 {
                     case "multilocation":
+                        div.className="";
                         for (let index = 0; index < element1.count; index++) {
                             let outerUL =createHtmlElement({tag:"ul"});
                             for (const i in element)
