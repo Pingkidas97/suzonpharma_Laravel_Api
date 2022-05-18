@@ -252,6 +252,7 @@ function fieldDetailsContentReport(mainContent)
 {
     let div =createHtmlElement({tag:"div"});
 
+    var casefield ='';
    for (let index = 0; index < mainContent.content.length; index++) {
        const element1 = mainContent.content[index];
         for (const key in element1) {
