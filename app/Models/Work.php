@@ -24,7 +24,7 @@ class Work extends Model
     public static function getAllWorks():Collection{
         $works = Work::all(["id","name"]);
         foreach($works as $work){
-            $work->url = route("employee.work.field", $work);
+            $work->url = route("employee.work.fieldForReport", $work);
         }
         return $works;
     }
@@ -36,13 +36,13 @@ class Work extends Model
         return $works;
     }
 
-    public static function getReportWorks():Collection{
-        $works = Work::where('id', '!=', '9')->get(["id","name"]);
-        foreach($works as $work){
-            $work->url = route("employee.work.fieldForReport", $work);
-        }
-        return $works;
-    }
+    // public static function getReportWorks():Collection{
+    //     $works = Work::where('id', '!=', '9')->get(["id","name"]);
+    //     foreach($works as $work){
+    //         $work->url = route("employee.work.fieldForReport", $work);
+    //     }
+    //     return $works;
+    // }
     public function fieldWork()
     {
         return $this->hasMany(Fieldwork::class);

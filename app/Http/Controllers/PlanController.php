@@ -65,7 +65,7 @@ class PlanController extends Controller
         }
 
         $fieldworks=Fieldwork::where('work_id','=',$plan->type_id)->get();
-        return response()->json(['plans'=>$plan->getRequiredData("employee.report.store"),'type'=>'reportDateForm',"works"=>Work::getReportWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user), "disabled"=>$disabled],201);
+        return response()->json(['plans'=>$plan->getRequiredData("employee.report.store"),'type'=>'reportDateForm',"works"=>Work::getAllWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user), "disabled"=>$disabled],201);
 
     }
     public function StoreFieldWorkdata(Request $request,Plan $plan)
