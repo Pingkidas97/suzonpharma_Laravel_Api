@@ -261,16 +261,10 @@ class PlanController extends Controller
                 if($i != 0){
                     $locationPlan->delete();
                 }else{
-                    $locationPlan->deleteTransits();
                     $this->storeLocationPlan($locationPlan, $plan, $valuesvisitable_id["location_id"]);
-                    $locationPlanVisitables=$locationPlan->locationPlanVisitables;
-                    foreach($locationPlanVisitables as $i => $locationPlanVisitable){
-                        if($i != 0){
-                            $locationPlanVisitable->delete();
-                        }else{
-                            $this->storeLocationPlanVisitable($locationPlan, Visitable::find($valuesvisitable_id['visitable_id']));
-                        }
-                    }
+                    $locationPlan->deleteTransits();
+                    $locationPlan->deleteVisitables();
+                    $this->storeLocationPlanVisitable($locationPlan, Visitable::find($valuesvisitable_id['visitable_id']));
                 }
             }
         }
