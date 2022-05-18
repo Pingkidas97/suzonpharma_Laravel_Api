@@ -451,5 +451,23 @@ function fieldDetailsContent(mainContent)
 function locationDoctorData(mainContent){
     document.getElementById('visitable_id').innerHTML='';
     // document.getElementById('visitable_id').innerHTML=createHtmlElement({tag:"select",id:"visitable_id",name:"visitable_id",value:'',list:mainContent.Doctors});
+    for (const key in mainContent.Doctors) {
+        if (Object.hasOwnProperty.call(mainContent.Doctors, key)) {
+            object=mainContent.Doctors;
+            const element = object[key];
+            let optionData = {tag:"option",value:object[key].id,innerText:object[key].name};
+            if(object[key].id == data.value){
+                optionData.selected = "1";
+            }
+            var option =createHtmlElement(optionData);
+            if(object[key].url !== undefined){
+                option.dataset.url = object[key].url;
+            }
+            if(object[key].editUrl !== undefined){
+                option.dataset.url = object[key].editUrl;
+            }
+            document.getElementById('visitable_id').appendChild(option);
 
+        }
+    }
 }
