@@ -292,6 +292,7 @@ function fieldDetailsContent(mainContent)
         for (const key in element1) {
             if (Object.hasOwnProperty.call(element1, key)) {
                 const element = element1[key];
+                var casefield ='';
                 switch (key)
                 {
                     case "multilocation":
@@ -425,11 +426,8 @@ function fieldDetailsContent(mainContent)
                         for (let index = 0; index < element1.count; index++) {
                             div.appendChild(createFieldSet({tag:"select",value:((mainContent.plans==undefined)?element1.location:mainContent.plans.locplan[0].location_id),id:"location_id",name:"location_id",innerText:"Location",list:element1.allDoctorLocation}));
                         }
-                        document.querySelector("#location_id").addEventListener('change',function(evt){
-                            let element = createHtmlElement({tag:"a"});
-                                element.dataset.url = evt.target.selectedOptions[0].dataset.url;
-                                CallForshowTable(element);
-                            });
+                        casefield= "allDoctorLocation";
+
                         break;
                     case "allDoctor":
                         for (let index = 0; index < element1.count; index++) {
@@ -446,7 +444,14 @@ function fieldDetailsContent(mainContent)
    document.getElementById('FieldDetails').innerHTML='';
 
     document.getElementById('FieldDetails').appendChild(div);
-
+    if(casefield=="allDoctorLocation")
+    {
+       document.querySelector("#location_id").addEventListener('change',function(evt){
+        let element = createHtmlElement({tag:"a"});
+            element.dataset.url = evt.target.selectedOptions[0].dataset.url;
+            CallForshowTable(element);
+        });
+    }
 }
 function locationDoctorData(mainContent){
     document.getElementById('visitable_id').innerHTML='';
