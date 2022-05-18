@@ -450,7 +450,6 @@ function fieldDetailsContent(mainContent)
 }
 function locationDoctorData(mainContent){
     document.getElementById('visitable_id').innerHTML='';
-    // document.getElementById('visitable_id').innerHTML=createHtmlElement({tag:"select",id:"visitable_id",name:"visitable_id",value:'',list:mainContent.Doctors});
     for (const key in mainContent.Doctors) {
         if (Object.hasOwnProperty.call(mainContent.Doctors, key)) {
             object=mainContent.Doctors;
