@@ -30,8 +30,8 @@ class LocationPlanVisitable extends Model
     }
     public function getRequiredData(){
         $visitable = new stdClass();
-        $visitable->id = $this->Visitable->id;
-        $visitable->class = get_class($this->Visitable);
+        $visitable->id = $this->visitable->id;
+        $visitable->class = get_class($this->visitable);
         return $visitable;
     }
 }

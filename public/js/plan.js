@@ -459,9 +459,6 @@ function locationDoctorData(mainContent){
             //     optionData.selected = "1";
             // }
             var option =createHtmlElement(optionData);
-            if(object[key].url !== undefined){
-                option.dataset.url = object[key].url;
-            }
             if(object[key].editUrl !== undefined){
                 option.dataset.url = object[key].editUrl;
             }

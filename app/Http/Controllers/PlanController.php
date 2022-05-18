@@ -220,6 +220,66 @@ class PlanController extends Controller
         return response()->json(['message'=>$msg,],201);
 
     }
+
+    public function StoreOnlyCampLocation(Request $request,Plan $plan)
+    {
+        $user=Auth::user();
+            $rules=[
+            'location_id'=>"required|integer|exists:locations,id|integer",
+            'visitable_id'=>"required|integer|exists:visitables,id|integer",
+         ];
+         $valuesvisitable_id = $request->validate($rules);
+         if(! $user->getAllPlanDoctorLocation()->pluck('id')->contains($valuesvisitable_id['location_id']))
+         {
+            return response()->json([
+                'message'=>"The given data was invalid.",
+                "errors"=>[
+                    "location_id"=>"You Cannot Camp / Campaign In This Location",
+                ],],422);
+         }
+         if(! Location::find($valuesvisitable_id['location_id'])->getLocationDoctors()->pluck('id')->contains($valuesvisitable_id['visitable_id']))
+         {
+            return response()->json([
+                'message'=>"The given data was invalid.",
+                "errors"=>[
+                    "visitable_id"=>"You Cannot Camp / Campaign For This Doctor In This Location",
+                ],],422);
+         }
+
+        $rules = $this->getPlanValidationRule($rules);
+        $values = $request->validate($rules);
+        $this->checkForDoublePlan($values,$plan);
+        $plan = $this->storePlanModel($values,$plan);
+        $locationplans = $plan->locationPlans;
+        if($locationplans->count() == 0)
+        {
+            $locationPlan = new LocationPlan;
+            $this->storeLocationPlan($locationPlan, $plan, $valuesvisitable_id["location_id"]);
+            $this->storeLocationPlanVisitable($locationPlan, Visitable::find($valuesvisitable_id['visitable_id']));
+        }else{
+            foreach($locationplans as $i => $locationPlan){
+                if($i != 0){
+                    $locationPlan->delete();
+                }else{
+                    $locationPlan->deleteTransits();
+                    $this->storeLocationPlan($locationPlan, $plan, $valuesvisitable_id["location_id"]);
+                    $locationPlanVisitables=$locationPlan->locationPlanVisitables;
+                    foreach($locationPlanVisitables as $i => $locationPlanVisitable){
+                        if($i != 0){
+                            $locationPlanVisitable->delete();
+                        }else{
+                            $this->storeLocationPlanVisitable($locationPlan, Visitable::find($valuesvisitable_id['visitable_id']));
+                        }
+                    }
+                }
+            }
+        }
+
+
+         $msg='Great! Plan Successfully Stored ';
+        return response()->json(['message'=>$msg,],201);
+
+    }
     public function StoreOnlyOneLocation(Request $request,Plan $plan)
     {
         $rules=["location_id"=>"required|integer|exists:locations,id|integer"];
@@ -316,9 +376,10 @@ class PlanController extends Controller
             case 2:
             case 5:
             case 6:
-            case 8:
             case 11:
                 return $this->StoreOnlyOneLocation($request,$plan);
+            case 8:
+                return $this->StoreOnlyCampLocation($request,$plan);
             case 3:
                 return $this->StoreTransitLocation($request,$plan);
             case 10:
