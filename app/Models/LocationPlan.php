@@ -45,9 +45,9 @@ class LocationPlan extends Model
         parent::delete();
     }
     public function getRequiredData(){
-        dd($this->visitables);
+        dd($this->locationPlanVisitables);
         $lp = new \stdClass();
-        $lp->location_id = $this->location_id;
+        $lp->location_id = $this->Location->id;
         $lp->visitables = collect();
         foreach($this->locationPlanVisitables as $visitable){
             $lp->visitables = $lp->visitables->concat([$visitable->getRequiredData()]);
