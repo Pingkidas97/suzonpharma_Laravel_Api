@@ -463,7 +463,7 @@ function locationDoctorData(mainContent){
             object=mainContent.Doctors;
             const element = object[key];
             let optionData = {tag:"option",value:object[key].id,innerText:object[key].name};
-            if(select.dataset.selected.option !== undefined && object[key].id == select.dataset.selected.option){
+            if(select.dataset.selectedOption !== undefined && object[key].id == select.dataset.selectedOption){
                 optionData.selected = "1";
             }
             var option =createHtmlElement(optionData);
