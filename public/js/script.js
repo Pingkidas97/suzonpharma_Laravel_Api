@@ -125,13 +125,7 @@ function createHtmlElement(data)
    htmlTag.disabled=(data.disabled!= undefined) ? data.disabled : '';
    htmlTag.placeholder=(data.placeholder!= undefined) ? data.placeholder : '';
    data.selected != undefined?htmlTag.selected="selected":"";
-   return htmlTag;
-}
-function createFieldSet(data){
-    let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset',id:data.fieldsetId==undefined?"":data.fieldsetId});
-    var label = createHtmlElement({tag:"label",for:data.id,innerText:data.innerText});
-    var field =createHtmlElement({tag:data.tag,id:data.id,name:data.name,type:data.type,value:data.value,readOnly:data.readOnly,disabled:data.disabled});
-    if(data.list!=undefined)
+   if(data.list!=undefined)
     {
         // data.list.forEach(element => {
         //         let optionData = {tag:"option",value:element.id,innerText:element.name};
@@ -157,11 +151,48 @@ function createFieldSet(data){
                 if(object[key].editUrl !== undefined){
                     option.dataset.url = object[key].editUrl;
                 }
-                field.appendChild(option);
+                htmlTag.appendChild(option);
 
             }
         }
     }
+   return htmlTag;
+}
+function createFieldSet(data){
+    let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset',id:data.fieldsetId==undefined?"":data.fieldsetId});
+    var label = createHtmlElement({tag:"label",for:data.id,innerText:data.innerText});
+    var field =createHtmlElement({tag:data.tag,id:data.id,name:data.name,type:data.type,value:data.value,readOnly:data.readOnly,disabled:data.disabled,list:data.list});
+    // if(data.list!=undefined)
+    // {
+    //     // data.list.forEach(element => {
+    //     //         let optionData = {tag:"option",value:element.id,innerText:element.name};
+    //     //         if(element.id == data.value){
+    //     //             optionData.selected = "1";
+    //     //         }
+    //     //         var option =createHtmlElement(optionData);
+    //     //         field.appendChild(option);
+    //     // });
+
+    //     for (const key in data.list) {
+    //         if (Object.hasOwnProperty.call(data.list, key)) {
+    //             object=data.list;
+    //             const element = object[key];
+    //             let optionData = {tag:"option",value:object[key].id,innerText:object[key].name};
+    //             if(object[key].id == data.value){
+    //                 optionData.selected = "1";
+    //             }
+    //             var option =createHtmlElement(optionData);
+    //             if(object[key].url !== undefined){
+    //                 option.dataset.url = object[key].url;
+    //             }
+    //             if(object[key].editUrl !== undefined){
+    //                 option.dataset.url = object[key].editUrl;
+    //             }
+    //             field.appendChild(option);
+
+    //         }
+    //     }
+    // }
 
     fieldset.appendChild(label);
     fieldset.appendChild(field);
