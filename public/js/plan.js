@@ -446,6 +446,7 @@ function fieldDetailsContent(mainContent)
     document.getElementById('FieldDetails').appendChild(div);
     if(casefield=="allDoctorLocation")
     {
+        alert('bjhh');
        document.querySelector("#location_id").addEventListener('change',function(evt){
         let element = createHtmlElement({tag:"a"});
             element.dataset.url = evt.target.selectedOptions[0].dataset.url;
