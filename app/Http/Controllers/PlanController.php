@@ -11,6 +11,7 @@ use App\Models\LocationPlanTransit;
 use App\Models\LocationPlanVisitable;
 use App\Models\Permission;
 use App\Models\Plan;
+use App\Models\ReportFieldwork;
 use App\Models\User;
 use App\Models\Utility;
 use App\Models\Visitable;
@@ -64,7 +65,7 @@ class PlanController extends Controller
             }
         }
 
-        $fieldworks=Fieldwork::where('work_id','=',$plan->type_id)->get();
+        $fieldworks=ReportFieldwork::where('work_id','=',$plan->type_id)->get();
         return response()->json(['plans'=>$plan->getRequiredData("employee.report.store"),'type'=>'reportDateForm',"works"=>Work::getAllWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user), "disabled"=>$disabled],201);
 
     }
