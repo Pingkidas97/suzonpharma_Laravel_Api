@@ -456,9 +456,9 @@ function locationDoctorData(mainContent){
             object=mainContent.Doctors;
             const element = object[key];
             let optionData = {tag:"option",value:object[key].id,innerText:object[key].name};
-            if(object[key].id == data.value){
-                optionData.selected = "1";
-            }
+            // if(object[key].id == data.value){
+            //     optionData.selected = "1";
+            // }
             var option =createHtmlElement(optionData);
             if(object[key].url !== undefined){
                 option.dataset.url = object[key].url;
