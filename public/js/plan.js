@@ -456,20 +456,21 @@ function fieldDetailsContent(mainContent)
     }
 }
 function locationDoctorData(mainContent){
-    document.getElementById('visitable_id').innerHTML='';
+    let select = document.getElementById('visitable_id')
+    select.innerHTML='';
     for (const key in mainContent.Doctors) {
         if (Object.hasOwnProperty.call(mainContent.Doctors, key)) {
             object=mainContent.Doctors;
             const element = object[key];
             let optionData = {tag:"option",value:object[key].id,innerText:object[key].name};
-            // if(object[key].id == data.value){
-            //     optionData.selected = "1";
-            // }
+            if(select.dataset.selected.option !== undefined && object[key].id == select.dataset.selected.option){
+                optionData.selected = "1";
+            }
             var option =createHtmlElement(optionData);
             if(object[key].editUrl !== undefined){
                 option.dataset.url = object[key].editUrl;
             }
-            document.getElementById('visitable_id').appendChild(option);
+            select.appendChild(option);
 
         }
     }
