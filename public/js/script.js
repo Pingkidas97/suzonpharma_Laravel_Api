@@ -416,7 +416,10 @@ function displayMainSection(mainContent){
             }
             fieldDetailsContentReport(mainContent);
             initialiseHideShow();
-            initialiseSelectField(mainContent);
+            if(mainContent.plans.field==10)
+            {
+                initialiseSelectField(mainContent);
+            }
             initializeWorkTypeChange();
             selectSidebar(document.querySelector("#Report"));
             break;

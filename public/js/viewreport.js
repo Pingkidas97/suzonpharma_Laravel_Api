@@ -419,6 +419,17 @@ function fieldDetailsContentReport(mainContent)
                             div.appendChild(createFieldSet({tag:"input",value:value,id:'mode',name:'mode',innerText:'Mode of Transportation'}));
                         }
                         break;
+                    case "allDoctorLocation":
+                        for (let index = 0; index < element1.count; index++) {
+                            div.appendChild(createFieldSet({tag:"select",value:((mainContent.plans==undefined)?element1.location:mainContent.plans.locplan[0].location_id),id:"location_id",name:"location_id",innerText:"Location",list:element1.allDoctorLocation}));
+                        }
+                        casefield= "allDoctorLocation";
+                        break;
+                    case "allDoctor":
+                        for (let index = 0; index < element1.count; index++) {
+                            div.appendChild(createFieldSet({tag:"select",value:'',id:"visitable_id",name:"visitable_id",innerText:"Doctor",list:element1.allDoctor}));
+                        }
+                        break;
                     default:
                     break;
                 }
@@ -429,4 +440,15 @@ function fieldDetailsContentReport(mainContent)
    document.getElementById('FieldDetails').innerHTML='';
 
     document.getElementById('FieldDetails').appendChild(div);
+    if(casefield=="allDoctorLocation"){
+        document.querySelector("#location_id").addEventListener('change',function(evt){
+             CallForshowTable(evt.target.selectedOptions[0]);
+         });
+
+         if(mainContent.plans!=undefined){
+             CallForshowTable(document.querySelector("#location_id").selectedOptions[0]);
+         }
+         document.querySelector("#visitable_id").dataset.selectedOptions = mainContent.plans.locplan[0].visitables[0].id;
+
+     }
 }
