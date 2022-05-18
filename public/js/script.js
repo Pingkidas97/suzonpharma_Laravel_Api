@@ -428,10 +428,10 @@ function displayMainSection(mainContent){
             }
             fieldDetailsContent(mainContent);
             initialiseHideShow();
-            // if(mainContent.plans.field==8)
-            // {
-            //     initialiseSelectField(mainContent);
-            // }
+            if(mainContent.plans.field==10)
+            {
+                initialiseSelectField(mainContent);
+            }
 
             initializeWorkTypeChange();
             selectSidebar(document.querySelector("#Plan"));
