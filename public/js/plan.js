@@ -462,13 +462,13 @@ function locationDoctorData(mainContent){
         if (Object.hasOwnProperty.call(mainContent.Doctors, key)) {
             object=mainContent.Doctors;
             const element = object[key];
-            let optionData = {tag:"option",value:object[key].id,innerText:object[key].name};
-            if(select.dataset.selectedOption !== undefined && object[key].id == select.dataset.selectedOption){
+            let optionData = {tag:"option",value:element.id,innerText:element.name};
+            if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
                 optionData.selected = "1";
             }
             var option =createHtmlElement(optionData);
-            if(object[key].editUrl !== undefined){
-                option.dataset.url = object[key].editUrl;
+            if(element.editUrl !== undefined){
+                option.dataset.url = element.editUrl;
             }
             select.appendChild(option);
 
