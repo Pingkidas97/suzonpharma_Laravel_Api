@@ -427,13 +427,13 @@ function fieldDetailsContent(mainContent)
                             div.appendChild(createFieldSet({tag:"select",value:((mainContent.plans==undefined)?element1.location:mainContent.plans.locplan[0].location_id),id:"location_id",name:"location_id",innerText:"Location",list:element1.allDoctorLocation}));
                         }
                         casefield= "allDoctorLocation";
-                        if(mainContent.plans!=undefined)
-                        {
-                            let element = createHtmlElement({tag:"a"});
-                            element.dataset.url = evt.target.selectedOptions[0].dataset.url;
-                            CallForshowTable(element);
+                        // if(mainContent.plans!=undefined)
+                        // {
+                        //     let element = createHtmlElement({tag:"a"});
+                        //     element.dataset.url = evt.target.selectedOptions[0].dataset.url;
+                        //     CallForshowTable(element);
 
-                        }
+                        // }
                         break;
                     case "allDoctor":
                         for (let index = 0; index < element1.count; index++) {
