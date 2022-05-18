@@ -287,12 +287,12 @@ function fieldDetailsContent(mainContent)
 {
     let div =createHtmlElement({tag:"div"});
 
+    var casefield ='';
    for (let index = 0; index < mainContent.content.length; index++) {
        const element1 = mainContent.content[index];
         for (const key in element1) {
             if (Object.hasOwnProperty.call(element1, key)) {
                 const element = element1[key];
-                var casefield ='';
                 switch (key)
                 {
                     case "multilocation":
