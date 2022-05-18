@@ -127,15 +127,6 @@ function createHtmlElement(data)
    data.selected != undefined?htmlTag.selected="selected":"";
    if(data.list!=undefined)
     {
-        // data.list.forEach(element => {
-        //         let optionData = {tag:"option",value:element.id,innerText:element.name};
-        //         if(element.id == data.value){
-        //             optionData.selected = "1";
-        //         }
-        //         var option =createHtmlElement(optionData);
-        //         field.appendChild(option);
-        // });
-
         for (const key in data.list) {
             if (Object.hasOwnProperty.call(data.list, key)) {
                 object=data.list;
