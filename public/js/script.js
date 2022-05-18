@@ -428,7 +428,7 @@ function displayMainSection(mainContent){
             }
             fieldDetailsContent(mainContent);
             initialiseHideShow();
-            if(mainContent.plans.field=='8')
+            if(mainContent.plans.field==8)
             {
                 initialiseSelectField(mainContent);
             }
