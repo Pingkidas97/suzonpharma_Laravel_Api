@@ -62,7 +62,9 @@ class EmployeeApiController extends Controller
                 $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.deesignationLocation")]);
             }
 
-            return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),"locations"=>Location::all(),"designations"=>$dee,"managers"=>$man,"search"=>$request->search,"csrf"=>csrf_token()],201);
+            return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),
+            // "locations"=>Location::all(),
+            "designations"=>$dee,"managers"=>$man,"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
         $managers=Employee::where('id', '!=',$employee->id)->get();
