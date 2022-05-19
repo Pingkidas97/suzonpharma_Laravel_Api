@@ -56,7 +56,7 @@ class EmployeeApiController extends Controller
                 $man=$man->concat([$manager->getAllManager("admin.employee.deesignationLocation")]);
             }
 
-            $Deesignations=Employee::all();
+            $Deesignations=Deesignation::all();
             $dee = collect();
             foreach($Deesignations as $Deesignation){
                 $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.manager")]);
@@ -71,7 +71,7 @@ class EmployeeApiController extends Controller
         foreach($managers as $manager){
             $man=$man->concat([$manager->getAllManager("admin.employee.manager")]);
         }
-        $Deesignations=Employee::all();
+        $Deesignations=Deesignation::all();
         $dee = collect();
         foreach($Deesignations as $Deesignation){
             $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.manager")]);
