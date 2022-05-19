@@ -79,7 +79,7 @@ class EmployeeApiController extends Controller
             $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.deesignationLocation")]);
         }
         $location_type= Deesignation::where('id','=',$employee->designation_id)->get('location_type');
-        return $location_type[0];
+        return $location_type[0]->location_type;
         return response()->json(['employee'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::where('type','=',)->get(),"designations"=>$dee,"managers"=>$man,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
     }
 
