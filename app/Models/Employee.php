@@ -153,6 +153,13 @@ class Employee extends Model
         $emps->designation = $this->designation->name;
         return $emps;
     }
+    public function getAllManager(string $url):\stdClass{
+        $emps = new \stdClass();
+        $emps->id = $this->id;
+        $emps->name = $this->name;
+        $emps->url = route($url,$this);
+        return $emps;
+    }
     public function getRequiredData(string $editUrl, string $statusUrl,string $srNo):\stdClass{
         $emps = new \stdClass();
         $emps->id = $this->id;

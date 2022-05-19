@@ -136,11 +136,11 @@ function showEmployeeFormData(mainContent)
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.doj),id:"Doj",name:"doj",type:"date",innerText:"Date Of Join"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.dol),id:"Anniversary",name:"dol",type:"date",innerText:"Date Of Leave"}));
 
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.location_id),id:"Location",name:"location_id",innerText:"Location",list:mainContent.locations}));
-
     form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.designation_id),id:"Designation",name:"designation_id",innerText:"Designation",list:mainContent.designations}));
 
     form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.manager_id),id:"Manager",name:"manager_id",innerText:"Manager",list:mainContent.managers}));
+
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.location_id),id:"Location",name:"location_id",innerText:"Location",list:mainContent.locations}));
 
 
 
