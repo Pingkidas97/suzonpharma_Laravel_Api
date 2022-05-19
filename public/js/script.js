@@ -135,6 +135,7 @@ function createFieldSet(data){
     {   if(data.innerText=='Manager')
         {
             var option =createHtmlElement({tag:"option",value:'',innerText:'No Manager Selected'});
+            field.appendChild(option);
         }
         for (const key in data.list) {
             if (Object.hasOwnProperty.call(data.list, key)) {
