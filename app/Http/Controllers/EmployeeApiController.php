@@ -194,7 +194,7 @@ class EmployeeApiController extends Controller
     public function deesignationLocation(int $id)
     {
         // $managers=Location::where('type', '!=',$id)->get();;
-        return response()->json(['locations'=>Location::where('type', '!=',$id)->get(),'type'=>'managerLocation'],201);
+        return response()->json(['locations'=>Location::where('type','=',$id)->get(),'type'=>'managerLocation'],201);
     }
     public function forgotPassword(Request $request)
     {
