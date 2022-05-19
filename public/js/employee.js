@@ -165,10 +165,14 @@ function showEmployeeFormData(mainContent)
     div.appendChild(form);
     document.getElementsByTagName("body")[0].appendChild(div);
     document.querySelector("#manager_id").addEventListener('change',function(evt){
-        let element = createHtmlElement({tag:"a"});
-            element.dataset.url = evt.target.selectedOptions[0].dataset.url;
-            CallForshowTable(element);
-        });
+        if(evt.target.selectedOptions[0].dataset.url!=undefined)
+        {
+                let element = createHtmlElement({tag:"a"});
+                element.dataset.url = evt.target.selectedOptions[0].dataset.url;
+                CallForshowTable(element);
+            });
+        }
+
 }
 
 function showMyProfile(mainContent)
