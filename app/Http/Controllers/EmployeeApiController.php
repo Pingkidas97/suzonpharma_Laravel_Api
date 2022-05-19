@@ -92,7 +92,7 @@ class EmployeeApiController extends Controller
                 'doj'=> 'required|date|before:'.$date,
                 'location_id'=> 'required|exists:locations,id|integer',
                 'designation_id'=> 'required|exists:deesignations,id|integer',
-                'manager_id'=> 'required|exists:employees,id|integer',
+                'manager_id'=> 'nullable|exists:employees,id|integer',
                 'status'=> 'nullable',
                 ];
             $values = $request->validate($rules);
