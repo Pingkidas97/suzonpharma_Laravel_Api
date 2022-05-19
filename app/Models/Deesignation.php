@@ -15,7 +15,7 @@ class Deesignation extends Model
         $dees = new \stdClass();
         $dees->id = $this->id;
         $dees->name = $this->name;
-        $dees->location_type = $this->location_type;
+        $dees->location_type =Utility::getLocationTypeName($this->location_type);
         $dees->editUrl = route($editUrl,$this);
         $dees->srNo=$srNo;
         return $dees;
