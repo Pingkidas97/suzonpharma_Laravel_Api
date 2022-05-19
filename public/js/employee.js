@@ -215,3 +215,22 @@ function showMyProfile(mainContent)
     // document.querySelector("#mainSection").appendChild(div);
     document.getElementsByTagName("body")[0].appendChild(div);
 }
+function changeLocationForEmployee(mainContent)
+{
+    let select = document.getElementById('manager_id')
+    select.innerHTML='';
+    for (const key in mainContent.locations) {
+        if (Object.hasOwnProperty.call(mainContent.locations, key)) {
+            object=mainContent.locations;
+            const element = object[key];
+            let optionData = {tag:"option",value:element.id,innerText:element.name};
+            if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
+                optionData.selected = "1";
+            }
+            var option =createHtmlElement(optionData);
+
+            select.appendChild(option);
+
+        }
+    }
+}
