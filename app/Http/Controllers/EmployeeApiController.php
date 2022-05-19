@@ -78,8 +78,9 @@ class EmployeeApiController extends Controller
         foreach($Deesignations as $Deesignation){
             $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.deesignationLocation")]);
         }
-
-        return response()->json(['employee'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::where('type','=',Deesignation::where('id','=',$employee->designation_id)->get('location_type'))->get(),"designations"=>$dee,"managers"=>$man,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
+        $location_type= Deesignation::where('id','=',$employee->designation_id)->get('location_type');
+        return $location_type;
+        return response()->json(['employee'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::where('type','=',)->get(),"designations"=>$dee,"managers"=>$man,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
     }
 
     public function myProfile(Request $request,Employee $employee)
