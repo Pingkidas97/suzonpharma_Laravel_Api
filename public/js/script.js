@@ -462,9 +462,9 @@ function displayMainSection(mainContent){
         case "locationParents":
             updateparent(mainContent);
             break;
-        case "managerLocation":
-            changeLocationForEmployee(mainContent);
-            break;
+        // case "managerLocation":
+        //     changeLocationForEmployee(mainContent);
+        //     break;
     }
     if(mainContent.type!="login" && mainContent.type!='forgotPassword')
     {
