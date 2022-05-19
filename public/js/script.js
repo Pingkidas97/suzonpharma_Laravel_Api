@@ -134,6 +134,7 @@ function createFieldSet(data){
     if(data.list!=undefined)
     {   if(data.innerText=='Manager')
         {
+            alert('yes');
             var option =createHtmlElement({tag:"option",value:'',innerText:'No Manager Selected',readOnly:'true'});
             field.appendChild(option);
         }
