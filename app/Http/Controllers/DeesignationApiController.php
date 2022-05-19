@@ -43,7 +43,7 @@ class DeesignationApiController extends Controller
             return response()->json(["deesignations"=>$dees,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"deesignationList",'Locatuiontype'=>Utility::getLocationTypeArray(),"dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.deesignation.show"),"storeUrl"=>route("admin.deesignation.store"),"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
-        return response()->json(['deesignation'=>$deesignation,"type"=>"deesignation","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.deesignation.show"),"csrf"=>csrf_token()],201);
+        return response()->json(['deesignation'=>$deesignation,"type"=>"deesignation","dashboardUrl"=>route("admin.dashboard"),'Locatuiontype'=>Utility::getLocationTypeArray(),"url"=>route("admin.deesignation.show"),"csrf"=>csrf_token()],201);
 
 
     }
