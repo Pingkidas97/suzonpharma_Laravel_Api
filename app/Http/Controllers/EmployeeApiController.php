@@ -59,7 +59,7 @@ class EmployeeApiController extends Controller
         }
         $managers=Employee::where('id', '!=',$employee->id)->get();;
         $man = collect();
-        $man=['id':'0', name: "employee1", url: "https://reporting.suzanpharma.com/api/admin/employee/1/location" ]
+
         foreach($managers as $manager){
             $man=$man->concat([$manager->getAllManager("admin.employee.manager")]);
         }
