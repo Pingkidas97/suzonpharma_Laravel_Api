@@ -59,12 +59,13 @@ class EmployeeApiController extends Controller
         }
         $managers=Employee::where('id', '!=',$employee->id)->get();;
         $man = collect();
+        $man=['id':'0', name: "employee1", url: "https://reporting.suzanpharma.com/api/admin/employee/1/location" ]
         foreach($managers as $manager){
             $man=$man->concat([$manager->getAllManager("admin.employee.manager")]);
         }
 
 
-        return response()->json(['employee'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::all(),"designations"=>Deesignation::all(),"managers"=>$man,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
+        return response()->json(['employee'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),'locations'=>$employee->getAllLocations(),"designations"=>Deesignation::all(),"managers"=>$man,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
     }
 
     public function myProfile(Request $request,Employee $employee)
