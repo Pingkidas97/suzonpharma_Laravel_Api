@@ -134,8 +134,7 @@ function createFieldSet(data){
     if(data.list!=undefined)
     {   if(data.innerText=='Manager')
         {
-            alert('yes');
-            var option =createHtmlElement({tag:"option",value:'',innerText:'No Manager Selected',disabled:'true'});
+            var option =createHtmlElement({tag:"option",value:'',innerText:'No Manager Selected',readOnly:'true'});
             field.appendChild(option);
         }
         for (const key in data.list) {
@@ -462,9 +461,9 @@ function displayMainSection(mainContent){
         case "locationParents":
             updateparent(mainContent);
             break;
-        // case "managerLocation":
-        //     changeLocationForEmployee(mainContent);
-        //     break;
+        case "managerLocation":
+            changeLocationForEmployee(mainContent);
+            break;
     }
     if(mainContent.type!="login" && mainContent.type!='forgotPassword')
     {
