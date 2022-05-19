@@ -63,7 +63,7 @@ class EmployeeApiController extends Controller
             }
 
             return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),
-            // "locations"=>Location::all(),
+            "locations"=>'',
             "designations"=>$dee,"managers"=>$man,"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
