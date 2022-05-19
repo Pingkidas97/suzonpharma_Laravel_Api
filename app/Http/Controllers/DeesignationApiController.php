@@ -53,6 +53,7 @@ class DeesignationApiController extends Controller
 
             $rules=[
                 'name' => 'required|string|max:255|unique:deesignations,name'.(isset($deesignation)?",".$deesignation->id:""),
+                'location_type' => 'required|integer|max:5|min:1',
                 ];
             $deesignationmsg=[
                 'name.required' => 'Name is required'
@@ -65,6 +66,7 @@ class DeesignationApiController extends Controller
             }
 
             $deesignation->name = $values["name"];
+            $deesignation->location_type = $values["location_type"];
             $deesignation->save();
             $msg1='Mail Sent Successfully';
             $msg='Great! Deesignation Successfully Stored ';
