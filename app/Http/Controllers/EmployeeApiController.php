@@ -53,13 +53,13 @@ class EmployeeApiController extends Controller
             $managers=Employee::all();
             $man = collect();
             foreach($managers as $manager){
-                $man=$man->concat([$manager->getForEmployeeRequireData("admin.employee.deesignationLocation")]);
+                $man=$man->concat([$manager->getAllManager("admin.employee.deesignationLocation")]);
             }
 
             $Deesignations=Employee::all();
             $dee = collect();
             foreach($Deesignations as $Deesignation){
-                $dee=$dee->concat([$Deesignation->getAllManager("admin.employee.manager")]);
+                $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.manager")]);
             }
 
             return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),"locations"=>Location::all(),"designations"=>$dee,"managers"=>$man,"search"=>$request->search,"csrf"=>csrf_token()],201);
@@ -71,9 +71,13 @@ class EmployeeApiController extends Controller
         foreach($managers as $manager){
             $man=$man->concat([$manager->getAllManager("admin.employee.manager")]);
         }
+        $Deesignations=Employee::all();
+        $dee = collect();
+        foreach($Deesignations as $Deesignation){
+            $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.manager")]);
+        }
 
-
-        return response()->json(['employee'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),'locations'=>$employee->getAllLocations(),"designations"=>Deesignation::all(),"managers"=>$man,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
+        return response()->json(['employee'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),'locations'=>$employee->getAllLocations(),"designations"=>$dee,"managers"=>$man,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
     }
 
     public function myProfile(Request $request,Employee $employee)
