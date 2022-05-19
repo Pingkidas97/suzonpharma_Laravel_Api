@@ -69,7 +69,7 @@ class EmployeeApiController extends Controller
         $man = collect();
 
         foreach($managers as $manager){
-            $man=$man->concat([$manager->getAllManager("admin.employee.manager")]);
+            $man=$man->concat([$manager->getAllManager()]);
         }
         $Deesignations=Deesignation::all();
         $dee = collect();
