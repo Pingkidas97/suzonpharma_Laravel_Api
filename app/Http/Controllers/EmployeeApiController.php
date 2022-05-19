@@ -49,15 +49,23 @@ class EmployeeApiController extends Controller
                 $parameters["search"] = $search;
             }
             $editUrl = "admin.employee.show";
+
             $managers=Employee::all();
             $man = collect();
             foreach($managers as $manager){
-                $man=$man->concat([$manager->getAllManager("admin.employee.manager")]);
+                $man=$man->concat([$manager->getForEmployeeRequireData("admin.employee.deesignationLocation")]);
             }
-            return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),"locations"=>Location::all(),"designations"=>Deesignation::all(),"managers"=>$man,"search"=>$request->search,"csrf"=>csrf_token()],201);
+
+            $Deesignations=Employee::all();
+            $dee = collect();
+            foreach($Deesignations as $Deesignation){
+                $dee=$dee->concat([$Deesignation->getAllManager("admin.employee.manager")]);
+            }
+
+            return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),"locations"=>Location::all(),"designations"=>$dee,"managers"=>$man,"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
-        $managers=Employee::where('id', '!=',$employee->id)->get();;
+        $managers=Employee::where('id', '!=',$employee->id)->get();
         $man = collect();
 
         foreach($managers as $manager){
@@ -177,9 +185,10 @@ class EmployeeApiController extends Controller
 
     }
 
-    public function locationEmployee(Employee $employee)
+    public function deesignationLocation(int $id)
     {
-        return response()->json(['locations'=>$employee->getAllLocations(),'type'=>'managerLocation'],201);
+        // $managers=Location::where('type', '!=',$id)->get();;
+        return response()->json(['locations'=>Location::where('type', '!=',$id)->get(),'type'=>'managerLocation'],201);
     }
     public function forgotPassword(Request $request)
     {

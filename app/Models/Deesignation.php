@@ -20,4 +20,12 @@ class Deesignation extends Model
         $dees->srNo=$srNo;
         return $dees;
     }
+
+    public function getForEmployeeRequireData(string $url):\stdClass{
+        $dees = new \stdClass();
+        $dees->id = $this->id;
+        $dees->name = $this->name;
+        $dees->url = route($url,$this->location_type);
+        return $dees;
+    }
 }

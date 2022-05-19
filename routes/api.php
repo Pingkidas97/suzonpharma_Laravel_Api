@@ -81,7 +81,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
             //FOR STORING NEW USER AND UPDATING STORING USER
             Route::post('/store/{employee?}',[EmployeeApiController::class,'storeEmployee'])->name("admin.employee.store");
             Route::get('/{employee}/status',[EmployeeApiController::class,'statusEmployee'])->name("admin.employee.status");
-            Route::get('/{employee}/location',[EmployeeApiController::class,'locationEmployee'])->name("admin.employee.manager");
+            Route::get('/deesignationLocation/id',[EmployeeApiController::class,'deesignationLocation'])->name("admin.employee.deesignationLocation");
 
         });
 

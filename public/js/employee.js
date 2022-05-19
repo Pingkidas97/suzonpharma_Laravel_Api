@@ -136,7 +136,7 @@ function showEmployeeFormData(mainContent)
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.doj),id:"Doj",name:"doj",type:"date",innerText:"Date Of Join"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.dol),id:"Anniversary",name:"dol",type:"date",innerText:"Date Of Leave"}));
 
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.designation_id),id:"Designation",name:"designation_id",innerText:"Designation",list:mainContent.designations}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.designation_id),id:"designation_id",name:"designation_id",innerText:"Designation",list:mainContent.designations}));
 
     form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.manager_id),id:"manager_id",name:"manager_id",innerText:"Manager",list:mainContent.managers}));
 
@@ -164,7 +164,7 @@ function showEmployeeFormData(mainContent)
 
     div.appendChild(form);
     document.getElementsByTagName("body")[0].appendChild(div);
-    document.querySelector("#manager_id").addEventListener('change',function(evt){
+    document.querySelector("#designation_id").addEventListener('change',function(evt){
 
         let element = createHtmlElement({tag:"a"});
         if(evt.target.selectedOptions[0].dataset.url!=undefined)
