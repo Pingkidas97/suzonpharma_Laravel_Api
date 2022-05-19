@@ -167,11 +167,9 @@ function showEmployeeFormData(mainContent)
     document.querySelector("#designation_id").addEventListener('change',function(evt){
 
         let element = createHtmlElement({tag:"a"});
-        if(evt.target.selectedOptions[0].dataset.url!=undefined)
-        {
+
             element.dataset.url = evt.target.selectedOptions[0].dataset.url;
             CallForshowTable(element);
-        }
 
         });
 }
