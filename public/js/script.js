@@ -132,16 +132,10 @@ function createFieldSet(data){
     var label = createHtmlElement({tag:"label",for:data.id,innerText:data.innerText});
     var field =createHtmlElement({tag:data.tag,id:data.id,name:data.name,type:data.type,value:data.value,readOnly:data.readOnly,disabled:data.disabled,list:data.list});
     if(data.list!=undefined)
-    {
-        // data.list.forEach(element => {
-        //         let optionData = {tag:"option",value:element.id,innerText:element.name};
-        //         if(element.id == data.value){
-        //             optionData.selected = "1";
-        //         }
-        //         var option =createHtmlElement(optionData);
-        //         field.appendChild(option);
-        // });
-
+    {   if(data.innerText=='Manager')
+        {
+            var option =createHtmlElement({tag:"option",value:'',innerText:'No Manager Selected'});
+        }
         for (const key in data.list) {
             if (Object.hasOwnProperty.call(data.list, key)) {
                 object=data.list;
