@@ -153,7 +153,7 @@ class Employee extends Model
         $emps->designation = $this->designation->name;
         return $emps;
     }
-    public function getAllManager():\stdClass{
+    public function getManagerDetails():\stdClass{
         $emps = new \stdClass();
         $emps->id = $this->id;
         $emps->name = $this->name;
