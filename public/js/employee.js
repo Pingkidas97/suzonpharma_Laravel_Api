@@ -220,7 +220,7 @@ function showMyProfile(mainContent)
 }
 function changeLocationForEmployee(mainContent)
 {
-    let select = document.getElementById('location_id')
+    let select = document.getElementById('manager_id')
     select.innerHTML='';
     for (const key in mainContent.locations) {
         if (Object.hasOwnProperty.call(mainContent.locations, key)) {

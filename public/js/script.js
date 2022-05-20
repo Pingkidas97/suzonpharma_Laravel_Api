@@ -461,7 +461,7 @@ function displayMainSection(mainContent){
         case "locationParents":
             updateparent(mainContent);
             break;
-        case "managerLocation":
+        case "deesignationValuation":
             changeLocationForEmployee(mainContent);
             break;
     }

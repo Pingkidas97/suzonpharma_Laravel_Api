@@ -31,7 +31,7 @@ class Deesignation extends Model
         $dees = new \stdClass();
         $dees->id = $this->id;
         $dees->name = $this->name;
-        $dees->url = route($url,$this->location_type);
+        $dees->url = route($url,$this->valuation);
         return $dees;
     }
 }

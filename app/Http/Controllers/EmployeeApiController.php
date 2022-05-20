@@ -71,13 +71,13 @@ class EmployeeApiController extends Controller
             $Deesignations=Deesignation::all();
             $dee = collect();
             foreach($Deesignations as $Deesignation){
-                $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.deesignationLocation")]);
+                $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.deesignationValuation")]);
             }
 
             $location_type= Deesignation::all()->pluck('location_type')->first();
 
             return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),
-            'locations'=>Location::where('type','=',$location_type)->get(),
+            'locations'=>Location::all(),
             "designations"=>$dee,"managers"=>$emp,"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
@@ -95,11 +95,11 @@ class EmployeeApiController extends Controller
         $Deesignations=Deesignation::all();
         $dee = collect();
         foreach($Deesignations as $Deesignation){
-                $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.deesignationLocation")]);
+                $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.deesignationValuation")]);
             }
         $location_type= Deesignation::where('id','=',$employee->designation_id)->get('location_type');
 
-        return response()->json(['employee'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::where('type','=',$location_type[0]->location_type)->get(),"designations"=>$dee,"managers"=>$emp,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
+        return response()->json(['employee'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::all(),"designations"=>$dee,"managers"=>$emp,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
     }
 
 
@@ -212,10 +212,18 @@ class EmployeeApiController extends Controller
 
     }
 
-    public function deesignationLocation(int $id)
+    public function deesignationValuation(int $id)
     {
-        // $managers=Location::where('type', '!=',$id)->get();;
-        return response()->json(['locations'=>Location::where('type','=',$id)->get(),'type'=>'managerLocation'],201);
+        $availablevaluations= Deesignation::where('valuation','<',$id)->get();
+        $dee=collect();
+        $emp=collect();
+        foreach ($availablevaluations as $availablevaluation) {
+             $dee = $dee->concat($availablevaluation->employees);
+        }
+        foreach ($dee as $de) {
+            $emp = $emp->concat([$de->getManagerDetails()]);
+        }
+        return response()->json(['managers'=>$emp,'type'=>'deesignationValuation'],201);
     }
     public function forgotPassword(Request $request)
     {
