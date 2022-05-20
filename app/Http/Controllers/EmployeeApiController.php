@@ -70,12 +70,14 @@ class EmployeeApiController extends Controller
             "designations"=>$dee,"managers"=>$man,"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
-        $valuation= Deesignation::where('id','=',$employee->designation_id)->get()->pluck('valuation');
-        $availablevaluations= Deesignation::where('valuation','>',$valuation)->get()->pluck('id');
+        $valuation = $employee->designation->valuation;
+        // $valuation= Deesignation::where('id','=',$employee->designation_id)->get()->pluck('valuation');
+        $availablevaluations= Deesignation::where('valuation','>',$valuation)->get()/*->pluck('id')*/;
         $dee=collect();
         foreach ($availablevaluations as $availablevaluation) {
         //    return $availablevaluation;
-            $dee=$dee->concat([$this->managerList($availablevaluation,$employee->id)]);
+            // $dee=$dee->concat([$this->managerList($availablevaluation,$employee->id)]);
+            $dee = $dee->concat($availablevaluation->employees);
         }
 return $dee;
 
@@ -88,15 +90,19 @@ return $dee;
 
         return response()->json(['employee'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::where('type','=',$location_type[0]->location_type)->get(),"designations"=>$dee,"managers"=>$man,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
     }
-private function managerList(int $id,int $employee_id){
-    $managers=Employee::where('id', '!=',$employee_id)->where('designation_id','=',$id)->get();
-        $man = collect();
 
-        foreach($managers as $manager){
-                $man=$man->concat([$manager->getAllManager()]);
-            }
-    return $man;
-}
+
+    private function managerList(int $id,int $employee_id){
+        $managers=Employee::where('id', '!=',$employee_id)->where('designation_id','=',$id)->get();
+            $man = collect();
+
+            foreach($managers as $manager){
+                    $man=$man->concat([$manager->getAllManager()]);
+                }
+        return $man;
+    }
+
+
     public function myProfile(Request $request,Employee $employee)
     {
 

@@ -12,6 +12,10 @@ class Deesignation extends Model
         'name',
     ];
 
+    public function employees(){
+        return $this->hasMany(Employee::class, "designation_id");
+    }
+
     public function getRequiredData(string $editUrl,string $srNo):\stdClass{
         $dees = new \stdClass();
         $dees->id = $this->id;
