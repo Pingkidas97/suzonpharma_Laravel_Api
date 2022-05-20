@@ -11,11 +11,13 @@ class Deesignation extends Model
     protected $fillable = [
         'name',
     ];
+
     public function getRequiredData(string $editUrl,string $srNo):\stdClass{
         $dees = new \stdClass();
         $dees->id = $this->id;
         $dees->name = $this->name;
         $dees->location_type =Utility::getLocationTypeName($this->location_type);
+        $dees->valuation=$this->valuation;
         $dees->editUrl = route($editUrl,$this);
         $dees->srNo=$srNo;
         return $dees;

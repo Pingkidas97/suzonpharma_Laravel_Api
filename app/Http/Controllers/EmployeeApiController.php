@@ -70,17 +70,17 @@ class EmployeeApiController extends Controller
             "designations"=>$dee,"managers"=>$man,"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
-        $managers=Employee::where('id', '!=',$employee->id)->get();
+        $managers=Employee::where('id', '!=',$employee->id)->where('designation_id','=',$employee->designation_id)->get();
         $man = collect();
 
         foreach($managers as $manager){
-            $man=$man->concat([$manager->getAllManager()]);
-        }
+                $man=$man->concat([$manager->getAllManager()]);
+            }
         $Deesignations=Deesignation::all();
         $dee = collect();
         foreach($Deesignations as $Deesignation){
-            $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.deesignationLocation")]);
-        }
+                $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.deesignationLocation")]);
+            }
         $location_type= Deesignation::where('id','=',$employee->designation_id)->get('location_type');
 
         return response()->json(['employee'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::where('type','=',$location_type[0]->location_type)->get(),"designations"=>$dee,"managers"=>$man,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);

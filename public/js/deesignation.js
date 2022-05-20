@@ -6,7 +6,7 @@ function showDeesignationTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Location Type','Action'])
+    var tr=createTableHeader(['#','Name','Location Type','Valuatio','Action'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
@@ -17,7 +17,7 @@ function showDeesignationTable(mainContent){
         img.dataset.url=deesignation.editUrl;
         //end action
 
-        var tr=createTableBody([deesignation.srNo,deesignation['name'],deesignation['location_type'],img]) ;
+        var tr=createTableBody([deesignation.srNo,deesignation['name'],deesignation['location_type'],deesignation['valuation'],img]) ;
 
         tbody.appendChild(tr);
     }
@@ -79,6 +79,7 @@ function showDesignationFormData(mainContent)
 {
     var form = createHtmlElement({tag:"form",id:"deesignationForm",className:'formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.deesignation==undefined)?"":mainContent.deesignation.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.deesignation==undefined)?"":mainContent.deesignation.name),id:"Valuation",name:"valuation",type:"text",innerText:"Valuation"}));
     form.appendChild(createFieldSet({tag:"select",value:((mainContent.deesignation==undefined)?"":mainContent.deesignation.location_type),id:"Type",name:"location_type",innerText:"Location Type",list:mainContent.Locatuiontype}));
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.deesignation==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.deesignation==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.deesignation.id);
