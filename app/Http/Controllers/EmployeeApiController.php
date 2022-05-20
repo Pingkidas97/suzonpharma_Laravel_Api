@@ -50,11 +50,23 @@ class EmployeeApiController extends Controller
             $editUrl = "admin.employee.show";
             $employee_type= Deesignation::all()->pluck('id')->first();
 
-            $managers=Employee::where('designation_id','=',$employee_type)->get();
-            $man = collect();
-            foreach($managers as $manager){
-                $man=$man->concat([$manager->getManagerDetails()]);
+            // $managers=Employee::where('designation_id','=',$employee_type)->get();
+            // $man = collect();
+            // foreach($managers as $manager){
+            //     $man=$man->concat([$manager->getManagerDetails()]);
+            // }
+            $valuation = Deesignation::all()->pluck('valuation')->first();
+            $availablevaluations= Deesignation::where('valuation','<',$valuation)->get();
+            $dees=collect();
+            $emp=collect();
+            foreach ($availablevaluations as $availablevaluation) {
+                 $dees = $dees->concat($availablevaluation->employees);
             }
+            foreach ($dees as $de) {
+                $emp = $emp->concat([$de->getManagerDetails()]);
+            }
+
+
 
             $Deesignations=Deesignation::all();
             $dee = collect();
@@ -66,26 +78,19 @@ class EmployeeApiController extends Controller
 
             return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),
             'locations'=>Location::where('type','=',$location_type)->get(),
-            "designations"=>$dee,"managers"=>$man,"search"=>$request->search,"csrf"=>csrf_token()],201);
+            "designations"=>$dee,"managers"=>$emp,"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
         $valuation = $employee->designation->valuation;
-        // $valuation= Deesignation::where('id','=',$employee->designation_id)->get()->pluck('valuation');
-        $availablevaluations= Deesignation::where('valuation','<',$valuation)->get()/*->pluck('id')*/;
+        $availablevaluations= Deesignation::where('valuation','<',$valuation)->get();
         $dee=collect();
         $emp=collect();
         foreach ($availablevaluations as $availablevaluation) {
-        //    return $availablevaluation;
-            // $dee=$dee->concat([$this->managerList($availablevaluation,$employee->id)]);
-
-            $dee = $dee->concat($availablevaluation->employees);
-
-
+             $dee = $dee->concat($availablevaluation->employees);
         }
         foreach ($dee as $de) {
             $emp = $emp->concat([$de->getManagerDetails()]);
         }
-return $emp;
 
         $Deesignations=Deesignation::all();
         $dee = collect();
@@ -94,18 +99,7 @@ return $emp;
             }
         $location_type= Deesignation::where('id','=',$employee->designation_id)->get('location_type');
 
-        return response()->json(['employee'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::where('type','=',$location_type[0]->location_type)->get(),"designations"=>$dee,"managers"=>$man,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
-    }
-
-
-    private function managerList(int $id,int $employee_id){
-        $managers=Employee::where('id', '!=',$employee_id)->where('designation_id','=',$id)->get();
-            $man = collect();
-
-            foreach($managers as $manager){
-                    $man=$man->concat([$manager->getAllManager()]);
-                }
-        return $man;
+        return response()->json(['employee'=>$employee,"type"=>"employee","dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::where('type','=',$location_type[0]->location_type)->get(),"designations"=>$dee,"managers"=>$emp,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
     }
 
 
