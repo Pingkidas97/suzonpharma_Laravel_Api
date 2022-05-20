@@ -54,7 +54,7 @@ class EmployeeApiController extends Controller
             $managers=Employee::where('designation_id','=',$employee_type)->get();
             $man = collect();
             foreach($managers as $manager){
-                $man=$man->concat([$manager->getAllManager()]);
+                $man=$man->concat([$manager->getManagerDetails()]);
             }
 
             $Deesignations=Deesignation::all();
