@@ -84,7 +84,7 @@ class EmployeeApiController extends Controller
 
         }
         foreach ($dee as $de) {
-            $emp = $emp->concat($emp->getAllManager());
+            $emp = $emp->concat($de->getAllManager());
         }
 return $dee;
 
