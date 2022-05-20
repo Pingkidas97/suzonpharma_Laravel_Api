@@ -222,6 +222,11 @@ function changeLocationForEmployee(mainContent)
 {
     let select = document.getElementById('manager_id')
     select.innerHTML='';
+    if(mainContent.managers.length==0)
+    {
+        var option =createHtmlElement({tag:"option",value:'',innerText:'No Manager Selected',readOnly:'true'});
+        select.appendChild(option);
+    }
     for (const key in mainContent.managers) {
         if (Object.hasOwnProperty.call(mainContent.managers, key)) {
             object=mainContent.managers;
