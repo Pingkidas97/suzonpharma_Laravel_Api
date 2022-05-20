@@ -89,7 +89,7 @@ class EmployeeApiController extends Controller
         //     }
 
         // }
-return $emp;
+return $dee;
 
         $Deesignations=Deesignation::all();
         $dee = collect();
