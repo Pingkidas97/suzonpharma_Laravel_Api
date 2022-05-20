@@ -70,7 +70,7 @@ class EmployeeApiController extends Controller
             "designations"=>$dee,"managers"=>$man,"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
-        $valuation= Deesignation::where('designation_id','=',$employee->designation_id)->get()->pluck('valuation');
+        $valuation= Deesignation::where('id','=',$employee->designation_id)->get()->pluck('valuation');
         $availablevaluations= Deesignation::where('valuation','>',$valuation)->get()->pluck('id');
         $dee=collect();
         foreach ($availablevaluations as $availablevaluation) {
