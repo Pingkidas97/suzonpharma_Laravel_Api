@@ -222,9 +222,9 @@ function changeLocationForEmployee(mainContent)
 {
     let select = document.getElementById('manager_id')
     select.innerHTML='';
-    for (const key in mainContent.locations) {
-        if (Object.hasOwnProperty.call(mainContent.locations, key)) {
-            object=mainContent.locations;
+    for (const key in mainContent.managers) {
+        if (Object.hasOwnProperty.call(mainContent.managers, key)) {
+            object=mainContent.managers;
             const element = object[key];
             let optionData = {tag:"option",value:element.id,innerText:element.name};
             if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
