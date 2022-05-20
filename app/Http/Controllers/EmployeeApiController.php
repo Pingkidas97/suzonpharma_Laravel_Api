@@ -28,7 +28,6 @@ class EmployeeApiController extends Controller
             $employees=Employee::all();
             if($search!=null){
                 $employees = $employees->filter(function($emp, $i)use($search){
-                    // dump($emp, $emp->headQuarter, $emp->designation, $emp->creator);
                     return strpos(strtolower($emp->name), $search)!==false||strpos(strtolower($emp->email), $search)!==false||strpos($emp->phone, $search)!==false||strpos(strtolower($emp->headQuarter->name), $search)!==false||strpos(strtolower($emp->designation->name), $search)!==false||strpos(strtolower($emp->creator->name), $search)!==false;
                 });
             }
@@ -72,7 +71,7 @@ class EmployeeApiController extends Controller
         }
         $valuation = $employee->designation->valuation;
         // $valuation= Deesignation::where('id','=',$employee->designation_id)->get()->pluck('valuation');
-        $availablevaluations= Deesignation::where('valuation','>',$valuation)->get()/*->pluck('id')*/;
+        $availablevaluations= Deesignation::where('valuation','<',$valuation)->get()/*->pluck('id')*/;
         $dee=collect();
         $emp=collect();
         foreach ($availablevaluations as $availablevaluation) {
