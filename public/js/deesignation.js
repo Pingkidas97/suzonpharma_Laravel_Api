@@ -6,7 +6,7 @@ function showDeesignationTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Location Type','Valuatio','Action'])
+    var tr=createTableHeader(['#','Name','Location Type','Valuation','Action'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
