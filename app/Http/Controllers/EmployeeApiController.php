@@ -74,10 +74,17 @@ class EmployeeApiController extends Controller
         // $valuation= Deesignation::where('id','=',$employee->designation_id)->get()->pluck('valuation');
         $availablevaluations= Deesignation::where('valuation','>',$valuation)->get()/*->pluck('id')*/;
         $dee=collect();
+        $emp=collect();
         foreach ($availablevaluations as $availablevaluation) {
         //    return $availablevaluation;
             // $dee=$dee->concat([$this->managerList($availablevaluation,$employee->id)]);
+
             $dee = $dee->concat($availablevaluation->employees);
+
+
+        }
+        foreach ($dee as $de) {
+            $emp = $emp->concat($emp->getAllManager());
         }
 return $dee;
 
