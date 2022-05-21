@@ -6,6 +6,7 @@ use App\Models\Employee;
 use App\Models\Permission;
 use App\Models\Report;
 use App\Models\Reportcallnotes;
+use App\Models\ReportFieldwork;
 use App\Models\Reportlocations;
 use App\Models\User;
 use App\Models\Utility;
@@ -294,6 +295,7 @@ class ReportController extends Controller
         $firstday=$carbon->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
         $plan=$user->getMonthPlan("employee.plan.showPlanReport", $carbon);
+        $report=$user->getMonthReport("employee.plan.showMonthReport", $carbon);
         return response()->json(["type"=>"reportCalender","csrf"=>csrf_token(),
         "plans"=>$plan,
         "carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.report.store",),"works"=>Work::getAllWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.report.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.report.showNextCalender",$carbon),
@@ -301,7 +303,22 @@ class ReportController extends Controller
         "disabled"=>$this->getPermissions($carbon->firstOfMonth())
     ]);
     }
+    public function showMonthReport(Report $report=null)
+    {
+        $user = Auth::user();
 
+        $permissions = Permission::where("valid",">=",Carbon::now())->where("endDate",">=", $report->report_date)->where("startDate","<=",$report->report_date)->get();
+        $disabled = false;
+        if(Utility::checkDisallowedDate(Carbon::createFromFormat("Y-m-d",$report->report_date))){
+            if(Utility::isDisabled(Carbon::createFromFormat("Y-m-d",$report->report_date), $permissions)){
+                $disabled = true;
+            }
+        }
+
+        $fieldworks=ReportFieldwork::where('work_id','=',$report->type_id)->get();
+        return response()->json(['plans'=>$report->getRequiredData("employee.report.store"),'type'=>'reportDateForm',"works"=>Work::getAllWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user) , "disabled"=>$disabled ],201);
+
+    }
     private function getPermissions(Carbon $firstDate):array{
         $endDate = $firstDate->clone();
         $endDate->addMonth()->subDay();

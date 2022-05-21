@@ -144,13 +144,13 @@ class Employee extends Model
     {
         // $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-d");
         $endDate = $startDate->clone()->addMonth()->subDay()->format("Y-m-d");
-        $plans=$this->plans->whereBetween("plan_date",[$startDate, $endDate]);
+        $reports=$this->plans->whereBetween("report_date",[$startDate, $endDate]);
         $retPlan = collect();
-        foreach($plans as $plan){
+        foreach($reports as $report){
             $pl = new \stdClass;
-            $pl->day = Carbon::createFromFormat("Y-m-d", $plan->plan_date)->format("d");
-            $pl->duration = $plan->duration;
-            $pl->storeUrl=route($storeUrl, $plan->id);
+            $pl->day = Carbon::createFromFormat("Y-m-d", $report->report_date)->format("d");
+            $pl->duration = $report->duration;
+            $pl->storeUrl=route($storeUrl, $report->id);
             $retPlan = $retPlan->concat([$pl]);
         }
         return $retPlan;
