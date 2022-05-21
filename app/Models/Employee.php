@@ -128,7 +128,7 @@ class Employee extends Model
     public function getMonthPlan(string $storeUrl, Carbon $startDate):Collection
     {
         // $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-d");
-        $endDate = $startDate->clone()->subDay()->format("Y-m-d");
+        $endDate = $startDate->clone()->addMonth()->subDay()->format("Y-m-d");
         $plans=$this->plans->whereBetween("plan_date",[$startDate, $endDate]);
         $retPlan = collect();
         foreach($plans as $plan){
