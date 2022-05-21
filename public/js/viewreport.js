@@ -213,18 +213,18 @@ document.querySelector('#mainSection').appendChild(left_section);
 function showReportFormData(mainContent)
 {
     var form = createHtmlElement({tag:"form",id:"planForm",className:'formDiv grid',style:'text-align:center;'});
-    form.appendChild(createHtmlElement({tag:"label",innerText:'Date : '+((mainContent.plans!=undefined)?mainContent.plans.showdate:mainContent.showdate),style:'grid-column: 1 / 3;'}));
-    form.appendChild(createHtmlElement({tag:"input",value:((mainContent.plans!=undefined)?mainContent.plans.date:mainContent.date),id:"plan_date",name:"plan_date",type:"hidden"}));
+    form.appendChild(createHtmlElement({tag:"label",innerText:'Date : '+((mainContent.plans!=undefined)?mainContent.plans.showdate:(mainContent.reports!=undefined)?mainContent.reports.showdate:mainContent.showdate),style:'grid-column: 1 / 3;'}));
+    form.appendChild(createHtmlElement({tag:"input",value:((mainContent.plans!=undefined)?mainContent.plans.date:(mainContent.reports!=undefined)?mainContent.reports.date:mainContent.date),id:"plan_date",name:"plan_date",type:"hidden"}));
     form.appendChild(createHtmlElement({tag:"input",disabled:'',name:"checked",type:"hidden"}));
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.plans!=undefined)?mainContent.plans.field:''),id:"type",name:"type_id",innerText:"Work Type",list:mainContent.works}));
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.plans!=undefined)?mainContent.plans.duration:''),id:"duration",name:"duration",innerText:"Duration",list:mainContent.durations}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.plans!=undefined)?mainContent.plans.field:(mainContent.reports!=undefined)?mainContent.reports.field:''),id:"type",name:"type_id",innerText:"Work Type",list:mainContent.works}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.plans!=undefined)?mainContent.plans.duration:(mainContent.reports!=undefined)?mainContent.reports.duration:''),id:"duration",name:"duration",innerText:"Duration",list:mainContent.durations}));
 
 
     var div =createHtmlElement({tag:"div",id:'PopUpForm'});
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.plans==undefined)?"Add New Report Details":'Edit Report Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.reports==undefined)?"Add New Report Details":'Edit Report Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
@@ -238,7 +238,7 @@ function showReportFormData(mainContent)
     form.appendChild(fieldDetails);
     if(!mainContent.disabled)
     {
-        var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.plans==undefined)?"Save":'Update'),});
+        var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.reports==undefined)?"Save":'Update'),});
         input.dataset.url=((mainContent.plans==undefined)?mainContent.url:mainContent.plans.url);
         input.dataset.csrf = mainContent.csrf;
         form.appendChild(input);
@@ -367,7 +367,7 @@ function fieldDetailsContentReport(mainContent)
                             var id="location_id";
                             var name="location_id";
                             var innerText="Location";
-                            var value=((mainContent.plans==undefined)?'':mainContent.plans.locplan[0].location_id);
+                            var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[0].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[0].location_id:'');
                             if(element1.field=="3")
                             {
 
@@ -377,14 +377,14 @@ function fieldDetailsContentReport(mainContent)
                                     id="location_idTo";
                                     name="location_idTo";
                                     innerText="To Location";
-                                    var value=((mainContent.plans==undefined)?'':mainContent.plans.locplan[0].location_id);
+                                    var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[0].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[0].location_id:'');
                                 }
                                 else if(index==0)
                                 {
                                     id="location_idFrom";
                                     name="location_idFrom";
                                     innerText="From Location";
-                                    var value=((mainContent.plans==undefined)?'':mainContent.plans.locplan[1].location_id);
+                                    var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[1].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[1].location_id:'');
                                 }
                             }
                             div.appendChild(createFieldSet({tag:"select",value:value,id:id,name:name,innerText:innerText,list:element1.allPlanLocation,}));
@@ -392,42 +392,50 @@ function fieldDetailsContentReport(mainContent)
                         break;
                     case "remarks":
                         for (let index = 0; index < element1.count; index++) {
+                            var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[index].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[index].location_id:'');
                             div.appendChild(createFieldSet({tag:"textarea",value:value,id:'remarks',name:'remarks',innerText:'Remarks'}));
                         }
                         break;
                     case "purpose":
                         for (let index = 0; index < element1.count; index++) {
+                            var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[index].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[index].location_id:'');
                             div.appendChild(createFieldSet({tag:"textarea",value:value,id:'purpose',name:'purpose',innerText:'Purpose'}));
                         }
                         break;
                     case "noOf":
                         for (let index = 0; index < element1.count; index++) {
+                            var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[index].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[index].location_id:'');
                             div.appendChild(createFieldSet({tag:"input",value:value,id:'noOf',name:'noOf',innerText:'Total no. Of Dr / CIP visited'}));
                         }
                         break;
                     case "cost":
                         for (let index = 0; index < element1.count; index++) {
+                            var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[index].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[index].location_id:'');
                             div.appendChild(createFieldSet({tag:"input",value:value,id:'cost',name:'cost',innerText:'Cost ( Tentative )'}));
                         }
                         break;
                     case "km":
                         for (let index = 0; index < element1.count; index++) {
+                            var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[index].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[index].location_id:'');
                             div.appendChild(createFieldSet({tag:"input",value:value,id:'km',name:'km',innerText:'Km Travellled'}));
                         }
                         break;
                     case "mode":
                         for (let index = 0; index < element1.count; index++) {
+                            var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[index].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[index].location_id:'');
                             div.appendChild(createFieldSet({tag:"input",value:value,id:'mode',name:'mode',innerText:'Mode of Transportation'}));
                         }
                         break;
                     case "allDoctorLocation":
                         for (let index = 0; index < element1.count; index++) {
+                            var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[index].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[index].location_id:'');
                             div.appendChild(createFieldSet({tag:"select",value:((mainContent.plans==undefined)?element1.location:mainContent.plans.locplan[0].location_id),id:"location_id",name:"location_id",innerText:"Location",list:element1.allDoctorLocation}));
                         }
                         casefield= "allDoctorLocation";
                         break;
                     case "allDoctor":
                         for (let index = 0; index < element1.count; index++) {
+                            var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[index].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[index].location_id:'');
                             div.appendChild(createFieldSet({tag:"select",value:'',id:"visitable_id",name:"visitable_id",innerText:"Doctor",list:element1.allDoctor}));
                         }
                         break;
