@@ -21,25 +21,25 @@ function initialiseCalender(mainContent)
             var count=0;
             var FirstUrl='';
             var SecondUrl='';
-            let visits = Array();
+            let planVisits = Array();
             let work = 0; // Default holiday
             if(mainContent.type=='plan' || mainContent.type=='reportCalender')
             {
                     mainContent.plans.forEach(element => {
                     if(element.day == showDate){
-                        visits = visits.concat([element]);
+                        planVisits = planVisits.concat([element]);
                     }
                 });
                 if(index != 7 && holidays.indexOf(showDate) == -1){
-                    if(visits.length == 0){
-                        work = 1; //No plan found
-                    }else if(visits[0].duration == "full"){
-                        work = 2; // Full day found
-                    }else if(visits[1] == undefined){
-                        work = 3; // One Half day found
-                    }else{
-                        work = 4; // Two Half day found
+                    if(mainContent.type=='plan')
+                    {
+                        work=getWorkConditionForPlan(planVisits);
                     }
+                    if(mainContent.type=='reportCalender')
+                    {
+                        work=getWorkConditionForPlan(reportVisits);
+                    }
+
                 }
                 switch(work){
                     default:
@@ -60,13 +60,13 @@ function initialiseCalender(mainContent)
                         break;
                     case 2:
                         td.style="color:#a8f0a8;";
-                        td.dataset.url=visits[0].storeUrl;
+                        td.dataset.url=planVisits[0].storeUrl;
                         td.classList.add("editPlan");
                         break;
                     case 3:
                         td.style="color:#b09f9f;";
                         td.classList.add("editHalfPlan");
-                        td.dataset.FirstUrl=visits[0].storeUrl;
+                        td.dataset.FirstUrl=planVisits[0].storeUrl;
                         td.dataset.FirstClass='editPlan';
                         if(!mainContent.disabled.find(day => day==showDate)){
                             td.dataset.SecondUrl=mainContent.storeUrl;
@@ -82,8 +82,8 @@ function initialiseCalender(mainContent)
                     case 4:
                         td.style="color:#a8f0a8;";
                         td.classList.add("editHalfPlan");
-                        td.dataset.FirstUrl=visits[0].storeUrl;
-                        td.dataset.SecondUrl=visits[1].storeUrl;
+                        td.dataset.FirstUrl=planVisits[0].storeUrl;
+                        td.dataset.SecondUrl=planVisits[1].storeUrl;
                         td.dataset.FirstClass='editPlan';
                         td.dataset.SecondClass='editPlan';
                         td.dataset.csrf=mainContent.csrf;
@@ -94,85 +94,7 @@ function initialiseCalender(mainContent)
                 td.classList.add('currentday');
             }
 
-            // for (const key in  mainContent.plans) {
-            //     if (Object.hasOwnProperty.call(mainContent.plans, key)) {
-            //         const element = mainContent.plans[key];
-            //         if((element.day==showDate) &&(element.duration=='full'))
-            //         {
-            //             td.style="color:#a8f0a8;";
-            //             td.dataset.url=element.storeUrl;
-            //             td.className='editPlan table_text';
-            //             count++;
-            //             break;
-            //         }else{
 
-            //             if((element.day==showDate) && (element.duration=='half') && (count==0))
-            //             {
-            //                 td.style="color:#b09f9f;";
-            //                 FirstUrl=element.storeUrl;
-            //                 SecondUrl=mainContent.storeUrl;
-            //                 td.className='editHalfPlan table_text';
-            //                 td.dataset.FirstUrl=FirstUrl;
-            //                 td.dataset.SecondUrl=SecondUrl;
-            //                 td.dataset.FirstClass='editPlan';
-            //                 td.dataset.SecondClass='';
-            //                 count++;
-
-            //             }
-            //             else
-            //             {
-            //                 if((element.day==showDate) && (element.duration=='half') && (count==1))
-            //                 {
-            //                     td.style="color:#a8f0a8;";
-            //                     SecondUrl=element.storeUrl;
-            //                     td.className='editHalfPlan table_text';
-            //                     td.dataset.FirstUrl=FirstUrl;
-            //                     td.dataset.SecondUrl=SecondUrl;
-            //                     td.dataset.SecondClass='editPlan';
-            //                     count++;
-            //                     break;
-
-            //                 }
-
-            //             }
-            //         }
-
-
-            //     }
-            // }
-            // if(mainContent.type=='dashboard' && day==showDate)
-            // {
-            //     td.classList.add('currentday');
-            // }
-            // if(index=='7'){
-            //     td.style="color:red;";
-            // }else if(mainContent.type=='plan' && showDate!='' && count==0){
-
-            //     // td.dataset.preMnUrl=mainContent.preMnUrl;
-            //     // td.dataset.nextMnUrl=mainContent.nextMnUrl;
-            //     td.dataset.storeUrl=mainContent.storeUrl;
-            //     td.dataset.csrf=mainContent.csrf;
-            //     td.dataset.date = JSON.stringify(mainContent.year+'-'+mainContent.monthNo+'-'+showDate) ;
-            //     td.dataset.showdate = JSON.stringify(showDate+' '+mainContent.month+','+mainContent.year) ;
-            //     td.dataset.works = JSON.stringify(mainContent.works) ;
-            //     td.dataset.durations = JSON.stringify(mainContent.durations) ;
-            //     td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
-            //     td.addEventListener("click", (evt)=>{
-            //         showPlanFormData({
-            //             // preMnUrl:evt.currentTarget.dataset.preMnUrl,
-            //             // nextMnUrl:evt.currentTarget.dataset.nextMnUrl,
-            //             url:evt.currentTarget.dataset.storeUrl,
-            //             works:JSON.parse(evt.currentTarget.dataset.works),
-            //             durations:JSON.parse(evt.currentTarget.dataset.durations),
-            //             adminHQ:JSON.parse(evt.currentTarget.dataset.adminHQ),
-            //             date:JSON.parse(evt.currentTarget.dataset.date),
-            //             showdate:JSON.parse(evt.currentTarget.dataset.showdate),
-            //             csrf:evt.currentTarget.dataset.csrf});
-            //             initializeWorkTypeChange();
-            //         closePopUpForm();
-            //         storePopUpForm();
-            //     });
-            // }
             td.innerText=showDate;
             tr.appendChild(td);
             if (showDate!='' && showDate<=totalNoDay) {
@@ -186,6 +108,17 @@ function initialiseCalender(mainContent)
     } while (showDate!='');
 }
 
+function getWorkConditionForPlan(planVisits) {
+    if(planVisits.length == 0){
+        work = 1; //No plan found
+    }else if(planVisits[0].duration == "full"){
+        work = 2; // Full day found
+    }else if(planVisits[1] == undefined){
+        work = 3; // One Half day found
+    }else{
+        work = 4; // Two Half day found
+    }
+}
 
 function showhalfPlanFormData(mainContent)
 {
