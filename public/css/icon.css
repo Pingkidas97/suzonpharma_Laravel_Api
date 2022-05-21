@@ -51,14 +51,14 @@ a:hover .WorkIcon ,a.active .WorkIcon ,.dashboard_icon.WorkIcon{
 .PermissionIcon{
     background: url(../image/permission.svg) no-repeat;
 }
-a:hover .WorkIcon ,a.active .WorkIcon ,.dashboard_icon.PermissionIcon{
+a:hover .PermissionIcon ,a.active .PermissionIcon ,.dashboard_icon.PermissionIcon{
     background-image: url(../image/permission-hover.svg);
 }
 
 .ChemistIcon{
     background: url(../image/chemist.svg) no-repeat;
 }
-a:hover .WorkIcon ,a.active .WorkIcon ,.dashboard_icon.ChemistIcon{
+a:hover .ChemistIcon ,a.active .ChemistIcon ,.dashboard_icon.ChemistIcon{
     background-image: url(../image/chemist-hover.svg);
 }
 
