@@ -22,12 +22,18 @@ function initialiseCalender(mainContent)
             var FirstUrl='';
             var SecondUrl='';
             let planVisits = Array();
+            let reportVisits= Array();
             let work = 0; // Default holiday
             if(mainContent.type=='plan' || mainContent.type=='reportCalender')
             {
                     mainContent.plans.forEach(element => {
                     if(element.day == showDate){
                         planVisits = planVisits.concat([element]);
+                    }
+                });
+                mainContent.report.forEach(element => {
+                    if(element.day == showDate){
+                        reportVisits = reportVisits.concat([element]);
                     }
                 });
                 if(index != 7 && holidays.indexOf(showDate) == -1){
