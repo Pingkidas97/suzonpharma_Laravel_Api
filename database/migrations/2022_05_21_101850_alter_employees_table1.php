@@ -15,7 +15,7 @@ class AlterEmployeesTable1 extends Migration
     {
         Schema::table('employees', function (Blueprint $table) {
 
-            $table->foreignId('role_id')->constrained('employeeroles');
+            $table->foreignId('role_id')->default('1')->constrained('employeeroles');
         });
     }
 
