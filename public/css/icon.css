@@ -46,13 +46,13 @@ a:hover .ReportIcon ,a.active .ReportIcon ,.dashboard_icon.ReportIcon{
   }
 
 a:hover .WorkIcon ,a.active .WorkIcon ,.dashboard_icon.WorkIcon{
-    background-image: url(../image/work-hover .svg);
+    background-image: url(../image/work-hover.svg);
 }
 .PermissionIcon{
     background: url(../image/permission.svg) no-repeat;
 }
 a:hover .WorkIcon ,a.active .WorkIcon ,.dashboard_icon.PermissionIcon{
-    background-image: url(../image/permission-hover .svg);
+    background-image: url(../image/permission-hover.svg);
 }
 
 .ChemistIcon{
