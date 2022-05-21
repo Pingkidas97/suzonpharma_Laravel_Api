@@ -43,7 +43,7 @@ function initialiseCalender(mainContent)
                     }
                     if(mainContent.type=='reportCalender')
                     {
-                        work=getWorkConditionForPlan(reportVisits);
+                        work=getWorkConditionForReport(planVisits,reportVisits);
                     }
 
                 }
@@ -93,6 +93,45 @@ function initialiseCalender(mainContent)
                         td.dataset.FirstClass='editPlan';
                         td.dataset.SecondClass='editPlan';
                         td.dataset.csrf=mainContent.csrf;
+                        break;
+                    case 5:
+                        td.style="color:yellow;";
+                        td.dataset.url=reportVisits[0].storeUrl;
+                        td.classList.add("editPlan");
+                        break;
+                    case 6:
+                        td.style="color:orange;";
+                        td.classList.add("editHalfPlan");
+                        td.dataset.FirstUrl=reportVisits[0].storeUrl;
+                        td.dataset.FirstClass='editPlan';
+                        if(!mainContent.disabled.find(day => day==showDate)){
+                            td.dataset.SecondUrl=mainContent.storeUrl;
+                            td.dataset.csrf=mainContent.csrf;
+                            td.dataset.date = mainContent.year+'-'+mainContent.monthNo+'-'+showDate;
+                            td.dataset.showdate = showDate+' '+mainContent.month+','+mainContent.year;
+                            td.dataset.works = JSON.stringify(mainContent.works) ;
+                            td.dataset.durations = JSON.stringify(mainContent.durations) ;
+                            td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
+                            td.dataset.SecondClass='new_plan';
+                        }
+                    case 7:
+                        td.style="color:yellow;";
+                        td.classList.add("editHalfPlan");
+                        td.dataset.FirstUrl=reportVisits[0].storeUrl;
+                        td.dataset.SecondUrl=reportVisits[1].storeUrl;
+                        td.dataset.FirstClass='editPlan';
+                        td.dataset.SecondClass='editPlan';
+                        td.dataset.csrf=mainContent.csrf;
+                        break;
+                    case 8:
+                        td.style="color:yellow;";
+                        td.classList.add("editHalfPlan");
+                        td.dataset.FirstUrl=reportVisits[0].storeUrl;
+                        td.dataset.SecondUrl=planVisits[1].storeUrl;
+                        td.dataset.FirstClass='editPlan';
+                        td.dataset.SecondClass='editPlan';
+                        td.dataset.csrf=mainContent.csrf;
+                        break;
                 }
             }
             if(mainContent.type=='dashboard' && day==showDate)
@@ -116,13 +155,48 @@ function initialiseCalender(mainContent)
 
 function getWorkConditionForPlan(planVisits) {
     if(planVisits.length == 0){
-        work = 1; //No plan found
+        return 1; //No plan found
     }else if(planVisits[0].duration == "full"){
-        work = 2; // Full day found
+        return 2; // Full day found
     }else if(planVisits[1] == undefined){
-        work = 3; // One Half day found
+        return 3; // One Half day found
     }else{
-        work = 4; // Two Half day found
+        return 4; // Two Half day found
+    }
+}
+function getWorkConditionForReport(planVisits,reportVisits) {
+    if(planVisits.length == 0 && reportVisits.length == 0){
+        return 1; //No plan found And No Report found
+    }else if(planVisits[0].duration == "full"){
+        if(reportVisits.length == 0){
+            return 2; // Full day found And No Report found
+        }else if (reportVisits[0].duration == "full") {
+            return 5; // Full day plan found And full day Report found
+        }else if (reportVisits[1]== undefined) {
+            return 6; // Full day plan found And one half day Report found
+        }else{
+            return 7; // Full day plan found And two half day Report found
+        }
+    }else if(planVisits[1] == undefined){
+        if(reportVisits.length == 0){
+            return 3; // One Half day found
+        }else if (reportVisits[0].duration == "full") {
+            return 5; // One Half day plan found And full day Report found
+        }else if (reportVisits[1]== undefined) {
+            return 6; // One Half day plan found And one half day Report found
+        }else{
+            return 7; // One Half day plan found And two half day Report found
+        }
+    }else{
+        if(reportVisits.length == 0){
+            return 4; // Two Half day found
+        }else if (reportVisits[0].duration == "full") {
+            return 5; // Two Half day plan found And full day Report found
+        }else if (reportVisits[1]== undefined) {
+            return 8; // Two Half day plan found And one half day Report found
+        }else{
+            return 7; // Two Half day plan found And two half day Report found
+        }
     }
 }
 
