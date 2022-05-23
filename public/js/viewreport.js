@@ -212,6 +212,7 @@ document.querySelector('#mainSection').appendChild(left_section);
 }
 function showReportFormData(mainContent)
 {
+    alert("faghagjh");
     var form = createHtmlElement({tag:"form",id:"reportForm",className:'formDiv grid',style:'text-align:center;'});
     form.appendChild(createHtmlElement({tag:"label",innerText:'Date : '+((mainContent.plans!=undefined)?mainContent.plans.showdate:(mainContent.reports!=undefined)?mainContent.reports.showdate:mainContent.showdate),style:'grid-column: 1 / 3;'}));
     form.appendChild(createHtmlElement({tag:"input",value:((mainContent.plans!=undefined)?mainContent.plans.date:(mainContent.reports!=undefined)?mainContent.reports.date:mainContent.date),id:"report_date",name:"report_date",type:"text"}));
