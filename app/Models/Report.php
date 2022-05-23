@@ -33,6 +33,8 @@ class Report extends Model
     {
         return $this->hasMany(create_reports_admin_table::class, "report_id");
     }
+    public function work()
+
     public function reportcallnotes()
     {
         return $this->hasOne(Reportcallnotes::class,'id');
