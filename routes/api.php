@@ -218,7 +218,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
             Route::get('calender/',[ReportController::class,'nextMonthReport'])->name("employee.report.nextMonthReport");
             Route::get('previouscalender/{monthYear}',[ReportController::class,'showPreviousCalender'])->name("employee.report.showPreviousCalender");
             Route::get('nextcalender/{monthYear}',[ReportController::class,'showNextCalender'])->name("employee.report.showNextCalender");
-
+            Route::get('showReport/{report}',[ReportController::class,'getMonthReport'])->name("employee.report.getMonthReport");
             // Route::get('employee/{employee}/{date}',[ReportController::class,'showDateReport'])->name("employee.report.showDateReport");
 
             //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
