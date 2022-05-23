@@ -42,4 +42,17 @@ class LocationReport extends Model
         $this->deleteVisitables();
         parent::delete();
     }
+    public function getRequiredData(){
+        // dd($this->locationPlanVisitables);
+        $lp = new \stdClass();
+        $lp->location_id = $this->Location->id;
+        $lp->visitables = collect();
+        foreach($this->locationReportVisitables as $visitable){
+            $lp->visitables = $lp->visitables->concat([$visitable->getRequiredData()]);
+        }
+        if($this->locationReportTransits!=null){
+            $lp->transit = $this->locationReportTransits->transitType;
+        }
+        return $lp;
+    }
 }
