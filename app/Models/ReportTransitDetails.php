@@ -8,4 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class ReportTransitDetails extends Model
 {
     use HasFactory;
+    public function reports()
+    {
+        return $this->belongsTo(Report::class, "report_id");
+    }
 }
