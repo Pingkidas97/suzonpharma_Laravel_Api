@@ -465,7 +465,7 @@ class ReportController extends Controller
         }
 
         $fieldworks=ReportFieldwork::where('work_id','=',$report->type_id)->get();
-        return response()->json(['plans'=>$report->getRequiredData("employee.report.store"),'type'=>'reportDateForm',"works"=>Work::getAllWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user) , "disabled"=>$disabled ],201);
+        return response()->json(['reports'=>$report->getRequiredData("employee.report.store"),'type'=>'reportDateForm',"works"=>Work::getAllWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user) , "disabled"=>$disabled ],201);
 
     }
     private function getPermissions(Carbon $firstDate):array{

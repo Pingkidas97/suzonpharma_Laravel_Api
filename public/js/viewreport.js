@@ -392,13 +392,13 @@ function fieldDetailsContentReport(mainContent)
                         break;
                     case "remarks":
                         for (let index = 0; index < element1.count; index++) {
-                            var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[index].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[index].location_id:'');
+                            var value=((mainContent.reports!=undefined)?mainContent.reports.remarks:'');
                             div.appendChild(createFieldSet({tag:"textarea",value:value,id:'remarks',name:'remarks',innerText:'Remarks'}));
                         }
                         break;
                     case "purpose":
                         for (let index = 0; index < element1.count; index++) {
-                            var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[index].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[index].location_id:'');
+                            var value=((mainContent.reports!=undefined)?mainContent.reports.purpouse:'');
                             div.appendChild(createFieldSet({tag:"textarea",value:value,id:'purpose',name:'purpose',innerText:'Purpose'}));
                         }
                         break;
