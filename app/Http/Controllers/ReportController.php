@@ -272,8 +272,8 @@ class ReportController extends Controller
                 }
             }
         }
-        $adminPurpose=$report->adminPurpose;
-        if($adminPurpose->count()!=0){$report->deleteAdminPurpose();}
+        // $adminPurpose=$report->adminPurpose;
+        // if($adminPurpose->count()!=0){$report->deleteAdminPurpose();}
         $reportCme=$report->reportCme;
         if($reportCme->count() == 0)
         {
