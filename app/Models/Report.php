@@ -70,13 +70,18 @@ class Report extends Model
         $pl->field = $this->type_id;
         $pl->duration =Utility::getDurationId($this->duration) ;
         $pl->showdate=date("d-M-Y", strtotime($this->report_date));
-
+        $pl->remarks = $this->remarks;
         $pl->url = route($editUrl);
         $pl->locplan = collect();
+        if( $this->type_id==1)
+        {
+            $pl->purpose=$this->adminPurpose;
+        }
         // $pl->cip = collect();
         foreach($this->locationReports as $locationReport){
             $pl->locplan = $pl->locplan->concat([$locationReport->getRequiredData()]);
         }
+
         return $pl;
     }
     public function delete()
