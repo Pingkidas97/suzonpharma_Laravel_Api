@@ -278,7 +278,7 @@ class ReportController extends Controller
     private function getReportValidationRule(array $rules):array{
         $rules['type_id']= 'required';
         $rules['duration']='required';
-        $rules['plan_date']='required';
+        $rules['report_date']='required';
         $rules["remarks"]="required";
         return $rules;
     }
