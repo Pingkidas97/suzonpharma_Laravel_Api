@@ -54,5 +54,12 @@ class Report extends Model
         $rep->srNo=$srNo;
         return $rep;
     }
+    public function delete()
+    {
+        foreach($this->locationReports as $locationReport){
+            $locationReport->delete();
+        }
+        parent::delete();
+    }
 
 }
