@@ -75,7 +75,7 @@ class Report extends Model
         $pl->locplan = collect();
         if( $this->type_id==1)
         {
-            $pl->purpouse=$this->adminPurpose->purpouse;
+            $pl->purpouse=$this->adminPurpose;
         }
         // $pl->cip = collect();
         foreach($this->locationReports as $locationReport){
