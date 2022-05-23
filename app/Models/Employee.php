@@ -135,7 +135,7 @@ class Employee extends Model
             $pl = new \stdClass;
             $pl->day = Carbon::createFromFormat("Y-m-d", $plan->plan_date)->format("d");
             $pl->duration = $plan->duration;
-        $pl->storeUrl=route($storeUrl/*, $plan->id*/);
+            $pl->storeUrl=route($storeUrl, $plan->id);
             $retPlan = $retPlan->concat([$pl]);
         }
         return $retPlan;

@@ -42,6 +42,22 @@ class Plan extends Model
         return $pl;
     }
 
+    public function getRequiredDataForReport(string $editUrl):\stdClass{
+        $pl = new \stdClass();
+        $pl->id = $this->id;
+        $pl->date = $this->plan_date;
+        $pl->field = $this->type_id;
+        $pl->duration =Utility::getDurationId($this->duration) ;
+        $pl->showdate=date("d-M-Y", strtotime($this->plan_date));
+
+        $pl->url = route($editUrl);
+        $pl->locplan = collect();
+        // $pl->cip = collect();
+        foreach($this->locationPlans as $locationPlan){
+            $pl->locplan = $pl->locplan->concat([$locationPlan->getRequiredData()]);
+        }
+        return $pl;
+    }
     public function delete()
     {
         foreach($this->locationPlans as $locationPlan){
