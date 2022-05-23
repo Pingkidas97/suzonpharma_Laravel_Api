@@ -54,14 +54,30 @@ class Report extends Model
     {
         return $this->belongsToMany(Medicine::class);
     }
-    public function getRequiredData(string $srNo):\stdClass{
-        $rep = new \stdClass();
-        $rep->id = $this->id;
-        $rep->visitable = $this->visitable->name;
-        $rep->callnotes = $this->reportcallnotes->callnotes;
-        $rep->medicines = $this->medicines->pluck('name');
-        $rep->srNo=$srNo;
-        return $rep;
+    // public function getRequiredData(string $srNo):\stdClass{
+    //     $rep = new \stdClass();
+    //     $rep->id = $this->id;
+    //     $rep->visitable = $this->visitable->name;
+    //     $rep->callnotes = $this->reportcallnotes->callnotes;
+    //     $rep->medicines = $this->medicines->pluck('name');
+    //     $rep->srNo=$srNo;
+    //     return $rep;
+    // }
+    public function getRequiredData(string $editUrl):\stdClass{
+        $pl = new \stdClass();
+        $pl->id = $this->id;
+        $pl->date = $this->plan_date;
+        $pl->field = $this->type_id;
+        $pl->duration =Utility::getDurationId($this->duration) ;
+        $pl->showdate=date("d-M-Y", strtotime($this->plan_date));
+
+        $pl->url = route($editUrl);
+        $pl->locplan = collect();
+        // $pl->cip = collect();
+        foreach($this->locationPlans as $locationPlan){
+            $pl->locplan = $pl->locplan->concat([$locationPlan->getRequiredData()]);
+        }
+        return $pl;
     }
     public function delete()
     {
