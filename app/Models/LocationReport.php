@@ -19,7 +19,7 @@ class LocationReport extends Model
     }
     public function locationReportVisitables()
     {
-        return $this->hasMany(LocationReportVisitable::class, "locationPlan_id");
+        return $this->hasMany(LocationReportVisitable::class, "location_report_id");
     }
     public function locationReportTransits()
     {
