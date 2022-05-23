@@ -41,7 +41,7 @@ class PlanController extends Controller
             return response()->json(['plans'=>$user->plans],201);
         }
 
-        $permissions = Permission::where("valid",">=",Carbon::now())->where("endDate",">=", $plan->plan_date)->where("startDate","<=",$plan->plan_date)->get();
+        $permissions = Permission::where("valid",">=",Carbon::now())->where("endDate",">=", $plan->plan_date)->where("sectionName","=", '1')->where("startDate","<=",$plan->plan_date)->get();
         $disabled = false;
         if(Utility::checkDisallowedDate(Carbon::createFromFormat("Y-m-d",$plan->plan_date))){
             if(Utility::isDisabled(Carbon::createFromFormat("Y-m-d",$plan->plan_date), $permissions)){
