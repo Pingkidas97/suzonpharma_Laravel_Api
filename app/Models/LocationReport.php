@@ -17,4 +17,29 @@ class LocationReport extends Model
     {
         return $this->belongsTo(Location::class, "location_id");
     }
+    public function locationReportVisitables()
+    {
+        return $this->hasMany(LocationReportVisitable::class, "locationPlan_id");
+    }
+    public function locationReportTransits()
+    {
+        return $this->hasOne(LocationReportTransit::class, "locationPlan_id");
+    }
+    public function deleteVisitables(){
+        foreach($this->locationReportVisitables as $visitable){
+            $visitable->delete();
+        }
+    }
+
+    public function deleteTransits(){
+        if($this->locationReportTransits!=null){
+            $this->locationReportTransits->delete();
+        }
+    }
+    public function delete()
+    {
+        $this->deleteTransits();
+        $this->deleteVisitables();
+        parent::delete();
+    }
 }
