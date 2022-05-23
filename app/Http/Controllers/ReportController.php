@@ -458,7 +458,7 @@ class ReportController extends Controller
 
         $permissions = Permission::where("valid",">=",Carbon::now())->where("endDate",">=", $report->report_date)->where("startDate","<=",$report->report_date)->get();
         $disabled = false;
-        if(Utility::checkDisallowedDate(Carbon::createFromFormat("Y-m-d",$report->report_date))){
+        if(Utility::checkDisallowedDateReport(Carbon::createFromFormat("Y-m-d",$report->report_date))){
             if(Utility::isDisabled(Carbon::createFromFormat("Y-m-d",$report->report_date), $permissions)){
                 $disabled = true;
             }
