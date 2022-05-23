@@ -33,6 +33,15 @@ class Report extends Model
     {
         return $this->hasMany(create_reports_admin_table::class, "report_id");
     }
+    public function deleteAdminPurpose(){
+        if($this->adminPurpose!=null){
+            $this->adminPurpose->delete();
+        }
+    }
+    public function reportCme()
+    {
+        return $this->hasMany(ReportCmeDetails::class, "report_id");
+    }
     public function work()
     {
         return $this->belongsTo(Work::class, "type_id");
