@@ -245,7 +245,7 @@ class ReportController extends Controller
     }
     private function storeReportAdmin(create_reports_admin_table $reports_admin, Report $report, string $purpose){
         $reports_admin->reports()->associate($report);
-        $reports_admin->purpose=$purpose;
+        $reports_admin->purpouse=$purpose;
         $reports_admin->save();
     }
     private function storeLocationReport(LocationReport $locationReport, Report $report, int $locationId){
