@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\create_reports_admin_table;
 use App\Models\Employee;
+use App\Models\LocationReport;
 use App\Models\Permission;
 use App\Models\Report;
 use App\Models\Reportcallnotes;
 use App\Models\ReportFieldwork;
-use App\Models\Reportlocations;
+use App\Models\locationReports;
 use App\Models\User;
 use App\Models\Utility;
 use App\Models\Work;
@@ -203,79 +205,178 @@ class ReportController extends Controller
 
 
     }
-    public function storeReport(Request $request )
+    public function StoreOnlyPurpose(Request $request,Report $report)
     {
-           $rules=[
-                'visitable_id'=> 'required|exists:visitables,id|integer',
-                'report_date'=>'date',
-                'callnotes'=>'nullable',
-                'lat'=>'nullable',
-                'long'=>'nullable',
-                "medicine"=>"nullable|array",
-                "medicine.*"=>"nullable|exists:medicines,id",
-                 ];
+        $rules=[
+            "location_id"=>"required|integer|exists:locations,id|integer",
+            "purpose"=>"required|string",
+            ];
+        $valueslocation_id = $request->validate($rules);
 
-            $values = $request->validate($rules);
-            $user = Auth::user();
-
-            if(get_class($user) == Employee::class)
-            {
-                // if(isset($values["visitable_id"])){
-                //     $visitables = $user->getAllVisitables();
-                //     dd($visitables);
-                //     if(!$user->getAllVisitables()->pluck('id')->contains($values["visitable_id"])){
-                //         return response()->json([
-                //             'message'=>"The given data was invalid.",
-                //             "errors"=>[
-                //                 "Employee"=>"You cannot allocate this doctor/cip report",
-                //             ],],422);
-                //     }
-                // }
-
-                $reportCollection=Report::where('report_date','=',$values["report_date"])
-                ->where('visitable_id','=',$values["visitable_id"])
-                ->where('employee_id','=',$user->id)
-                ->get()->count();
-                if($reportCollection>0){
-                    return response()->json([
-                        'message'=>"The given data was invalid.",
-                        "errors"=>[
-                            "Report"=>"Your Report exists ",
-                        ],],422);
+        $rules = $this->getReportValidationRule($rules);
+        $values = $request->validate($rules);
+        $this->checkForSubmitPermissionReport($values);
+        $this->checkForDoubleReport($values,$report);
+        $report = $this->storeReportModel($values,$report);
+        $locationReports = $report->locationReports;
+        if($locationReports->count() == 0)
+        {
+            $locationReport = new LocationReport();
+            $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
+        }else{
+            foreach($locationReports as $i => $locationReport){
+                if($i != 0){
+                    $locationReport->delete();
+                }else{
+                    $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
                 }
-
-                $report=new Report;
-
-                $report->employee()->associate(Auth::user());
-                $report->visitable_id = $values["visitable_id"];
-                $report->report_date = $values["report_date"];
-
-                $report->save();
-                if(isset($values["callnotes"])){
-                    $reportcallnotes = new Reportcallnotes;
-                    $reportcallnotes->id=$report->id;
-                    $reportcallnotes->callnotes=$values["callnotes"];
-                    $reportcallnotes->save();
-                }
-
-                if(isset($values["lat"]) && isset($values["long"])){
-                    $reportlocations = new Reportlocations;
-                    $reportlocations->id=$report->id;
-                    $reportlocations->lat=$values["lat"];
-                    $reportlocations->long=$values["long"];
-                    $reportlocations->save();
-                }
-
-                if(isset($values["medicine"]) && count($values["medicine"]) > 0){
-                    foreach($values["medicine"] as $medicine){
-                        $report->medicines()->attach($medicine);
-                    }
-                }
-
-                $msg='Great! Report Successfully Store ';
-                return response()->json(['message'=>$msg,],201);
-
             }
+        }
+        $purpose=$report->adminPurpose;
+        if($purpose->count() == 0)
+        {
+            $reports_admin = new create_reports_admin_table();
+            $this->storeReportAdmin($reports_admin, $report, $valueslocation_id["purpose"]);
+        }else{
+            $this->storeReportAdmin($report->adminPurpose, $report, $valueslocation_id["purpose"]);
+        }
+        $msg='Great! Plan Successfully Stored ';
+        return response()->json(['message'=>$msg,],201);
+    }
+    private function storeReportAdmin(create_reports_admin_table $reports_admin, Report $report, int $purpose){
+        $reports_admin->reports()->associate($report);
+        $reports_admin->purpose=$purpose;
+        $reports_admin->save();
+    }
+    private function storeLocationReport(LocationReport $locationReport, Report $report, int $locationId){
+        $locationReport->reports()->associate($report);
+        $locationReport->Location()->associate($locationId);
+        $locationReport->save();
+    }
+    private function storeReportModel(array $values,Report $report):Report{
+        $report->work()->associate($values["type_id"]);
+        $report->duration = Utility::getDurationName($values["duration"]);
+        $report->report_date =$values["report_date"];
+        $report->planremarks_date =$values["remarks"];
+        $report->employee_id=Auth::user()->id;
+        $report->save();
+        return $report;
+    }
+    private function checkForDoubleReport(array $values,Report $report)
+    {
+        if($values["duration"]==1){
+            $plans = Report::where("report_date", $values["report_date"])->where("id", "<>", $report->id)->get();
+            foreach($plans as $plan){
+                $plan->delete();
+            }
+        }
+    }
+    private function checkForSubmitPermissionReport(array $values)
+    {
+        $today=Carbon::today();
+    }
+    private function getReportValidationRule(array $rules):array{
+        $rules['type_id']= 'required';
+        $rules['duration']='required';
+        $rules['plan_date']='required';
+        $rules["remarks"]="required";
+        return $rules;
+    }
+
+    public function storeReport(Request $request, Report $report=null )
+    {
+        if($report == null){
+            $report = new Report();
+        }
+        switch ($request->type_id) {
+            case 1:
+                return $this->StoreOnlyPurpose($request,$report);
+            // case 2:
+            // case 5:
+            // case 6:
+            // case 11:
+            //     return $this->StoreOnlyOneLocation($request,$report);
+            // case 8:
+            //     return $this->StoreOnlyCampLocation($request,$report);
+            // case 3:
+            //     return $this->StoreTransitLocation($request,$report);
+            // case 10:
+            //     return $this->StoreFieldWorkdata($request,$report);
+            default:
+                # code...
+                break;
+        }
+        //    $rules=[
+        //         'visitable_id'=> 'required|exists:visitables,id|integer',
+        //         'report_date'=>'date',
+        //         'callnotes'=>'nullable',
+        //         'lat'=>'nullable',
+        //         'long'=>'nullable',
+        //         "medicine"=>"nullable|array",
+        //         "medicine.*"=>"nullable|exists:medicines,id",
+        //          ];
+
+        //     $values = $request->validate($rules);
+        //     $user = Auth::user();
+
+        //     if(get_class($user) == Employee::class)
+        //     {
+        //         // if(isset($values["visitable_id"])){
+        //         //     $visitables = $user->getAllVisitables();
+        //         //     dd($visitables);
+        //         //     if(!$user->getAllVisitables()->pluck('id')->contains($values["visitable_id"])){
+        //         //         return response()->json([
+        //         //             'message'=>"The given data was invalid.",
+        //         //             "errors"=>[
+        //         //                 "Employee"=>"You cannot allocate this doctor/cip report",
+        //         //             ],],422);
+        //         //     }
+        //         // }
+
+        //         $reportCollection=Report::where('report_date','=',$values["report_date"])
+        //         ->where('visitable_id','=',$values["visitable_id"])
+        //         ->where('employee_id','=',$user->id)
+        //         ->get()->count();
+        //         if($reportCollection>0){
+        //             return response()->json([
+        //                 'message'=>"The given data was invalid.",
+        //                 "errors"=>[
+        //                     "Report"=>"Your Report exists ",
+        //                 ],],422);
+        //         }
+
+        //         $report=new Report;
+
+        //         $report->employee()->associate(Auth::user());
+        //         $report->visitable_id = $values["visitable_id"];
+        //         $report->report_date = $values["report_date"];
+
+        //         $report->save();
+        //         if(isset($values["callnotes"])){
+        //             $reportcallnotes = new Reportcallnotes;
+        //             $reportcallnotes->id=$report->id;
+        //             $reportcallnotes->callnotes=$values["callnotes"];
+        //             $reportcallnotes->save();
+        //         }
+
+        //         if(isset($values["lat"]) && isset($values["long"])){
+        //             $locationReports = new locationReports;
+        //             $locationReports->id=$report->id;
+        //             $locationReports->lat=$values["lat"];
+        //             $locationReports->long=$values["long"];
+        //             $locationReports->save();
+        //         }
+
+        //         if(isset($values["medicine"]) && count($values["medicine"]) > 0){
+        //             foreach($values["medicine"] as $medicine){
+        //                 $report->medicines()->attach($medicine);
+        //             }
+        //         }
+
+        //         $msg='Great! Report Successfully Store ';
+        //         return response()->json(['message'=>$msg,],201);
+
+        //     }
 
 
 
@@ -301,7 +402,7 @@ class ReportController extends Controller
         "carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.report.store",),"works"=>Work::getAllWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.report.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.report.showNextCalender",$carbon),
         // "adminHQ"=>$user->getHq(),
         "disabled"=>$this->getPermissions($carbon->firstOfMonth())
-    ]);
+     ]);
     }
     public function showMonthReport(Report $report=null)
     {
@@ -349,9 +450,7 @@ class ReportController extends Controller
     }
 
     public function nextMonthReport(){
-
         $today=Carbon::today();
-        // $carbon=$today->addMonth();
         return $this->getcalenderDetails($today);
-     }
+    }
 }

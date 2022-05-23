@@ -25,6 +25,14 @@ class Report extends Model
     {
         return $this->hasOne(Reportlocations::class,'id');
     }
+    public function locationReports()
+    {
+        return $this->hasMany(LocationReport::class, "report_id");
+    }
+    public function adminPurpose()
+    {
+        return $this->hasMany(create_reports_admin_table::class, "report_id");
+    }
     public function reportcallnotes()
     {
         return $this->hasOne(Reportcallnotes::class,'id');
