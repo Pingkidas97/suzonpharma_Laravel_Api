@@ -455,7 +455,7 @@ class ReportController extends Controller
     public function showMonthReport(Report $report=null)
     {
         $user = Auth::user();
-        return $report->report_date;
+        // return $report->report_date;
         $permissions = Permission::where("valid",">=",Carbon::now())->where("endDate",">=", $report->report_date)->where("sectionName","=", '2')->where("startDate","<=",$report->report_date)->get();
         $disabled = false;
         if(Utility::checkDisallowedDateReport(Carbon::createFromFormat("Y-m-d",$report->report_date))){
