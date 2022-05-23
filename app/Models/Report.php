@@ -74,8 +74,8 @@ class Report extends Model
         $pl->url = route($editUrl);
         $pl->locplan = collect();
         // $pl->cip = collect();
-        foreach($this->locationPlans as $locationPlan){
-            $pl->locplan = $pl->locplan->concat([$locationPlan->getRequiredData()]);
+        foreach($this->locationReports as $locationReport){
+            $pl->locplan = $pl->locplan->concat([$locationReport->getRequiredData()]);
         }
         return $pl;
     }
