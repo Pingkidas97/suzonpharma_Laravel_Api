@@ -78,6 +78,10 @@ class Report extends Model
         {
             $pl->purpouse=$this->adminPurpose;
         }
+        if( $this->type_id==2)
+        {
+            $pl->cme=$this->reportCme;
+        }
         // $pl->cip = collect();
         foreach($this->locationReports as $locationReport){
             $pl->locplan = $pl->locplan->concat([$locationReport->getRequiredData()]);
