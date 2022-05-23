@@ -23,7 +23,7 @@ class LocationReport extends Model
     }
     public function locationReportTransits()
     {
-        return $this->hasOne(LocationReportTransit::class, "locationPlan_id");
+        return $this->hasOne(LocationReportTransit::class, "location_report_id");
     }
     public function deleteVisitables(){
         foreach($this->locationReportVisitables as $visitable){

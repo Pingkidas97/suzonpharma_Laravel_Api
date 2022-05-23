@@ -4,8 +4,33 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use stdClass;
 
 class LocationReportVisitable extends Model
 {
     use HasFactory;
+    protected function setKeysForSaveQuery($query)
+    {
+        $query
+            ->where("visitable_id", '=', $this->getAttribute("visitable_id"))
+            ->where("location_report_id", '=', $this->getAttribute("location_report_id"))
+            ->where("visitable_type", "=", $this->getAttribute("visitable_type"));
+
+        return $query;
+    }
+
+    public function LocationReports()
+    {
+        return $this->belongsTo(LocationReport::class, "location_report_id");
+    }
+    public function visitable()
+    {
+        return $this->morphTo();
+    }
+    public function getRequiredData(){
+        $visitable = new stdClass();
+        $visitable->id = $this->visitable->id;
+        $visitable->class = get_class($this->visitable);
+        return $visitable;
+    }
 }
