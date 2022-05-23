@@ -224,7 +224,7 @@ function showReportFormData(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.reports==undefined)?"Add New Report Details":'Edit Report Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.reports==undefined)?"Add New Reportgjgjhg Details":'Edit Report Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
