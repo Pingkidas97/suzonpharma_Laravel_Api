@@ -26,16 +26,23 @@ function initialiseCalender(mainContent)
             let work = 0; // Default holiday
             if(mainContent.type=='plan' || mainContent.type=='reportCalender')
             {
+                if(mainContent.plans!=undefined){
                     mainContent.plans.forEach(element => {
-                    if(element.day == showDate){
-                        planVisits = planVisits.concat([element]);
-                    }
-                });
-                mainContent.report.forEach(element => {
-                    if(element.day == showDate){
-                        reportVisits = reportVisits.concat([element]);
-                    }
-                });
+                        if(element.day == showDate){
+                            planVisits = planVisits.concat([element]);
+                        }
+                    });
+                }
+
+                if( mainContent.report!=undefined)
+                {
+                    mainContent.report.forEach(element => {
+                        if(element.day == showDate){
+                            reportVisits = reportVisits.concat([element]);
+                        }
+                    });
+                }
+
                 if(index != 7 && holidays.indexOf(showDate) == -1){
                     if(mainContent.type=='plan')
                     {
