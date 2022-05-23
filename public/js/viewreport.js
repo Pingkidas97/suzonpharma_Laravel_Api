@@ -239,7 +239,8 @@ function showReportFormData(mainContent)
     if(!mainContent.disabled)
     {
         var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.reports==undefined)?"Save":'Update'),});
-        input.dataset.url=((mainContent.plans==undefined)?mainContent.url:mainContent.plans.url);
+        input.dataset.url=((mainContent.plans!=undefined)?mainContent.plans.url:(mainContent.reports!=undefined)?mainContent.reports.url:mainContent.url);
+        // ((mainContent.plans==undefined)?mainContent.url:mainContent.plans.url);
         input.dataset.csrf = mainContent.csrf;
         form.appendChild(input);
     }
