@@ -243,7 +243,7 @@ class ReportController extends Controller
         $msg='Great! Plan Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
     }
-    private function storeReportAdmin(create_reports_admin_table $reports_admin, Report $report, int $purpose){
+    private function storeReportAdmin(create_reports_admin_table $reports_admin, Report $report, string $purpose){
         $reports_admin->reports()->associate($report);
         $reports_admin->purpose=$purpose;
         $reports_admin->save();
