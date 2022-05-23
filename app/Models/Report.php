@@ -66,10 +66,10 @@ class Report extends Model
     public function getRequiredData(string $editUrl):\stdClass{
         $pl = new \stdClass();
         $pl->id = $this->id;
-        $pl->date = $this->plan_date;
+        $pl->date = $this->report_date;
         $pl->field = $this->type_id;
         $pl->duration =Utility::getDurationId($this->duration) ;
-        $pl->showdate=date("d-M-Y", strtotime($this->plan_date));
+        $pl->showdate=date("d-M-Y", strtotime($this->report_date));
 
         $pl->url = route($editUrl);
         $pl->locplan = collect();
