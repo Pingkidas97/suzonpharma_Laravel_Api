@@ -234,13 +234,12 @@ class ReportController extends Controller
             }
         }
         $purpose=$report->adminPurpose;
-        dd($report->adminPurpose);
         if($purpose->count() == 0)
         {
             $reports_admin = new create_reports_admin_table();
             $this->storeReportAdmin($reports_admin, $report, $valueslocation_id["purpose"]);
         }else{
-            $this->storeReportAdmin($report->adminPurpose, $report, $valueslocation_id["purpose"]);
+            $this->storeReportAdmin($report->adminPurpose[0], $report, $valueslocation_id["purpose"]);
         }
         $msg='Great! Report Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
