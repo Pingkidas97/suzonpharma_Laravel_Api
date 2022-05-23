@@ -257,7 +257,7 @@ class ReportController extends Controller
         $report->work()->associate($values["type_id"]);
         $report->duration = Utility::getDurationName($values["duration"]);
         $report->report_date =$values["report_date"];
-        $report->planremarks_date =$values["remarks"];
+        $report->remarks =$values["remarks"];
         $report->employee_id=Auth::user()->id;
         $report->save();
         return $report;
