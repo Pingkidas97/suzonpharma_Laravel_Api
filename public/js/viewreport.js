@@ -212,10 +212,9 @@ document.querySelector('#mainSection').appendChild(left_section);
 }
 function showReportFormData(mainContent)
 {
-    alert("faghagjh");
     var form = createHtmlElement({tag:"form",id:"reportForm",className:'formDiv grid',style:'text-align:center;'});
     form.appendChild(createHtmlElement({tag:"label",innerText:'Date : '+((mainContent.plans!=undefined)?mainContent.plans.showdate:(mainContent.reports!=undefined)?mainContent.reports.showdate:mainContent.showdate),style:'grid-column: 1 / 3;'}));
-    form.appendChild(createHtmlElement({tag:"input",value:((mainContent.plans!=undefined)?mainContent.plans.date:(mainContent.reports!=undefined)?mainContent.reports.date:mainContent.date),id:"report_date",name:"report_date",type:"text"}));
+    form.appendChild(createHtmlElement({tag:"input",value:((mainContent.plans!=undefined)?mainContent.plans.date:(mainContent.reports!=undefined)?mainContent.reports.date:mainContent.date),id:"report_date",name:"report_date",type:"hidden"}));
     form.appendChild(createHtmlElement({tag:"input",disabled:'',name:"checked",type:"hidden"}));
     form.appendChild(createFieldSet({tag:"select",value:((mainContent.plans!=undefined)?mainContent.plans.field:(mainContent.reports!=undefined)?mainContent.reports.field:''),id:"type",name:"type_id",innerText:"Work Type",list:mainContent.works}));
     form.appendChild(createFieldSet({tag:"select",value:((mainContent.plans!=undefined)?mainContent.plans.duration:(mainContent.reports!=undefined)?mainContent.reports.duration:''),id:"duration",name:"duration",innerText:"Duration",list:mainContent.durations}));
@@ -225,7 +224,7 @@ function showReportFormData(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.reports==undefined)?"Add New Reportgjgjhg Details":'Edit Report Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.reports==undefined)?"Add New Report Details":'Edit Report Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);

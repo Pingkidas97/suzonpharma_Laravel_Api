@@ -405,7 +405,6 @@ function displayMainSection(mainContent){
 
         case "reportDateForm":
             showReportFormData(mainContent);
-            alert("script");
             closePopUpForm();
             if(!mainContent.disabled)    {
                 storePopUpForm();
