@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class LocationReport extends Model
 {
     use HasFactory;
+    public $timestamps=false;
     public function reports()
     {
         return $this->belongsTo(Report::class, "report_id");
