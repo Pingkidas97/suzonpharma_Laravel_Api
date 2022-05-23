@@ -240,7 +240,7 @@ class ReportController extends Controller
         }else{
             $this->storeReportAdmin($report->adminPurpose, $report, $valueslocation_id["purpose"]);
         }
-        $msg='Great! Plan Successfully Stored ';
+        $msg='Great! Report Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
     }
     private function storeReportAdmin(create_reports_admin_table $reports_admin, Report $report, string $purpose){
