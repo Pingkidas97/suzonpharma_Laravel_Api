@@ -265,9 +265,9 @@ class ReportController extends Controller
     private function checkForDoubleReport(array $values,Report $report)
     {
         if($values["duration"]==1){
-            $plans = Report::where("report_date", $values["report_date"])->where("id", "<>", $report->id)->get();
-            foreach($plans as $plan){
-                $plan->delete();
+            $reports = Report::where("report_date", $values["report_date"])->where("id", "<>", $report->id)->get();
+            foreach($reports as $report){
+                $report->delete();
             }
         }
     }
