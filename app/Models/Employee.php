@@ -144,7 +144,7 @@ class Employee extends Model
     {
         // $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-d");
         $endDate = $startDate->clone()->addMonth()->subDay()->format("Y-m-d");
-        $reports=$this->plans->whereBetween("report_date",[$startDate, $endDate]);
+        $reports=$this->reports->whereBetween("report_date",[$startDate, $endDate]);
         $retPlan = collect();
         foreach($reports as $report){
             $pl = new \stdClass;
