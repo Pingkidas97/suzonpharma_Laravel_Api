@@ -444,7 +444,7 @@ class ReportController extends Controller
         $firstday=$carbon->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
         $plan=$user->getMonthPlan("employee.plan.showPlanReport", $carbon);
-        $report=$user->getMonthReport("employee.report.getMonthReport", $carbon);
+        $report=$user->getMonthReport("employee.report.showMonthReport", $carbon);
         return response()->json(["type"=>"reportCalender","csrf"=>csrf_token(),
         "plans"=>$plan,"report"=>$report,
         "carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.report.store",),"works"=>Work::getAllWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.report.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.report.showNextCalender",$carbon),
