@@ -366,7 +366,7 @@ class ReportController extends Controller
         $LocationPlanTransit->save();
     }
     private function storeReportTransit(ReportTransitDetails $reportTransit, Report $report, float $distance, string $transport_mode){
-        dd($reportTransit->reports());
+        dd($reportTransit->reports()->associate($report));
         $reportTransit->reports()->associate($report);
         $reportTransit->distance=$distance;
         $reportTransit->transport_mode=$transport_mode;
