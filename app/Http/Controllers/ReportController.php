@@ -254,6 +254,7 @@ class ReportController extends Controller
         }
         return $report;
     }
+
     public function StoreReportAdminData(Request $request,Report $report)
     {
         // $reportCme=$report->reportCme;
@@ -295,6 +296,7 @@ class ReportController extends Controller
         $msg='Great! Report Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
     }
+
     public function StoreReportCmeData(Request $request,Report $report)
     {
         $rules=[
@@ -359,6 +361,30 @@ class ReportController extends Controller
         $msg='Great! Report Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
     }
+
+    public function StoreReportClosingWorkData(Request $request,Report $report)
+    {
+        $rules=[
+            "location_idTo"=>"required|integer|exists:locations,id|integer",
+            "location_idFrom"=>"required|integer|exists:locations,id|integer|different:location_idTo",
+            "km"=>"required|numeric",
+            "mode"=>"required|string",
+            ];
+        $valueslocation_id = $request->validate($rules);
+        $report=$this->StoreCommonReportData($request,$report,$rules);
+
+        $msg='Great! Report Successfully Stored ';
+        return response()->json(['message'=>$msg,],201);
+    }
+
+
+
+
+
+
+
+
+
     private function storeLocationReportTransit(LocationReportTransit $LocationPlanTransit,LocationReport $locationPlan, string $transitType){
         $LocationPlanTransit->LocationPlan()->associate($locationPlan);
         $LocationPlanTransit->transitType=$transitType;
@@ -428,8 +454,9 @@ class ReportController extends Controller
             case 2:
                 return $this->StoreReportCmeData($request,$report);
             case 3:
-                    return $this->StoreReportTransitData($request,$report);
-            // case 5:
+                return $this->StoreReportTransitData($request,$report);
+            case 5:
+                return $this->StoreReportClosingWorkData($request,$report);
             // case 6:
             // case 11:
             //     return $this->StoreOnlyOneLocation($request,$report);
