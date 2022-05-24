@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ReportsAdmin;
+use App\Models\ReportAdminDetails;
 use App\Models\Employee;
 use App\Models\LocationReport;
 use App\Models\Permission;
@@ -236,7 +236,7 @@ class ReportController extends Controller
         $purpose=$report->adminPurpose;
         if($purpose->count() == 0)
         {
-            $reports_admin = new ReportsAdmin();
+            $reports_admin = new ReportAdminDetails();
             $this->storeReportAdmin($reports_admin, $report, $valueslocation_id["purpose"]);
         }else{
             $this->storeReportAdmin($report->adminPurpose[0], $report, $valueslocation_id["purpose"]);
@@ -291,7 +291,7 @@ class ReportController extends Controller
         $reportCme->visit_count=$visit_count;
         $reportCme->save();
     }
-    private function storeReportAdmin(ReportsAdmin $reports_admin, Report $report, string $purpose){
+    private function storeReportAdmin(ReportAdminDetails $reports_admin, Report $report, string $purpose){
         $reports_admin->reports()->associate($report);
         $reports_admin->purpouse=$purpose;
         $reports_admin->save();

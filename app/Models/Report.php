@@ -31,7 +31,7 @@ class Report extends Model
     }
     public function adminPurpose()
     {
-        return $this->hasOne(ReportsAdmin::class, "report_id");
+        return $this->hasOne(ReportAdminDetails::class, "report_id");
     }
     public function deleteAdminPurpose(){
         if($this->adminPurpose!=null){
