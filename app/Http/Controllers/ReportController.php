@@ -365,8 +365,7 @@ class ReportController extends Controller
     public function StoreReportClosingWorkData(Request $request,Report $report)
     {
         $rules=[
-            "location_idTo"=>"required|integer|exists:locations,id|integer",
-            "location_idFrom"=>"required|integer|exists:locations,id|integer|different:location_idTo",
+            "location_id"=>"required|integer|exists:locations,id|integer",
             "km"=>"required|numeric",
             "mode"=>"required|string",
             ];
