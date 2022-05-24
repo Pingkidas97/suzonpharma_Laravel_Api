@@ -262,8 +262,8 @@ class ReportController extends Controller
             if($locationReports->count() == 0)
             {
                 $locationReport = new LocationReport;
-                $this->storeLocationPlan($locationReport, $report, $values["location_id"]);
-                $this->storeLocationPlanVisitable($locationReport, Visitable::find($values['visitable_id']));
+                $this->storeLocationReport($locationReport, $report, $values["location_id"]);
+                $this->storeLocationReportVisitable($locationReport, Visitable::find($values['visitable_id']));
             }else{
                 foreach($locationReports as $i => $locationReport){
                     if($i != 0){
@@ -272,7 +272,7 @@ class ReportController extends Controller
                         $this->storeLocationPlan($locationReport, $report, $ $values["location_id"]);
                         $locationReport->deleteTransits();
                         $locationReport->deleteVisitables();
-                        $this->storeLocationPlanVisitable($locationReport, Visitable::find($ $values['visitable_id']));
+                        $this->storeLocationReportVisitable($locationReport, Visitable::find($ $values['visitable_id']));
                     }
                 }
             }
@@ -434,7 +434,7 @@ class ReportController extends Controller
 
 
 
-    private function storeLocationPlanVisitable(LocationReport $locationPlan, Model $visitable){
+    private function storeLocationReportVisitable(LocationReport $locationPlan, Model $visitable){
         $locationReportVisitable = new LocationReportVisitable();
         $locationReportVisitable->LocationPlans()->associate($locationPlan);
         $locationReportVisitable->Visitable()->associate($visitable);
