@@ -13,7 +13,7 @@ class CreateReportsAdminTable extends Migration
      */
     public function up()
     {
-        Schema::create('reports_admin', function (Blueprint $table) {
+        Schema::create('reports_admins', function (Blueprint $table) {
             $table->foreignIdFor(Report::class);
             $table->primary("report_id");
             $table->text("purpouse");
@@ -28,6 +28,6 @@ class CreateReportsAdminTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('reports_admin');
+        Schema::dropIfExists('reports_admins');
     }
 }
