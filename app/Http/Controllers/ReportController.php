@@ -278,7 +278,7 @@ class ReportController extends Controller
         $adminPurpose=$report->adminPurpose;
         if($adminPurpose!=null){$report->deleteAdminPurpose();}
         $reportCme=$report->reportCme;
-        if($reportCme->count() == 0)
+        if($reportCme==null)
         {
             $reportCme = new ReportCmeDetails();
             $this->storeReportCme($reportCme, $report, $valueslocation_id["cost"],$valueslocation_id["noOf"]);
