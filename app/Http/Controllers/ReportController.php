@@ -272,7 +272,7 @@ class ReportController extends Controller
                         $this->storeLocationReport($locationReport, $report, $values["location_id"]);
                         $locationReport->deleteTransits();
                         $locationReport->deleteVisitables();
-                        $this->storeLocationReportVisitable($locationReport, Visitable::find($values['visitable_id'],$values['remarks']));
+                        $this->storeLocationReportVisitable($locationReport, Visitable::find($values['visitable_id']),$values['remarks']);
                     }
                 }
             }
