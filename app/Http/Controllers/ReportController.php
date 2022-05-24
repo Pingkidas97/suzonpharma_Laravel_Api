@@ -303,7 +303,7 @@ class ReportController extends Controller
             "noOf"=>"required|integer",
             ];
         $valueslocation_id = $request->validate($rules);
-
+        $report=$this->StoreCommonReportData($request,$report,$rules);
         // $rules = $this->getReportValidationRule($rules);
         // $values = $request->validate($rules);
         // $this->checkForSubmitPermissionReport($values);
@@ -346,7 +346,7 @@ class ReportController extends Controller
             "mode"=>"required|string",
             ];
         $valueslocation_id = $request->validate($rules);
-
+        $report=$this->StoreCommonReportData($request,$report,$rules);
 
         $reportTransit=$report->reportTransit;
         if($reportTransit==null)
@@ -366,10 +366,7 @@ class ReportController extends Controller
         $LocationPlanTransit->save();
     }
     private function storeReportTransit(ReportTransitDetails $reportTransit, Report $report, float $distance, string $transport_mode){
-        // dd($reportTransit->reports()->associate($report));
-        // $reportTransit->reports()->associate($report);
-        dd($report['id']);
-        $reportTransit->report_id=$report['id'];
+        $reportTransit->reports()->associate($report);
         $reportTransit->distance=$distance;
         $reportTransit->transport_mode=$transport_mode;
         $reportTransit->save();
