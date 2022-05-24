@@ -234,7 +234,7 @@ class ReportController extends Controller
             }
         }
         $reportCme=$report->reportCme;
-        if($reportCme->count()!=0){$report->deleteReportCme();}
+        if($reportCme->count()!=0){$report->deleteReportCme;}
         $purpose=$report->adminPurpose;
         if($purpose==null /*$purpose->count() == 0|| */)
         {
