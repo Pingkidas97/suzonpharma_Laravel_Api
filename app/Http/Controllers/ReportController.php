@@ -10,7 +10,9 @@ use App\Models\Report;
 use App\Models\Reportcallnotes;
 use App\Models\ReportFieldwork;
 use App\Models\locationReports;
+use App\Models\LocationReportTransit;
 use App\Models\ReportCmeDetails;
+use App\Models\ReportTransitDetails;
 use App\Models\User;
 use App\Models\Utility;
 use App\Models\Work;
@@ -214,19 +216,41 @@ class ReportController extends Controller
         $this->checkForSubmitPermissionReport($values);
         $this->checkForDoubleReport($values,$report);
         $report = $this->storeReportModel($values,$report);
-        $locationReports = $report->locationReports;
-        if($locationReports->count() == 0)
+        if(($values['type_id']!=3) && ($values['type_id']!=10))
         {
-            $locationReport = new LocationReport();
-            $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
-        }else{
-            foreach($locationReports as $i => $locationReport){
-                if($i != 0){
-                    $locationReport->delete();
-                }else{
-                    $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
+            $locationReports = $report->locationReports;
+            if($locationReports->count() == 0)
+            {
+                $locationReport = new LocationReport();
+                $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
+            }else{
+                foreach($locationReports as $i => $locationReport){
+                    if($i != 0){
+                        $locationReport->delete();
+                    }else{
+                        $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
+                    }
                 }
             }
+        }
+        else if($values['type_id']==3)
+        {
+            $locationReports = $report->locationReports;
+            $count = $locationReports->count()<2?1:$locationReports->count()-1;
+            for(;$count>-1;$count--){
+                if($count > 1){
+                    $locationReports[$count]->delete();
+                }else{
+                    $locationTypeName = ($count == 0)?"location_idTo":"location_idFrom";
+                    $locationType = ($count == 0)? "to":"from";
+                    $locationReport = $locationplans[$count]??new LocationReport();
+                    $locationReport->deleteVisitables();
+                    $this->storeLocationPlan($locationReport, $report, $values[$locationTypeName]);
+                    $locationReportTransit = $locationReport->locationPlanTransits??new LocationReportTransit();
+                    $this->storeLocationReportTransit($locationReportTransit,$locationReport,$locationType,$values['remarks']);
+                }
+            }
+
         }
         return $report;
     }
@@ -312,12 +336,48 @@ class ReportController extends Controller
         $msg='Great! Report Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
     }
+
+    public function StoreReportTransitData(Request $request,Report $report)
+    {
+        $rules=[
+            "location_idTo"=>"required|integer|exists:locations,id|integer",
+            "location_idFrom"=>"required|integer|exists:locations,id|integer|different:location_idTo",
+            "km"=>"required|numeric",
+            "mode"=>"required|string",
+            ];
+        $valueslocation_id = $request->validate($rules);
+
+
+        $reportTransit=$report->reportTransit;
+        if($reportTransit==null)
+        {
+            $reportTransit = new ReportTransitDetails();
+            $this->storeReportTransit($reportTransit, $report, $valueslocation_id["km"],$valueslocation_id["mode"]);
+        }else{
+            $this->storeReportTransit($report->reportTransit, $report, $valueslocation_id["lm"],$valueslocation_id["mode"]);
+        }
+        $msg='Great! Report Successfully Stored ';
+        return response()->json(['message'=>$msg,],201);
+    }
+    private function storeLocationReportTransit(LocationReportTransit $LocationPlanTransit,LocationReport $locationPlan, string $transitType , string $remarks){
+        $LocationPlanTransit->LocationPlan()->associate($locationPlan);
+        $LocationPlanTransit->transitType=$transitType;
+        $LocationPlanTransit->remarks=$remarks;
+        $LocationPlanTransit->save();
+    }
+    private function storeReportTransit(ReportTransitDetails $reportTransit, Report $report, float $distance, string $transport_mode){
+        $reportTransit->reports()->associate($report);
+        $reportTransit->cost=$distance;
+        $reportTransit->transport_mode=$transport_mode;
+        $reportTransit->save();
+    }
     private function storeReportCme(ReportCmeDetails $reportCme, Report $report, float $cost, int $visit_count){
         $reportCme->reports()->associate($report);
         $reportCme->cost=$cost;
         $reportCme->visit_count=$visit_count;
         $reportCme->save();
     }
+
     private function storeReportAdmin(ReportAdminDetails $reports_admin, Report $report, string $purpose){
         $reports_admin->reports()->associate($report);
         $reports_admin->purpouse=$purpose;
@@ -368,14 +428,15 @@ class ReportController extends Controller
                 return $this->StoreReportAdminData($request,$report);
             case 2:
                 return $this->StoreReportCmeData($request,$report);
+            case 3:
+                    return $this->StoreReportTransitData($request,$report);
             // case 5:
             // case 6:
             // case 11:
             //     return $this->StoreOnlyOneLocation($request,$report);
             // case 8:
             //     return $this->StoreOnlyCampLocation($request,$report);
-            // case 3:
-            //     return $this->StoreTransitLocation($request,$report);
+            //
             // case 10:
             //     return $this->StoreFieldWorkdata($request,$report);
             default:

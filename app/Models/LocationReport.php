@@ -56,3 +56,5 @@ class LocationReport extends Model
         return $lp;
     }
 }
+
+
