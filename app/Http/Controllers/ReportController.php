@@ -247,7 +247,7 @@ class ReportController extends Controller
                     $locationReport->deleteVisitables();
                     $this->storeLocationReport($locationReport, $report, $values[$locationTypeName]);
                     $locationReportTransit = $locationReport->locationPlanTransits??new LocationReportTransit();
-                    $this->storeLocationReportTransit($locationReportTransit,$locationReport,$locationType,$values['remarks']);
+                    $this->storeLocationReportTransit($locationReportTransit,$locationReport,$locationType);
                 }
             }
 
@@ -359,10 +359,9 @@ class ReportController extends Controller
         $msg='Great! Report Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
     }
-    private function storeLocationReportTransit(LocationReportTransit $LocationPlanTransit,LocationReport $locationPlan, string $transitType , string $remarks){
+    private function storeLocationReportTransit(LocationReportTransit $LocationPlanTransit,LocationReport $locationPlan, string $transitType){
         $LocationPlanTransit->LocationPlan()->associate($locationPlan);
         $LocationPlanTransit->transitType=$transitType;
-        $LocationPlanTransit->remarks=$remarks;
         $LocationPlanTransit->save();
     }
     private function storeReportTransit(ReportTransitDetails $reportTransit, Report $report, float $distance, string $transport_mode){
