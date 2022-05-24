@@ -39,7 +39,7 @@ class Report extends Model
 
     public function reportCme()
     {
-        return $this->hasMany(ReportCmeDetails::class, "report_id");
+        return $this->hasOne(ReportCmeDetails::class, "report_id");
     }
     public function deleteReportCme(){
         if($this->reportCme!=null){
