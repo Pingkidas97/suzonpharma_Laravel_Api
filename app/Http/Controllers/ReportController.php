@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ReportAdminDetails;
 use App\Models\Employee;
+use App\Models\Location;
 use App\Models\LocationReport;
 use App\Models\Permission;
 use App\Models\Report;
@@ -11,13 +12,16 @@ use App\Models\Reportcallnotes;
 use App\Models\ReportFieldwork;
 use App\Models\locationReports;
 use App\Models\LocationReportTransit;
+use App\Models\LocationReportVisitable;
 use App\Models\ReportCmeDetails;
 use App\Models\ReportTransitDetails;
 use App\Models\User;
 use App\Models\Utility;
+use App\Models\Visitable;
 use App\Models\Work;
 use Carbon\Carbon;
 use DateTime;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use phpDocumentor\Reflection\Types\Nullable;
@@ -216,7 +220,7 @@ class ReportController extends Controller
         $this->checkForSubmitPermissionReport($values);
         $this->checkForDoubleReport($values,$report);
         $report = $this->storeReportModel($values,$report);
-        if(($values['type_id']!=3) && ($values['type_id']!=10))
+        if(($values['type_id']!=3) && ($values['type_id']!=10) && ($values['type_id']!=8))
         {
             $locationReports = $report->locationReports;
             if($locationReports->count() == 0)
@@ -248,6 +252,28 @@ class ReportController extends Controller
                     $this->storeLocationReport($locationReport, $report, $values[$locationTypeName]);
                     $locationReportTransit = $locationReport->locationPlanTransits??new LocationReportTransit();
                     $this->storeLocationReportTransit($locationReportTransit,$locationReport,$locationType);
+                }
+            }
+
+        }
+        else  if($values['type_id']==8)
+        {
+            $locationReports = $report->locationReports;
+            if($locationReports->count() == 0)
+            {
+                $locationReport = new LocationReport;
+                $this->storeLocationPlan($locationReport, $report, $ $values["location_id"]);
+                $this->storeLocationPlanVisitable($locationReport, Visitable::find($ $values['visitable_id']));
+            }else{
+                foreach($locationReports as $i => $locationReport){
+                    if($i != 0){
+                        $locationReport->delete();
+                    }else{
+                        $this->storeLocationPlan($locationReport, $report, $ $values["location_id"]);
+                        $locationReport->deleteTransits();
+                        $locationReport->deleteVisitables();
+                        $this->storeLocationPlanVisitable($locationReport, Visitable::find($ $values['visitable_id']));
+                    }
                 }
             }
 
@@ -367,7 +393,37 @@ class ReportController extends Controller
         $rules=[
             "location_id"=>"required|integer|exists:locations,id|integer",
             ];
-        $valueslocation_id = $request->validate($rules);
+        $report=$this->StoreCommonReportData($request,$report,$rules);
+
+        $msg='Great! Report Successfully Stored ';
+        return response()->json(['message'=>$msg,],201);
+    }
+
+
+    public function StoreReportCampData(Request $request,Report $report)
+    {
+        $rules=[
+            'location_id'=>"required|integer|exists:locations,id|integer",
+            'visitable_id'=>"required|integer|exists:visitables,id|integer",
+            ];
+        $user=Auth::user();
+        $valuesvisitable_id = $request->validate($rules);
+        if(! $user->getAllPlanDoctorLocation()->pluck('id')->contains($valuesvisitable_id['location_id']))
+        {
+            return response()->json([
+                'message'=>"The given data was invalid.",
+                "errors"=>[
+                    "location_id"=>"You Cannot Camp / Campaign In This Location",
+                ],],422);
+        }
+        if(! Location::find($valuesvisitable_id['location_id'])->getLocationDoctors()->pluck('id')->contains($valuesvisitable_id['visitable_id']))
+        {
+            return response()->json([
+                'message'=>"The given data was invalid.",
+                "errors"=>[
+                    "visitable_id"=>"You Cannot Camp / Campaign For This Doctor In This Location",
+                ],],422);
+        }
         $report=$this->StoreCommonReportData($request,$report,$rules);
 
         $msg='Great! Report Successfully Stored ';
@@ -378,9 +434,12 @@ class ReportController extends Controller
 
 
 
-
-
-
+    private function storeLocationPlanVisitable(LocationReport $locationPlan, Model $visitable){
+        $locationReportVisitable = new LocationReportVisitable();
+        $locationReportVisitable->LocationPlans()->associate($locationPlan);
+        $locationReportVisitable->Visitable()->associate($visitable);
+        $locationReportVisitable->save();
+    }
 
     private function storeLocationReportTransit(LocationReportTransit $LocationPlanTransit,LocationReport $locationPlan, string $transitType){
         $LocationPlanTransit->LocationPlan()->associate($locationPlan);
@@ -456,10 +515,8 @@ class ReportController extends Controller
             case 6:
             case 11:
                 return $this->StoreReportClosingWorkCnfCycleMeetingData($request,$report);
-
-            //     return $this->StoreOnlyOneLocation($request,$report);
-            // case 8:
-            //     return $this->StoreOnlyCampLocation($request,$report);
+            case 8:
+                return $this->StoreReportCampData($request,$report);
             //
             // case 10:
             //     return $this->StoreFieldWorkdata($request,$report);
