@@ -234,7 +234,7 @@ class ReportController extends Controller
             }
         }
         $purpose=$report->adminPurpose;
-        dd($purpose);
+        // dd($purpose);
         if($purpose->count() == 0|| $purpose==null)
         {
             $reports_admin = new ReportAdminDetails();
