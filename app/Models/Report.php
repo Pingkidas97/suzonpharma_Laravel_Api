@@ -46,6 +46,11 @@ class Report extends Model
             $this->reportCme->delete();
         }
     }
+    public function reportTransit()
+    {
+        return $this->hasOne(ReportTransitDetails::class, "report_id");
+    }
+
     public function work()
     {
         return $this->belongsTo(Work::class, "type_id");
