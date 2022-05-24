@@ -399,7 +399,7 @@ function fieldDetailsContentReport(mainContent)
                         break;
                     case "purpose":
                         for (let index = 0; index < element1.count; index++) {
-                            var value=((mainContent.reports!=undefined)?mainContent.reports.purpouse[0].purpouse:'');
+                            var value=((mainContent.reports!=undefined)?mainContent.reports.purpouse.purpouse:'');
                             div.appendChild(createFieldSet({tag:"textarea",value:value,id:'purpose',name:'purpose',innerText:'Purpose'}));
                         }
                         break;
