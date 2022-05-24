@@ -366,8 +366,6 @@ class ReportController extends Controller
     {
         $rules=[
             "location_id"=>"required|integer|exists:locations,id|integer",
-            "km"=>"required|numeric",
-            "mode"=>"required|string",
             ];
         $valueslocation_id = $request->validate($rules);
         $report=$this->StoreCommonReportData($request,$report,$rules);
