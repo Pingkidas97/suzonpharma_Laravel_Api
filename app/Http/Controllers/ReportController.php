@@ -209,7 +209,7 @@ class ReportController extends Controller
     public function StoreReportAdminData(Request $request,Report $report)
     {
         $reportCme=$report->reportCme;
-        if($reportCme->count()!=0){ReportCmeDetails::find($reportCme['report_id'])->delete();}
+        if($reportCme->count()!=0){$report->deleteReportCme();}
         $rules=[
             "location_id"=>"required|integer|exists:locations,id|integer",
             "purpose"=>"required|string",
