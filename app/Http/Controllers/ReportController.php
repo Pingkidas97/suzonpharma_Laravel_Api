@@ -235,7 +235,7 @@ class ReportController extends Controller
         }
         $purpose=$report->adminPurpose;
         // dd($purpose);
-        if($purpose->count() == 0|| $purpose==null)
+        if($purpose==null /*$purpose->count() == 0|| */)
         {
             $reports_admin = new ReportAdminDetails();
             $this->storeReportAdmin($reports_admin, $report, $valueslocation_id["purpose"]);
