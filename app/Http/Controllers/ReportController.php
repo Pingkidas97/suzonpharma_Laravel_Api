@@ -362,7 +362,7 @@ class ReportController extends Controller
         return response()->json(['message'=>$msg,],201);
     }
 
-    public function StoreReportClosingWorkData(Request $request,Report $report)
+    public function StoreReportClosingWorkCnfCycleMeetingData(Request $request,Report $report)
     {
         $rules=[
             "location_id"=>"required|integer|exists:locations,id|integer",
@@ -453,9 +453,10 @@ class ReportController extends Controller
             case 3:
                 return $this->StoreReportTransitData($request,$report);
             case 5:
-                return $this->StoreReportClosingWorkData($request,$report);
-            // case 6:
-            // case 11:
+            case 6:
+            case 11:
+                return $this->StoreReportClosingWorkCnfCycleMeetingData($request,$report);
+
             //     return $this->StoreOnlyOneLocation($request,$report);
             // case 8:
             //     return $this->StoreOnlyCampLocation($request,$report);
