@@ -354,7 +354,7 @@ class ReportController extends Controller
             $reportTransit = new ReportTransitDetails();
             $this->storeReportTransit($reportTransit, $report, $valueslocation_id["km"],$valueslocation_id["mode"]);
         }else{
-            $this->storeReportTransit($report->reportTransit, $report, $valueslocation_id["lm"],$valueslocation_id["mode"]);
+            $this->storeReportTransit($report->reportTransit, $report, $valueslocation_id["km"],$valueslocation_id["mode"]);
         }
         $msg='Great! Report Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
@@ -367,7 +367,7 @@ class ReportController extends Controller
     }
     private function storeReportTransit(ReportTransitDetails $reportTransit, Report $report, float $distance, string $transport_mode){
         $reportTransit->reports()->associate($report);
-        $reportTransit->cost=$distance;
+        $reportTransit->distance=$distance;
         $reportTransit->transport_mode=$transport_mode;
         $reportTransit->save();
     }
