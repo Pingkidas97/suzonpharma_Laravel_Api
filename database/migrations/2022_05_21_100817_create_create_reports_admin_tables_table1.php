@@ -14,13 +14,13 @@ class CreateCreateReportsAdminTablesTable extends Migration
      */
     public function up()
     {
-        Schema::create('reports_admin', function (Blueprint $table) {
-            $table->foreignIdFor(Report::class);
-            $table->primary("report_id");
-            $table->text("purpouse");
-            $table->timestamps();
-        });
-    }
+    //     Schema::create('reports_admin', function (Blueprint $table) {
+    //         $table->foreignIdFor(Report::class);
+    //         $table->primary("report_id");
+    //         $table->text("purpouse");
+    //         $table->timestamps();
+    //     });
+    // }
 
     /**
      * Reverse the migrations.
