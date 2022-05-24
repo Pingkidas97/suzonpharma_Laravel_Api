@@ -245,7 +245,7 @@ class ReportController extends Controller
                     $locationType = ($count == 0)? "to":"from";
                     $locationReport = $locationplans[$count]??new LocationReport();
                     $locationReport->deleteVisitables();
-                    $this->storeLocationPlan($locationReport, $report, $values[$locationTypeName]);
+                    $this->storeLocationReport($locationReport, $report, $values[$locationTypeName]);
                     $locationReportTransit = $locationReport->locationPlanTransits??new LocationReportTransit();
                     $this->storeLocationReportTransit($locationReportTransit,$locationReport,$locationType,$values['remarks']);
                 }
