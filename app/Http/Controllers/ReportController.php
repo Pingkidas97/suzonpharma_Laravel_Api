@@ -247,7 +247,7 @@ class ReportController extends Controller
                 }else{
                     $locationTypeName = ($count == 0)?"location_idTo":"location_idFrom";
                     $locationType = ($count == 0)? "to":"from";
-                    $locationReport = $locationplans[$count]??new LocationReport();
+                    $locationReport = $LocationReports[$count]??new LocationReport();
                     $locationReport->deleteVisitables();
                     $this->storeLocationReport($locationReport, $report, $values[$locationTypeName]);
                     $locationReportTransit = $locationReport->locationPlanTransits??new LocationReportTransit();
@@ -269,7 +269,7 @@ class ReportController extends Controller
                     if($i != 0){
                         $locationReport->delete();
                     }else{
-                        $this->storeLocationPlan($locationReport, $report, $ $values["location_id"]);
+                        $this->storeLocationReport($locationReport, $report, $ $values["location_id"]);
                         $locationReport->deleteTransits();
                         $locationReport->deleteVisitables();
                         $this->storeLocationReportVisitable($locationReport, Visitable::find($ $values['visitable_id']));
@@ -436,7 +436,7 @@ class ReportController extends Controller
 
     private function storeLocationReportVisitable(LocationReport $locationPlan, Model $visitable){
         $locationReportVisitable = new LocationReportVisitable();
-        $locationReportVisitable->LocationPlans()->associate($locationPlan);
+        $locationReportVisitable->LocationReports()->associate($locationPlan);
         $locationReportVisitable->Visitable()->associate($visitable);
         $locationReportVisitable->save();
     }
