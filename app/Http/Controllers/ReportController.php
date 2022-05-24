@@ -269,10 +269,10 @@ class ReportController extends Controller
                     if($i != 0){
                         $locationReport->delete();
                     }else{
-                        $this->storeLocationReport($locationReport, $report, $ $values["location_id"]);
+                        $this->storeLocationReport($locationReport, $report, $values["location_id"]);
                         $locationReport->deleteTransits();
                         $locationReport->deleteVisitables();
-                        $this->storeLocationReportVisitable($locationReport, Visitable::find($ $values['visitable_id']));
+                        $this->storeLocationReportVisitable($locationReport, Visitable::find($values['visitable_id'],$values['remarks']));
                     }
                 }
             }
@@ -434,10 +434,11 @@ class ReportController extends Controller
 
 
 
-    private function storeLocationReportVisitable(LocationReport $locationPlan, Model $visitable){
+    private function storeLocationReportVisitable(LocationReport $locationPlan, Model $visitable,string $remarks){
         $locationReportVisitable = new LocationReportVisitable();
         $locationReportVisitable->LocationReports()->associate($locationPlan);
         $locationReportVisitable->Visitable()->associate($visitable);
+        $locationReportVisitable->remarks=$remarks;
         $locationReportVisitable->save();
     }
 
