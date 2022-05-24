@@ -262,8 +262,8 @@ class ReportController extends Controller
             if($locationReports->count() == 0)
             {
                 $locationReport = new LocationReport;
-                $this->storeLocationPlan($locationReport, $report, $ $values["location_id"]);
-                $this->storeLocationPlanVisitable($locationReport, Visitable::find($ $values['visitable_id']));
+                $this->storeLocationPlan($locationReport, $report, $values["location_id"]);
+                $this->storeLocationPlanVisitable($locationReport, Visitable::find($values['visitable_id']));
             }else{
                 foreach($locationReports as $i => $locationReport){
                     if($i != 0){
