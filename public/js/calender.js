@@ -107,7 +107,7 @@ function initialiseCalender(mainContent)
                         td.classList.add("editPlan");
                         break;
                     case 6:
-                        td.style="color:black;";
+                        td.style="color:orange;";
                         td.classList.add("editHalfPlan");
                         td.dataset.FirstUrl=reportVisits[0].storeUrl;
                         td.dataset.FirstClass='editPlan';
@@ -131,7 +131,7 @@ function initialiseCalender(mainContent)
                         td.dataset.csrf=mainContent.csrf;
                         break;
                     case 8:
-                        td.style="color:yellow;";
+                        td.style="color:orange;";
                         td.classList.add("editHalfPlan");
                         td.dataset.FirstUrl=reportVisits[0].storeUrl;
                         td.dataset.SecondUrl=planVisits[1].storeUrl;
