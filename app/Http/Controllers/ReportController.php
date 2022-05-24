@@ -233,8 +233,9 @@ class ReportController extends Controller
                 }
             }
         }
+        $reportCme=$report->reportCme;
+        if($reportCme->count()!=0){$report->deleteReportCme();}
         $purpose=$report->adminPurpose;
-        // dd($purpose);
         if($purpose==null /*$purpose->count() == 0|| */)
         {
             $reports_admin = new ReportAdminDetails();
@@ -273,8 +274,8 @@ class ReportController extends Controller
                 }
             }
         }
-        // $adminPurpose=$report->adminPurpose;
-        // if($adminPurpose->count()!=0){$report->deleteAdminPurpose();}
+        $adminPurpose=$report->adminPurpose;
+        if($adminPurpose!=null){$report->deleteAdminPurpose();}
         $reportCme=$report->reportCme;
         if($reportCme->count() == 0)
         {

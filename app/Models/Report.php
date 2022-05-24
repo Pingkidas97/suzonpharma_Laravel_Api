@@ -43,6 +43,11 @@ class Report extends Model
     {
         return $this->hasMany(ReportCmeDetails::class, "report_id");
     }
+    public function deleteReportCme(){
+        if($this->reportCme!=null){
+            $this->reportCme->delete();
+        }
+    }
     public function work()
     {
         return $this->belongsTo(Work::class, "type_id");
