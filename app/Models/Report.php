@@ -50,7 +50,11 @@ class Report extends Model
     {
         return $this->hasOne(ReportTransitDetails::class, "report_id");
     }
-
+    public function deleteReportTransit(){
+        if($this->reportTransit!=null){
+            $this->reportTransit->delete();
+        }
+    }
     public function work()
     {
         return $this->belongsTo(Work::class, "type_id");

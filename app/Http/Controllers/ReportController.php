@@ -232,6 +232,8 @@ class ReportController extends Controller
                     if($i != 0){
                         $locationReport->delete();
                     }else{
+                        $locationReport->deleteTransits();
+                        $locationReport->deleteVisitables();
                         $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
                     }
                 }
@@ -283,41 +285,22 @@ class ReportController extends Controller
 
     public function StoreReportAdminData(Request $request,Report $report)
     {
-        $reportCme=$report->reportCme;
-        if($reportCme!=null){$report->deleteReportCme();}
+        $report->deleteReportCme();
+        $report->deleteReportTransit();
         $rules=[
             "location_id"=>"required|integer|exists:locations,id|integer",
             "purpose"=>"required|string",
             ];
         $valueslocation_id = $request->validate($rules);
 
-        // $rules = $this->getReportValidationRule($rules);
-        // $values = $request->validate($rules);
-        // $this->checkForSubmitPermissionReport($values);
-        // $this->checkForDoubleReport($values,$report);
-        // $report = $this->storeReportModel($values,$report);
-        // $locationReports = $report->locationReports;
-        // if($locationReports->count() == 0)
-        // {
-        //     $locationReport = new LocationReport();
-        //     $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
-        // }else{
-        //     foreach($locationReports as $i => $locationReport){
-        //         if($i != 0){
-        //             $locationReport->delete();
-        //         }else{
-        //             $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
-        //         }
-        //     }
-        // }
         $report=$this->StoreCommonReportData($request,$report,$rules);
         $purpose=$report->adminPurpose;
-        if($purpose==null /*$purpose->count() == 0|| */)
+        if($purpose==null)
         {
             $reports_admin = new ReportAdminDetails();
             $this->storeReportAdmin($reports_admin, $report, $valueslocation_id["purpose"]);
         }else{
-            $this->storeReportAdmin($report->adminPurpose[0], $report, $valueslocation_id["purpose"]);
+            $this->storeReportAdmin($report->adminPurpose, $report, $valueslocation_id["purpose"]);
         }
         $msg='Great! Report Successfully Stored ';
         return response()->json(['message'=>$msg,],201);
@@ -325,8 +308,8 @@ class ReportController extends Controller
 
     public function StoreReportCmeData(Request $request,Report $report)
     {
-        $adminPurpose=$report->adminPurpose;
-        if($adminPurpose!=null){$report->deleteAdminPurpose();}
+        $report->deleteAdminPurpose();
+        $report->deleteReportTransit();
         $rules=[
             "location_id"=>"required|integer|exists:locations,id|integer",
             "cost"=>"required|numeric",
@@ -334,27 +317,6 @@ class ReportController extends Controller
             ];
         $valueslocation_id = $request->validate($rules);
         $report=$this->StoreCommonReportData($request,$report,$rules);
-        // $rules = $this->getReportValidationRule($rules);
-        // $values = $request->validate($rules);
-        // $this->checkForSubmitPermissionReport($values);
-        // $this->checkForDoubleReport($values,$report);
-        // $report = $this->storeReportModel($values,$report);
-        // $locationReports = $report->locationReports;
-        // if($locationReports->count() == 0)
-        // {
-        //     $locationReport = new LocationReport();
-        //     $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
-        // }else{
-        //     foreach($locationReports as $i => $locationReport){
-        //         if($i != 0){
-        //             $locationReport->delete();
-        //         }else{
-        //             $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
-        //         }
-        //     }
-        // }
-        // $adminPurpose=$report->adminPurpose;
-        // if($adminPurpose!=null){$report->deleteAdminPurpose();}
         $reportCme=$report->reportCme;
         if($reportCme==null)
         {
@@ -369,6 +331,8 @@ class ReportController extends Controller
 
     public function StoreReportTransitData(Request $request,Report $report)
     {
+        $report->deleteAdminPurpose();
+        $report->deleteReportCme();
         $rules=[
             "location_idTo"=>"required|integer|exists:locations,id|integer",
             "location_idFrom"=>"required|integer|exists:locations,id|integer|different:location_idTo",
@@ -392,6 +356,9 @@ class ReportController extends Controller
 
     public function StoreReportClosingWorkCnfCycleMeetingData(Request $request,Report $report)
     {
+        $report->deleteReportTransit();
+        $report->deleteReportCme();
+        $report->deleteAdminPurpose();
         $rules=[
             "location_id"=>"required|integer|exists:locations,id|integer",
             ];
