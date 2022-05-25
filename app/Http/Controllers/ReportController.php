@@ -38,10 +38,7 @@ class ReportController extends Controller
         elseif(get_class(Auth::user()) == Employee::class){
             $selectedEmployee = Auth::user();
         }
-        // else
-        // {
 
-        // }
         $responseArray['employees'] = $this->getEmployees(/*$selectedEmployee??*/Auth::user(),$selectedEmployee);
         if(isset($selectedEmployee)){
             $responseArray["reportMonthYears"] = $this->getReportMonthYears($selectedEmployee, empty($request->month_year)?null:$request->month_year);
@@ -101,117 +98,117 @@ class ReportController extends Controller
 
     }
 
-    // private function getEmployees($user, $selectedEmployee){
-    //     $employeesArray = [];
-    //     if(get_class($user) == User::class)
-    //     {
-    //         $employees = Employee::all();
-    //         $employeeArray["selected"] = $selectedEmployee;
-    //     }else{
-    //         $employees = $user->getAllEmployees();
-    //         $employeeArray["selected"] = $selectedEmployee??$user->id;
-    //     }
-    //     foreach($employees as $employee){
-    //         $employeeArray[$employee->id]="$employee->name(".$employee->headQuarter->name.")";
-    //     }
-    //     $employeesArray["employees"] = $employeeArray;
-    //     //return response()->json(["employees"=>$employeeArray]);
-    //     return $employeesArray;
+    private function getEmployees($user, $selectedEmployee){
+        $employeesArray = [];
+        if(get_class($user) == User::class)
+        {
+            $employees = Employee::all();
+            $employeeArray["selected"] = $selectedEmployee;
+        }else{
+            $employees = $user->getAllEmployees();
+            $employeeArray["selected"] = $selectedEmployee??$user->id;
+        }
+        foreach($employees as $employee){
+            $employeeArray[$employee->id]="$employee->name(".$employee->headQuarter->name.")";
+        }
+        $employeesArray["employees"] = $employeeArray;
+        //return response()->json(["employees"=>$employeeArray]);
+        return $employeesArray;
 
-    // }
-    // private function getReportMonthYears(Employee $user, $selectedDate = null){
-    //     $dates = $user->reports->pluck('report_date');
-    //     if($dates->count() == 0){
-    //         $dates = collect([Carbon::now()->format('Y-m-d')]);
-    //     }
-    //     $date = $dates->max();
-    //     $dates = $dates->sort()->transform(function($val, $i){
-    //         return date("M-Y", strtotime($val));
-    //     })->unique();
-    //     $report_dates["dates"]=$dates->values()->all();
-    //     if($selectedDate == null || !$dates->contains($selectedDate)){
-    //         $selectedDate = date("M-Y", strtotime($date));
-    //     }
-    //     $report_dates["selected"] = $selectedDate;
+    }
+    private function getReportMonthYears(Employee $user, $selectedDate = null){
+        $dates = $user->reports->pluck('report_date');
+        if($dates->count() == 0){
+            $dates = collect([Carbon::now()->format('Y-m-d')]);
+        }
+        $date = $dates->max();
+        $dates = $dates->sort()->transform(function($val, $i){
+            return date("M-Y", strtotime($val));
+        })->unique();
+        $report_dates["dates"]=$dates->values()->all();
+        if($selectedDate == null || !$dates->contains($selectedDate)){
+            $selectedDate = date("M-Y", strtotime($date));
+        }
+        $report_dates["selected"] = $selectedDate;
 
-    //     return $report_dates;
-    // }
+        return $report_dates;
+    }
 
-    // private function getReportDates(Employee $employee, $selectedMonth, $selectedDate){
-    //     if($selectedMonth == null){
-    //         $selectedMonth = Carbon::now()->format("M-Y");
-    //     }
-    //     $dates = $employee->reports->pluck("report_date")->filter(
-    //         function($val, $i) use ($selectedMonth){
-    //             return date("M-Y", strtotime($val)) == $selectedMonth;
-    //         }
-    //     );
-    //     if($dates->count() == 0){
-    //         $dates = collect([Carbon::now()->format("Y-m-d")]);
-    //     }
-    //     $date = $dates->max();
-    //     $dates = $dates->sort()->transform(
-    //         function($val, $i){
-    //             return date("d", strtotime($val));
-    //         }
-    //     )->unique();
-    //     if($selectedDate == null || !$dates->contains($selectedDate)){
-    //         $selectedDate = date("d", strtotime($date));
-    //     }
-    //     $report_dates["selected"] = $selectedDate??date("d", strtotime($dates->max()));
-    //     $report_dates["dates"] = $dates->values()->all();
-    //     return $report_dates;
-    // }
+    private function getReportDates(Employee $employee, $selectedMonth, $selectedDate){
+        if($selectedMonth == null){
+            $selectedMonth = Carbon::now()->format("M-Y");
+        }
+        $dates = $employee->reports->pluck("report_date")->filter(
+            function($val, $i) use ($selectedMonth){
+                return date("M-Y", strtotime($val)) == $selectedMonth;
+            }
+        );
+        if($dates->count() == 0){
+            $dates = collect([Carbon::now()->format("Y-m-d")]);
+        }
+        $date = $dates->max();
+        $dates = $dates->sort()->transform(
+            function($val, $i){
+                return date("d", strtotime($val));
+            }
+        )->unique();
+        if($selectedDate == null || !$dates->contains($selectedDate)){
+            $selectedDate = date("d", strtotime($date));
+        }
+        $report_dates["selected"] = $selectedDate??date("d", strtotime($dates->max()));
+        $report_dates["dates"] = $dates->values()->all();
+        return $report_dates;
+    }
 
-    // private function getReports(Employee $employee, $selectedMonth, $selectedDate, $page){
-    //     if($page == null)$page = 1;
-    //     $count = 7;
-    //     $date=date('Y-m-d',strtotime($selectedDate.'-'.$selectedMonth));
-    //     $reports = $employee->reports->load(["visitable"])->where("report_date",$date);
+    private function getReports(Employee $employee, $selectedMonth, $selectedDate, $page){
+        if($page == null)$page = 1;
+        $count = 7;
+        $date=date('Y-m-d',strtotime($selectedDate.'-'.$selectedMonth));
+        $reports = $employee->reports->load(["visitable"])->where("report_date",$date);
 
-    //     $lastPage = ($reports->count()%$count == 0 && $reports->count() > 0)? intdiv($reports->count(), $count):intdiv($reports->count(), $count)+1;
+        $lastPage = ($reports->count()%$count == 0 && $reports->count() > 0)? intdiv($reports->count(), $count):intdiv($reports->count(), $count)+1;
 
-    //     $reports=$reports->values()->skip(($page-1)*$count)->take($count)->all();
-    //     $rep = collect();
-    //     $lastno=($page-1)*$count;
-    //     foreach($reports as $report){
-    //         $lastno++;
-    //         $rep=$rep->concat([$report->getRequiredData($lastno)]);
-    //     }
-    //     // dd($rep, $reports);
-    //     $parameters = array();
-    //     if(!empty($search)){
-    //         $parameters["search"] = $search;
-    //     }
-    //     if(get_class(Auth::user()) == User::class){
-    //         $routeName = "admin.report.show";
-    //     }else{
-    //         $routeName = "employee.report.show";
-    //     }
+        $reports=$reports->values()->skip(($page-1)*$count)->take($count)->all();
+        $rep = collect();
+        $lastno=($page-1)*$count;
+        foreach($reports as $report){
+            $lastno++;
+            $rep=$rep->concat([$report->getRequiredData($lastno)]);
+        }
+        // dd($rep, $reports);
+        $parameters = array();
+        if(!empty($search)){
+            $parameters["search"] = $search;
+        }
+        if(get_class(Auth::user()) == User::class){
+            $routeName = "admin.report.show";
+        }else{
+            $routeName = "employee.report.show";
+        }
 
-    //     return ["reports"=>$rep,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$routeName)];
-    //     // return ["reports"=>($reports->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($reports->count() == 0)?0:intval($page)];
+        return ["reports"=>$rep,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$routeName)];
+        // return ["reports"=>($reports->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($reports->count() == 0)?0:intval($page)];
 
-    // }
-    // public function showDateReport(Employee $employee,$date)
-    // {
-    //     $user = Auth::user();
-    //     if(get_class($user) == User::class)
-    //     {
-    //         return response()->json(['Reports'=>$employee->reports->Where('report_date','=', $date)],201);
-    //     }
+    }
+    public function showDateReport(Employee $employee,$date)
+    {
+        $user = Auth::user();
+        if(get_class($user) == User::class)
+        {
+            return response()->json(['Reports'=>$employee->reports->Where('report_date','=', $date)],201);
+        }
 
-    //     if(!$user->getAllEmployees()->pluck('id')->contains($employee->id)){
-    //         return response()->json([
-    //             'message'=>"The given data was invalid.",
-    //             "errors"=>[
-    //                 "Employee"=>"You cannot show this employee report",
-    //             ],],422);
-    //     }
-    //     return response()->json(['Reports'=>$employee->reports->where('report_date','=', $date)],201);
+        if(!$user->getAllEmployees()->pluck('id')->contains($employee->id)){
+            return response()->json([
+                'message'=>"The given data was invalid.",
+                "errors"=>[
+                    "Employee"=>"You cannot show this employee report",
+                ],],422);
+        }
+        return response()->json(['Reports'=>$employee->reports->where('report_date','=', $date)],201);
 
 
-    // }
+    }
     private function StoreCommonReportData(Request $request,Report $report,Array $rules){
         $valueslocation_id = $request->validate($rules);
 
