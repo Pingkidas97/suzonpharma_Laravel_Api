@@ -29,7 +29,7 @@ class Work extends Model
         return $works;
     }
     public static function getPlanWorks():Collection{
-        $works = Work::where('id', '!=', '9')->get(["id","name"]);
+        $works = Work::all();
         foreach($works as $work){
             $work->url = route("employee.work.field", $work);
         }

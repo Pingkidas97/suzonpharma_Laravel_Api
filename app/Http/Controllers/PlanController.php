@@ -415,7 +415,7 @@ class PlanController extends Controller
         $firstday=$carbon->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
         $plan=$user->getNextMonthPlan("employee.plan.show", $carbon);
-        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store",),"works"=>Work::getAllWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.plan.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.plan.showNextCalender",$carbon),"adminHQ"=>$user->getHq(),"disabled"=>$this->getPermissions($carbon->firstOfMonth())]);
+        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store",),"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.plan.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.plan.showNextCalender",$carbon),"adminHQ"=>$user->getHq(),"disabled"=>$this->getPermissions($carbon->firstOfMonth())]);
     }
 
     private function getPermissions(Carbon $firstDate):array{
