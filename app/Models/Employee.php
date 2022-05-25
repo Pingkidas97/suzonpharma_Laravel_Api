@@ -37,6 +37,10 @@ class Employee extends Model
     {
         return $this->belongsTo(Deesignation::class, "designation_id");
     }
+    public function role()
+    {
+        return $this->belongsTo(Employeerole::class, "role_id");
+    }
 
     public function manager(){
         return $this->belongsTo(Employee::class,"manager_id");
