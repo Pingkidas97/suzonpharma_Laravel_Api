@@ -277,6 +277,21 @@ class PlanController extends Controller
         return response()->json(['message'=>$msg,],201);
 
     }
+
+    public function StoreLeave(Request $request,Plan $plan)
+    {
+        $rules=[];
+        $valueslocation_id = $request->validate($rules);
+
+        $rules = $this->getPlanValidationRule($rules);
+        $values = $request->validate($rules);
+        $this->checkForSubmitPermissionPlan($values);
+        $this->checkForDoublePlan($values,$plan);
+        $plan = $this->storePlanModel($values,$plan);
+
+        $msg='Great! Plan Successfully Stored ';
+        return response()->json(['message'=>$msg,],201);
+    }
     public function StoreOnlyOneLocation(Request $request,Plan $plan)
     {
         $rules=["location_id"=>"required|integer|exists:locations,id|integer"];
@@ -381,6 +396,8 @@ class PlanController extends Controller
                 return $this->StoreTransitLocation($request,$plan);
             case 10:
                 return $this->StoreFieldWorkdata($request,$plan);
+            case 9:
+                return $this->StoreLeave($request,$plan);
             default:
                 # code...
                 break;
@@ -398,7 +415,7 @@ class PlanController extends Controller
         $firstday=$carbon->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
         $plan=$user->getNextMonthPlan("employee.plan.show", $carbon);
-        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store",),"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.plan.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.plan.showNextCalender",$carbon),"adminHQ"=>$user->getHq(),"disabled"=>$this->getPermissions($carbon->firstOfMonth())]);
+        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store",),"works"=>Work::getAllWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.plan.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.plan.showNextCalender",$carbon),"adminHQ"=>$user->getHq(),"disabled"=>$this->getPermissions($carbon->firstOfMonth())]);
     }
 
     private function getPermissions(Carbon $firstDate):array{
