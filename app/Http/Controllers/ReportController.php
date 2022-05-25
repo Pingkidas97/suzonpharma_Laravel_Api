@@ -220,7 +220,7 @@ class ReportController extends Controller
         $this->checkForSubmitPermissionReport($values);
         $this->checkForDoubleReport($values,$report);
         $report = $this->storeReportModel($values,$report);
-        if(($values['type_id']!=3) && ($values['type_id']!=10) && ($values['type_id']!=8))
+        if(($values['type_id']!=3) && ($values['type_id']!=10) && ($values['type_id']!=8)&& ($values['type_id']!=9))
         {
             $locationReports = $report->locationReports;
             if($locationReports->count() == 0)
@@ -371,6 +371,9 @@ class ReportController extends Controller
 
     public function StoreReportCampData(Request $request,Report $report)
     {
+        $report->deleteReportTransit();
+        $report->deleteReportCme();
+        $report->deleteAdminPurpose();
         $rules=[
             'location_id'=>"required|integer|exists:locations,id|integer",
             'visitable_id'=>"required|integer|exists:visitables,id|integer",
@@ -399,6 +402,17 @@ class ReportController extends Controller
         return response()->json(['message'=>$msg,],201);
     }
 
+    public function StoreReportLeaveData(Request $request,Report $report)
+    {
+        $report->deleteReportTransit();
+        $report->deleteReportCme();
+        $report->deleteAdminPurpose();
+        $rules=[];
+        $report=$this->StoreCommonReportData($request,$report,$rules);
+
+        $msg='Great! Report Successfully Stored ';
+        return response()->json(['message'=>$msg,],201);
+    }
 
 
 
@@ -487,6 +501,8 @@ class ReportController extends Controller
                 return $this->StoreReportClosingWorkCnfCycleMeetingData($request,$report);
             case 8:
                 return $this->StoreReportCampData($request,$report);
+            case 9:
+                return $this->StoreReportLeaveData($request,$report);
             //
             // case 10:
             //     return $this->StoreFieldWorkdata($request,$report);
