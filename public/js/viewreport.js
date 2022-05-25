@@ -127,7 +127,7 @@ function showReportTable(mainContent){
             //         medicine=medicine+',';
             //     }
             // }
-            var tr=createTableBody([report.srNo,report.field,report.duration+'Day',report.remarks]) ;
+            var tr=createTableBody([report.srNo,report.field,report.duration+' Day',report.remarks]) ;
 
             tbody.appendChild(tr);
         }
