@@ -9,7 +9,7 @@ class LocationReportTransit extends Model
 {
     use HasFactory;
     public $timestamps=false;
-    protected $primaryKey = "locationPlan_id";
+    protected $primaryKey = "location_report_id";
     public function LocationPlan()
     {
         return $this->belongsTo(LocationPlan::class, "location_report_id");
