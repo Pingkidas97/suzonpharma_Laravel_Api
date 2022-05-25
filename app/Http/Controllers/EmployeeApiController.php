@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mail\employeeMail;
 use App\Models\Deesignation;
 use App\Models\Employee;
+use App\Models\Employeerole;
 use App\Models\Location;
 use App\Models\User;
 use App\Models\Utility;
@@ -77,7 +78,7 @@ class EmployeeApiController extends Controller
             $location_type= Deesignation::all()->pluck('location_type')->first();
 
             return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),
-            'locations'=>Location::all(),
+            'locations'=>Location::all(),"roles"=>Employeerole::all(),
             "designations"=>$dee,"managers"=>$emp,"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
