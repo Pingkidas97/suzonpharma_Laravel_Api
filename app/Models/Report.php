@@ -70,9 +70,9 @@ class Report extends Model
     public function getRequiredData(string $srNo):\stdClass{
         $rep = new \stdClass();
         $rep->id = $this->id;
-        $rep->visitable = Utility::getDurationId($this->duration) /*$this->visitable->name*/;
-        $rep->callnotes = $this->type_id /*$this->reportcallnotes->callnotes*/;
-        $rep->medicines =  $this->remarks /*$this->medicines->pluck('name')*/;
+        $rep->duration = Utility::getDurationId($this->duration) /*$this->visitable->name*/;
+        $rep->field = $this->type_id /*$this->reportcallnotes->callnotes*/;
+        $rep->remarks =  $this->remarks /*$this->medicines->pluck('name')*/;
         $rep->srNo=$srNo;
         return $rep;
     }

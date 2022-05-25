@@ -108,7 +108,7 @@ function showReportTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Doctor / Cip Name','Call Notes','Medicine'])
+    var tr=createTableHeader(['#','Work Type','Duration','Remarks'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
@@ -117,17 +117,17 @@ function showReportTable(mainContent){
     {
         for (const i in mainContent.reports.reports) {
             let report = mainContent.reports.reports[i];
-            let medicine='';
-            for (const j in report.medicines)
-            {
-                medicine=medicine+report.medicines[j];
+            // let medicine='';
+            // for (const j in report.medicines)
+            // {
+            //     medicine=medicine+report.medicines[j];
 
-                if(j!=report.medicines.length-1)
-                {
-                    medicine=medicine+',';
-                }
-            }
-            var tr=createTableBody([report.srNo,report.visitable,report.callnotes,medicine]) ;
+            //     if(j!=report.medicines.length-1)
+            //     {
+            //         medicine=medicine+',';
+            //     }
+            // }
+            var tr=createTableBody([report.srNo,report.field,report.duration+'Day',report.remarks]) ;
 
             tbody.appendChild(tr);
         }
