@@ -9,6 +9,7 @@ class ReportCmeDetails extends Model
 {
     use HasFactory;
     public $timestamps=false;
+    public $primaryKey ="report_id";
     public function reports()
     {
         return $this->belongsTo(Report::class, "report_id");
