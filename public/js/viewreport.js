@@ -405,13 +405,13 @@ function fieldDetailsContentReport(mainContent)
                         break;
                     case "noOf":
                         for (let index = 0; index < element1.count; index++) {
-                            var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[index].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[index].location_id:'');
+                            var value=((mainContent.reports!=undefined)?mainContent.reports.cme.visit_count:'');
                             div.appendChild(createFieldSet({tag:"input",value:value,id:'noOf',name:'noOf',innerText:'Total no. Of Dr / CIP visited'}));
                         }
                         break;
                     case "cost":
                         for (let index = 0; index < element1.count; index++) {
-                            var value=((mainContent.plans!=undefined)?mainContent.plans.locplan[index].location_id:(mainContent.reports!=undefined)?mainContent.reports.locplan[index].location_id:'');
+                            var value=((mainContent.reports!=undefined)?mainContent.reports.cme.cost:'');
                             div.appendChild(createFieldSet({tag:"input",value:value,id:'cost',name:'cost',innerText:'Cost ( Tentative )'}));
                         }
                         break;
