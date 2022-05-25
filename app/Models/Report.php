@@ -67,15 +67,15 @@ class Report extends Model
     {
         return $this->belongsToMany(Medicine::class);
     }
-    // public function getRequiredData(string $srNo):\stdClass{
-    //     $rep = new \stdClass();
-    //     $rep->id = $this->id;
-    //     $rep->visitable = $this->visitable->name;
-    //     $rep->callnotes = $this->reportcallnotes->callnotes;
-    //     $rep->medicines = $this->medicines->pluck('name');
-    //     $rep->srNo=$srNo;
-    //     return $rep;
-    // }
+    public function getRequiredData(string $srNo):\stdClass{
+        $rep = new \stdClass();
+        $rep->id = $this->id;
+        // $rep->visitable = $this->visitable->name;
+        $rep->callnotes = $this->reportcallnotes->callnotes;
+        $rep->medicines = $this->medicines->pluck('name');
+        $rep->srNo=$srNo;
+        return $rep;
+    }
     public function getRequiredData(string $editUrl):\stdClass{
         $pl = new \stdClass();
         $pl->id = $this->id;
