@@ -169,6 +169,7 @@ class Employee extends Model
         $emps->doj = $this->doj;
         $emps->location = $this->headQuarter->name;
         $emps->manager =$this->manager?$this->manager->name:"";
+        $emps->role = $this->role->name;
         $emps->designation = $this->designation->name;
         return $emps;
     }

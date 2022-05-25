@@ -6,7 +6,7 @@ function showEmployeeTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Email','Ph No.','D.O.J.','Location','Designation','Manager','Status','Action'])
+    var tr=createTableHeader(['#','Name','Email','Ph No.','D.O.J.','Location','Designation','Manager','Role','Status','Action'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
@@ -36,7 +36,7 @@ function showEmployeeTable(mainContent){
         // if(employee.manager!=null){
         //     manager = employee.manager;
         // }
-        var tr=createTableBody([employee.srNo,employee['name'],employee['email'],employee['phone'],employee['doj'],employee.location,employee.designation,employee.manager,outerDiv,img]) ;
+        var tr=createTableBody([employee.srNo,employee['name'],employee['email'],employee['phone'],employee['doj'],employee.location,employee.designation,employee.manager,employee.role,outerDiv,img]) ;
 
         tbody.appendChild(tr);
     }
