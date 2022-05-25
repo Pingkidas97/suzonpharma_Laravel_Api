@@ -76,7 +76,7 @@ class Report extends Model
         $rep->srNo=$srNo;
         return $rep;
     }
-    public function getRequiredData(string $editUrl):\stdClass{
+    public function getRequiredDataCAlenderReport(string $editUrl):\stdClass{
         $pl = new \stdClass();
         $pl->id = $this->id;
         $pl->date = $this->report_date;
