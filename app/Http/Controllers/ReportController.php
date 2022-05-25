@@ -325,6 +325,8 @@ class ReportController extends Controller
 
     public function StoreReportCmeData(Request $request,Report $report)
     {
+        $adminPurpose=$report->adminPurpose;
+        if($adminPurpose!=null){$report->deleteAdminPurpose();}
         $rules=[
             "location_id"=>"required|integer|exists:locations,id|integer",
             "cost"=>"required|numeric",
