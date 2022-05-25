@@ -121,6 +121,7 @@ function initialiseCalender(mainContent)
                             td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
                             td.dataset.SecondClass='new_plan';
                         }
+                        break;
                     case 7:
                         td.style="color:yellow;";
                         td.classList.add("editHalfPlan");
