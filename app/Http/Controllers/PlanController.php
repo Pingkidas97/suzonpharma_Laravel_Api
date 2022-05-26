@@ -43,7 +43,7 @@ class PlanController extends Controller
 
         $permissions = Permission::where("valid",">=",Carbon::now())->where("endDate",">=", $plan->plan_date)->where("sectionName","=", '1')->where("startDate","<=",$plan->plan_date)->get();
         $disabled = false;
-        $disabled = (Utility::checkDisallowedDate(Carbon::createFromFormat("Y-m-d",$plan->plan_date)) && Utility::isDisabled(Carbon::createFromFormat("Y-m-d",$plan->plan_date), $permissions));
+        $disabled = (Utility::checkDisallowedDate(Carbon::createFromFormat("Y-m-d",$plan->plan_date)) || Utility::isDisabled(Carbon::createFromFormat("Y-m-d",$plan->plan_date), $permissions));
 
         $fieldworks=Fieldwork::where('work_id','=',$plan->type_id)->get();
         return response()->json(['plans'=>$plan->getRequiredData("employee.plan.store"),'type'=>'planDateForm',"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"content"=> Utility::getFieldWorkDetails($fieldworks,$user), "disabled"=>$disabled],201);
