@@ -59,7 +59,7 @@ class PermissionController extends Controller
 
 
         }
-        $storeUrl=route("admin.permission.show",$Permission);
+        $storeUrl=route("admin.permission.store",$Permission);
         $employees=Employee::all();
         $emp = collect();
         foreach ($employees as $employee) {
