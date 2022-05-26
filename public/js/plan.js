@@ -451,7 +451,11 @@ function fieldDetailsContent(mainContent)
         if(mainContent.plans!=undefined){
             CallForshowTable(document.querySelector("#location_id").selectedOptions[0]);
         }
-        document.querySelector("#visitable_id").dataset.selectedOptions = mainContent.plans.locplan[0].visitables[0].id;
+        if(mainContent.plans.locplan[0].visitables[0]!=undefined)
+        {
+             document.querySelector("#visitable_id").dataset.selectedOptions = mainContent.plans.locplan[0].visitables[0].id;
+        }
+
 
     }
 }
