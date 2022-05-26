@@ -152,6 +152,9 @@ a:hover #LogoutIcon {
 .locationLi.show > .grid >.downArrow {
 	background: url(../image/upArrow.svg) no-repeat;
 }
+.locationLilist{
+
+}
 .search{
     background: url(../image/search.svg) no-repeat;
 	width: 1em;
