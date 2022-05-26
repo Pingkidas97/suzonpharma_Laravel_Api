@@ -19,16 +19,11 @@ body
 	box-shadow: 0 0 10px #1D2C59;
 	border-radius: 10px;
 }
-.locationLilist{
-	padding: 5px;
-	font-weight: bold;
-	border-bottom: 2px solid #1D2C59;
-    text-align: left;
-}
+
 .scrollbar{
     overflow-y: scroll;
 	scrollbar-width: thin;
-	height: calc(100vh / 2);
+	height: calc(100vh / 4);
 }
 .login_form {
 	background-color: #f2f2f2;
