@@ -276,7 +276,7 @@ function fieldDetailsContentReport(mainContent)
                                             var label=createHtmlElement({tag:"label",for:"location"+locationData['id'],innerText:locationData['name']});
                                             firstdiv.appendChild(label);
                                         gridDiv.appendChild(firstdiv);
-                                        var img=createHtmlElement({tag:"span"/*,className:'downArrow'*/});
+                                        var img=createHtmlElement({tag:"span",className:'downArrow'});
                                         gridDiv.appendChild(img);
                                     locationLi.appendChild(gridDiv);
                                 outerUL.appendChild(locationLi);
