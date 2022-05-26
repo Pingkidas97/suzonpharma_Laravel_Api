@@ -268,7 +268,7 @@ function fieldDetailsContentReport(mainContent)
                             for (const i in element)
                             {
                                 let locationData=element[i];
-                                let locationLi =createHtmlElement({tag:"li",className:"locationLi list"});
+                                let locationLi =createHtmlElement({tag:"li",className:"locationLi list",style:"background-color:#e6e0e0;"});
                                     let gridDiv =createHtmlElement({tag:"div",className:"grid"});
                                         var firstdiv=createHtmlElement({tag:"div",});
                                             var checkbox=createHtmlElement({tag:"input",value:locationData['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+locationData['id'],className:"location"});
@@ -280,7 +280,7 @@ function fieldDetailsContentReport(mainContent)
                                         gridDiv.appendChild(img);
                                     locationLi.appendChild(gridDiv);
                                 outerUL.appendChild(locationLi);
-                                    let visitableUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+                                    let visitableUL =createHtmlElement({tag:"ul"});
 
                                     if(locationData.doc.length>0)
                                     {
