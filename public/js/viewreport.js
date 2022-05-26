@@ -264,7 +264,7 @@ function fieldDetailsContentReport(mainContent)
                     case "multilocation":
 
                         for (let index = 0; index < element1.count; index++) {
-                            let outerUL =createHtmlElement({tag:"ul"});
+                            let outerUL =createHtmlElement({tag:"ul",className:"scrollbar"});
                             for (const i in element)
                             {
                                 let locationData=element[i];
