@@ -268,7 +268,7 @@ function fieldDetailsContentReport(mainContent)
                             for (const i in element)
                             {
                                 let locationData=element[i];
-                                let locationLi =createHtmlElement({tag:"li",className:"locationLilist"});
+                                let locationLi =createHtmlElement({tag:"li",className:"locationLi list"});
                                     let gridDiv =createHtmlElement({tag:"div",className:"grid"});
                                         var firstdiv=createHtmlElement({tag:"div",});
                                             var checkbox=createHtmlElement({tag:"input",value:locationData['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+locationData['id'],className:"location"});
