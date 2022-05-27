@@ -367,12 +367,14 @@ function fieldDetailsContentReport(mainContent)
                         table.appendChild(thead);
                         var tbody = createHtmlElement({tag:"tbody"});
                         for (let index = 0; index < element1.count; index++) {
-                            let outerUL =createHtmlElement({tag:"ul",className:"scrollbar"});
+
                             for (const i in element)
                             {
                                 let locationData=element[i];
                                 if(locationData.doc.length>0)
-                                {
+                                {for (const ii in locationData.doc)
+                                    {
+                                        let doc=locationData.doc[ii];
                                     var tr=createTableBody([
                                         createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"id["+i+"]"}),
                                         doc['name']+' - '+locationData['name'],
@@ -395,7 +397,7 @@ function fieldDetailsContentReport(mainContent)
                                     //                 var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
                                     //                 docLi.appendChild(label);
                                     //             visitabledocUL.appendChild(docLi);
-                                    //         }
+                                            }
                                     //     docLi.appendChild(visitabledocUL);
                                     // locationLi.appendChild(visitableUL);
                                 }
