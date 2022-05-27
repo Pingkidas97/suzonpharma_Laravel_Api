@@ -366,7 +366,7 @@ function fieldDetailsContentReport(mainContent)
                         thead.appendChild(tr);
                         table.appendChild(thead);
                         var tbody = createHtmlElement({tag:"tbody"});
-                        sr=0;
+                        sr=1;
                         for (let index = 0; index < element1.count; index++) {
 
                             for (const i in element)
