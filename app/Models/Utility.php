@@ -117,6 +117,9 @@ class Utility{
                 return "";
         }
     }
+    public static function getVisitOption():array{
+        return([['id'=>'1','name'=>"Not Visited"],['id'=>'2','name'=>'Visited']]);
+    }
     public static function getFieldWorkDetails(Collection $fieldworks, $user):array{
        $responseArray = array();
     //    dd($fieldworks);
@@ -133,6 +136,11 @@ class Utility{
            if($responseArray[$i]['field']=='8')
             {
                 $responseArray[$i]['location']=$user->location_id;
+            }
+            if($responseArray[$i]['field']=='10')
+            {
+                $responseArray[$i]['medicine']=Medicine::all();
+                $responseArray[$i]['visit']=Utility::getVisitOption();
             }
         }
 
