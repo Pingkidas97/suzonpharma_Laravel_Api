@@ -366,6 +366,7 @@ function fieldDetailsContentReport(mainContent)
                         thead.appendChild(tr);
                         table.appendChild(thead);
                         var tbody = createHtmlElement({tag:"tbody"});
+                        sr=0;
                         for (let index = 0; index < element1.count; index++) {
 
                             for (const i in element)
@@ -376,7 +377,7 @@ function fieldDetailsContentReport(mainContent)
                                     {
                                         let doc=locationData.doc[ii];
                                         var tr=createTableBody([
-                                            i,
+                                            sr++,
                                             createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"id["+i+"]"}),
                                             doc['name']+' - '+locationData['name'],
                                             'not visited',
