@@ -90,7 +90,7 @@ function createTableBody(tabledata)
         }
         else
         {
-            var td = createHtmlElement({tag:"td",innerText:  tabledata[index]});
+            var td = createHtmlElement({tag:"td",innerHTML:  tabledata[index]});
             tr.appendChild(td);
         }
     }
@@ -115,6 +115,7 @@ function createHtmlElement(data)
    htmlTag.id=(data.id!= undefined) ? data.id : '';
    htmlTag.htmlFor=(data.for!= undefined) ? data.for : '';
    htmlTag.innerText=(data.innerText!= undefined) ? data.innerText : '';
+   (data.innerHTML != undefined)? htmlTag.innerHTML = data.innerHTML:"";
    (data.appendChild!= undefined) ? htmlTag.appendChild(data.appendChild) : '';
    htmlTag.value=(data.value!= undefined) ? data.value : '';
    htmlTag.type=(data.type!= undefined) ? data.type : '';
