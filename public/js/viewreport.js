@@ -359,17 +359,100 @@ function fieldDetailsContentReport(mainContent)
                             tag:"table",
                             id:"ReportTable",
                             className:'table',
-                            Style:"width:100%"
+                            style:"width: 100%;"
                         });
                         var thead = createHtmlElement({tag:"thead"});
-                        var tr=createTableHeader(['Name','Medicine','Remarks'])
+                        var tr=createTableHeader(['#','Name','Medicine','Visit / Not Visit','Remarks']);
                         thead.appendChild(tr);
                         table.appendChild(thead);
                         var tbody = createHtmlElement({tag:"tbody"});
+                        for (let index = 0; index < element1.count; index++) {
+                            let outerUL =createHtmlElement({tag:"ul",className:"scrollbar"});
+                            for (const i in element)
+                            {
+                                let locationData=element[i];
+                                if(locationData.doc.length>0)
+                                {
+                                    var tr=createTableBody([
+                                        createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"id["+i+"]"}),
+                                        doc['name']+' - '+locationData['name'],
+                                        'not visited',
+                                        'report.remarks']) ;
+                                    // let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi doctorli list"});
+                                    //     var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'doctor'+locationData['id']});
+                                    //     docLi.appendChild(checkbox);
+                                    //     var label=createHtmlElement({tag:"label",innerText:'Doctor',className:"visitabletypename",for:('doctor'+locationData['id'])});
+                                    //     docLi.appendChild(label);
+                                    //     visitableUL.appendChild(docLi);
+                                    //     let visitabledocUL =createHtmlElement({tag:"ul"});
+                                    //         for (const ii in locationData.doc)
+                                    //         {
+                                    //             let doc=locationData.doc[ii];
+                                    //             let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
+                                    //                 var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"visitable_id["+i+"][]",type:"checkbox",id:"doc"+doc['id'],className:"visitable"});
+                                    //                 docLi.appendChild(checkbox);
+
+                                    //                 var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
+                                    //                 docLi.appendChild(label);
+                                    //             visitabledocUL.appendChild(docLi);
+                                    //         }
+                                    //     docLi.appendChild(visitabledocUL);
+                                    // locationLi.appendChild(visitableUL);
+                                }
+                                    // if(locationData.cip.length>0)
+                                    // {
+                                    //     // let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+                                    //     let cipLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi cipLi list"});
+                                    //         var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'cipheading'+locationData['id']});
+                                    //         cipLi.appendChild(checkbox);
+                                    //         var label=createHtmlElement({tag:"label",innerText:'Cip',className:"visitabletypename",for:'cipheading'+locationData['id']});
+                                    //         cipLi.appendChild(label);
+                                    //         visitableUL.appendChild(cipLi);
+                                    //         let visitablecipUL =createHtmlElement({tag:"ul"});
+                                    //             for (const iii in locationData.cip)
+                                    //             {
+                                    //                 let cip=locationData.cip[iii];
+                                    //                 let cipLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
+                                    //                     var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+cip['id'],name:"visitable_id["+i+"][]",type:"checkbox",id:"cip"+cip['id'],className:"visitable"});
+                                    //                     cipLi.appendChild(checkbox);
+                                    //                     var label=createHtmlElement({tag:"label",className:"VisibleName",for:"cip"+cip['id'],innerText:cip['name']+' ( '+cip.associated_hospital+' Hospital ) - '+cip.phone})
+                                    //                     cipLi.appendChild(label);
+                                    //                 visitablecipUL.appendChild(cipLi);
+                                    //             }
+                                    //             cipLi.appendChild(visitablecipUL);
+                                    //         locationLi.appendChild(visitableUL);
+                                    // }
+                                    // if(locationData.chemist.length>0)
+                                    // {
+                                    //     // let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+                                    //     let chemistLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi cipLi list"});
+                                    //         var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'cipheading'+locationData['id']});
+                                    //         chemistLi.appendChild(checkbox);
+                                    //         var label=createHtmlElement({tag:"label",innerText:'Chemist',className:"visitabletypename",for:'cipheading'+locationData['id']});
+                                    //         chemistLi.appendChild(label);
+                                    //         visitableUL.appendChild(chemistLi);
+                                    //         let visitablecipUL =createHtmlElement({tag:"ul"});
+                                    //             for (const iii in locationData.chemist)
+                                    //             {
+                                    //                 let chemist=locationData.chemist[iii];
+                                    //                 let chemistLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
+                                    //                     var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+chemist['id'],name:"chemist_id["+i+"][]",type:"checkbox",id:"chemist"+chemist['id'],className:"visitable"});
+                                    //                     chemistLi.appendChild(checkbox);
+                                    //                     var label=createHtmlElement({tag:"label",className:"VisibleName",for:"chemist"+chemist['id'],innerText:chemist['name']+' ( '+chemist.contact_person+' ) - '+chemist.phone})
+                                    //                     chemistLi.appendChild(label);
+                                    //                 visitablecipUL.appendChild(chemistLi);
+                                    //             }
+                                    //             chemistLi.appendChild(visitablecipUL);
+                                    //         locationLi.appendChild(visitableUL);
+                                    // }
+
+                            }
+                            tbody.appendChild(tr);
+                        }
                         if(tbody.children.length == 0)
                             {
                                 var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
-                                td.setAttribute("colspan", 3);
+                                td.setAttribute("colspan", 5);
                                 var tr=createHtmlElement({tag:"tr"});
                                 tr.appendChild(td);
                                 tbody.appendChild(tr);
