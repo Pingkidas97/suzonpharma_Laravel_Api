@@ -375,14 +375,14 @@ function fieldDetailsContentReport(mainContent)
                             }
                         table.appendChild(tbody);
                         div.appendChild(table);
-                       for (const key in mainContent.plans.locplan) {
-                           if (Object.hasOwnProperty.call(mainContent.plans.locplan, key)) {
-                               const element = mainContent.plans.locplan[key];
-                                if (element.visitables.length>0) {
+                    //    for (const key in mainContent.plans.locplan) {
+                    //        if (Object.hasOwnProperty.call(mainContent.plans.locplan, key)) {
+                    //            const element = mainContent.plans.locplan[key];
+                    //             if (element.visitables.length>0) {
 
-                                }
-                           }
-                       }
+                    //             }
+                    //        }
+                    //    }
 
 
                     break;
