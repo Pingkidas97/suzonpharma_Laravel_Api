@@ -362,7 +362,7 @@ function fieldDetailsContentReport(mainContent)
                             style:"width: 100%;"
                         });
                         var thead = createHtmlElement({tag:"thead"});
-                        var tr=createTableHeader(['#','Name','Medicine','Visit / Not Visit','Remarks']);
+                        var tr=createTableHeader(['Name','Medicine','Visit / Not Visit','Remarks']);
                         thead.appendChild(tr);
                         table.appendChild(thead);
                         var tbody = createHtmlElement({tag:"tbody"});
@@ -377,8 +377,7 @@ function fieldDetailsContentReport(mainContent)
                                     {
                                         let doc=locationData.doc[ii];
                                         var tr=createTableBody([
-                                            sr++,
-                                            createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"id["+i+"]"}),
+                                            createHtmlElement({tag:"input",type:"hidden",value:locationData['id']+'_'+doc['id'],name:"id["+i+"]"}),
                                             doc['name']+' - '+locationData['name'],
                                             'not visited',
                                             div.appendChild(createFieldSet({tag:"textarea",value:'',id:'remarks',name:'remarks',innerText:'Remarks'}))
