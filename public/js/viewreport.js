@@ -378,7 +378,7 @@ function fieldDetailsContentReport(mainContent)
                                         let doc=locationData.doc[ii];
                                         var value=locationData['id']+'_'+doc['id'];
                                         var tr=createTableBody([
-                                            createHtmlElement({tag:"input",type:"text",value:value,name:"id["+i+"]"})+
+                                            createHtmlElement({tag:"input",type:"text",value:value,name:"id["+i+"]"}).outerHTML +
                                             doc['name']+' - '+locationData['name'],
                                             createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id[]",list:locationData.medicine}),
                                             createFieldSet({tag:"select",value:'',id:"visit_id",name:"visit_id",list:locationData.visit}),
