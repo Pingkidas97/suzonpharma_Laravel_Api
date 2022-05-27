@@ -377,9 +377,10 @@ function fieldDetailsContentReport(mainContent)
                                     {
                                         let doc=locationData.doc[ii];
                                         var tr=createTableBody([
-                                            createHtmlElement({tag:"input",type:"hidden",value:locationData['id']+'_'+doc['id'],name:"id["+i+"]"}),
+                                            createHtmlElement({tag:"input",type:"hidden",value:locationData['id']+'_'+doc['id'],name:"id["+i+"]"})+
                                             doc['name']+' - '+locationData['name'],
-                                            'not visited',
+                                            createFieldSet({tag:"select",value:'',id:"visitable_id",name:"visitable_id",list:locationData.medicine}),
+                                            createFieldSet({tag:"select",value:'',id:"visitable_id",name:"visitable_id",list:locationData.visit}),
                                             div.appendChild(createFieldSet({tag:"textarea",value:'',id:'remarks',name:'remarks',innerText:'Remarks'}))
                                         ]) ;
                                         tbody.appendChild(tr);
