@@ -375,31 +375,17 @@ function fieldDetailsContentReport(mainContent)
                                 {for (const ii in locationData.doc)
                                     {
                                         let doc=locationData.doc[ii];
-                                    var tr=createTableBody([
-                                        createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"id["+i+"]"}),
-                                        doc['name']+' - '+locationData['name'],
-                                        'not visited',
-                                        'report.remarks']) ;
-                                    // let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi doctorli list"});
-                                    //     var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'doctor'+locationData['id']});
-                                    //     docLi.appendChild(checkbox);
-                                    //     var label=createHtmlElement({tag:"label",innerText:'Doctor',className:"visitabletypename",for:('doctor'+locationData['id'])});
-                                    //     docLi.appendChild(label);
-                                    //     visitableUL.appendChild(docLi);
-                                    //     let visitabledocUL =createHtmlElement({tag:"ul"});
-                                    //         for (const ii in locationData.doc)
-                                    //         {
-                                    //             let doc=locationData.doc[ii];
-                                    //             let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
-                                    //                 var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"visitable_id["+i+"][]",type:"checkbox",id:"doc"+doc['id'],className:"visitable"});
-                                    //                 docLi.appendChild(checkbox);
+                                        var tr=createTableBody([
+                                            i,
+                                            createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"id["+i+"]"}),
+                                            doc['name']+' - '+locationData['name'],
+                                            'not visited',
+                                            div.appendChild(createFieldSet({tag:"textarea",value:'',id:'remarks',name:'remarks',innerText:'Remarks'}))
+                                        ]) ;
+                                        tbody.appendChild(tr);
 
-                                    //                 var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
-                                    //                 docLi.appendChild(label);
-                                    //             visitabledocUL.appendChild(docLi);
-                                            }
-                                    //     docLi.appendChild(visitabledocUL);
-                                    // locationLi.appendChild(visitableUL);
+                                    }
+
                                 }
                                     // if(locationData.cip.length>0)
                                     // {
@@ -449,7 +435,7 @@ function fieldDetailsContentReport(mainContent)
                                     // }
 
                             }
-                            tbody.appendChild(tr);
+
                         }
                         if(tbody.children.length == 0)
                             {
