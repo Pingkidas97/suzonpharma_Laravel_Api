@@ -359,16 +359,17 @@ function fieldDetailsContentReport(mainContent)
                             tag:"table",
                             id:"ReportTable",
                             className:'table',
+                            Style:"width:100%"
                         });
                         var thead = createHtmlElement({tag:"thead"});
-                        var tr=createTableHeader(['#','Work Type','Duration','Remarks'])
+                        var tr=createTableHeader(['Name','Medicine','Remarks'])
                         thead.appendChild(tr);
                         table.appendChild(thead);
                         var tbody = createHtmlElement({tag:"tbody"});
                         if(tbody.children.length == 0)
                             {
                                 var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
-                                td.setAttribute("colspan", 4);
+                                td.setAttribute("colspan", 3);
                                 var tr=createHtmlElement({tag:"tr"});
                                 tr.appendChild(td);
                                 tbody.appendChild(tr);
