@@ -355,6 +355,35 @@ function fieldDetailsContentReport(mainContent)
                             }
                             div.appendChild(outerUL);
                         }
+                        var table = createHtmlElement({
+                            tag:"table",
+                            id:"ReportTable",
+                            className:'table',
+                        });
+                        var thead = createHtmlElement({tag:"thead"});
+                        var tr=createTableHeader(['#','Work Type','Duration','Remarks'])
+                        thead.appendChild(tr);
+                        table.appendChild(thead);
+                        var tbody = createHtmlElement({tag:"tbody"});
+                        if(tbody.children.length == 0)
+                            {
+                                var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+                                td.setAttribute("colspan", 4);
+                                var tr=createHtmlElement({tag:"tr"});
+                                tr.appendChild(td);
+                                tbody.appendChild(tr);
+                            }
+                        table.appendChild(tbody);
+                        div.appendChild(table);
+                       for (const key in mainContent.plans.locplan) {
+                           if (Object.hasOwnProperty.call(mainContent.plans.locplan, key)) {
+                               const element = mainContent.plans.locplan[key];
+                                if (element.visitables.length>0) {
+
+                                }
+                           }
+                       }
+
 
                     break;
                     case "adminHQ":
