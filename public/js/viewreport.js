@@ -379,9 +379,9 @@ function fieldDetailsContentReport(mainContent)
                                         var tr=createTableBody([
                                             createHtmlElement({tag:"input",type:"text",value:locationData['id']+'_'+doc['id'],name:"id["+i+"]"})+
                                             doc['name']+' - '+locationData['name'],
-                                            createFieldSet({tag:"select",value:'',id:"visitable_id",name:"visitable_id",list:locationData.medicine}),
-                                            createFieldSet({tag:"select",value:'',id:"visitable_id",name:"visitable_id",list:locationData.visit}),
-                                            div.appendChild(createFieldSet({tag:"textarea",value:'',id:'remarks',name:'remarks',innerText:'Remarks'}))
+                                            createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id[]",list:locationData.medicine}),
+                                            createFieldSet({tag:"select",value:'',id:"visit_id",name:"visit_id",list:locationData.visit}),
+                                            createFieldSet({tag:"textarea",value:'',id:'remarks',name:'remarks'}),
                                         ]) ;
                                         tbody.appendChild(tr);
 
