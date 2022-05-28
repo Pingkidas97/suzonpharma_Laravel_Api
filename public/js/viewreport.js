@@ -355,7 +355,7 @@ function fieldDetailsContentReport(mainContent)
                             }
                             div.appendChild(outerUL);
                         }
-                        var tableSection = createHtmlElement({tag:"di",className:"scrollbar"});
+                        var tableSection = createHtmlElement({tag:"div",className:"scrollbar"});
                         var table = createHtmlElement({
                             tag:"table",
                             id:"ReportTable",
