@@ -377,10 +377,16 @@ function fieldDetailsContentReport(mainContent)
                                     {
                                         let doc=locationData.doc[ii];
                                         var value=locationData['id']+'_'+doc['id'];
+                                        var divsection =createHtmlElement({tag:"div"});
+                                        var vid =createHtmlElement({tag:"input",type:"text",value:value,name:"vid["+i+"]"});
+                                        divsection.appendChild(vid);
+                                        var id =createHtmlElement({tag:"input",type:"text",value:value,name:"vid["+i+"]"});
+                                        divsection.appendChild(id);
                                         var tr=createTableBody([
-                                            createHtmlElement({tag:"input",type:"text",value:value,name:"id["+i+"]"}).outerHTML
+                                            // createHtmlElement({
+                                            //     tag:"input",type:"text",value:value,name:"id["+i+"]"}).outerHTML
                                             // + doc['name']+' - '+locationData['name']
-                                            ,
+                                            divsection,
                                             createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id[]",list:locationData.medicine}),
                                             createFieldSet({tag:"select",value:'',id:"visit_id",name:"visit_id",list:locationData.visit}),
                                             createFieldSet({tag:"textarea",value:'',id:'remarks',name:'remarks'}),
