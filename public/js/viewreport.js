@@ -362,7 +362,7 @@ function fieldDetailsContentReport(mainContent)
                             style:"width: 100%;"
                         });
                         var thead = createHtmlElement({tag:"thead"});
-                        var tr=createTableHeader(['Name','Medicine','Visit / Not Visit','Remarks']);
+                        var tr=createTableHeader(['Name','Visit / Not Visit','Medicine','Remarks']);
                         thead.appendChild(tr);
                         table.appendChild(thead);
                         var tbody = createHtmlElement({tag:"tbody"});
@@ -384,9 +384,9 @@ function fieldDetailsContentReport(mainContent)
                                         divsection.appendChild(id);
                                         var tr=createTableBody([
                                             divsection,
-                                            createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id[]",list:locationData.medicine}),
-                                            createFieldSet({tag:"select",value:'',id:"visit_id",name:"visit_id",list:locationData.visit}),
-                                            createFieldSet({tag:"textarea",value:'',id:'remarks',name:'remarks'}),
+                                            createFieldSet({tag:"select",value:'',id:"visit_id",name:"visit_id["+i+"]",list:element1.visit}),
+                                            createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
+                                            createFieldSet({tag:"textarea",value:'',id:'remarks',name:"remarks["+i+"]"}),
                                         ]) ;
                                         tbody.appendChild(tr);
 
