@@ -378,7 +378,7 @@ function fieldDetailsContentReport(mainContent)
                                         let doc=locationData.doc[ii];
                                         var value=locationData['id']+'_'+doc['id'];
                                         var divsection =createHtmlElement({tag:"div"});
-                                        var vid =createHtmlElement({tag:"input",type:"text",value:value,name:"vid["+i+"]"});
+                                        var vid =createHtmlElement({tag:"input",type:"text",value:doc['name']+' - '+locationData['name'],name:"vid["+i+"]"});
                                         divsection.appendChild(vid);
                                         var id =createHtmlElement({tag:"input",type:"text",value:value,name:"vid["+i+"]"});
                                         divsection.appendChild(id);
