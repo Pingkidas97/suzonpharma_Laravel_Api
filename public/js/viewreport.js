@@ -359,7 +359,7 @@ function fieldDetailsContentReport(mainContent)
                             tag:"table",
                             id:"ReportTable",
                             className:'table scrollbar',
-                            style:"width: 100%;"
+                            style:"width: 100%;height: calc(100vh / 2)"
                         });
                         var thead = createHtmlElement({tag:"thead"});
                         var tr=createTableHeader(['Name','Visit / Not Visit','Medicine','Remarks']);
