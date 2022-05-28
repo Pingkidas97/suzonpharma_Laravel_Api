@@ -387,7 +387,7 @@ function fieldDetailsContentReport(mainContent)
                                             divsection,
                                             createFieldSet({tag:"select",value:'',id:"visit_id",name:"visit_id["+i+"]",list:element1.visit}),
                                             createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
-                                            createFieldSet({tag:"textarea",value:'',id:'remarks',name:"remarks["+i+"]"}),
+                                            createFieldSet({tag:"input",value:'',id:'remarks',name:"remarks["+i+"]"}),
                                         ]) ;
                                         tbody.appendChild(tr);
 
