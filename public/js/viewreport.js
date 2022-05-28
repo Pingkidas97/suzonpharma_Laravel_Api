@@ -358,7 +358,7 @@ function fieldDetailsContentReport(mainContent)
                         var table = createHtmlElement({
                             tag:"table",
                             id:"ReportTable",
-                            className:'table',
+                            className:'table scrollbar',
                             style:"width: 100%;"
                         });
                         var thead = createHtmlElement({tag:"thead"});
