@@ -355,11 +355,12 @@ function fieldDetailsContentReport(mainContent)
                             }
                             div.appendChild(outerUL);
                         }
+                        var tableSection = createHtmlElement({tag:"di",className:"scrollbar"});
                         var table = createHtmlElement({
                             tag:"table",
                             id:"ReportTable",
-                            className:'table scrollbar',
-                            style:"width: 100%;height: calc(100vh / 2)"
+                            className:'table ',
+                            style:"width: 100%;"
                         });
                         var thead = createHtmlElement({tag:"thead"});
                         var tr=createTableHeader(['Name','Visit / Not Visit','Medicine','Remarks']);
@@ -452,15 +453,8 @@ function fieldDetailsContentReport(mainContent)
                                 tbody.appendChild(tr);
                             }
                         table.appendChild(tbody);
-                        div.appendChild(table);
-                    //    for (const key in mainContent.plans.locplan) {
-                    //        if (Object.hasOwnProperty.call(mainContent.plans.locplan, key)) {
-                    //            const element = mainContent.plans.locplan[key];
-                    //             if (element.visitables.length>0) {
-
-                    //             }
-                    //        }
-                    //    }
+                        tableSection.appendChild(table);
+                        div.appendChild(tableSection);
 
 
                     break;
