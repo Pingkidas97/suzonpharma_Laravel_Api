@@ -362,7 +362,7 @@ function fieldDetailsContentReport(mainContent)
                             className:'table ',
                             style:"width: 100%;"
                         });
-                        var thead = createHtmlElement({tag:"thead",style:"Position:fixed;width:100%;"});
+                        var thead = createHtmlElement({tag:"thead",style:"position: sticky;top: 0;"});
                         var tr=createTableHeader(['Name','Visit / Not Visit','Medicine','Remarks']);
                         thead.appendChild(tr);
                         table.appendChild(thead);
@@ -374,12 +374,57 @@ function fieldDetailsContentReport(mainContent)
                             {
                                 let locationData=element[i];
                                 if(locationData.doc.length>0)
-                                {for (const ii in locationData.doc)
+                                {
+                                    for (const ii in locationData.doc)
                                     {
                                         let doc=locationData.doc[ii];
                                         var value=locationData['id']+'_'+doc['id'];
                                         var divsection =createHtmlElement({tag:"div"});
                                         var vid =createHtmlElement({tag:"label",type:"text",innerText:doc['name']+' - '+locationData['name']});
+                                        divsection.appendChild(vid);
+                                        var id =createHtmlElement({tag:"input",type:"hidden",value:value,name:"id["+i+"]"});
+                                        divsection.appendChild(id);
+                                        var tr=createTableBody([
+                                            divsection,
+                                            createFieldSet({tag:"select",value:'',id:"visit_id",name:"visit_id["+i+"]",list:element1.visit}),
+                                            createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
+                                            createFieldSet({tag:"input",value:'',id:'remarks',name:"remarks["+i+"]"}),
+                                        ]) ;
+                                        tbody.appendChild(tr);
+
+                                    }
+
+                                }
+                                if(locationData.cip.length>0)
+                                {
+                                    for (const ii in locationData.cip)
+                                    {
+                                        let cip=locationData.cip[ii];
+                                        var value=locationData['id']+'_'+cip['id'];
+                                        var divsection =createHtmlElement({tag:"div"});
+                                        var vid =createHtmlElement({tag:"label",type:"text",innerText:chemist['name']+' - '+locationData['name']});
+                                        divsection.appendChild(vid);
+                                        var id =createHtmlElement({tag:"input",type:"hidden",value:value,name:"id["+i+"]"});
+                                        divsection.appendChild(id);
+                                        var tr=createTableBody([
+                                            divsection,
+                                            createFieldSet({tag:"select",value:'',id:"visit_id",name:"visit_id["+i+"]",list:element1.visit}),
+                                            createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
+                                            createFieldSet({tag:"input",value:'',id:'remarks',name:"remarks["+i+"]"}),
+                                        ]) ;
+                                        tbody.appendChild(tr);
+
+                                    }
+
+                                }
+                                 if(locationData.chemist.length>0)
+                                {
+                                    for (const ii in locationData.chemist)
+                                    {
+                                        let chemist=locationData.chemist[ii];
+                                        var value=locationData['id']+'_'+chemist['id'];
+                                        var divsection =createHtmlElement({tag:"div"});
+                                        var vid =createHtmlElement({tag:"label",type:"text",innerText:chemist['name']+' - '+locationData['name']});
                                         divsection.appendChild(vid);
                                         var id =createHtmlElement({tag:"input",type:"hidden",value:value,name:"id["+i+"]"});
                                         divsection.appendChild(id);
