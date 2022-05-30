@@ -88,10 +88,11 @@ let visitableChangeFunction = checkbox =>{
 initialiseSelectField=(mainContent)=>{
 
     var storeDatalocplan=mainContent.plans.locplan;
+    var count=0;
     for (const key in storeDatalocplan) {
         if (Object.hasOwnProperty.call(storeDatalocplan, key)) {
             const element = storeDatalocplan[key];
-            var count=0;
+
             for (const key in element.visitables) {
                 if (Object.hasOwnProperty.call(element.visitables, key)) {
                     const elementvisitables = element.visitables[key];
@@ -124,18 +125,18 @@ initialiseSelectField=(mainContent)=>{
 
                 }
             }
-            if(count==0)
-            {
-                tbody=document.querySelector('#ReportTableTbody')
-                var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
-                td.setAttribute("colspan", 4);
-                var tr=createHtmlElement({tag:"tr"});
-                tr.appendChild(td);
-                tbody.appendChild(tr);
-            }
+
         }
     }
-    //
+    if(count==0)
+    {
+        tbody=document.querySelector('#ReportTableTbody');
+        var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+        td.setAttribute("colspan", 4);
+        var tr=createHtmlElement({tag:"tr"});
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+    }
 }
 
 

@@ -360,7 +360,7 @@ function fieldDetailsContentReport(mainContent)
                             tag:"table",
                             id:"ReportTable",
                             className:'table ',
-                            style:"width: 100%;"
+                            style:"width: 100%;padding-bottom:15px;position:stricy;"
                         });
                         var thead = createHtmlElement({tag:"thead",style:"position: sticky;top: 0;"});
                         var tr=createTableHeader(['Name','Visit / Not Visit','Medicine','Remarks']);
