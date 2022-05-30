@@ -362,7 +362,7 @@ function fieldDetailsContentReport(mainContent)
                             className:'table ',
                             style:"width: 100%;"
                         });
-                        var thead = createHtmlElement({tag:"thead",style:"Position:fixed"});
+                        var thead = createHtmlElement({tag:"thead",style:"Position:fixed;width:100%;"});
                         var tr=createTableHeader(['Name','Visit / Not Visit','Medicine','Remarks']);
                         thead.appendChild(tr);
                         table.appendChild(thead);
