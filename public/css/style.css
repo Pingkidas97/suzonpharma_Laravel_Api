@@ -545,6 +545,16 @@ fieldset > label
     /*! color: #000; */
     /*! align-content: start; */
 }
+.MedicineCheckbox
+{
+    /*! border:2px solid #077ad9; */
+    /*! width:fit-content; */
+    height:50px;
+    overflow-y: scroll;
+    text-align: left;
+    /*! color: #000; */
+    /*! align-content: start; */
+}
 .list{
     list-style: none;
     text-align: left;

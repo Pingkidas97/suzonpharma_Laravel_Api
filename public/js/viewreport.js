@@ -538,23 +538,17 @@ function fieldDetailsContentReport(mainContent)
 }
 function CreateRow(value,name,element1,i,dataname)
 {
-    let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
-    var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
-    fieldset.appendChild(label);
-    var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
-    let inp = createHtmlElement({tag:"input",type:"hidden",name:"location_id"});
-    inp.disabled = true;
-    fieldset.appendChild(inp);
-    fieldset.appendChild(div);
+
+    var div = createHtmlElement({tag:"div",className:"MedicineCheckbox"});
     for (const i in element1.medicine) {
         let medicine = element1.medicine[i];
         var fieldsetdiv = createHtmlElement({tag:"div"});
-            var checkbox=createHtmlElement({tag:"input",value:medicine['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+medicine['id']})
+            var checkbox=createHtmlElement({tag:"input",value:medicine['id'],name:"medicine_id["+i+"]",type:"checkbox",id:"medicine"+medicine['id']})
             // if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(medicine['id']) !== -1)){
             //     checkbox.checked=true;
             // }
             fieldsetdiv.appendChild(checkbox);
-            var label=createHtmlElement({tag:"label",for:"location"+medicine['id'],innerText:medicine['name']})
+            var label=createHtmlElement({tag:"label",for:"medicine"+medicine['id'],innerText:medicine['name']})
             fieldsetdiv.appendChild(label);
         div.appendChild(fieldsetdiv);
 
