@@ -390,6 +390,8 @@ function fieldDetailsContentReport(mainContent)
                                             createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
                                             createFieldSet({tag:"input",value:'',id:'remarks',name:"remarks["+i+"]"}),
                                         ]) ;
+                                        tr.value=locationData['id']+'_'+doc['id'];
+                                        tr.name="visitable_id";
                                         tbody.appendChild(tr);
 
                                     }
@@ -412,6 +414,8 @@ function fieldDetailsContentReport(mainContent)
                                             createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
                                             createFieldSet({tag:"input",value:'',id:'remarks',name:"remarks["+i+"]"}),
                                         ]) ;
+                                        tr.value=locationData['id']+'_'+cip['id'];
+                                        tr.name="visitable_id";
                                         tbody.appendChild(tr);
 
                                     }
@@ -434,6 +438,8 @@ function fieldDetailsContentReport(mainContent)
                                             createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
                                             createFieldSet({tag:"input",value:'',id:'remarks',name:"remarks["+i+"]"}),
                                         ]) ;
+                                        tr.value=locationData['id']+'_'+chemist['id'];
+                                        tr.name="chemist_id";
                                         tbody.appendChild(tr);
 
                                     }
