@@ -380,7 +380,7 @@ function fieldDetailsContentReport(mainContent)
                                         let doc=locationData.doc[ii];
                                         var value=locationData['id']+'_'+doc['id'];
                                         var name='Doctor : '+doc['name']+' - '+locationData['name'];
-                                        CreateRow(value,name,element1,"id["+i+"]");
+                                        CreateRow(value,name,element1,i);
                                     }
 
                                 }
@@ -558,12 +558,12 @@ function fieldDetailsContentReport(mainContent)
 
      }
 }
-function CreateRow(value,name,element1,id)
+function CreateRow(value,name,element1,i)
 {
     var divsection =createHtmlElement({tag:"div"});
     var vid =createHtmlElement({tag:"label",type:"text",innerText:name});
     divsection.appendChild(vid);
-    var id =createHtmlElement({tag:"input",type:"hidden",value:value,name:id});
+    var id =createHtmlElement({tag:"input",type:"hidden",value:value,name:"id["+i+"]"});
     divsection.appendChild(id);
     var tr=createTableBody([
         divsection,
