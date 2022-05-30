@@ -37,6 +37,9 @@ td input:not([type="checkbox"]), td select, td textarea {
 #ReportTable td:first-child{
     text-align: left;
 }
+#ReportTable td:nth-child(3){
+    text-align: left;
+}
 .table tbody tr
 {
     background-color: #fcf9f9;

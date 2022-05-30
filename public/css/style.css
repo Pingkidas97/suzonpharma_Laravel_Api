@@ -551,7 +551,6 @@ fieldset > label
     /*! width:fit-content; */
     height:50px;
     overflow-y: scroll;
-    text-align: left;
     /*! color: #000; */
     /*! align-content: start; */
 }
