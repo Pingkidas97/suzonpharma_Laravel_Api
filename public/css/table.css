@@ -30,6 +30,9 @@ td input:not([type="checkbox"]), td select, td textarea {
     margin: 0.3em 0 .4em;
     line-height: 1.5em;
   }
+#ReportTable .table tbody td {
+    padding: 0 12px;
+}
 .table tbody tr
 {
     background-color: #fcf9f9;
