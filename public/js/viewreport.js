@@ -425,6 +425,7 @@ function fieldDetailsContentReport(mainContent)
                                 tbody.appendChild(tr);
                             }
                         table.appendChild(tbody);
+                        table.appendChild(createHtmlElement({tag:"tfoot",style:"position: sticky;top: 0;"}));
                         tableSection.appendChild(table);
                         div.appendChild(tableSection);
 
