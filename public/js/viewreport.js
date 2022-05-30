@@ -380,7 +380,8 @@ function fieldDetailsContentReport(mainContent)
                                         let doc=locationData.doc[ii];
                                         var value=locationData['id']+'_'+doc['id'];
                                         var name='Doctor : '+doc['name']+' - '+locationData['name'];
-                                        CreateRow(value,name,element1,i,"visitable_id");
+                                        tr=CreateRow(value,name,element1,i,"visitable_id");
+                                        tbody.appendChild(tr);
                                     }
 
                                 }
@@ -391,7 +392,7 @@ function fieldDetailsContentReport(mainContent)
                                         let cip=locationData.cip[ii];
                                         var value=locationData['id']+'_'+cip['id'];
                                         var name='Cip : '+cip['name']+' - '+locationData['name'];
-                                        CreateRow(value,name,element1,i,"visitable_id");
+                                        tr=CreateRow(value,name,element1,i,"visitable_id");
                                         // var divsection =createHtmlElement({tag:"div"});
                                         // var vid =createHtmlElement({tag:"label",type:"text",innerText:'Cip : '+cip['name']+' - '+locationData['name']});
                                         // divsection.appendChild(vid);
@@ -406,7 +407,7 @@ function fieldDetailsContentReport(mainContent)
                                         // tr.dataset.value=locationData['id']+'_'+cip['id'];
                                         // tr.dataset.name="visitable_id";
                                         // tr.style='display:none;';
-                                        // tbody.appendChild(tr);
+                                        tbody.appendChild(tr);
 
                                     }
 
@@ -418,7 +419,7 @@ function fieldDetailsContentReport(mainContent)
                                         let chemist=locationData.chemist[ii];
                                         var value=locationData['id']+'_'+chemist['id'];
                                         var name='Chemist : '+chemist['name']+' - '+locationData['name'];
-                                        CreateRow(value,name,element1,i,"chemist_id");
+                                        tr=CreateRow(value,name,element1,i,"chemist_id");
                                         // var divsection =createHtmlElement({tag:"div"});
                                         // var vid =createHtmlElement({tag:"label",type:"text",innerText:'Chemist : '+chemist['name']+' - '+locationData['name']});
                                         // divsection.appendChild(vid);
@@ -433,7 +434,7 @@ function fieldDetailsContentReport(mainContent)
                                         // tr.dataset.value=locationData['id']+'_'+chemist['id'];
                                         // tr.dataset.name="chemist_id";
                                         // tr.style='display:none;';
-                                        // tbody.appendChild(tr);
+                                        tbody.appendChild(tr);
 
                                     }
 
@@ -578,6 +579,6 @@ function CreateRow(value,name,element1,i,dataname)
     tr.dataset.value=value;
     tr.dataset.name=dataname;
     tr.style='display:none;';
-    tbody.appendChild(tr);
-
+    // tbody.appendChild(tr);
+    return tr;
 }
