@@ -25,6 +25,11 @@
     color: #1d2c59;
     text-transform: capitalize;
 }
+td input:not([type="checkbox"]), td select, td textarea {
+    padding: 0;
+    margin: 0.3em 0 .4em;
+    line-height: 1.5em;
+  }
 .table tbody tr
 {
     background-color: #fcf9f9;
