@@ -392,6 +392,7 @@ function fieldDetailsContentReport(mainContent)
                                         ]) ;
                                         tr.dataset.value=locationData['id']+'_'+doc['id'];
                                         tr.dataset.name="visitable_id";
+                                        tr.style='display:none;';
                                         tbody.appendChild(tr);
 
                                     }
@@ -416,6 +417,7 @@ function fieldDetailsContentReport(mainContent)
                                         ]) ;
                                         tr.dataset.value=locationData['id']+'_'+cip['id'];
                                         tr.dataset.name="visitable_id";
+                                        tr.style='display:none;';
                                         tbody.appendChild(tr);
 
                                     }
@@ -440,6 +442,7 @@ function fieldDetailsContentReport(mainContent)
                                         ]) ;
                                         tr.dataset.value=locationData['id']+'_'+chemist['id'];
                                         tr.dataset.name="chemist_id";
+                                        tr.style='display:none;';
                                         tbody.appendChild(tr);
 
                                     }

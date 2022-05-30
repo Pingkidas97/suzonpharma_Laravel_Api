@@ -103,7 +103,7 @@ initialiseSelectField=(mainContent)=>{
                         if(mainContent.type=='reportDateForm')
                         {
                             let tr = document.querySelector("tr[data-name*='chemist_id'][data-value='"+element.location_id+"_"+elementvisitables.id+"']");
-                            tr.style="background:red";
+                            tr.style="display:table-row";
                         }
                     }
                     else  if(elementvisitables.class.indexOf("Visitable")>-1){
@@ -114,7 +114,7 @@ initialiseSelectField=(mainContent)=>{
                         if(mainContent.type=='reportDateForm')
                         {
                             let tr = document.querySelector("tr[data-name*='visitable_id'][data-value='"+element.location_id+"_"+elementvisitables.id+"']");
-                            tr.style="background:red";
+                            tr.style="display:table-row";
                         }
                       }
 
