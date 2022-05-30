@@ -188,8 +188,7 @@ function showMyProfile(mainContent)
     }
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.location,id:"Location",name:"location_id",type:"text",innerText:"Location",disabled:"true"}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.designation,id:"Designation",name:"designation_id",type:"text",innerText:"Designation",disabled:true}));
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.role_id),id:"role_id",name:"role_id",innerText:"Employee Role",list:mainContent.roles}));
-
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.role,id:"Employee Role",name:"role_id",type:"text",innerText:"Employee Role",disabled:true}));
     if(mainContent.employee.manager_id!=undefined)
     {
         form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.manager,id:"Manager",name:"manager_id",type:"text",innerText:"Manager",disabled:true}));
