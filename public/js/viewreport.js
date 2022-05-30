@@ -366,7 +366,7 @@ function fieldDetailsContentReport(mainContent)
                         var tr=createTableHeader(['Name','Visit / Not Visit','Medicine','Remarks']);
                         thead.appendChild(tr);
                         table.appendChild(thead);
-                        var tbody = createHtmlElement({tag:"tbody"});
+                        var tbody = createHtmlElement({tag:"tbody",id:'ReportTableTbody'});
                         sr=1;
                         for (let index = 0; index < element1.count; index++) {
 
@@ -393,20 +393,6 @@ function fieldDetailsContentReport(mainContent)
                                         var value=locationData['id']+'_'+cip['id'];
                                         var name='Cip : '+cip['name']+' - '+locationData['name'];
                                         tr=CreateRow(value,name,element1,i,"visitable_id");
-                                        // var divsection =createHtmlElement({tag:"div"});
-                                        // var vid =createHtmlElement({tag:"label",type:"text",innerText:'Cip : '+cip['name']+' - '+locationData['name']});
-                                        // divsection.appendChild(vid);
-                                        // var id =createHtmlElement({tag:"input",type:"hidden",value:value,name:"id["+i+"]"});
-                                        // divsection.appendChild(id);
-                                        // var tr=createTableBody([
-                                        //     divsection,
-                                        //     createFieldSet({tag:"select",value:'',id:"visit_id",name:"visit_id["+i+"]",list:element1.visit}),
-                                        //     createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
-                                        //     createFieldSet({tag:"input",value:'',id:'remarks',name:"remarks["+i+"]"}),
-                                        // ]) ;
-                                        // tr.dataset.value=locationData['id']+'_'+cip['id'];
-                                        // tr.dataset.name="visitable_id";
-                                        // tr.style='display:none;';
                                         tbody.appendChild(tr);
 
                                     }
@@ -420,20 +406,6 @@ function fieldDetailsContentReport(mainContent)
                                         var value=locationData['id']+'_'+chemist['id'];
                                         var name='Chemist : '+chemist['name']+' - '+locationData['name'];
                                         tr=CreateRow(value,name,element1,i,"chemist_id");
-                                        // var divsection =createHtmlElement({tag:"div"});
-                                        // var vid =createHtmlElement({tag:"label",type:"text",innerText:'Chemist : '+chemist['name']+' - '+locationData['name']});
-                                        // divsection.appendChild(vid);
-                                        // var id =createHtmlElement({tag:"input",type:"hidden",value:value,name:"id["+i+"]"});
-                                        // divsection.appendChild(id);
-                                        // var tr=createTableBody([
-                                        //     divsection,
-                                        //     createFieldSet({tag:"select",value:'',id:"visit_id",name:"visit_id["+i+"]",list:element1.visit}),
-                                        //     createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
-                                        //     createFieldSet({tag:"input",value:'',id:'remarks',name:"remarks["+i+"]"}),
-                                        // ]) ;
-                                        // tr.dataset.value=locationData['id']+'_'+chemist['id'];
-                                        // tr.dataset.name="chemist_id";
-                                        // tr.style='display:none;';
                                         tbody.appendChild(tr);
 
                                     }
@@ -579,6 +551,5 @@ function CreateRow(value,name,element1,i,dataname)
     tr.dataset.value=value;
     tr.dataset.name=dataname;
     tr.style='display:none;';
-    // tbody.appendChild(tr);
     return tr;
 }

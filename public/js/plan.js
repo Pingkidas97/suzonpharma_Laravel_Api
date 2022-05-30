@@ -91,6 +91,7 @@ initialiseSelectField=(mainContent)=>{
     for (const key in storeDatalocplan) {
         if (Object.hasOwnProperty.call(storeDatalocplan, key)) {
             const element = storeDatalocplan[key];
+            var count=0;
             for (const key in element.visitables) {
                 if (Object.hasOwnProperty.call(element.visitables, key)) {
                     const elementvisitables = element.visitables[key];
@@ -104,6 +105,7 @@ initialiseSelectField=(mainContent)=>{
                         {
                             let tr = document.querySelector("tr[data-name*='chemist_id'][data-value='"+element.location_id+"_"+elementvisitables.id+"']");
                             tr.style="display:table-row";
+                            count++;
                         }
                     }
                     else  if(elementvisitables.class.indexOf("Visitable")>-1){
@@ -115,11 +117,21 @@ initialiseSelectField=(mainContent)=>{
                         {
                             let tr = document.querySelector("tr[data-name*='visitable_id'][data-value='"+element.location_id+"_"+elementvisitables.id+"']");
                             tr.style="display:table-row";
+                            count++;
                         }
                       }
 
 
                 }
+            }
+            if(count==0)
+            {
+                tbody=document.querySelector('#ReportTableTbody')
+                var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+                td.setAttribute("colspan", 4);
+                var tr=createHtmlElement({tag:"tr"});
+                tr.appendChild(td);
+                tbody.appendChild(tr);
             }
         }
     }
