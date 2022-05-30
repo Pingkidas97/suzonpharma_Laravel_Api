@@ -380,7 +380,7 @@ function fieldDetailsContentReport(mainContent)
                                         let doc=locationData.doc[ii];
                                         var value=locationData['id']+'_'+doc['id'];
                                         var name='Doctor : '+doc['name']+' - '+locationData['name'];
-                                        CreateRow(value,name,element1,i);
+                                        CreateRow(value,name,element1,i,"visitable_id");
                                     }
 
                                 }
@@ -390,21 +390,23 @@ function fieldDetailsContentReport(mainContent)
                                     {
                                         let cip=locationData.cip[ii];
                                         var value=locationData['id']+'_'+cip['id'];
-                                        var divsection =createHtmlElement({tag:"div"});
-                                        var vid =createHtmlElement({tag:"label",type:"text",innerText:'Cip : '+cip['name']+' - '+locationData['name']});
-                                        divsection.appendChild(vid);
-                                        var id =createHtmlElement({tag:"input",type:"hidden",value:value,name:"id["+i+"]"});
-                                        divsection.appendChild(id);
-                                        var tr=createTableBody([
-                                            divsection,
-                                            createFieldSet({tag:"select",value:'',id:"visit_id",name:"visit_id["+i+"]",list:element1.visit}),
-                                            createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
-                                            createFieldSet({tag:"input",value:'',id:'remarks',name:"remarks["+i+"]"}),
-                                        ]) ;
-                                        tr.dataset.value=locationData['id']+'_'+cip['id'];
-                                        tr.dataset.name="visitable_id";
-                                        tr.style='display:none;';
-                                        tbody.appendChild(tr);
+                                        var name='Cip : '+cip['name']+' - '+locationData['name'];
+                                        CreateRow(value,name,element1,i,"visitable_id");
+                                        // var divsection =createHtmlElement({tag:"div"});
+                                        // var vid =createHtmlElement({tag:"label",type:"text",innerText:'Cip : '+cip['name']+' - '+locationData['name']});
+                                        // divsection.appendChild(vid);
+                                        // var id =createHtmlElement({tag:"input",type:"hidden",value:value,name:"id["+i+"]"});
+                                        // divsection.appendChild(id);
+                                        // var tr=createTableBody([
+                                        //     divsection,
+                                        //     createFieldSet({tag:"select",value:'',id:"visit_id",name:"visit_id["+i+"]",list:element1.visit}),
+                                        //     createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
+                                        //     createFieldSet({tag:"input",value:'',id:'remarks',name:"remarks["+i+"]"}),
+                                        // ]) ;
+                                        // tr.dataset.value=locationData['id']+'_'+cip['id'];
+                                        // tr.dataset.name="visitable_id";
+                                        // tr.style='display:none;';
+                                        // tbody.appendChild(tr);
 
                                     }
 
@@ -415,21 +417,23 @@ function fieldDetailsContentReport(mainContent)
                                     {
                                         let chemist=locationData.chemist[ii];
                                         var value=locationData['id']+'_'+chemist['id'];
-                                        var divsection =createHtmlElement({tag:"div"});
-                                        var vid =createHtmlElement({tag:"label",type:"text",innerText:'Chemist : '+chemist['name']+' - '+locationData['name']});
-                                        divsection.appendChild(vid);
-                                        var id =createHtmlElement({tag:"input",type:"hidden",value:value,name:"id["+i+"]"});
-                                        divsection.appendChild(id);
-                                        var tr=createTableBody([
-                                            divsection,
-                                            createFieldSet({tag:"select",value:'',id:"visit_id",name:"visit_id["+i+"]",list:element1.visit}),
-                                            createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
-                                            createFieldSet({tag:"input",value:'',id:'remarks',name:"remarks["+i+"]"}),
-                                        ]) ;
-                                        tr.dataset.value=locationData['id']+'_'+chemist['id'];
-                                        tr.dataset.name="chemist_id";
-                                        tr.style='display:none;';
-                                        tbody.appendChild(tr);
+                                        var name='Chemist : '+chemist['name']+' - '+locationData['name'];
+                                        CreateRow(value,name,element1,i,"chemist_id");
+                                        // var divsection =createHtmlElement({tag:"div"});
+                                        // var vid =createHtmlElement({tag:"label",type:"text",innerText:'Chemist : '+chemist['name']+' - '+locationData['name']});
+                                        // divsection.appendChild(vid);
+                                        // var id =createHtmlElement({tag:"input",type:"hidden",value:value,name:"id["+i+"]"});
+                                        // divsection.appendChild(id);
+                                        // var tr=createTableBody([
+                                        //     divsection,
+                                        //     createFieldSet({tag:"select",value:'',id:"visit_id",name:"visit_id["+i+"]",list:element1.visit}),
+                                        //     createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
+                                        //     createFieldSet({tag:"input",value:'',id:'remarks',name:"remarks["+i+"]"}),
+                                        // ]) ;
+                                        // tr.dataset.value=locationData['id']+'_'+chemist['id'];
+                                        // tr.dataset.name="chemist_id";
+                                        // tr.style='display:none;';
+                                        // tbody.appendChild(tr);
 
                                     }
 
@@ -558,7 +562,7 @@ function fieldDetailsContentReport(mainContent)
 
      }
 }
-function CreateRow(value,name,element1,i)
+function CreateRow(value,name,element1,i,dataname)
 {
     var divsection =createHtmlElement({tag:"div"});
     var vid =createHtmlElement({tag:"label",type:"text",innerText:name});
@@ -571,8 +575,8 @@ function CreateRow(value,name,element1,i)
         createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
         createFieldSet({tag:"input",value:'',id:'remarks',name:"remarks["+i+"]"}),
     ]) ;
-    tr.dataset.value=locationData['id']+'_'+doc['id'];
-    tr.dataset.name="visitable_id";
+    tr.dataset.value=value;
+    tr.dataset.name=dataname;
     tr.style='display:none;';
     tbody.appendChild(tr);
 
