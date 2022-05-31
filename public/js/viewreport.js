@@ -468,7 +468,7 @@ function fieldDetailsContentReport(mainContent)
                         }
                         var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
                         td.setAttribute("colspan", 4);
-                        var tr=createHtmlElement({tag:"tr",className:"noFoundId",style:"display:none"});
+                        var tr=createHtmlElement({tag:"tr",id:"noFoundId",style:"display:none"});
                         tr.appendChild(td);
                         tbody.appendChild(tr);
                         table.appendChild(tbody);
