@@ -622,7 +622,7 @@ function CreateRow(value,name,element1,i,dataname)
     var divsection =createHtmlElement({tag:"div"});
     var vid =createHtmlElement({tag:"label",type:"text",innerText:name});
     divsection.appendChild(vid);
-    var id =createHtmlElement({tag:"input",type:"hidden",value:value,name:"id["+i+"]"});
+    var id =createHtmlElement({tag:"input",type:"hidden",value:value,name:dataname+"["+i+"]"});
     divsection.appendChild(id);
     var tr=createTableBody([
         divsection,

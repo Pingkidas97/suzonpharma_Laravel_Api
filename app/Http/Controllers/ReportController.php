@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Chemist;
 use App\Models\ReportAdminDetails;
 use App\Models\Employee;
 use App\Models\Location;
@@ -417,11 +418,73 @@ class ReportController extends Controller
         $report->deleteReportCme();
         $report->deleteAdminPurpose();
         $rules=[
-            'location_id'=>"required|integer|exists:locations,id|integer",
-            'visitable_id'=>"required|integer|exists:visitables,id|integer",
-            ];
+            'visitable_id'=>"nullable|array",
+            'chemist_id'=>"nullable|array",
+         ];
+         $valuesvisitable_id = $request->validate($rules);
+         $countchemist_id=isset($valuesvisitable_id["chemist_id"])?count($valuesvisitable_id["chemist_id"]):0;
+         $countvisitable_id=isset($valuesvisitable_id["visitable_id"])?count($valuesvisitable_id["visitable_id"]):0;
+         if($countchemist_id==0 && $countvisitable_id==0)
+         {
+            return response()->json([
+                'message'=>"The given data was invalid.",
+                "errors"=>[
+                    "location_id[0]"=>"At least One Location is Required",
+                ],],422);
+         }
+         if( $countvisitable_id!=0){
+            foreach($valuesvisitable_id["visitable_id"] as $id)
+                {
+                    $idArray=explode("_",$id);
+                    $location_id=$idArray[0];
+                    $visitable_id=$idArray[1];
+                    if(Location::find($location_id)==Null)
+                    {
+                        return response()->json([
+                                        'message'=>"The given data was invalid.",
+                                        "errors"=>[
+                                            "location_id"=>"Supplied Location Id is invalid",
+                                        ],],422);
+                    }
+                    if(Visitable::find($visitable_id)==Null)
+                    {
+                        return response()->json([
+                                        'message'=>"The given data was invalid.",
+                                        "errors"=>[
+                                            "location_id"=>"Supplied Doctor/Cip is invalid",
+                                        ],],422);
+                    }
+                }
+
+
+         }
+         if($countchemist_id!=0)
+         {
+            foreach($valuesvisitable_id["chemist_id"] as $id)
+                {
+                    $idArray=explode("_",$id);
+                    $location_id=$idArray[0];
+                    $chemist_id=$idArray[1];
+                    if(Location::find($location_id)==Null)
+                    {
+                        return response()->json([
+                                        'message'=>"The given data was invalid.",
+                                        "errors"=>[
+                                            "location_id"=>"Supplied Location Id is invalid",
+                                        ],],422);
+                    }
+                    if(Chemist::find($chemist_id)==Null)
+                    {
+                        return response()->json([
+                                        'message'=>"The given data was invalid.",
+                                        "errors"=>[
+                                            "location_id"=>"Supplied Chemist is invalid",
+                                        ],],422);
+                    }
+                }
+         }
         $user=Auth::user();
-        $valuesvisitable_id = $request->validate($rules);
+
         if(! $user->getAllPlanDoctorLocation()->pluck('id')->contains($valuesvisitable_id['location_id']))
         {
             return response()->json([

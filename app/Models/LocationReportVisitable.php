@@ -10,15 +10,15 @@ class LocationReportVisitable extends Model
 {
     use HasFactory;
     public $timestamps=false;
-    protected function setKeysForSaveQuery($query)
-    {
-        $query
-            ->where("visitable_id", '=', $this->getAttribute("visitable_id"))
-            ->where("location_report_id", '=', $this->getAttribute("location_report_id"))
-            ->where("visitable_type", "=", $this->getAttribute("visitable_type"));
+    // protected function setKeysForSaveQuery($query)
+    // {
+    //     $query
+    //         ->where("visitable_id", '=', $this->getAttribute("visitable_id"))
+    //         ->where("location_report_id", '=', $this->getAttribute("location_report_id"))
+    //         ->where("visitable_type", "=", $this->getAttribute("visitable_type"));
 
-        return $query;
-    }
+    //     return $query;
+    // }
 
     public function LocationReports()
     {
