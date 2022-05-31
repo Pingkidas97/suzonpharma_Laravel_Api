@@ -430,7 +430,7 @@ function fieldDetailsContentReport(mainContent)
                         thead.appendChild(tr);
                         table.appendChild(thead);
                         var tbody = createHtmlElement({tag:"tbody",id:'ReportTableTbody'});
-                        sr=1;
+                        sr=0;
                         for (let index = 0; index < element1.count; index++) {
 
                             for (const i in element)
@@ -443,7 +443,7 @@ function fieldDetailsContentReport(mainContent)
                                         let doc=locationData.doc[ii];
                                         var value=locationData['id']+'_'+doc['id'];
                                         var name='Doctor : '+doc['name']+' - '+locationData['name'];
-                                        tr=CreateRow(value,name,element1,index,"visitable_id");
+                                        tr=CreateRow(value,name,element1,sr,"visitable_id");
                                         tbody.appendChild(tr);
                                     }
 
@@ -455,7 +455,7 @@ function fieldDetailsContentReport(mainContent)
                                         let cip=locationData.cip[ii];
                                         var value=locationData['id']+'_'+cip['id'];
                                         var name='Cip : '+cip['name']+' - '+locationData['name'];
-                                        tr=CreateRow(value,name,element1,index,"visitable_id");
+                                        tr=CreateRow(value,name,element1,sr,"visitable_id");
                                         tbody.appendChild(tr);
 
                                     }
@@ -468,7 +468,7 @@ function fieldDetailsContentReport(mainContent)
                                         let chemist=locationData.chemist[ii];
                                         var value=locationData['id']+'_'+chemist['id'];
                                         var name='Chemist : '+chemist['name']+' - '+locationData['name'];
-                                        tr=CreateRow(value,name,element1,index,"chemist_id");
+                                        tr=CreateRow(value,name,element1,sr,"chemist_id");
                                         tbody.appendChild(tr);
 
                                     }
@@ -477,6 +477,7 @@ function fieldDetailsContentReport(mainContent)
 
 
                             }
+                            sr ++;
 
                         }
                         var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
