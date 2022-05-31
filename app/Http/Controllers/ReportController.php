@@ -411,7 +411,38 @@ class ReportController extends Controller
         return response()->json(['message'=>$msg,],201);
     }
 
+    public function StoreFieldWorkData(Request $request,Report $report)
+    {
+        $report->deleteReportTransit();
+        $report->deleteReportCme();
+        $report->deleteAdminPurpose();
+        $rules=[
+            'location_id'=>"required|integer|exists:locations,id|integer",
+            'visitable_id'=>"required|integer|exists:visitables,id|integer",
+            ];
+        $user=Auth::user();
+        $valuesvisitable_id = $request->validate($rules);
+        if(! $user->getAllPlanDoctorLocation()->pluck('id')->contains($valuesvisitable_id['location_id']))
+        {
+            return response()->json([
+                'message'=>"The given data was invalid.",
+                "errors"=>[
+                    "location_id"=>"You Cannot Camp / Campaign In This Location",
+                ],],422);
+        }
+        if(! Location::find($valuesvisitable_id['location_id'])->getLocationDoctors()->pluck('id')->contains($valuesvisitable_id['visitable_id']))
+        {
+            return response()->json([
+                'message'=>"The given data was invalid.",
+                "errors"=>[
+                    "visitable_id"=>"You Cannot Camp / Campaign For This Doctor In This Location",
+                ],],422);
+        }
+        $report=$this->StoreCommonReportData($request,$report,$rules);
 
+        $msg='Great! Report Successfully Stored ';
+        return response()->json(['message'=>$msg,],201);
+    }
 
 
     private function storeLocationReportVisitable(LocationReport $locationPlan, Model $visitable,string $remarks){
@@ -501,8 +532,8 @@ class ReportController extends Controller
             case 9:
                 return $this->StoreReportLeaveData($request,$report);
             //
-            // case 10:
-            //     return $this->StoreFieldWorkdata($request,$report);
+            case 10:
+                return $this->StoreFieldWorkData($request,$report);
             default:
                 # code...
                 break;
