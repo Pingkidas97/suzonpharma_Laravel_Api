@@ -198,7 +198,7 @@ function callForStoreForm(element)
     let arr = [];
     formData.forEach(function(value, key){
         const searchTerm = ']';
-        console.log(key);
+        console.log(key, value);
        if(key.indexOf(searchTerm,-1)==-1)
        {
         object[key] = value;
