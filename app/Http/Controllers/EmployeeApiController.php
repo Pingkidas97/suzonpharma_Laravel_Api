@@ -280,7 +280,7 @@ class EmployeeApiController extends Controller
     }
     public function subordinate(){
         $user = Auth::user();
-        return response()->json(['Reports'=>$user->getAllEmployees()],201);
+        return response()->json(['teams'=>$user->getAllEmployees()],201);
     }
     public function sidebar(){
         $user = Auth::user();

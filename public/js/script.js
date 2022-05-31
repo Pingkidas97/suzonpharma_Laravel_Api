@@ -412,6 +412,7 @@ function displayMainSection(mainContent){
             }
             fieldDetailsContentReport(mainContent);
             initialiseHideShow();
+            changeWorkTableContent();
             if(mainContent.plans!=undefined)
             {
                 if(mainContent.plans.field==10)

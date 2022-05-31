@@ -249,6 +249,26 @@ function showReportFormData(mainContent)
     div.appendChild(form);
     document.getElementsByTagName("body")[0].appendChild(div);
 }
+
+changeWorkTableContent = () =>{
+    document.querySelectorAll(".location").forEach((inp, i, arr)=>{
+        inp.addEventListener('change',function(evt){
+            locationValue = evt.currentTarget.value;
+               document.querySelectorAll("tr[data-name*='chemist_id'][data-value^="+locationValue+"]").forEach((tr,i,arr)=>{
+                   tr.style="display:table-row";
+               });
+
+            });
+
+    });
+    document.querySelectorAll(".visitabletype").forEach((inp, i, arr)=>{
+        //TODO
+    });
+    document.querySelectorAll(".visitable").forEach((inp, i, arr)=>{
+        //TODO
+    });
+};
+
 function fieldDetailsContentReport(mainContent)
 {
     let div =createHtmlElement({tag:"div"});
