@@ -116,8 +116,8 @@ initialiseSelectField=(mainContent)=>{
                         // inputfield.checked=true;
                         if(mainContent.type=='reportDateForm')
                         {
-                            let tr = document.querySelector("tr[data-name*='doc'][data-value='"+element.location_id+"_"+elementvisitables.id+"']");
-                            tr.style="display:table-row";
+                            document.querySelector("tr[data-name*='doc'][data-value='"+element.location_id+"_"+elementvisitables.id+"']").style="display:table-row";
+                            document.querySelector("tr[data-name*='cip'][data-value='"+element.location_id+"_"+elementvisitables.id+"']").style="display:table-row";
                             count++;
                         }
                       }
