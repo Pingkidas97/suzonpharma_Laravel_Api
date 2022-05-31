@@ -447,6 +447,7 @@ function displayMainSection(mainContent){
         case "reportfieldDetails":
             fieldDetailsContentReport(mainContent);
             initialiseHideShow();
+            changeWorkTableContent();
             break;
         case "admin_dashboard":
             admindashboard(mainContent);
