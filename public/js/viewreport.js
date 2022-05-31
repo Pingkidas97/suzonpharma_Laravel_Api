@@ -255,7 +255,12 @@ changeWorkTableContent = () =>{
         inp.addEventListener('change',function(evt){
             locationValue = evt.currentTarget.value;
                document.querySelectorAll("tr[data-value^='"+locationValue+"']").forEach((tr,i,arr)=>{
-                   tr.style="display:table-row";
+                   if(evt.currentTarget.checked){
+                       tr.style="display:table-row";
+                   }else{
+                    tr.style="display:none";
+                   }
+
                });
 
             });
