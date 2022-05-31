@@ -267,7 +267,18 @@ changeWorkTableContent = () =>{
 
     });
     document.querySelectorAll(".visitabletype").forEach((inp, i, arr)=>{
-        //TODO
+        inp.addEventListener('change',function(evt){
+            locationValue = evt.currentTarget.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input").value;
+               document.querySelectorAll("tr[data-value^='"+locationValue+"']").forEach((tr,i,arr)=>{
+                   if(evt.currentTarget.checked){
+                       tr.style="display:table-row";
+                   }else{
+                    tr.style="display:none";
+                   }
+
+               });
+
+            });
     });
     document.querySelectorAll(".visitable").forEach((inp, i, arr)=>{
         //TODO
