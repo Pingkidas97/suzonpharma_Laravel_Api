@@ -14,7 +14,7 @@ class AlterLocationReportVisitablesTable2 extends Migration
     public function up()
     {
         Schema::table('location_report_visitables', function (Blueprint $table) {
-            $table->dropPrimary();
+            $table->dropPrimary("primary_loc_rep_vis");
         });
     }
 
