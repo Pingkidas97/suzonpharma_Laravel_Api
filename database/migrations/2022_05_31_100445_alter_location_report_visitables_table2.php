@@ -15,7 +15,6 @@ class AlterLocationReportVisitablesTable2 extends Migration
     {
         Schema::table('location_report_visitables', function (Blueprint $table) {
             $table->dropPrimary();
-            $table->id();
         });
     }
 
@@ -29,7 +28,7 @@ class AlterLocationReportVisitablesTable2 extends Migration
         Schema::table('location_report_visitables', function (Blueprint $table) {
             $table->dropPrimary();
             $table->primary(["visitable_id","location_report_id","visitable_type"],"primary_loc_rep_vis");
-            $table->dropColumn("id");
+
         });
     }
 }
