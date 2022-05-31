@@ -260,7 +260,7 @@ changeWorkTableContent = () =>{
                    }else{
                     tr.style="display:none";
                    }
-
+                   showNoFoundRow();
                });
 
             });
@@ -276,6 +276,7 @@ changeWorkTableContent = () =>{
                     }else{
                         tr.style.display = "none";
                     }
+                    showNoFoundRow();
                 }
             });
 
@@ -290,11 +291,20 @@ changeWorkTableContent = () =>{
                 }else{
                     tr.style.display = "none";
                 }
+                showNoFoundRow();
             }
 
         });
     });
+    showNoFoundRow();
 };
+showNoFoundRow=()=>{
+    if(document.querySelectorAll("tr[data-name$='id'][style*='display: table-row']").length==0){
+        document.querySelector('#noFoundId').style='display:table-row';
+    }else{
+        document.querySelector('#noFoundId').style='display:none';
+    }
+}
 
 function fieldDetailsContentReport(mainContent)
 {
