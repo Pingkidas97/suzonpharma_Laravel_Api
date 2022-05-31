@@ -254,7 +254,7 @@ changeWorkTableContent = () =>{
     document.querySelectorAll(".location").forEach((inp, i, arr)=>{
         inp.addEventListener('change',function(evt){
             locationValue = evt.currentTarget.value;
-               document.querySelectorAll("tr[data-value^="+locationValue+"]").forEach((tr,i,arr)=>{
+               document.querySelectorAll("tr[data-value^='"+locationValue+"']").forEach((tr,i,arr)=>{
                    tr.style="display:table-row";
                });
 
