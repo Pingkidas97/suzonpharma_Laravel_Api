@@ -601,7 +601,7 @@ function CreateRow(value,name,element1,i,dataname)
 
     var div = createHtmlElement({tag:"div",className:"MedicineCheckbox"});
     for (const ii in element1.medicine) {
-        let medicine = element1.medicine[i];
+        let medicine = element1.medicine[ii];
         var fieldsetdiv = createHtmlElement({tag:"div"});
             var checkbox=createHtmlElement({tag:"input",value:medicine['id'],name:"medicine_id["+i+"]["+ii+"]",type:"checkbox",id:"medicine"+medicine['id']})
             // if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(medicine['id']) !== -1)){
