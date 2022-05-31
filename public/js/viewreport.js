@@ -603,7 +603,7 @@ function CreateRow(value,name,element1,i,dataname)
     for (const i in element1.medicine) {
         let medicine = element1.medicine[i];
         var fieldsetdiv = createHtmlElement({tag:"div"});
-            var checkbox=createHtmlElement({tag:"input",value:medicine['id'],name:"medicine_id["+i+"]",type:"checkbox",id:"medicine"+medicine['id']})
+            var checkbox=createHtmlElement({tag:"input",value:medicine['id'],name:"medicine_id["+i+"][]",type:"checkbox",id:"medicine"+medicine['id']})
             // if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(medicine['id']) !== -1)){
             //     checkbox.checked=true;
             // }
