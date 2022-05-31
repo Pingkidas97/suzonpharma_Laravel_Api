@@ -443,7 +443,7 @@ function fieldDetailsContentReport(mainContent)
                                         let doc=locationData.doc[ii];
                                         var value=locationData['id']+'_'+doc['id'];
                                         var name='Doctor : '+doc['name']+' - '+locationData['name'];
-                                        tr=CreateRow(value,name,element1,i,"visitable_id");
+                                        tr=CreateRow(value,name,element1,ii,"visitable_id");
                                         tbody.appendChild(tr);
                                     }
 
@@ -455,7 +455,7 @@ function fieldDetailsContentReport(mainContent)
                                         let cip=locationData.cip[ii];
                                         var value=locationData['id']+'_'+cip['id'];
                                         var name='Cip : '+cip['name']+' - '+locationData['name'];
-                                        tr=CreateRow(value,name,element1,i,"visitable_id");
+                                        tr=CreateRow(value,name,element1,ii,"visitable_id");
                                         tbody.appendChild(tr);
 
                                     }
@@ -468,7 +468,7 @@ function fieldDetailsContentReport(mainContent)
                                         let chemist=locationData.chemist[ii];
                                         var value=locationData['id']+'_'+chemist['id'];
                                         var name='Chemist : '+chemist['name']+' - '+locationData['name'];
-                                        tr=CreateRow(value,name,element1,i,"chemist_id");
+                                        tr=CreateRow(value,name,element1,ii,"chemist_id");
                                         tbody.appendChild(tr);
 
                                     }
