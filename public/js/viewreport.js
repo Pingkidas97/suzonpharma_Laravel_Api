@@ -466,14 +466,11 @@ function fieldDetailsContentReport(mainContent)
                             }
 
                         }
-                        if(tbody.children.length == 0)
-                            {
-                                var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
-                                td.setAttribute("colspan", 5);
-                                var tr=createHtmlElement({tag:"tr"});
-                                tr.appendChild(td);
-                                tbody.appendChild(tr);
-                            }
+                        var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+                        td.setAttribute("colspan", 4);
+                        var tr=createHtmlElement({tag:"tr",className:"noFoundId"});
+                        tr.appendChild(td);
+                        tbody.appendChild(tr);
                         table.appendChild(tbody);
                         table.appendChild(createHtmlElement({tag:"tfoot",style:"position: sticky;top: 0;"}));
                         tableSection.appendChild(table);

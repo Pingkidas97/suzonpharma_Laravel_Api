@@ -98,28 +98,35 @@ initialiseSelectField=(mainContent)=>{
                     const elementvisitables = element.visitables[key];
                     if(elementvisitables.class.indexOf("Chemist")>-1){
                         let checkbox = document.querySelector("input[name*='chemist_id'][value='"+element.location_id+"_"+elementvisitables.id+"']");
-                        checkbox.checked = true;
-                        visitableChangeFunction(checkbox);
-                    //   inputfield.checked=true;
-
-                        if(mainContent.type=='reportDateForm')
+                        if(checkbox!=null)
                         {
-                            let tr = document.querySelector("tr[data-name*='chemist_id'][data-value='"+element.location_id+"_"+elementvisitables.id+"']");
-                            tr.style="display:table-row";
-                            count++;
+                            checkbox.checked = true;
+                            visitableChangeFunction(checkbox);
+
+                            if(mainContent.type=='reportDateForm')
+                            {
+                                let tr = document.querySelector("tr[data-name*='chemist_id'][data-value='"+element.location_id+"_"+elementvisitables.id+"']");
+                                tr.style="display:table-row";
+                                count++;
+                            }
                         }
+
                     }
                     else  if(elementvisitables.class.indexOf("Visitable")>-1){
                         let checkbox = document.querySelector("input[name*='visitable_id'][value='"+element.location_id+"_"+elementvisitables.id+"']");
-                        checkbox.checked = true;
-                        visitableChangeFunction(checkbox);
-                        // inputfield.checked=true;
-                        if(mainContent.type=='reportDateForm')
+                        if(checkbox!=null)
                         {
-                            let tr = document.querySelector("tr[data-name*='visitable_id'][data-value='"+element.location_id+"_"+elementvisitables.id+"']");
-                            tr.style="display:table-row";
-                            count++;
+                            checkbox.checked = true;
+                            visitableChangeFunction(checkbox);
+                            // inputfield.checked=true;
+                            if(mainContent.type=='reportDateForm')
+                            {
+                                let tr = document.querySelector("tr[data-name*='visitable_id'][data-value='"+element.location_id+"_"+elementvisitables.id+"']");
+                                tr.style="display:table-row";
+                                count++;
+                            }
                         }
+
                       }
 
 
@@ -130,12 +137,7 @@ initialiseSelectField=(mainContent)=>{
     }
     if(count==0)
     {
-        tbody=document.querySelector('#ReportTableTbody');
-        var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
-        td.setAttribute("colspan", 4);
-        var tr=createHtmlElement({tag:"tr"});
-        tr.appendChild(td);
-        tbody.appendChild(tr);
+        document.querySelector('#noFoundId').style='display:table-row';
     }
 }
 
