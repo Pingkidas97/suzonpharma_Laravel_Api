@@ -299,11 +299,14 @@ changeWorkTableContent = () =>{
     showNoFoundRow();
 };
 showNoFoundRow=()=>{
-    if(document.querySelectorAll("tr[data-name$='id'][style*='display: table-row']")==null){
-        document.querySelector('#noFoundId').style='display:table-row';
-    }else{
-        document.querySelector('#noFoundId').style='display:none';
+    if(document.querySelector("#noFoundId") !== null){
+        if(document.querySelectorAll("tr[data-name$='id'][style*='display: table-row']")==null){
+            document.querySelector('#noFoundId').style='display:table-row';
+        }else{
+            document.querySelector('#noFoundId').style='display:none';
+        }
     }
+
 }
 
 function fieldDetailsContentReport(mainContent)
