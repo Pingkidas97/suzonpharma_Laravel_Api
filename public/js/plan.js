@@ -88,7 +88,7 @@ let visitableChangeFunction = checkbox =>{
 initialiseSelectField=(mainContent)=>{
 
     var storeDatalocplan=mainContent.plans.locplan;
-    var count=0;
+    // var count=0;
     for (const key in storeDatalocplan) {
         if (Object.hasOwnProperty.call(storeDatalocplan, key)) {
             const element = storeDatalocplan[key];
@@ -135,10 +135,10 @@ initialiseSelectField=(mainContent)=>{
 
         }
     }
-    if(count==0)
-    {
-        document.querySelector('#noFoundId').style='display:table-row';
-    }
+    // if(count==0)
+    // {
+    //     document.querySelector('#noFoundId').style='display:table-row';
+    // }
 }
 
 

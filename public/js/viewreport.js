@@ -299,7 +299,7 @@ changeWorkTableContent = () =>{
     showNoFoundRow();
 };
 showNoFoundRow=()=>{
-    if(document.querySelectorAll("tr[data-name$='id'][style*='display: table-row']").length==0){
+    if(document.querySelectorAll("tr[data-name$='id'][style*='display: table-row']")==NULL){
         document.querySelector('#noFoundId').style='display:table-row';
     }else{
         document.querySelector('#noFoundId').style='display:none';
