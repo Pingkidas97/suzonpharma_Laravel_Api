@@ -268,7 +268,7 @@ changeWorkTableContent = () =>{
     });
     document.querySelectorAll(".visitabletype").forEach((inp, i, arr)=>{
         inp.addEventListener('change',function(evt){
-            evt.currentTarget.parentNode.querySelectorAll("ul input").forEach((inp, i, arr)=>{
+            evt.currentTarget.parentNode.querySelectorAll("ul input.visitable").forEach((inp, i, arr)=>{
                 tr = document.querySelector("tr[data-name='"+inp.name+"'][data-value='"+inp.value+"']");
                 if(tr !== undefined){
                     if(evt.currentTarget.checked){
