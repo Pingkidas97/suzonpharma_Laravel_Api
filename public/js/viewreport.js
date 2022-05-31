@@ -278,20 +278,21 @@ changeWorkTableContent = () =>{
                     }
                 }
             });
-            // locationValue = evt.currentTarget.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input").value;
-            //    document.querySelectorAll("tr[data-value^='"+locationValue+"']").forEach((tr,i,arr)=>{
-            //        if(evt.currentTarget.checked){
-            //            tr.style="display:table-row";
-            //        }else{
-            //         tr.style="display:none";
-            //        }
-
-            //    });
 
             });
     });
     document.querySelectorAll(".visitable").forEach((inp, i, arr)=>{
-        //TODO
+        inp.addEventListener('change',function(evt){
+            tr = document.querySelector("tr[data-name='"+evt.currentTarget.dataset.name+"'][data-value='"+evt.currentTarget.value+"']");
+            if(tr !== undefined){
+                if(evt.currentTarget.checked){
+                    tr.style.display = "table-row";
+                }else{
+                    tr.style.display = "none";
+                }
+            }
+
+        });
     });
 };
 
