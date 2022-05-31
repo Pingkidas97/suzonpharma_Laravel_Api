@@ -268,15 +268,25 @@ changeWorkTableContent = () =>{
     });
     document.querySelectorAll(".visitabletype").forEach((inp, i, arr)=>{
         inp.addEventListener('change',function(evt){
-            locationValue = evt.currentTarget.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input").value;
-               document.querySelectorAll("tr[data-value^='"+locationValue+"']").forEach((tr,i,arr)=>{
-                   if(evt.currentTarget.checked){
-                       tr.style="display:table-row";
-                   }else{
-                    tr.style="display:none";
-                   }
+            evt.currentTarget.parentNode.querySelectorAll("ul input").forEach((inp, i, arr)=>{
+                tr = document.querySelector("tr[data-name='"+inp.name+"'][data-value='"+inp.value+"']");
+                if(tr !== undefined){
+                    if(evt.currentTarget.checked){
+                        tr.style.display = "table-row";
+                    }else{
+                        tr.style.display = "none";
+                    }
+                }
+            });
+            // locationValue = evt.currentTarget.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input").value;
+            //    document.querySelectorAll("tr[data-value^='"+locationValue+"']").forEach((tr,i,arr)=>{
+            //        if(evt.currentTarget.checked){
+            //            tr.style="display:table-row";
+            //        }else{
+            //         tr.style="display:none";
+            //        }
 
-               });
+            //    });
 
             });
     });
