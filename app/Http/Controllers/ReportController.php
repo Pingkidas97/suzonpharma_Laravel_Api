@@ -692,9 +692,10 @@ class ReportController extends Controller
         $totalDay=$carbon->daysInMonth;
         $plan=$user->getMonthPlan("employee.plan.showPlanReport", $carbon);
         $report=$user->getMonthReport("employee.report.showMonthReport", $carbon);
+        $holiday=$user->getHolidayPlan("employee.plan.show", $carbon);
         return response()->json(["type"=>"reportCalender","csrf"=>csrf_token(),
         "plans"=>$plan,"report"=>$report,
-        "carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.report.store",),"works"=>Work::getAllWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.report.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.report.showNextCalender",$carbon),
+        "carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.report.store",),"works"=>Work::getAllWorks(),"durations"=>Utility::getDuration(),"holidays"=> $holiday,"preMnUrl"=>route("employee.report.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.report.showNextCalender",$carbon),
         // "adminHQ"=>$user->getHq(),
         "disabled"=>$this->getPermissions($carbon->firstOfMonth())
      ]);
