@@ -200,7 +200,7 @@ function getWorkConditionForPlan(planVisits,index) {
         return 4; // Two Half day found
     }
 }
-function getWorkConditionForReport(planVisits,reportVisits) {
+function getWorkConditionForReport(planVisits,reportVisits,index) {
     if(planVisits.length == 0 && reportVisits.length == 0){
         if(index==7)
         {
