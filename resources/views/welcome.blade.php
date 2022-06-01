@@ -39,5 +39,7 @@
         <script src="js/work.js"></script>
         <script src="js/chemist.js"></script>
         <script src="js/permission.js"></script>
+        <script src="js/holiday.js"></script>
+        <script src="js/medicine.js"></script>
     </body>
  </html>

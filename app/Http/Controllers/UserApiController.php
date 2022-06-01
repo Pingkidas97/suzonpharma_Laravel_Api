@@ -182,8 +182,14 @@ class UserApiController extends Controller
 
         $adminDashboard[]=array('name' => 'Permission', 'url' =>route("admin.permission.show"), 'iconId' => 'PermissionIcon');
 
-        $adminDashboard[]=array('name' => 'Chemist', 'url' =>route("admin.chemist.show"), 'iconId' => 'ChemistIcon');
 
+        $adminDashboard[]=array('name' => 'Holiday', 'url' =>route("admin.holiday.show"), 'iconId' => 'PermissionIcon');
+
+
+        $adminDashboard[]=array('name' => 'Medicine', 'url' =>route("admin.medicine.show"), 'iconId' => 'PermissionIcon');
+
+
+        $adminDashboard[]=array('name' => 'Chemist', 'url' =>route("admin.chemist.show"), 'iconId' => 'ChemistIcon');
 
         $adminDashboard[]= array('name' => 'Doctor', 'url' =>route("admin.doctor.show"), 'iconId' => 'DoctorIcon');
 

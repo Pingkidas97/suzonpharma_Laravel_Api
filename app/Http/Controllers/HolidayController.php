@@ -54,16 +54,12 @@ class HolidayController extends Controller
 
 
         }
-    //     $storeUrl=route("admin.holiday.store",$Holiday);
-    //     $employees=Employee::all();
-    //     $emp = collect();
-    //     foreach ($employees as $employee) {
-    //         $emp=$emp->concat([$employee->getEmpPermissionDetails()]);
-    //     }
+        $storeUrl=route("admin.holiday.store",$Holiday);
 
-    //     return response()->json(['holiday'=>$Holiday,"type"=>"Permission","employee"=>$emp,"dashboardUrl"=>route("admin.dashboard"),"permissiontype"=>Utility::getPermissionType(),"storeUrl"=>$storeUrl,"csrf"=>csrf_token()
-    //     // ,"locations"=>$locs
-    // ],201);
+
+        return response()->json(['holiday'=>$Holiday,"type"=>"Holiday","dashboardUrl"=>route("admin.dashboard"),"permissiontype"=>Utility::getPermissionType(),"storeUrl"=>$storeUrl,"csrf"=>csrf_token()
+        // ,"locations"=>$locs
+    ],201);
     }
 
     public function storeDay(Request $request ,Holiday $Holiday=null)

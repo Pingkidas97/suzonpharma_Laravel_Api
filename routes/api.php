@@ -125,6 +125,14 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
             Route::post('/store/{medicine?}',[MedicineController::class,'storeMedicine'])->name("admin.medicine.store");
 
         });
+        //holiday
+        Route::prefix("holiday")->group(function(){
+            Route::get('/{holiday?}',[MedicineController::class,'showDay'])->name("admin.holiday.show");
+
+            //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
+            Route::post('/store/{holiday?}',[MedicineController::class,'storeDay'])->name("admin.holiday.store");
+
+        });
 
         //REPORT ROUTES
         Route::prefix("report")->group(function(){

@@ -115,7 +115,7 @@ var form = createHtmlElement({tag:"form",id:"PermissionForm",className:'grid for
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.doctor==undefined)?"Add New Details":'Edit  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.Permission==undefined)?"Add New Permission Details":'Edit Permission Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
