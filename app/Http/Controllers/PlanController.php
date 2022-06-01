@@ -448,7 +448,7 @@ class PlanController extends Controller
 
         $today=Carbon::today();
         $carbon=$today->addMonth();
-        if($carbon->day > 25)
+        if($today->day > 25)
         {
             $carbon=$today->addMonth();
         }
