@@ -60,7 +60,7 @@ function initialiseCalender(mainContent)
                     }
                     if(mainContent.type=='reportCalender')
                     {
-                        work=getWorkConditionForReport(planVisits,reportVisits,index);
+                        work=getWorkConditionForReport(planVisits,reportVisits,index,holidayStatus);
                     }
 
                 // }
@@ -210,9 +210,9 @@ function getWorkConditionForPlan(planVisits,index,holidayStatus) {
         return 4; // Two Half day found
     }
 }
-function getWorkConditionForReport(planVisits,reportVisits,index) {
+function getWorkConditionForReport(planVisits,reportVisits,index,holidayStatus) {
     if(planVisits.length == 0 && reportVisits.length == 0){
-        if(index==7)
+        if(index==7 || holidayStatus==1)
         {
             return 9;//sunday
         }
