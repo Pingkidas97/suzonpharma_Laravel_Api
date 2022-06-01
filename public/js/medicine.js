@@ -76,9 +76,9 @@ function showMedicineTable(mainContent){
 }
 function showMedicineFormData(mainContent)
 {
-var form = createHtmlElement({tag:"form",id:"MedicineForm",className:'grid formDiv'});
+var form = createHtmlElement({tag:"form",id:"MedicineForm",className:'formDiv'});
 
-    form.appendChild(createFieldSet({tag:"input",value:((mainContent.medicines==undefined)?"":mainContent.medicines.name),id:"date",name:"name",type:"name",innerText:"Text"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.medicines==undefined)?"":mainContent.medicines.name),id:"date",name:"name",type:"name",innerText:"Medicine Name"}));
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.medicines==undefined)?"Save":'Update'),});
      input.dataset.url=mainContent.storeUrl;
