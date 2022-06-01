@@ -1,5 +1,5 @@
 
-function showPermissionTable(mainContent){
+function showMedicineTable(mainContent){
     var table = createHtmlElement({
         tag:"table",
         id:"MedicineTable",
@@ -74,7 +74,7 @@ function showPermissionTable(mainContent){
     document.querySelector("#mainSection").appendChild(table);
     document.querySelector("#mainSection").appendChild(cretePagination(mainContent));
 }
-function showPermissionFormData(mainContent)
+function showMedicineFormData(mainContent)
 {
 var form = createHtmlElement({tag:"form",id:"MedicineForm",className:'grid formDiv'});
 

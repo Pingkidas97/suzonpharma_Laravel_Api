@@ -271,6 +271,20 @@ function displayMainSection(mainContent){
             initialiseTableSearchBox();
             selectSidebar(document.querySelector("#Permission"));
             break;
+        case 'holidayList':
+            showHolidayTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Holiday"));
+            break;
+        case 'medicineList':
+            showMedicineTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Holiday"));
+            break;
         case 'cipList':
             showCipTable(mainContent);
             addEventTotoggle_button();
@@ -344,6 +358,18 @@ function displayMainSection(mainContent){
             closePopUpForm();
             storePopUpForm();
             selectSidebar(document.querySelector("#Designation"));
+            break;
+        case 'Holiday':
+            showHolidayFormData(mainContent);
+            closePopUpForm();
+            storePopUpForm();
+            selectSidebar(document.querySelector("#Holiday"));
+            break;
+        case 'medicine':
+            showMedicineFormData(mainContent);
+            closePopUpForm();
+            storePopUpForm();
+            selectSidebar(document.querySelector("#Medicine"));
             break;
         case 'work':
             showWorkFormData(mainContent);

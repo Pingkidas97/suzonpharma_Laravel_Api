@@ -1,5 +1,5 @@
 
-function showPermissionTable(mainContent){
+function showHolidayTable(mainContent){
     var table = createHtmlElement({
         tag:"table",
         id:"HolidayTable",
@@ -73,7 +73,7 @@ function showPermissionTable(mainContent){
     document.querySelector("#mainSection").appendChild(table);
     document.querySelector("#mainSection").appendChild(cretePagination(mainContent));
 }
-function showPermissionFormData(mainContent)
+function showHolidayFormData(mainContent)
 {
 var form = createHtmlElement({tag:"form",id:"HolidayForm",className:'grid formDiv'});
 

@@ -8,6 +8,7 @@ use App\Http\Controllers\DeesignationApiController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\EmployeeApiController;
 use App\Http\Controllers\EmployeeRoleApiController;
+use App\Http\Controllers\HolidayController;
 use App\Http\Controllers\LocationApiController;
 use App\Http\Controllers\MedicineController;
 use App\Http\Controllers\PermissionController;
@@ -127,10 +128,10 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
         });
         //holiday
         Route::prefix("holiday")->group(function(){
-            Route::get('/{holiday?}',[MedicineController::class,'showDay'])->name("admin.holiday.show");
+            Route::get('/{holiday?}',[HolidayController::class,'showDay'])->name("admin.holiday.show");
 
             //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
-            Route::post('/store/{holiday?}',[MedicineController::class,'storeDay'])->name("admin.holiday.store");
+            Route::post('/store/{holiday?}',[HolidayController::class,'storeDay'])->name("admin.holiday.store");
 
         });
 

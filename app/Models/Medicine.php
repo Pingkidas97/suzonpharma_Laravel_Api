@@ -11,4 +11,11 @@ class Medicine extends Model
     protected $fillable = [
         'name',
     ];
+    public function getRequiredData(string $editUrl,string $srNo):\stdClass{
+        $hol = new \stdClass();
+            $hol->name =$this->name ;
+            $hol->editUrl = route($editUrl,$this);
+            $hol->srNo=$srNo;
+        return $hol;
+    }
 }

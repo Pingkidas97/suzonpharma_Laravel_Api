@@ -44,22 +44,16 @@ class HolidayController extends Controller
                 $storeUrl=route("admin.holiday.store");
                 $dashboardUrl=route("admin.dashboard");
 
-                $employees=Employee::all();
-                $emp = collect();
-                foreach ($employees as $employee) {
-                   $emp=$emp->concat([$employee->getEmpPermissionDetails()]);
-                }
-            return response()->json(["holiday"=>$pers,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"permissionList","dashboardUrl"=>$dashboardUrl, "searchUrl"=>$searchUrl,
-            "storeUrl"=>$storeUrl,"employee"=>$emp,"search"=>$request->search,"csrf"=>csrf_token()],200);
+
+            return response()->json(["holiday"=>$pers,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"holidayList","dashboardUrl"=>$dashboardUrl, "searchUrl"=>$searchUrl,
+            "storeUrl"=>$storeUrl,"search"=>$request->search,"csrf"=>csrf_token()],200);
 
 
         }
         $storeUrl=route("admin.holiday.store",$Holiday);
 
 
-        return response()->json(['holiday'=>$Holiday,"type"=>"Holiday","dashboardUrl"=>route("admin.dashboard"),"permissiontype"=>Utility::getPermissionType(),"storeUrl"=>$storeUrl,"csrf"=>csrf_token()
-        // ,"locations"=>$locs
-    ],201);
+        return response()->json(['holiday'=>$Holiday,"type"=>"Holiday","dashboardUrl"=>route("admin.dashboard"),"permissiontype"=>Utility::getPermissionType(),"storeUrl"=>$storeUrl,"csrf"=>csrf_token()],201);
     }
 
     public function storeDay(Request $request ,Holiday $Holiday=null)
