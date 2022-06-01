@@ -4,6 +4,7 @@ function initialiseCalender(mainContent)
     var totalNoDay=mainContent.totalDay;
     var day=parseInt(mainContent.day);
     let holidays = mainContent.holidays;
+
     if(holidays == undefined){
         holidays = Array();
     }
@@ -34,6 +35,7 @@ function initialiseCalender(mainContent)
                     });
                 }
 
+
                 if( mainContent.report!=undefined)
                 {
                     mainContent.report.forEach(element => {
@@ -43,18 +45,17 @@ function initialiseCalender(mainContent)
                     });
                 }
 
-                if(/*index != 7 && */ holidays.indexOf(showDate) == -1){
-                    alert(holidays.indexOf(showDate));
+                // if(/*index != 7 && */ holidays.indexOf(showDate) == -1){
                     if(mainContent.type=='plan')
                     {
-                        work=getWorkConditionForPlan(planVisits,index);
+                        work=getWorkConditionForPlan(planVisits,index,holidays);
                     }
                     if(mainContent.type=='reportCalender')
                     {
                         work=getWorkConditionForReport(planVisits,reportVisits,index);
                     }
 
-                }
+                // }
                 // if(index==7)
                 // {
                 //     if(mainContent.type=='plan')
@@ -182,9 +183,9 @@ function initialiseCalender(mainContent)
     } while (showDate!='');
 }
 
-function getWorkConditionForPlan(planVisits,index) {
+function getWorkConditionForPlan(planVisits,index,holidays) {
     if(planVisits.length == 0){
-        if(index==7)
+        if(index==7 || holidays.length!=0)
         {
             return 0;//sunday
         }
