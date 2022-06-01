@@ -21,7 +21,7 @@ function showMedicineTable(mainContent){
 
         tbody.appendChild(tr);
     }
-    if(mainContent.holiday.length==0)
+    if(mainContent.medicines.length==0)
     {
         var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
         td.setAttribute("colspan", 5);
