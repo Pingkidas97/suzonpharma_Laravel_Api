@@ -43,7 +43,7 @@ function initialiseCalender(mainContent)
                     });
                 }
 
-                if(index != 7 && holidays.indexOf(showDate) == -1){
+                if(/*index != 7*/ && holidays.indexOf(showDate) == -1){
                     if(mainContent.type=='plan')
                     {
                         work=getWorkConditionForPlan(planVisits);
