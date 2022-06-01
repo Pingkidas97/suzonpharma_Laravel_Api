@@ -25,12 +25,20 @@ function initialiseCalender(mainContent)
             let planVisits = Array();
             let reportVisits= Array();
             let work = 0; // Default holiday
+            let holidayStatus=0;
             if(mainContent.type=='plan' || mainContent.type=='reportCalender')
             {
                 if(mainContent.plans!=undefined){
                     mainContent.plans.forEach(element => {
                         if(element.day == showDate){
                             planVisits = planVisits.concat([element]);
+                        }
+                    });
+                }
+                if(mainContent.holidays!=undefined){
+                    mainContent.holidays.forEach(element => {
+                        if(element.day == showDate){
+                            holidayStatus = 1;
                         }
                     });
                 }
@@ -48,7 +56,7 @@ function initialiseCalender(mainContent)
                 // if(/*index != 7 && */ holidays.indexOf(showDate) == -1){
                     if(mainContent.type=='plan')
                     {
-                        work=getWorkConditionForPlan(planVisits,index,holidays);
+                        work=getWorkConditionForPlan(planVisits,index,holidayStatus);
                     }
                     if(mainContent.type=='reportCalender')
                     {
@@ -185,7 +193,7 @@ function initialiseCalender(mainContent)
 
 function getWorkConditionForPlan(planVisits,index,holidays) {
     if(planVisits.length == 0){
-        if(index==7 || holidays.length!=0)
+        if(index==7 || holidayStatus==1)
         {
             return 0;//sunday
         }
