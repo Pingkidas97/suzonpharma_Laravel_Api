@@ -132,7 +132,7 @@ class Employee extends Model
     {
         // $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-d");
         $endDate = $startDate->clone()->addMonth()->subDay()->format("Y-m-d");
-        $holidays=Holiday::whereBetween("pdate",[$startDate, $endDate])->get();
+        $holidays=Holiday::whereBetween("date",[$startDate, $endDate])->get();
         // $plans=$this->plans->whereBetween("plan_date",[$startDate, $endDate]);
         $retPlan = collect();
         foreach($holidays as $holiday){
