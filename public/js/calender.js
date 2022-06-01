@@ -54,6 +54,10 @@ function initialiseCalender(mainContent)
                     }
 
                 }
+                if(index==7)
+                {
+                    work=0;
+                }
                 switch(work){
                     default:
                     case 0:
