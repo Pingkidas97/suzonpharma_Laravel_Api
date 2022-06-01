@@ -191,7 +191,7 @@ function initialiseCalender(mainContent)
     } while (showDate!='');
 }
 
-function getWorkConditionForPlan(planVisits,index,holidays) {
+function getWorkConditionForPlan(planVisits,index,holidayStatus) {
     if(planVisits.length == 0){
         if(index==7 || holidayStatus==1)
         {
