@@ -46,7 +46,7 @@ function initialiseCalender(mainContent)
                 if(/*index != 7 && */ holidays.indexOf(showDate) == -1){
                     if(mainContent.type=='plan')
                     {
-                        work=getWorkConditionForPlan(planVisits);
+                        work=getWorkConditionForPlan(planVisits,index);
                     }
                     if(mainContent.type=='reportCalender')
                     {
@@ -54,14 +54,13 @@ function initialiseCalender(mainContent)
                     }
 
                 }
-                if(index==7)
-                {
-                    work=0;
-                    if(mainContent.type=='plan')
-                    {
-                        work=getWorkConditionForPlan(planVisits);
-                    }
-                }
+                // if(index==7)
+                // {
+                //     if(mainContent.type=='plan')
+                //     {
+                //         work=getWorkConditionForPlan(planVisits,index);
+                //     }
+                // }
                 switch(work){
                     default:
                     case 0:
@@ -181,7 +180,15 @@ function initialiseCalender(mainContent)
 
 function getWorkConditionForPlan(planVisits) {
     if(planVisits.length == 0){
-        return 1; //No plan found
+        if(index==7)
+        {
+            return 0;//sunday
+        }
+        else
+        {return 1; //No plan found
+
+        }
+
     }else if(planVisits[0].duration == "full"){
         return 2; // Full day found
     }else if(planVisits[1] == undefined){
