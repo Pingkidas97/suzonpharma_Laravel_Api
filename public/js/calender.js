@@ -50,7 +50,7 @@ function initialiseCalender(mainContent)
                     }
                     if(mainContent.type=='reportCalender')
                     {
-                        work=getWorkConditionForReport(planVisits,reportVisits);
+                        work=getWorkConditionForReport(planVisits,reportVisits,index);
                     }
 
                 }
@@ -157,6 +157,9 @@ function initialiseCalender(mainContent)
                         td.dataset.SecondClass='editPlan';
                         td.dataset.csrf=mainContent.csrf;
                         break;
+                    case 9:
+                        td.style="color:red;";
+                        break;
                 }
             }
             if(mainContent.type=='dashboard' && day==showDate)
@@ -199,7 +202,15 @@ function getWorkConditionForPlan(planVisits,index) {
 }
 function getWorkConditionForReport(planVisits,reportVisits) {
     if(planVisits.length == 0 && reportVisits.length == 0){
-        return 1; //No plan found And No Report found
+        if(index==7)
+        {
+            return 9;//sunday
+        }
+        else
+        {return 1; //No plan found And No Report found
+
+        }
+        // return 1;
     }else if(planVisits[0].duration == "full"){
         if(reportVisits.length == 0){
             return 2; // Full day found And No Report found
