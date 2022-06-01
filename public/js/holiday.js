@@ -52,7 +52,7 @@ function showHolidayTable(mainContent){
     input.dataset.storeUrl=mainContent.storeUrl;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
-        showPermissionFormData({
+        showHolidayFormData({
             storeUrl:evt.currentTarget.dataset.storeUrl,
             csrf:evt.currentTarget.dataset.csrf,
         });

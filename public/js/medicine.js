@@ -53,7 +53,7 @@ function showMedicineTable(mainContent){
 
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
-        showPermissionFormData({
+        showMedicineFormData({
             storeUrl:evt.currentTarget.dataset.storeUrl,
             csrf:evt.currentTarget.dataset.csrf,
         });
