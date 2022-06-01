@@ -62,6 +62,16 @@ function initialiseCalender(mainContent)
                     default:
                     case 0:
                         td.style="color:red;";
+                        if(!mainContent.disabled.find(day => day==showDate)){
+                            td.dataset.storeUrl=mainContent.storeUrl;
+                            td.dataset.csrf=mainContent.csrf;
+                            td.dataset.date = mainContent.year+'-'+mainContent.monthNo+'-'+showDate;
+                            td.dataset.showdate = showDate+' '+mainContent.month+','+mainContent.year;
+                            td.dataset.works = JSON.stringify(mainContent.works);
+                            td.dataset.durations = JSON.stringify(mainContent.durations) ;
+                            td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
+                            td.classList.add("new_plan");
+                        }
                         break;
                     case 1:
                         if(!mainContent.disabled.find(day => day==showDate)){
