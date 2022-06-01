@@ -57,6 +57,10 @@ function initialiseCalender(mainContent)
                 if(index==7)
                 {
                     work=0;
+                    if(mainContent.type=='plan')
+                    {
+                        work=getWorkConditionForPlan(planVisits);
+                    }
                 }
                 switch(work){
                     default:
