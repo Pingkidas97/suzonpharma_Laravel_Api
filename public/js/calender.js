@@ -44,7 +44,7 @@ function initialiseCalender(mainContent)
                 }
 
                 if(/*index != 7 && */ holidays.indexOf(showDate) == -1){
-                    dd(holidays.indexOf(showDate));
+                    alert(holidays.indexOf(showDate));
                     if(mainContent.type=='plan')
                     {
                         work=getWorkConditionForPlan(planVisits,index);
