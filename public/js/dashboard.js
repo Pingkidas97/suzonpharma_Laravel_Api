@@ -42,12 +42,17 @@ function sidebarContainer(mainContent)
             var ArrowIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"ArrowIcon"});
             dropdown.appendChild(ArrowIcon);
             var dropdown_content=createHtmlElement({tag:"nav",className:"dropdown-content"});
+
+            if(mainContent.section!='admin')\
+            {
                 var My_Profile=createHtmlElement({tag:"a",className:"sidebar_item_sub"});
                 My_Profile.dataset.url=mainContent.profileUrl;
                     var ProfileIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"ProfileIcon"});
                     My_Profile.appendChild(ProfileIcon);
                     My_Profile.appendChild(document.createTextNode("My Profile"));
                 dropdown_content.appendChild(My_Profile);
+            }
+
 
                 var Change_Password=createHtmlElement({tag:"a",className:"sidebar_item_sub_changepassword"});
                 Change_Password.dataset.url=mainContent.changePasswordUrl;
