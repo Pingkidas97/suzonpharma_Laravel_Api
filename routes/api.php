@@ -14,6 +14,7 @@ use App\Http\Controllers\MedicineController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\PlanController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\RoleApiController;
 use App\Http\Controllers\UserApiController;
 use App\Http\Controllers\VisitableController;
 use App\Http\Controllers\WorkController;
@@ -62,6 +63,14 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
 
             //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
             Route::post('/store/{employeerole?}',[EmployeeRoleApiController::class,'storeEmployeerole'])->name("admin.employeerole.store");
+        });
+
+        //ROLE ROUTES
+        Route::prefix("role")->group(function(){
+            Route::get('/{role?}',[RoleApiController::class,'showrole'])->name("admin.role.show");
+
+            //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
+            Route::post('/store/{role?}',[RoleApiController::class,'storerole'])->name("admin.role.store");
         });
 
         //DESIGNATION ROLE ROUTES

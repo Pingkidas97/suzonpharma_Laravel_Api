@@ -315,6 +315,13 @@ function displayMainSection(mainContent){
             initialiseTableSearchBox();
             selectSidebar(document.querySelector("#Role"));
             break;
+        case 'adminroleList':
+            showRoleTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Role"));
+            break;
         case 'workList':
             showWorkTable(mainContent);
             addEventTotoggle_button();
@@ -349,6 +356,12 @@ function displayMainSection(mainContent){
             break;
         case 'employeerole':
             showEmployeeroleFormData(mainContent);
+            closePopUpForm();
+            storePopUpForm();
+            selectSidebar(document.querySelector("#Role"));
+            break;
+        case 'adminrole':
+            showRoleFormData(mainContent);
             closePopUpForm();
             storePopUpForm();
             selectSidebar(document.querySelector("#Role"));

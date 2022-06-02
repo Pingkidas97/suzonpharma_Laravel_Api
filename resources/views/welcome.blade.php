@@ -41,5 +41,6 @@
         <script src="js/permission.js"></script>
         <script src="js/holiday.js"></script>
         <script src="js/medicine.js"></script>
+        <script src="js/role.js"></script>
     </body>
  </html>
