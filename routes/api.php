@@ -67,10 +67,10 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
 
         //ROLE ROUTES
         Route::prefix("role")->group(function(){
-            Route::get('/{role?}',[RoleApiController::class,'showrole'])->name("admin.role.show");
+            Route::get('/{role?}',[AdminroleController::class,'showrole'])->name("admin.role.show");
 
             //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
-            Route::post('/store/{role?}',[RoleApiController::class,'storerole'])->name("admin.role.store");
+            Route::post('/store/{role?}',[AdminroleController::class,'storerole'])->name("admin.role.store");
         });
 
         //DESIGNATION ROLE ROUTES
