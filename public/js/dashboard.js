@@ -43,7 +43,7 @@ function sidebarContainer(mainContent)
             dropdown.appendChild(ArrowIcon);
             var dropdown_content=createHtmlElement({tag:"nav",className:"dropdown-content"});
 
-            if(mainContent.section!='admin')\
+            if(mainContent.section=='')
             {
                 var My_Profile=createHtmlElement({tag:"a",className:"sidebar_item_sub"});
                 My_Profile.dataset.url=mainContent.profileUrl;
