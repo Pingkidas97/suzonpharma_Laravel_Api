@@ -200,7 +200,7 @@ class UserApiController extends Controller
         $adminDashboard[]=array('name' => 'Plan', 'url' => route("admin.plan.show"), 'iconId' => 'PlanIcon');
 
 
-        return response()->json(['sidebar'=>$adminDashboard,"type"=>"sidebar","name"=>Auth::user()->name,"logoutUrl"=>route("admin.logout")]);
+        return response()->json(['sidebar'=>$adminDashboard,"type"=>"sidebar","section"=>"admin","name"=>Auth::user()->name,"logoutUrl"=>route("admin.logout")]);
 
     }
     public function dashboard(){
