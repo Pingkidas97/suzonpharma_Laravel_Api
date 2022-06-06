@@ -582,7 +582,6 @@ function fieldDetailsContentReport(mainContent)
    document.getElementById('FieldDetails').innerHTML='';
 
     document.getElementById('FieldDetails').appendChild(div);
-    alert(casefield);
     if(casefield=="allDoctorLocation"){
         document.querySelector("#location_id").addEventListener('change',function(evt){
              CallForshowTable(evt.target.selectedOptions[0]);
