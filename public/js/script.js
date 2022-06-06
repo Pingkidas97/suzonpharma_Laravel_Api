@@ -198,7 +198,7 @@ function callForStoreForm(element)
     let arr = [];
     formData.forEach(function(value, key){
         const searchTerm = ']';
-        console.log(key, value);
+        // console.log(key, value);
        if(key.indexOf(searchTerm,-1)==-1)       {
         object[key] = value;
        }
@@ -207,15 +207,21 @@ function callForStoreForm(element)
            let keyIndex = key.substring(key.indexOf("[")+1, key.indexOf("]"));
         //    arr[key][]=value;
             if(key.indexOf("]") === key.lastIndexOf("]")){
-                object[keyName] = [];
+                if(object[keyName] == undefined){
+                    object[keyName] = [];
+                }
                 object[keyName][keyIndex] = value;
-                console.log("keyIndex : "+keyIndex)
+                // console.log("keyIndex : "+keyIndex)
             }else{
-                object[keyName] = [];
-                object[keyName][keyIndex] = [];
+                if(object[keyName] == undefined){
+                    object[keyName] = [];
+                }
+                if(object[keyName][keyIndex] == undefined){
+                    object[keyName][keyIndex] = [];
+                }
                 let innerIndex = key.substring(key.lastIndexOf("[")+1, key.lastIndexOf("]"));
                 object[keyName][keyIndex][innerIndex] = value;
-                console.log("keyIndex : "+keyIndex+"\tInnerIndex : "+innerIndex);
+                // console.log("keyIndex : "+keyIndex+"\tInnerIndex : "+innerIndex);
             }
         // object[key][] = value;
        }
