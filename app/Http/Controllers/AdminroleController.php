@@ -49,7 +49,7 @@ class AdminroleController extends Controller
     {
 
             $rules=[
-                'name' => 'required|string|max:255|unique:roles,name'.(isset($role)?",".$role->id:""),
+                'name' => 'required|string|max:255|unique:adminroles,name'.(isset($role)?",".$role->id:""),
                 ];
             $employeerolemsg=[
                 'name.required' => 'Name is required'
