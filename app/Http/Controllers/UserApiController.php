@@ -13,7 +13,6 @@ use App\Models\Location;
 use App\Models\Plan;
 use App\Models\Report;
 use App\Models\Role;
-use App\Models\User;
 use App\Models\Utility;
 use App\Models\Work;
 use Illuminate\Http\Request;
