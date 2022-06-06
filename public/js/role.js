@@ -10,8 +10,8 @@ function showRoleTable(mainContent){
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
-    for (const i in mainContent.employeeroles) {
-        let role = mainContent.employeeroles[i];
+    for (const i in mainContent.roles) {
+        let role = mainContent.roles[i];
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=role.editUrl;
