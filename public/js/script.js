@@ -209,11 +209,13 @@ function callForStoreForm(element)
             if(key.indexOf("]") === key.lastIndexOf("]")){
                 object[key] = [];
                 object[key][keyIndex] = value;
+                console.log("keyIndex : "+keyIndex)
             }else{
                 object[key] = [];
                 object[key][keyIndex] = [];
                 innerIndex = key.substring(key.lastIndexOf("["), key.lastIndexOf("]"));
                 object[key][keyIndex][innerIndex] = value;
+                console.log("keyIndex : "+keyIndex+"\tInnerIndex : "+innerIndex);
             }
         // object[key][] = value;
        }
