@@ -3,10 +3,11 @@
 namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\UserMail;
+use App\Models\Adminrole;
 use App\Models\Cip;
 use App\Models\Deesignation;
 use App\Models\Doctor;
-use App\Models\Employee;
+use App\Models\user;
 use App\Models\Employeerole;
 use App\Models\Location;
 use App\Models\Plan;
@@ -25,13 +26,43 @@ use Illuminate\Validation\ValidationException;
 class UserApiController extends Controller
 {
 
-    public function showUser(User $user=null)
+    public function showUser(Request $request,User $user=null)
     {
         if($user==null)
         {
-            return response()->json(['users'=>User::all()],201);
+            $page=$request->page;
+            $search=strtolower ($request->search);
+            if($page == null)$page = 1;
+            $count = 6;
+            $users=User::all();
+            if($search!=null){
+                $users = $users->filter(function($emp, $i)use($search){
+                    return strpos(strtolower($emp->name), $search)!==false||strpos(strtolower($emp->email), $search)!==false||strpos(strtolower($emp->adminrole->name), $search)!==false;
+                });
+            }
+            $lastPage = ($users->count()%$count == 0)? intdiv($users->count(), $count):intdiv($users->count(), $count)+1;
+
+            $users=$users->values()->skip(($page-1)*$count)->take($count)->all();
+            $emps = collect();
+            $lastno=($page-1)*$count;
+            foreach($users as $user){
+                $lastno++;
+                $editUrl = "admin.user.show";
+                $emps=$emps->concat([$user->getRequiredData($editUrl,$lastno)]);
+            }
+
+            $parameters = array();
+            if(!empty($search)){
+                $parameters["search"] = $search;
+            }
+            $editUrl = "admin.user.show";
+
+                return response()->json(["users"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"adminuserlist","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.user.show"),"storeUrl"=>route("admin.user.store"),
+                "roles"=>Adminrole::all(),"search"=>$request->search,"csrf"=>csrf_token()],201);
         }
-        return response()->json(['users'=>$user],201);
+        // return response()->json(['users'=>$user],201);
+        return response()->json(['user'=>$user,"type"=>"adminuser","roles"=>Adminrole::all(),"dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.user.show"),"csrf"=>csrf_token()],201);
+
     }
 
     public function storeUser(Request $request ,User $user=null)
@@ -152,7 +183,7 @@ class UserApiController extends Controller
 
         $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon','total'=>sprintf("%02d", Location::all()->count()));
 
-        $adminDashboard[]=array('name' => 'Employee', 'url' =>route("admin.employee.show"), 'iconId' => 'SubordinatesIcon','total'=>sprintf("%02d", Employee::all()->count()));
+        $adminDashboard[]=array('name' => 'user', 'url' =>route("admin.user.show"), 'iconId' => 'SubordinatesIcon','total'=>sprintf("%02d", user::all()->count()));
 
         $adminDashboard[]= array('name' => 'Doctor', 'url' =>route("admin.doctor.show"), 'iconId' => 'DoctorIcon','total'=>sprintf("%02d", Doctor::all()->count()));
 
@@ -170,7 +201,7 @@ class UserApiController extends Controller
 
         $adminDashboard[]= array('name' => 'Dashboard', 'url' => route("admin.dashboard"), 'iconId' => 'DashboardIcon');
 
-        $adminDashboard[]=array('name' => 'Employee Role', 'url' =>route("admin.employeerole.show"), 'iconId' => 'RoleIcon');
+        $adminDashboard[]=array('name' => 'user Role', 'url' =>route("admin.employeerole.show"), 'iconId' => 'RoleIcon');
 
         $adminDashboard[]=array('name' => 'Admin Role', 'url' =>route("admin.role.show"), 'iconId' => 'RoleIcon');
 
@@ -180,7 +211,9 @@ class UserApiController extends Controller
 
         $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon');
 
-        $adminDashboard[]=array('name' => 'Employee', 'url' =>route("admin.employee.show"), 'iconId' => 'SubordinatesIcon');
+        $adminDashboard[]=array('name' => 'user', 'url' =>route("admin.user.show"), 'iconId' => 'SubordinatesIcon');
+
+        $adminDashboard[]=array('name' => 'Admin User', 'url' =>route("admin.user.show"), 'iconId' => 'SubordinatesIcon');
 
         $adminDashboard[]=array('name' => 'Permission', 'url' =>route("admin.permission.show"), 'iconId' => 'PermissionIcon');
 

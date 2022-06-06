@@ -59,6 +59,10 @@ class User extends Authenticatable
     {
         return $this->belongsTo(User::class, "created_by");
     }
+    public function adminrole()
+    {
+        return $this->belongsTo(Adminrole::class, "role_id");
+    }
     // public function getJWTIdentifier()
     // {
     //     return $this->getKey();
@@ -67,4 +71,15 @@ class User extends Authenticatable
     // {
     //     return [];
     // }
+    public function getRequiredData(string $editUrl,string $srNo):\stdClass{
+    $emps = new \stdClass();
+    $emps->id = $this->id;
+    $emps->name = $this->name;
+    $emps->email = $this->email;
+    $emps->adminrole = $this->adminrole->name;
+    $emps->editUrl = route($editUrl,$this);
+    $emps->srNo=$srNo;
+    return $emps;
 }
+}
+

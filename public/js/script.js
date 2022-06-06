@@ -256,7 +256,12 @@ function displayMainSection(mainContent){
             initialiseTableSearchBox();
             selectSidebar(document.querySelector("#Employee"));
             break;
-
+        case 'adminuserlist':
+            showUserTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Employee"));
         case 'chemistList':
             showChemistTable(mainContent);
             addEventTotoggle_button();
@@ -344,6 +349,12 @@ function displayMainSection(mainContent){
             break;
         case 'employee':
             showEmployeeFormData(mainContent);
+            closePopUpForm();
+            storePopUpForm();
+            selectSidebar(document.querySelector("#Employee"));
+            break;
+        case 'adminuser':
+            showUserFormData(mainContent);
             closePopUpForm();
             storePopUpForm();
             selectSidebar(document.querySelector("#Employee"));
