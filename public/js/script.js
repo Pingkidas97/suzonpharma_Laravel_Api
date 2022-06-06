@@ -461,14 +461,14 @@ function displayMainSection(mainContent){
             if(!mainContent.disabled)    {
                 storePopUpForm();
             }
-            // fieldDetailsContentReport(mainContent);
+            fieldDetailsContentReport(mainContent);
             initialiseHideShow();
             changeWorkTableContent();
             if(mainContent.plans!=undefined)
             {
                 if(mainContent.plans.field==10)
                 {
-                    initialiseSelectField(mainContent);
+                    // initialiseSelectField(mainContent);
                 }
             }
 
