@@ -202,17 +202,19 @@ function callForStoreForm(element)
        if(key.indexOf(searchTerm,-1)==-1)       {
         object[key] = value;
        }
-       else
-       {
+       else {
            key = key.substring(0, key.indexOf("["));
            keyIndex = key.substring(key.indexOf["["], key.indexOf("]"));
         //    arr[key][]=value;
-        if(key.indexOf("]") === key.lastIndexOf("]")){
-            object[key][keyIndex] = value;
-        }else{
-            innerIndex = key.substring(key.lastIndexOf("["), key.lastIndexOf("]"));
-            object[key][keyIndex][innerIndex] = value;
-        }
+            if(key.indexOf("]") === key.lastIndexOf("]")){
+                object[key] = [];
+                object[key][keyIndex] = value;
+            }else{
+                object[key] = [];
+                object[key][keyIndex] = [];
+                innerIndex = key.substring(key.lastIndexOf("["), key.lastIndexOf("]"));
+                object[key][keyIndex][innerIndex] = value;
+            }
         // object[key][] = value;
        }
 
