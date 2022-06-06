@@ -10,8 +10,8 @@ function showUserTable(mainContent){
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
-    for (const i in mainContent.user) {
-        let user = mainContent.user[i];
+    for (const i in mainContent.users) {
+        let user = mainContent.users[i];
         //start status
         var outerDiv = createHtmlElement({tag:"div"});
         if(user.status=='0')
