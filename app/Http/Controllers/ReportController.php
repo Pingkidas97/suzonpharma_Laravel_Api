@@ -424,6 +424,7 @@ class ReportController extends Controller
          $valuesvisitable_id = $request->validate($rules);
          $countchemist_id=isset($valuesvisitable_id["chemist_id"])?count($valuesvisitable_id["chemist_id"]):0;
          $countvisitable_id=isset($valuesvisitable_id["visitable_id"])?count($valuesvisitable_id["visitable_id"]):0;
+dd($valuesvisitable_id);
          if($countchemist_id==0 && $countvisitable_id==0)
          {
             return response()->json([
@@ -458,8 +459,7 @@ class ReportController extends Controller
 
 
          }
-         if($countchemist_id!=0)
-         {
+         if($countchemist_id!=0){
             foreach($valuesvisitable_id["chemist_id"] as $id)
                 {
                     $idArray=explode("_",$id);
