@@ -68,4 +68,3 @@ class AdminroleController extends Controller
 
     }
 }
-}
