@@ -461,7 +461,7 @@ function displayMainSection(mainContent){
             if(!mainContent.disabled)    {
                 storePopUpForm();
             }
-            fieldDetailsContentReport(mainContent);
+            // fieldDetailsContentReport(mainContent);
             initialiseHideShow();
             changeWorkTableContent();
             if(mainContent.plans!=undefined)
