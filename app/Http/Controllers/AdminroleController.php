@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Adminrole;
+use App\Models\Utility;
 use Illuminate\Http\Request;
 
 class AdminroleController extends Controller
