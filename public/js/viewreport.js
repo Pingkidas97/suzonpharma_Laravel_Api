@@ -358,25 +358,15 @@ function fieldDetailsContentReport(mainContent)
                                                     var name='visitable_id';
                                                     var id="doc"+doc['id'];
                                                     var innerText=doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone;
-                                                    docLi9=CreateCheckboxRow(value,name,id,innerText);
-
-
-                                        //             let doc=locationData.doc[ii];
-                                        //             let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
-                                        //             var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"visitable_id",type:"checkbox",id:"doc"+doc['id'],className:"visitable"});
-                                        //             checkbox.dataset.name="visitable_id";
-                                        //             docLi.appendChild(checkbox);
-
-                                        //             var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
-                                        //             docLi.appendChild(label);
-                                                    visitabledocUL.appendChild(docLi9);
+                                                    subLi=CreateCheckboxRow(value,name,id,innerText);
+                                                    visitabledocUL.appendChild(subLi);
                                                 }
                                             docLi.appendChild(visitabledocUL);
                                         locationLi.appendChild(visitableUL);
                                     }
                                     if(locationData.cip.length>0)
                                     {
-                                        // let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+
                                         let cipLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi cipLi list"});
                                             var checkbox=createHtmlElement({tag:"input",type:"checkbox",className:"visitabletype",id:'cipheading'+locationData['id']});
                                             cipLi.appendChild(checkbox);
@@ -387,13 +377,23 @@ function fieldDetailsContentReport(mainContent)
                                                 for (const iii in locationData.cip)
                                                 {
                                                     let cip=locationData.cip[iii];
-                                                    let cipLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
-                                                        var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+cip['id'],name:"visitable_id",type:"checkbox",id:"cip"+cip['id'],className:"visitable"});
-                                                        checkbox.dataset.name="visitable_id";
-                                                        cipLi.appendChild(checkbox);
-                                                        var label=createHtmlElement({tag:"label",className:"VisibleName",for:"cip"+cip['id'],innerText:cip['name']+' ( '+cip.associated_hospital+' Hospital ) - '+cip.phone})
-                                                        cipLi.appendChild(label);
-                                                    visitablecipUL.appendChild(cipLi);
+                                                    var value=locationData['id']+'_'+cip['id'];
+                                                    var name='visitable_id';
+                                                    var id="cip"+cip['id'];
+                                                    var innerText=cip['name']+' ( '+cip.associated_hospital+' Hospital ) - '+cip.phone;
+                                                    subLi=CreateCheckboxRow(value,name,id,innerText);
+                                                    visitabledocUL.appendChild(subLi);
+
+
+
+                                                    // let cip=locationData.cip[iii];
+                                                    // let cipLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
+                                                    //     var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+cip['id'],name:"visitable_id",type:"checkbox",id:"cip"+cip['id'],className:"visitable"});
+                                                    //     checkbox.dataset.name="visitable_id";
+                                                    //     cipLi.appendChild(checkbox);
+                                                    //     var label=createHtmlElement({tag:"label",className:"VisibleName",for:"cip"+cip['id'],innerText:cip['name']+' ( '+cip.associated_hospital+' Hospital ) - '+cip.phone})
+                                                    //     cipLi.appendChild(label);
+                                                    // visitablecipUL.appendChild(cipLi);
                                                 }
                                                 cipLi.appendChild(visitablecipUL);
                                             locationLi.appendChild(visitableUL);
@@ -411,13 +411,20 @@ function fieldDetailsContentReport(mainContent)
                                                 for (const iii in locationData.chemist)
                                                 {
                                                     let chemist=locationData.chemist[iii];
-                                                    let chemistLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
-                                                    var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+chemist['id'],name:"chemist_id",type:"checkbox",id:"chemist"+chemist['id'],className:"visitable"});
-                                                    checkbox.dataset.name="chemist_id";
-                                                    chemistLi.appendChild(checkbox);
-                                                    var label=createHtmlElement({tag:"label",className:"VisibleName",for:"chemist"+chemist['id'],innerText:chemist['name']+' ( '+chemist.contact_person+' ) - '+chemist.phone})
-                                                    chemistLi.appendChild(label);
-                                                    visitablecipUL.appendChild(chemistLi);
+                                                    var value=locationData['id']+'_'+chemist['id'];
+                                                    var name='chemist_id';
+                                                    var id="chemist"+chemist['id'];
+                                                    var innerText=chemist['name']+' ( '+chemist.contact_person+' ) - '+chemist.phone};
+                                                    subLi=CreateCheckboxRow(value,name,id,innerText);
+                                                    visitabledocUL.appendChild(subLi);
+                                                    // let chemist=locationData.chemist[iii];
+                                                    // let chemistLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
+                                                    // var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+chemist['id'],name:"chemist_id",type:"checkbox",id:"chemist"+chemist['id'],className:"visitable"});
+                                                    // checkbox.dataset.name="chemist_id";
+                                                    // chemistLi.appendChild(checkbox);
+                                                    // var label=createHtmlElement({tag:"label",className:"VisibleName",for:"chemist"+chemist['id'],innerText:chemist['name']+' ( '+chemist.contact_person+' ) - '+chemist.phone})
+                                                    // chemistLi.appendChild(label);
+                                                    // visitablecipUL.appendChild(chemistLi);
                                                 }
                                                 chemistLi.appendChild(visitablecipUL);
                                             locationLi.appendChild(visitableUL);
@@ -644,21 +651,12 @@ function CreateRow(value,name,element1,i,dataname)
 }
 function CreateCheckboxRow(value,name,id,innerText)
 {
-    let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
+    let subLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
     var checkbox=createHtmlElement({tag:"input",value:value,name:name,type:"checkbox",id:id,className:"visitable"});
     checkbox.dataset.name=name;
-    docLi.appendChild(checkbox);
+    subLi.appendChild(checkbox);
 
     var label=createHtmlElement({tag:"label",className:"VisibleName",for:id,innerText:innerText})
-    docLi.appendChild(label);
-return docLi;
+    subLi.appendChild(label);
+return subLi;
 }
-// let doc=locationData.doc[ii];
-//             let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
-//             var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"visitable_id",type:"checkbox",id:"doc"+doc['id'],className:"visitable"});
-//             checkbox.dataset.name="visitable_id";
-//             docLi.appendChild(checkbox);
-
-//             var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
-//             docLi.appendChild(label);
-//             visitabledocUL.appendChild(docLi);
