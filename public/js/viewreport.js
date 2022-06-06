@@ -643,7 +643,7 @@ function CreateRow(value,name,element1,i,dataname)
     tr.style='display:none;';
     return tr;
 }
-function CreateRow(value,name,id,innerText)
+function CreateCheckboxRow(value,name,id,innerText)
 {
     let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
     var checkbox=createHtmlElement({tag:"input",value:value,name:name,type:"checkbox",id:id,className:"visitable"});
