@@ -358,7 +358,7 @@ function fieldDetailsContentReport(mainContent)
                                                     var name='visitable_id';
                                                     var id="doc"+doc['id'];
                                                     var innerText=doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone;
-                                                    docLi=CreateCheckboxRow(value,name,id,innerText);
+                                                    docLi9=CreateCheckboxRow(value,name,id,innerText);
 
 
                                         //             let doc=locationData.doc[ii];
@@ -369,7 +369,7 @@ function fieldDetailsContentReport(mainContent)
 
                                         //             var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
                                         //             docLi.appendChild(label);
-                                                    visitabledocUL.appendChild(docLi);
+                                                    visitabledocUL.appendChild(docLi9);
                                                 }
                                             docLi.appendChild(visitabledocUL);
                                         locationLi.appendChild(visitableUL);
