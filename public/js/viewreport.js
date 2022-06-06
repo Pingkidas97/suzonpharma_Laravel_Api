@@ -355,13 +355,12 @@ function fieldDetailsContentReport(mainContent)
                                                 {
                                                     let doc=locationData.doc[ii];
                                                     let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
-                                                        var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"visitable_id",type:"checkbox",id:"doc"+doc['id'],className:"visitable"});
-                                                        checkbox.dataset.name="visitable_id";
-                                                        checkbox.form = "not_required";
-                                                        docLi.appendChild(checkbox);
+                                                    var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"visitable_id",type:"checkbox",id:"doc"+doc['id'],className:"visitable"});
+                                                    checkbox.dataset.name="visitable_id";
+                                                    docLi.appendChild(checkbox);
 
-                                                        var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
-                                                        docLi.appendChild(label);
+                                                    var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
+                                                    docLi.appendChild(label);
                                                     visitabledocUL.appendChild(docLi);
                                                 }
                                             docLi.appendChild(visitabledocUL);
@@ -383,7 +382,6 @@ function fieldDetailsContentReport(mainContent)
                                                     let cipLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
                                                         var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+cip['id'],name:"visitable_id",type:"checkbox",id:"cip"+cip['id'],className:"visitable"});
                                                         checkbox.dataset.name="visitable_id";
-                                                        checkbox.form = "not_required";
                                                         cipLi.appendChild(checkbox);
                                                         var label=createHtmlElement({tag:"label",className:"VisibleName",for:"cip"+cip['id'],innerText:cip['name']+' ( '+cip.associated_hospital+' Hospital ) - '+cip.phone})
                                                         cipLi.appendChild(label);
@@ -409,7 +407,6 @@ function fieldDetailsContentReport(mainContent)
                                                     var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+chemist['id'],name:"chemist_id",type:"checkbox",id:"chemist"+chemist['id'],className:"visitable"});
                                                     checkbox.dataset.name="chemist_id";
                                                     chemistLi.appendChild(checkbox);
-                                                    checkbox.form = "not_required";
                                                     var label=createHtmlElement({tag:"label",className:"VisibleName",for:"chemist"+chemist['id'],innerText:chemist['name']+' ( '+chemist.contact_person+' ) - '+chemist.phone})
                                                     chemistLi.appendChild(label);
                                                     visitablecipUL.appendChild(chemistLi);
@@ -491,8 +488,6 @@ function fieldDetailsContentReport(mainContent)
                         table.appendChild(createHtmlElement({tag:"tfoot",style:"position: sticky;top: 0;"}));
                         tableSection.appendChild(table);
                         div.appendChild(tableSection);
-
-
                     break;
                     case "adminHQ":
                         for (let index = 0; index < element1.count; index++) {
@@ -587,6 +582,7 @@ function fieldDetailsContentReport(mainContent)
    document.getElementById('FieldDetails').innerHTML='';
 
     document.getElementById('FieldDetails').appendChild(div);
+    alert(casefield);
     if(casefield=="allDoctorLocation"){
         document.querySelector("#location_id").addEventListener('change',function(evt){
              CallForshowTable(evt.target.selectedOptions[0]);
