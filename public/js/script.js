@@ -198,22 +198,23 @@ function callForStoreForm(element)
     let arr = [];
     formData.forEach(function(value, key){
         const searchTerm = ']';
-        console.log(key, value);
-    //    if(key.indexOf(searchTerm,-1)==-1)       {
+        // console.log(key, value);
+       if(key.indexOf(searchTerm,-1)==-1)       {
         object[key] = value;
-    //    }
-    //    else
-    //    {
-    //        key = key.substring(0, key.indexOf("["));
-    //        keyIndex
-    //     //    arr[key][]=value;
-    //     if(object[key] == undefined){
-    //         object[key] = [value];
-    //     }else{
-    //         object[key].push(value);
-    //     }
-    //     // object[key][] = value;
-    //    }
+       }
+       else
+       {
+           key = key.substring(0, key.indexOf("["));
+           keyIndex = key.substring(key.indexOf["["], key.indexOf("]"));
+        //    arr[key][]=value;
+        if(key.indexOf("]") === key.lastIndexOf("]")){
+            object[key][keyIndex] = value;
+        }else{
+            innerIndex = key.substring(key.lastIndexOf("["), key.lastIndexOf("]"));
+            object[key][keyIndex][innerIndex] = value;
+        }
+        // object[key][] = value;
+       }
 
     });
     var json = JSON.stringify(object);
