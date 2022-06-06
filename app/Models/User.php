@@ -78,6 +78,7 @@ class User extends Authenticatable
     $emps->email = $this->email;
     $emps->adminrole = $this->adminrole->name;
     $emps->editUrl = route($editUrl,$this);
+    $emps->statusUrl = route($statusUrl,$this);
     $emps->srNo=$srNo;
     return $emps;
 }

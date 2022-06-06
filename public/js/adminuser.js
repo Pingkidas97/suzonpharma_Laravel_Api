@@ -6,7 +6,7 @@ function showUserTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Email','Ph No.','D.O.J.','Location','Designation','Manager','Role','Status','Action'])
+    var tr=createTableHeader(['#','Name','Email','Role','Status','Action'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});

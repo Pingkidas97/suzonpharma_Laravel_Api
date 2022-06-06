@@ -47,7 +47,8 @@ class UserApiController extends Controller
             foreach($users as $user){
                 $lastno++;
                 $editUrl = "admin.user.show";
-                $emps=$emps->concat([$user->getRequiredData($editUrl,$lastno)]);
+                $statusUrl = "admin.user.status";
+                $emps=$emps->concat([$user->getRequiredData($editUrl,$statusUrl,$lastno)]);
             }
 
             $parameters = array();
