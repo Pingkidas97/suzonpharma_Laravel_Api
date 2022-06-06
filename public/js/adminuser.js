@@ -69,15 +69,15 @@ function showUserTable(mainContent){
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add user'});
     input.dataset.url=mainContent.storeUrl;
-    input.dataset.locations = JSON.stringify(mainContent.locations) ;
-    input.dataset.designations = JSON.stringify(mainContent.designations) ;
-    input.dataset.managers = JSON.stringify(mainContent.managers) ;
+    input.dataset.roles = JSON.stringify(mainContent.roles) ;
+    // input.dataset.designations = JSON.stringify(mainContent.designations) ;
+    // input.dataset.managers = JSON.stringify(mainContent.managers) ;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
         showUserFormData({
-            locations:JSON.parse(evt.currentTarget.dataset.locations),
-            designations:JSON.parse(evt.currentTarget.dataset.designations),
-            managers:JSON.parse(evt.currentTarget.dataset.managers),
+            roles:JSON.parse(evt.currentTarget.dataset.roles),
+            // designations:JSON.parse(evt.currentTarget.dataset.designations),
+            // managers:JSON.parse(evt.currentTarget.dataset.managers),
             url:evt.currentTarget.dataset.url,
             csrf:evt.currentTarget.dataset.csrf});
         closePopUpForm();
