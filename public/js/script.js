@@ -261,7 +261,7 @@ function displayMainSection(mainContent){
             addEventTotoggle_button();
             editForm();
             initialiseTableSearchBox();
-            selectSidebar(document.querySelector("#Employee"));
+            selectSidebar(document.querySelector("#AdminUser"));
         case 'chemistList':
             showChemistTable(mainContent);
             addEventTotoggle_button();
@@ -357,7 +357,7 @@ function displayMainSection(mainContent){
             showUserFormData(mainContent);
             closePopUpForm();
             storePopUpForm();
-            selectSidebar(document.querySelector("#Employee"));
+            selectSidebar(document.querySelector("#AdminUser"));
             break;
         case 'myProfile':
             showMyProfile(mainContent);
