@@ -382,7 +382,7 @@ function fieldDetailsContentReport(mainContent)
                                                     var id="cip"+cip['id'];
                                                     var innerText=cip['name']+' ( '+cip.associated_hospital+' Hospital ) - '+cip.phone;
                                                     subLicip=CreateCheckboxRow(value,name,id,innerText);
-                                                    visitabledocUL.appendChild(subLicip);
+                                                    visitablecipUL.appendChild(subLicip);
 
 
 
@@ -416,7 +416,7 @@ function fieldDetailsContentReport(mainContent)
                                                     var id="chemist"+chemist['id'];
                                                     var innerText=chemist['name']+' ( '+chemist.contact_person+' ) - '+chemist.phone;
                                                     subLi=CreateCheckboxRow(value,name,id,innerText);
-                                                    visitabledocUL.appendChild(subLi);
+                                                    visitablecipUL.appendChild(subLi);
                                                     // let chemist=locationData.chemist[iii];
                                                     // let chemistLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
                                                     // var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+chemist['id'],name:"chemist_id",type:"checkbox",id:"chemist"+chemist['id'],className:"visitable"});
