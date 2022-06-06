@@ -36,7 +36,7 @@ function showUserTable(mainContent){
         // if(user.manager!=null){
         //     manager = user.manager;
         // }
-        var tr=createTableBody([user.srNo,user['name'],user['email'],user['phone'],user['doj'],user.location,user.designation,user.manager,user.role,outerDiv,img]) ;
+        var tr=createTableBody([user.srNo,user['name'],user['email'],user['adminrole'],outerDiv,img]) ;
 
         tbody.appendChild(tr);
     }
