@@ -371,8 +371,8 @@ function fieldDetailsContentReport(mainContent)
                                         //             var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
                                         //             docLi.appendChild(label);
                                         //             visitabledocUL.appendChild(docLi);
-                                        //         }
-                                        //     docLi.appendChild(visitabledocUL);
+                                                }
+                                            docLi.appendChild(visitabledocUL);
                                         locationLi.appendChild(visitableUL);
                                     }
                                     if(locationData.cip.length>0)
