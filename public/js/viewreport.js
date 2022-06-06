@@ -359,7 +359,6 @@ function fieldDetailsContentReport(mainContent)
                                                     var id="doc"+doc['id'];
                                                     var innerText=doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone;
                                                     docLi=CreateCheckboxRow(value,name,id,innerText);
-                                        // tbody.appendChild(tr);
 
 
                                         //             let doc=locationData.doc[ii];
@@ -370,7 +369,7 @@ function fieldDetailsContentReport(mainContent)
 
                                         //             var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
                                         //             docLi.appendChild(label);
-                                        //             visitabledocUL.appendChild(docLi);
+                                                    visitabledocUL.appendChild(docLi);
                                                 }
                                             docLi.appendChild(visitabledocUL);
                                         locationLi.appendChild(visitableUL);
@@ -654,3 +653,12 @@ function CreateCheckboxRow(value,name,id,innerText)
     docLi.appendChild(label);
 return docLi;
 }
+// let doc=locationData.doc[ii];
+//             let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
+//             var checkbox=createHtmlElement({tag:"input",value:locationData['id']+'_'+doc['id'],name:"visitable_id",type:"checkbox",id:"doc"+doc['id'],className:"visitable"});
+//             checkbox.dataset.name="visitable_id";
+//             docLi.appendChild(checkbox);
+
+//             var label=createHtmlElement({tag:"label",className:"VisibleName",for:"doc"+doc['id'],innerText:doc['name']+' ( '+doc.speciality+' Specialities ) - '+doc.phone})
+//             docLi.appendChild(label);
+//             visitabledocUL.appendChild(docLi);
