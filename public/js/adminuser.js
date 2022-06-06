@@ -74,7 +74,7 @@ function showUserTable(mainContent){
     input.dataset.managers = JSON.stringify(mainContent.managers) ;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
-        showEmployeeFormData({
+        showUserFormData({
             locations:JSON.parse(evt.currentTarget.dataset.locations),
             designations:JSON.parse(evt.currentTarget.dataset.designations),
             managers:JSON.parse(evt.currentTarget.dataset.managers),
