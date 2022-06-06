@@ -71,7 +71,7 @@ class User extends Authenticatable
     // {
     //     return [];
     // }
-    public function getRequiredData(string $editUrl,string $srNo):\stdClass{
+    public function getRequiredData(string $editUrl,string $statusUrl,string $srNo):\stdClass{
     $emps = new \stdClass();
     $emps->id = $this->id;
     $emps->name = $this->name;
