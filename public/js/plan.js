@@ -107,7 +107,6 @@ initialiseSelectField=(mainContent)=>{
                             {
                                 let tr = document.querySelector("tr[data-name*='chemist_id'][data-value='"+element.location_id+"_"+elementvisitables.id+"']");
                                 tr.style="display:table-row";
-                                count++;
                             }
                         }
 
@@ -123,7 +122,6 @@ initialiseSelectField=(mainContent)=>{
                             {
                                 let tr = document.querySelector("tr[data-name*='visitable_id'][data-value='"+element.location_id+"_"+elementvisitables.id+"']");
                                 tr.style="display:table-row";
-                                count++;
                             }
                         }
 
