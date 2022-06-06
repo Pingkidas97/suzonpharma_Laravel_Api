@@ -381,8 +381,8 @@ function fieldDetailsContentReport(mainContent)
                                                     var name='visitable_id';
                                                     var id="cip"+cip['id'];
                                                     var innerText=cip['name']+' ( '+cip.associated_hospital+' Hospital ) - '+cip.phone;
-                                                    subLi=CreateCheckboxRow(value,name,id,innerText);
-                                                    visitabledocUL.appendChild(subLi);
+                                                    subLicip=CreateCheckboxRow(value,name,id,innerText);
+                                                    visitabledocUL.appendChild(subLicip);
 
 
 
@@ -414,7 +414,7 @@ function fieldDetailsContentReport(mainContent)
                                                     var value=locationData['id']+'_'+chemist['id'];
                                                     var name='chemist_id';
                                                     var id="chemist"+chemist['id'];
-                                                    var innerText=chemist['name']+' ( '+chemist.contact_person+' ) - '+chemist.phone};
+                                                    var innerText=chemist['name']+' ( '+chemist.contact_person+' ) - '+chemist.phone;
                                                     subLi=CreateCheckboxRow(value,name,id,innerText);
                                                     visitabledocUL.appendChild(subLi);
                                                     // let chemist=locationData.chemist[iii];
