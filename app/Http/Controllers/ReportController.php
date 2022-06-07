@@ -488,7 +488,7 @@ class ReportController extends Controller
             $chemists[$key] = Chemist::find($arr[1]);
         }
 
-        dd($keys, $locations, $visitables, $chemists, $visitablesRemarks, $medicines);
+        dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
 
         $noChange = true;
         if ($report == null) {
