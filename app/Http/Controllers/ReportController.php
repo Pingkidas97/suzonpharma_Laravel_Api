@@ -470,12 +470,25 @@ class ReportController extends Controller
             ], 422);
         }
         $keys = $visits->keys()->toArray();
-        $visitables = collect($values["visitable_id"])->only($keys);
-        $chemists = collect($values["chemist_id"])->only($keys);
-        $visitablesRemarks = collect($values["remark_visitables"])->only($keys);
+        $visitableIds = collect($values["visitable_id"])->only($keys);
+        $chemistIds = collect($values["chemist_id"])->only($keys);
+        $visitableRemarks = collect($values["remark_visitables"])->only($keys);
         $medicines = collect($values["medicine_id"])->only($keys);
+        $locations = array();
+        $visitables = array();
+        $chemists = array();
+        foreach ($visitableIds as $key => $visitableId){
+            $arr = explode("_", $visitableId);
+            $locations[$key] = Location::find($arr[0]);
+            $visitables[$key] = Visitable::find($arr[1]);
+        }
+        foreach ($chemistIds as $key => $chemistId){
+            $arr = explode("_", $chemistId);
+            $locations[$key] = Location::find($arr[0]);
+            $chemists[$key] = Chemist::find($arr[1]);
+        }
 
-        dd($keys, $visitables, $chemists, $visitablesRemarks, $medicines);
+        dd($keys, $locations, $visitables, $chemists, $visitablesRemarks, $medicines);
 
         $noChange = true;
         if ($report == null) {
@@ -490,6 +503,11 @@ class ReportController extends Controller
             $noChange = false;
             $report->save();
         }
+        
+        $report->deleteAdminPurpose();
+        $report->deleteReportCme();
+        $report->deleteReportTransit();
+        
         foreach ($visits as $i => $val) {}
         // $countchemist_id = isset($valuesvisitable_id["chemist_id"]) ? collect($valuesvisitable_id["chemist_id"])->filter(function ($value, $key) {
         // return $value !== null;
