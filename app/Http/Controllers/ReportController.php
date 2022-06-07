@@ -22,6 +22,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Medicine;
 
 class ReportController extends Controller
 {
@@ -444,103 +445,129 @@ class ReportController extends Controller
         $rules = [
             'visitable_id' => "nullable|array",
             'chemist_id' => "nullable|array",
-            "visit_id" =>"array",
-            "visit_id.*"=>'integer|in:1,2',
+            "visit_id" => "array",
+            "visit_id.*" => 'integer|in:1,2',
+            "duration" => "required|integer|in:1,2",
+            "medicine_id" => "nullable|array",
+            "medicine_id.*" => "nullable|array",
+            "medicine_id.*.*" => "nullable|integer|exists:" . Medicine::class . ",id",
+            "remarks" => "string",
+            "report_date" => "required|date",
+            "type_id" => "10"
         ];
         $values = $request->validate($rules);
-        if(collect($values["visit_id"])->filter(function($val, $key){
+        $visits = collect($values["visit_id"])->filter(function ($val, $key) {
             return intval($val) > 1;
-        })->count() < 1){
+        });
+        if ($visits->count() < 1) {
             return response()->json([
                 'message' => "The given data was invalid.",
                 "errors" => [
-                    "location_id[0]" => "At least One Location is Required"
+                    "location_id[0]" => "At least One Doctor, Cip or Chemist is Required"
                 ]
             ], 422);
         }
-        $countchemist_id = isset($valuesvisitable_id["chemist_id"]) ? collect($valuesvisitable_id["chemist_id"])->filter(function ($value, $key) {
-            return $value !== null;
-        })->count() : 0;
-        $countvisitable_id = isset($valuesvisitable_id["visitable_id"]) ? collect($valuesvisitable_id["visitable_id"])->filter(function ($value, $key) {
-            return $value !== null;
-        })->count() : 0;
-        dd($countchemist_id, $countvisitable_id);
-        if ($countchemist_id == 0 && $countvisitable_id == 0) {
+        $keys = $visits->keys()->toArray();
+        $visitables = collect($values["visitable_id"])->only($keys);
+        $chemists = collect($values["chemist_id"])->only($keys);
+        
+        $noChange = true;
+        if($report == null){
+            $report = new Report();
         }
-        if ($countvisitable_id != 0) {
-            foreach ($valuesvisitable_id["visitable_id"] as $id) {
-                $idArray = explode("_", $id);
-                $location_id = $idArray[0];
-                $visitable_id = $idArray[1];
-                if (Location::find($location_id) == Null) {
-                    return response()->json([
-                        'message' => "The given data was invalid.",
-                        "errors" => [
-                            "location_id" => "Supplied Location Id is invalid"
-                        ]
-                    ], 422);
-                }
-                if (Visitable::find($visitable_id) == Null) {
-                    return response()->json([
-                        'message' => "The given data was invalid.",
-                        "errors" => [
-                            "location_id" => "Supplied Doctor/Cip is invalid"
-                        ]
-                    ], 422);
-                }
-            }
+        $report->report_date = $values["report_date"];
+        $report->duration = Utility::getDurationName($values["duration"]);
+        $report->remarks = $values["remarks"];
+        $report->work()->associate(Work::find($values["type_id"]));
+        $report->employee()->associate(Auth::user());
+        if($report->isDirty()){
+            $noChange = false;
+            $report->save();
         }
-        if ($countchemist_id != 0) {
-            foreach ($valuesvisitable_id["chemist_id"] as $id) {
-                $idArray = explode("_", $id);
-                $location_id = $idArray[0];
-                $chemist_id = $idArray[1];
-                if (Location::find($location_id) == Null) {
-                    return response()->json([
-                        'message' => "The given data was invalid.",
-                        "errors" => [
-                            "location_id" => "Supplied Location Id is invalid"
-                        ]
-                    ], 422);
-                }
-                if (Chemist::find($chemist_id) == Null) {
-                    return response()->json([
-                        'message' => "The given data was invalid.",
-                        "errors" => [
-                            "location_id" => "Supplied Chemist is invalid"
-                        ]
-                    ], 422);
-                }
-            }
-        }
-        $user = Auth::user();
+        foreach ($visits as $i => $val) {}
+        // $countchemist_id = isset($valuesvisitable_id["chemist_id"]) ? collect($valuesvisitable_id["chemist_id"])->filter(function ($value, $key) {
+        // return $value !== null;
+        // })->count() : 0;
+        // $countvisitable_id = isset($valuesvisitable_id["visitable_id"]) ? collect($valuesvisitable_id["visitable_id"])->filter(function ($value, $key) {
+        // return $value !== null;
+        // })->count() : 0;
+        // dd($countchemist_id, $countvisitable_id);
+        // if ($countchemist_id == 0 && $countvisitable_id == 0) {
+        // }
+        // if ($countvisitable_id != 0) {
+        // foreach ($valuesvisitable_id["visitable_id"] as $id) {
+        // $idArray = explode("_", $id);
+        // $location_id = $idArray[0];
+        // $visitable_id = $idArray[1];
+        // if (Location::find($location_id) == Null) {
+        // return response()->json([
+        // 'message' => "The given data was invalid.",
+        // "errors" => [
+        // "location_id" => "Supplied Location Id is invalid"
+        // ]
+        // ], 422);
+        // }
+        // if (Visitable::find($visitable_id) == Null) {
+        // return response()->json([
+        // 'message' => "The given data was invalid.",
+        // "errors" => [
+        // "location_id" => "Supplied Doctor/Cip is invalid"
+        // ]
+        // ], 422);
+        // }
+        // }
+        // }
+        // if ($countchemist_id != 0) {
+        // foreach ($valuesvisitable_id["chemist_id"] as $id) {
+        // $idArray = explode("_", $id);
+        // $location_id = $idArray[0];
+        // $chemist_id = $idArray[1];
+        // if (Location::find($location_id) == Null) {
+        // return response()->json([
+        // 'message' => "The given data was invalid.",
+        // "errors" => [
+        // "location_id" => "Supplied Location Id is invalid"
+        // ]
+        // ], 422);
+        // }
+        // if (Chemist::find($chemist_id) == Null) {
+        // return response()->json([
+        // 'message' => "The given data was invalid.",
+        // "errors" => [
+        // "location_id" => "Supplied Chemist is invalid"
+        // ]
+        // ], 422);
+        // }
+        // }
+        // }
+        // $user = Auth::user();
 
-        if (! $user->getAllPlanDoctorLocation()
-            ->pluck('id')
-            ->contains($valuesvisitable_id['location_id'])) {
-            return response()->json([
-                'message' => "The given data was invalid.",
-                "errors" => [
-                    "location_id" => "You Cannot Camp / Campaign In This Location"
-                ]
-            ], 422);
-        }
-        if (! Location::find($valuesvisitable_id['location_id'])->getLocationDoctors()
-            ->pluck('id')
-            ->contains($valuesvisitable_id['visitable_id'])) {
-            return response()->json([
-                'message' => "The given data was invalid.",
-                "errors" => [
-                    "visitable_id" => "You Cannot Camp / Campaign For This Doctor In This Location"
-                ]
-            ], 422);
-        }
-        $report = $this->StoreCommonReportData($request, $report, $rules);
+        // if (! $user->getAllPlanDoctorLocation()
+        // ->pluck('id')
+        // ->contains($valuesvisitable_id['location_id'])) {
+        // return response()->json([
+        // 'message' => "The given data was invalid.",
+        // "errors" => [
+        // "location_id" => "You Cannot Camp / Campaign In This Location"
+        // ]
+        // ], 422);
+        // }
+        // if (! Location::find($valuesvisitable_id['location_id'])->getLocationDoctors()
+        // ->pluck('id')
+        // ->contains($valuesvisitable_id['visitable_id'])) {
+        // return response()->json([
+        // 'message' => "The given data was invalid.",
+        // "errors" => [
+        // "visitable_id" => "You Cannot Camp / Campaign For This Doctor In This Location"
+        // ]
+        // ], 422);
+        // }
+        // $report = $this->StoreCommonReportData($request, $report, $rules);
 
-        $msg = 'Great! Report Successfully Stored ';
-        return response()->json([
-            'message' => $msg
-        ], 201);
+        // $msg = 'Great! Report Successfully Stored ';
+        // return response()->json([
+        // 'message' => $msg
+        // ], 201);
     }
 
     private function storeLocationReportVisitable(LocationReport $locationPlan, Model $visitable, string $remarks)
