@@ -451,11 +451,11 @@ class ReportController extends Controller
             "medicine_id" => "nullable|array",
             "medicine_id.*" => "nullable|array",
             "medicine_id.*.*" => "nullable|integer|exists:" . Medicine::class . ",id",
-            "remarks" => "string",
+            "remarks" => "nullable|string",
             "report_date" => "required|date",
             "type_id" => "required|integer|in:10",
             "remark_visitables" => "array",
-            "remark_visitables.*" => "string"
+            "remark_visitables.*" => "nullable|string"
         ];
         $values = $request->validate($rules);
         $visits = collect($values["visit_id"])->filter(function ($val, $key) {
