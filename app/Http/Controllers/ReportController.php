@@ -443,9 +443,21 @@ class ReportController extends Controller
         $report->deleteAdminPurpose();
         $rules = [
             'visitable_id' => "nullable|array",
-            'chemist_id' => "nullable|array"
+            'chemist_id' => "nullable|array",
+            "visit_id" =>"array",
+            "visit_id.*"=>'integer|in:1,2',
         ];
-        $valuesvisitable_id = $request->validate($rules);
+        $values = $request->validate($rules);
+        if(collect($values["visit_id"])->filter(function($val, $key){
+            return intval($val) > 1;
+        })->count() < 1){
+            return response()->json([
+                'message' => "The given data was invalid.",
+                "errors" => [
+                    "location_id[0]" => "At least One Location is Required"
+                ]
+            ], 422);
+        }
         $countchemist_id = isset($valuesvisitable_id["chemist_id"]) ? collect($valuesvisitable_id["chemist_id"])->filter(function ($value, $key) {
             return $value !== null;
         })->count() : 0;
@@ -454,12 +466,6 @@ class ReportController extends Controller
         })->count() : 0;
         dd($countchemist_id, $countvisitable_id);
         if ($countchemist_id == 0 && $countvisitable_id == 0) {
-            return response()->json([
-                'message' => "The given data was invalid.",
-                "errors" => [
-                    "location_id[0]" => "At least One Location is Required"
-                ]
-            ], 422);
         }
         if ($countvisitable_id != 0) {
             foreach ($valuesvisitable_id["visitable_id"] as $id) {
