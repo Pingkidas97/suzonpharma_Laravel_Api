@@ -13,4 +13,4 @@ class RoleApiController extends Controller
         $this->middleware('auth');
     }
 
-
+}
