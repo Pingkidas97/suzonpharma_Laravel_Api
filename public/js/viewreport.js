@@ -206,10 +206,10 @@ function reportContent(mainContent) {
 
 }
 function showReportFormData(mainContent) {
-	var form = createHtmlElement({ tag:  "form", id: "reportForm",  className: 'formDiv grid', style: 'text-align:center;' });
-	m.appendChild(createHtmlElement({ ag: "lb el", inn erText: 'Date : ' + ((mainContent.plans != undefined) ?  i nContent.plans.showdate : (mainContent.reports != undefined) ? mainContent.reports.showdate : mainContent.showdate), style: 'grid-column: 1 / 3;' }));
+	var form = createHtmlElement({ tag: "form", id: "reportForm", className: 'formDiv grid', style: 'text-align:center;' });
+	m.appendChild(createHtmlElement({ tag: "label", innerText: 'Date : ' + ((mainContent.plans != undefined) ? mainContent.plans.showdate : (mainContent.reports != undefined) ? mainContent.reports.showdate : mainContent.showdate), style: 'grid-column: 1 / 3;' }));
 	form.appendChild(createHtmlElement({ tag: "input", value: ((mainContent.plans != undefined) ? mainContent.plans.date : (mainContent.reports != undefined) ? mainContent.reports.date : mainContent.date), id: "report_date", name: "report_date", type: "hidden" }));
-	form.appendChild(createHtmlElement({ tag: "input", disabled: '',  name  "checked", type: "hidden" }));
+	form.appendChild(createHtmlElement({ tag: "input", disabled: '', name: "checked", type: "hidden" }));
 	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.field : (mainContent.reports != undefined) ? mainContent.reports.field : ''), id: "type", name: "type_id", innerText: "Work Type", list: mainContent.works }));
 	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.duration : (mainContent.reports != undefined) ? mainContent.reports.duration : ''), id: "duration", name: "duration", innerText: "Duration", list: mainContent.durations }));
 
@@ -513,7 +513,7 @@ function fieldDetailsContentReport(mainContent) {
 					case "cost":
 						for (let index = 0; index < element1.count; index++) {
 							var value = ((mainContent.reports != undefined) ? mainContent.reports.cme.cost : '');
-							div.appendChild(createFieldSet({ tag: "input"  value: value, id: 'cost', name: 'cost', innerText: 'Cost ( Tentative )' }));
+							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'cost', name: 'cost', innerText: 'Cost ( Tentative )' }));
 						}
 						break;
 					case "km":
