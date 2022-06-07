@@ -453,7 +453,9 @@ class ReportController extends Controller
             "medicine_id.*.*" => "nullable|integer|exists:" . Medicine::class . ",id",
             "remarks" => "string",
             "report_date" => "required|date",
-            "type_id" => "10"
+            "type_id" => "required|integer|in:10",
+            "remark_visitables" => "array",
+            "remark_visitables.*" => "string"
         ];
         $values = $request->validate($rules);
         $visits = collect($values["visit_id"])->filter(function ($val, $key) {
@@ -470,9 +472,9 @@ class ReportController extends Controller
         $keys = $visits->keys()->toArray();
         $visitables = collect($values["visitable_id"])->only($keys);
         $chemists = collect($values["chemist_id"])->only($keys);
-        
+
         $noChange = true;
-        if($report == null){
+        if ($report == null) {
             $report = new Report();
         }
         $report->report_date = $values["report_date"];
@@ -480,7 +482,7 @@ class ReportController extends Controller
         $report->remarks = $values["remarks"];
         $report->work()->associate(Work::find($values["type_id"]));
         $report->employee()->associate(Auth::user());
-        if($report->isDirty()){
+        if ($report->isDirty()) {
             $noChange = false;
             $report->save();
         }
