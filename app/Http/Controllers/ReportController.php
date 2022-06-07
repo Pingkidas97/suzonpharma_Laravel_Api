@@ -472,6 +472,10 @@ class ReportController extends Controller
         $keys = $visits->keys()->toArray();
         $visitables = collect($values["visitable_id"])->only($keys);
         $chemists = collect($values["chemist_id"])->only($keys);
+        $visitablesRemarks = collect($values["remark_visitables"])->only($keys);
+        $medicines = collect($values["medicine_id"])->only($keys);
+
+        dd($keys, $visitables, $chemists, $visitablesRemarks, $medicines);
 
         $noChange = true;
         if ($report == null) {
