@@ -330,7 +330,7 @@ class ReportController extends Controller
             // dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
             $locationReports = $report->locationReports;
             $count = ($locations->count() > $report->locationReports->count())?($locations->count()-1):($report->locationReports->count()-1);
-            dd($count);
+            dd($locationReports->count(),$count);
             if ($locationReports->count() == 0) {
                 $locationReport = new LocationReport();
                 $this->storeLocationReport($locationReport, $report, $arr[0]);
