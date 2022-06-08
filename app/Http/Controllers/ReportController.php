@@ -477,6 +477,7 @@ class ReportController extends Controller
         $locations = array();
         $visitables = array();
         $chemists = array();
+        dd($visitableIds);
         foreach ($visitableIds as $key => $visitableId){
             $arr = explode("_", $visitableId);
             $locations[$key] = Location::find($arr[0]);
@@ -503,11 +504,11 @@ class ReportController extends Controller
             $noChange = false;
             $report->save();
         }
-        
+
         $report->deleteAdminPurpose();
         $report->deleteReportCme();
         $report->deleteReportTransit();
-        
+
         foreach ($visits as $i => $val) {}
         // $countchemist_id = isset($valuesvisitable_id["chemist_id"]) ? collect($valuesvisitable_id["chemist_id"])->filter(function ($value, $key) {
         // return $value !== null;
