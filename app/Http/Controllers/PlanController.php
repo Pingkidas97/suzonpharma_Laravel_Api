@@ -405,7 +405,7 @@ class PlanController extends Controller
     {
 
         $user = Auth::user();
-        $date=$carbon;
+        return $date=$carbon;
         $year=$carbon->year;
         $month=$carbon->englishMonth;
         $day=$carbon->firstOfMonth()->day;
