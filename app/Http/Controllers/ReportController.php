@@ -826,6 +826,7 @@ class ReportController extends Controller
     private function getcalenderDetails($carbon)
     {
         $user = Auth::user();
+        $carbon=$carbon->clone();
         $year = $carbon->year;
         $month = $carbon->englishMonth;
         $day = $carbon->firstOfMonth()->day;
