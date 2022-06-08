@@ -329,7 +329,7 @@ class ReportController extends Controller
             $locations = collect($locations)/*->keys()->concat(collect($chemists)->keys())*/->unique();
             // dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
             $locationReports = $report->locationReports;
-            $count = ($locations->count() > $report->locationReports->count())?($locations->count()-1):($report->locationReports->count()-1);
+            $count = ($locations->count() > $report->locationReports->count())?($locations->count()):($report->locationReports->count());
             dd($locationReports->count(),$count);
             if ($locationReports->count() == 0) {
                 $locationReport = new LocationReport();
