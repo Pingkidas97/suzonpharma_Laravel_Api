@@ -842,7 +842,7 @@ class ReportController extends Controller
             "report" => $report,
             "carbon" => $date,
             "year" => $year,
-            "monthNo" => $carbon->month,
+            "monthNo" => $date->month,
             "month" => $month,
             "day" => $day,
             "firstday" => $firstday,
