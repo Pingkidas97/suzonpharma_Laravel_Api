@@ -312,17 +312,21 @@ class ReportController extends Controller
                 // $locations[$key] = Location::find($arr[0]);
                 // $visitables[$key] = Visitable::find($arr[1]);
 
-                $visitables[$arr[0]][] = $arr[1];
-
+                // $visitables[$arr[0]][] = $arr[1];
+                $locations[$key] = $arr[0];
+                $visitables[$key] =$arr[1];
             }
             foreach ($chemistIds as $key => $chemistId){
                 $arr = explode("_", $chemistId);
                 // $locations[$key] = Location::find($arr[0]);
                 // $chemists[$key] = Chemist::find($arr[1]);
-                $chemists[$arr[0]][] = $arr[1];
+                // $chemists[$arr[0]][] = $arr[1];
+
+                $locations[$key] =$arr[0];
+                $chemists[$key] = $arr[1];
             }
 
-            $locations = collect($visitables)->keys()->concat(collect($chemists)->keys())->unique();
+            $locations = collect($locations)/*->keys()->concat(collect($chemists)->keys())*/->unique();
             dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
             $locationReports = $report->locationReports;
             if ($locationReports->count() == 0) {
