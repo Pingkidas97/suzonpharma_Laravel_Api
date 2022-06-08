@@ -23,6 +23,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Medicine;
+use Illuminate\Support\Collection;
 
 class ReportController extends Controller
 {
@@ -326,26 +327,36 @@ class ReportController extends Controller
                 $chemists[$key] = $arr[1];
             }
 
-            $locations = collect($locations)/*->keys()->concat(collect($chemists)->keys())*/->unique();
+            $uniqueLocations = collect($locations)/*->keys()->concat(collect($chemists)->keys())*/->unique();
             // dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
-            $locationReports = $report->locationReports;
-            $count = ($locations->count() > $report->locationReports->count())?($locations->count()):($report->locationReports->count());
-            dd($locationReports->count(),$count);
-            if ($locationReports->count() == 0) {
-                $locationReport = new LocationReport();
-                $this->storeLocationReport($locationReport, $report, $arr[0]);
-            } else {
-
-                foreach ($locationReports as $i => $locationReport) {
-                    if ($i != 0) {
-                        $locationReport->delete();
-                    } else {
-                        $locationReport->deleteTransits();
-                        $locationReport->deleteVisitables();
-                        $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
-                    }
+            // $locationReports = $report->locationReports;
+            $count = ($uniqueLocations->count() > $report->locationReports->count())?($uniqueLocations->count()):($report->locationReports->count());
+            for (; $count >=0 ; $count--) {
+                if(empty($uniqueLocations[$count]) && isset($report->locationReports[$count])){
+                    $report->locationReports[$count]->delete();
+                }else if(empty($report->locationReports[$count])&& isset($uniqueLocations[$count])){
+                    $keys = collect($locations)->filter(function($val, $k){return $val == $uniqueLocations[$count];})->keys();
+                    $this->storeLocationReportVisitable();
                 }
             }
+            // if ($count== 0) {
+            //     $locationReport = new LocationReport();
+            //     $this->storeLocationReport($locationReport, $report, $arr[0]);
+            // } else {
+
+            //     foreach ($locationReports as $i => $locationReport) {
+            //         if ($i != 0) {
+            //             $locationReport->delete();
+            //         } else {
+            //             $locationReport->deleteTransits();
+            //             $locationReport->deleteVisitables();
+            //             $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
+            //         }
+            //     }
+            // }
+
+
+
             // $count = ($locationIds->count() > $plan->locationPlans->count())?($locationIds->count()-1):($plan->locationPlans->count()-1);
             // // dd($locationIds, $chemistIds, $visiableIds, $count,$plan->locationPlans->count());
             // for(;$count>=0;$count--){
@@ -675,6 +686,10 @@ class ReportController extends Controller
         $locationReportVisitable->Visitable()->associate($visitable);
         $locationReportVisitable->remarks = $remarks;
         $locationReportVisitable->save();
+    }
+
+    private function storeLocationReportVisitable(LocationReport $locRep, Model $visitable, string $remark, Collection $medicines){
+
     }
 
     private function storeLocationReportTransit(LocationReportTransit $LocationPlanTransit, LocationReport $locationPlan, string $transitType)
