@@ -239,7 +239,7 @@ class ReportController extends Controller
         $values = $request->validate($rules);
         $this->checkForSubmitPermissionReport($values);
         $this->checkForDoubleReport($values, $report);
-        $report = $this->storeReportModel($values, $report);
+        // $report = $this->storeReportModel($values, $report);
         if (($values['type_id'] != 3) && ($values['type_id'] != 10) && ($values['type_id'] != 8) && ($values['type_id'] != 9)) {
             $locationReports = $report->locationReports;
             if ($locationReports->count() == 0) {
@@ -289,6 +289,29 @@ class ReportController extends Controller
                         $this->storeLocationReportVisitable($locationReport, Visitable::find($values['visitable_id']), $values['remarks']);
                     }
                 }
+            }
+        }else if ($values['type_id'] == 10){
+            $visits = collect($values["visit_id"])->filter(function ($val, $key) {
+                return intval($val) > 1;
+            });
+            $keys = $visits->keys()->toArray();
+            $visitableIds = collect($values["visitable_id"])->only($keys);
+            $chemistIds = collect($values["chemist_id"])->only($keys);
+            $visitableRemarks = collect($values["remark_visitables"])->only($keys);
+            $medicines = collect($values["medicine_id"])->only($keys);
+            $locations = array();
+            $visitables = array();
+            $chemists = array();
+            dd($visitableIds);
+            foreach ($visitableIds as $key => $visitableId){
+                $arr = explode("_", $visitableId);
+                $locations[$key] = Location::find($arr[0]);
+                $visitables[$key] = Visitable::find($arr[1]);
+            }
+            foreach ($chemistIds as $key => $chemistId){
+                $arr = explode("_", $chemistId);
+                $locations[$key] = Location::find($arr[0]);
+                $chemists[$key] = Chemist::find($arr[1]);
             }
         }
         return $report;
@@ -469,27 +492,33 @@ class ReportController extends Controller
                 ]
             ], 422);
         }
-        $keys = $visits->keys()->toArray();
-        $visitableIds = collect($values["visitable_id"])->only($keys);
-        $chemistIds = collect($values["chemist_id"])->only($keys);
-        $visitableRemarks = collect($values["remark_visitables"])->only($keys);
-        $medicines = collect($values["medicine_id"])->only($keys);
-        $locations = array();
-        $visitables = array();
-        $chemists = array();
-        dd($visitableIds);
-        foreach ($visitableIds as $key => $visitableId){
-            $arr = explode("_", $visitableId);
-            $locations[$key] = Location::find($arr[0]);
-            $visitables[$key] = Visitable::find($arr[1]);
-        }
-        foreach ($chemistIds as $key => $chemistId){
-            $arr = explode("_", $chemistId);
-            $locations[$key] = Location::find($arr[0]);
-            $chemists[$key] = Chemist::find($arr[1]);
-        }
+        // $keys = $visits->keys()->toArray();
+        // $visitableIds = collect($values["visitable_id"])->only($keys);
+        // $chemistIds = collect($values["chemist_id"])->only($keys);
+        // $visitableRemarks = collect($values["remark_visitables"])->only($keys);
+        // $medicines = collect($values["medicine_id"])->only($keys);
+        // $locations = array();
+        // $visitables = array();
+        // $chemists = array();
+        // dd($visitableIds);
+        // foreach ($visitableIds as $key => $visitableId){
+        //     $arr = explode("_", $visitableId);
+        //     $locations[$key] = Location::find($arr[0]);
+        //     $visitables[$key] = Visitable::find($arr[1]);
+        // }
+        // foreach ($chemistIds as $key => $chemistId){
+        //     $arr = explode("_", $chemistId);
+        //     $locations[$key] = Location::find($arr[0]);
+        //     $chemists[$key] = Chemist::find($arr[1]);
+        // }
+        $report = $this->StoreCommonReportData($request, $report, $rules);
 
-        dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
+        $msg = 'Great! Report Successfully Stored ';
+        return response()->json([
+        'message' => $msg
+        ], 201);
+
+        // dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
 
 //         $noChange = true;
 //         if ($report == null) {
