@@ -205,7 +205,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
         Route::get("sidebar", [EmployeeApiController::class,'sidebar'])->name("employee.sidebar");
          Route::prefix("subordinate")->group(function(){
             Route::get("/{employee?}", [EmployeeApiController::class,'subordinate'])->name("employee.subordinate");
-
+            Route::get('/{employee}/status',[EmployeeApiController::class,'statusEmployee'])->name("employee.subordinate.status");
         });
         //LOCATION ROUTES
         Route::prefix("location")->group(function(){
