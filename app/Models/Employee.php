@@ -57,7 +57,7 @@ class Employee extends Model
         $allDoctors = collect();
         $allDoctors = $allDoctors->concat($this->headQuarter->getAllDoctors());
         foreach($this->subordinates as $subordinate){
-            $allDoctors = $allDoctors->concat($subordinate->getAllDoctors);
+            $allDoctors = $allDoctors->concat($subordinate->getAllDoctors());
         }
         return $allDoctors->unique('id');
     }
@@ -66,7 +66,7 @@ class Employee extends Model
     {
         $allLocations=$this->headQuarter->getAllLocations();
         foreach($this->subordinates as $subordinate){
-            $allLocations = $allLocations->concat($subordinate->getAllLocations);
+            $allLocations = $allLocations->concat($subordinate->getAllLocations());
         }
         return $allLocations;
 
@@ -75,7 +75,7 @@ class Employee extends Model
     public function getAllCips():Collection{
         $allCips = $this->headQuarter->getAllCips();
         foreach($this->subordinates as $subordinate){
-            $allCips = $allCips->concat($subordinate->getAllCips);
+            $allCips = $allCips->concat($subordinate->getAllCips());
         }
         return $allCips->unique('id');
     }
