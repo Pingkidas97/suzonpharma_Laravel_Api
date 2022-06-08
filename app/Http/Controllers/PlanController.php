@@ -437,22 +437,21 @@ class PlanController extends Controller
     }
 
     public function showPreviousCalender($monthYear){
-        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->subMonth());
+        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear));
     }
 
     public function showNextCalender($monthYear){
-        return $monthYear;
-        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->addMonth());
+        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear));
     }
 
     public function nextMonthPlan(){
 
         $today=Carbon::today();
         $carbon=$today->addMonth();
-        // if($today->day > 25)
-        // {
-        //     $carbon=$today->addMonth();
-        // }
+        if($today->day > 25)
+        {
+            $carbon=$today->addMonth();
+        }
         return $this->getcalenderDetails($carbon);
      }
 }
