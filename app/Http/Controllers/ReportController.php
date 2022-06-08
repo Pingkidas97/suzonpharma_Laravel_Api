@@ -488,7 +488,7 @@ class ReportController extends Controller
             return response()->json([
                 'message' => "The given data was invalid.",
                 "errors" => [
-                    "location_id[0]" => "At least One Doctor, Cip or Chemist is Required"
+                    "location_id0" => "At least One Doctor, Cip or Chemist is Required"
                 ]
             ], 422);
         }

@@ -397,6 +397,9 @@ function fieldDetailsContentReport(mainContent) {
 							}
 							div.appendChild(outerUL);
 						}
+
+                        div.appendChild(createFieldSet({ tag: "input", value:'',type:'hidden', id: 'location_id0', name: 'location_id0'}));
+
 						var tableSection = createHtmlElement({ tag: "div", className: "scrollbar" });
 						var table = createHtmlElement({
 							tag: "table",
