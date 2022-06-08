@@ -278,9 +278,93 @@ class EmployeeApiController extends Controller
 
 
     }
-    public function subordinate(){
-        $user = Auth::user();
-        return response()->json(['teams'=>$user->getAllEmployees()],201);
+    public function subordinate(Request $request,Employee $employee=null)
+    // {
+    //     $user = Auth::user();
+    //     return response()->json(['teams'=>$user->getAllEmployees()],201);
+    // }
+    {
+        if($employee==null)
+        {
+            $page=$request->page;
+            $search=strtolower ($request->search);
+            if($page == null)$page = 1;
+            $count = 6;
+            $employees=$user->getAllEmployees();
+            if($search!=null){
+                $employees = $employees->filter(function($emp, $i)use($search){
+                    return strpos(strtolower($emp->name), $search)!==false||strpos(strtolower($emp->email), $search)!==false||strpos($emp->phone, $search)!==false||strpos(strtolower($emp->headQuarter->name), $search)!==false||strpos(strtolower($emp->designation->name), $search)!==false||strpos(strtolower($emp->creator->name), $search)!==false||strpos(strtolower($emp->role->name), $search)!==false;
+                });
+            }
+            $lastPage = ($employees->count()%$count == 0)? intdiv($employees->count(), $count):intdiv($employees->count(), $count)+1;
+
+            $employees=$employees->values()->skip(($page-1)*$count)->take($count)->all();
+            $emps = collect();
+            $lastno=($page-1)*$count;
+            foreach($employees as $employee){
+                $lastno++;
+                $editUrl = "admin.employee.show";
+                $statusUrl = "admin.employee.status";
+                $emps=$emps->concat([$employee->getRequiredData($editUrl,$statusUrl,$lastno)]);
+            }
+
+            $parameters = array();
+            if(!empty($search)){
+                $parameters["search"] = $search;
+            }
+            $editUrl = "admin.employee.show";
+            $employee_type= Deesignation::all()->pluck('id')->first();
+
+            // $managers=Employee::where('designation_id','=',$employee_type)->get();
+            // $man = collect();
+            // foreach($managers as $manager){
+            //     $man=$man->concat([$manager->getManagerDetails()]);
+            // }
+            $valuation = Deesignation::all()->pluck('valuation')->first();
+            $availablevaluations= Deesignation::where('valuation','<',$valuation)->get();
+            $dees=collect();
+            $emp=collect();
+            foreach ($availablevaluations as $availablevaluation) {
+                 $dees = $dees->concat($availablevaluation->employees);
+            }
+            foreach ($dees as $de) {
+                $emp = $emp->concat([$de->getManagerDetails()]);
+            }
+
+
+
+            $Deesignations=Deesignation::all();
+            $dee = collect();
+            foreach($Deesignations as $Deesignation){
+                $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.deesignationValuation")]);
+            }
+
+            $location_type= Deesignation::all()->pluck('location_type')->first();
+
+            return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),
+            'locations'=>Location::all(),"roles"=>Employeerole::all(),
+            "designations"=>$dee,"managers"=>$emp,"search"=>$request->search,"csrf"=>csrf_token()],201);
+
+        }
+        $valuation = $employee->designation->valuation;
+        $availablevaluations= Deesignation::where('valuation','<',$valuation)->get();
+        $dee=collect();
+        $emp=collect();
+        foreach ($availablevaluations as $availablevaluation) {
+             $dee = $dee->concat($availablevaluation->employees);
+        }
+        foreach ($dee as $de) {
+            $emp = $emp->concat([$de->getManagerDetails()]);
+        }
+
+        $Deesignations=Deesignation::all();
+        $dee = collect();
+        foreach($Deesignations as $Deesignation){
+                $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.deesignationValuation")]);
+            }
+        $location_type= Deesignation::where('id','=',$employee->designation_id)->get('location_type');
+
+        return response()->json(['employee'=>$employee,"type"=>"employee","roles"=>Employeerole::all(),"dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::all(),"designations"=>$dee,"managers"=>$emp,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
     }
     public function sidebar(){
         $user = Auth::user();

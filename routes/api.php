@@ -203,7 +203,10 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
         Route::get('dashboardnextCalender/{monthYear}',[EmployeeApiController::class,'showNextCalender'])->name("employee.dashboard.showNextCalender");
 
         Route::get("sidebar", [EmployeeApiController::class,'sidebar'])->name("employee.sidebar");
-        Route::get("subordinate", [EmployeeApiController::class,'subordinate'])->name("employee.subordinate");
+         Route::prefix("subordinate")->group(function(){
+            Route::get("/{subordinate}", [EmployeeApiController::class,'subordinate'])->name("employee.subordinate");
+
+        });
         //LOCATION ROUTES
         Route::prefix("location")->group(function(){
             Route::get('/{location?}',[LocationApiController::class,'showLocation'])->name("employee.location.show");
