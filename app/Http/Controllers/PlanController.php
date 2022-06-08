@@ -405,6 +405,7 @@ class PlanController extends Controller
     {
 
         $user = Auth::user();
+        $date=$carbon;
         $year=$carbon->year;
         $month=$carbon->englishMonth;
         $day=$carbon->firstOfMonth()->day;
@@ -412,7 +413,7 @@ class PlanController extends Controller
         $totalDay=$carbon->daysInMonth;
         $plan=$user->getNextMonthPlan("employee.plan.show", $carbon);
         $holiday=$user->getHolidayPlan("employee.plan.show", $carbon);
-        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store",),"holidays"=> $holiday,"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.plan.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.plan.showNextCalender",$carbon),"adminHQ"=>$user->getHq(),"disabled"=>$this->getPermissions($carbon->firstOfMonth())]);
+        return response()->json(["type"=>"plan","csrf"=>csrf_token(),"plans"=>$plan,"carbon"=>$carbon,"year"=>$year,"monthNo"=>$carbon->month,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"totalDay"=>$totalDay,"dashboardUrl"=>route("employee.dashboard"),'storeUrl'=>route("employee.plan.store",),"holidays"=> $holiday,"works"=>Work::getPlanWorks(),"durations"=>Utility::getDuration(),"preMnUrl"=>route("employee.plan.showPreviousCalender",$date),"nextMnUrl"=>route("employee.plan.showNextCalender",$date),"adminHQ"=>$user->getHq(),"disabled"=>$this->getPermissions($carbon->firstOfMonth())]);
     }
 
     private function getPermissions(Carbon $firstDate):array{
@@ -437,11 +438,11 @@ class PlanController extends Controller
     }
 
     public function showPreviousCalender($monthYear){
-        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear));
+        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->subMonth());
     }
 
     public function showNextCalender($monthYear){
-        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear));
+        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->addMonth());
     }
 
     public function nextMonthPlan(){
