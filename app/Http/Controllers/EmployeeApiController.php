@@ -343,7 +343,7 @@ class EmployeeApiController extends Controller
 
         }
 
-        return response()->json(['employee'=>$employee->getEmpDetails(),"roles"=>Employeerole::all(),"type"=>"myProfile","updateUrl"=>route("employee.subordinate.store",Auth::user())],201);
+        return response()->json(['employee'=>$employee->getEmpDetails(),"roles"=>Employeerole::all(),"type"=>"myProfile","type2"=>"team","updateUrl"=>route("employee.subordinate.store",Auth::user())],201);
     }
     public function sidebar(){
         $user = Auth::user();

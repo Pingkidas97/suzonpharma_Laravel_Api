@@ -180,7 +180,9 @@ function showMyProfile(mainContent)
     var form = createHtmlElement({tag:"form",id:"employeeMyProfileForm",className:'grid formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.name,id:"Name",name:"name",type:"text",innerText:"Name",disabled:"true"}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.email,id:"Email",name:"email",type:"email",innerText:"Email Id",disabled:"true"}));
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.phone,id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
+    if(mainContent.type2=="team"){disabled=true;}
+    if(mainContent.type2==undefined){disabled=false;}
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.phone,id:"Phone",name:"phone",type:"tel",innerText:"Phone Number",disabled:disabled}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.doj,id:"Doj",name:"doj",type:"date",innerText:"Date Of Join",disabled:"true"}));
     if(mainContent.employee.dol!=undefined)
     {
@@ -198,11 +200,15 @@ function showMyProfile(mainContent)
 
 
 
+    if(mainContent.type2==undefined){
+        var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:'Update'});
+        input.dataset.url=mainContent.updateUrl;
+        input.dataset.csrf = mainContent.csrf;
+        form.appendChild(input);
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:'Update'});
-    input.dataset.url=mainContent.updateUrl;
-    input.dataset.csrf = mainContent.csrf;
-    form.appendChild(input);
+    }
+
+
 
 
 
@@ -256,30 +262,9 @@ function showEmployeeTeamTable(mainContent){
     var tbody = createHtmlElement({tag:"tbody"});
     for (const i in mainContent.employees) {
         let employee = mainContent.employees[i];
-        // //start status
-        // var outerDiv = createHtmlElement({tag:"div"});
-        // if(employee.status=='0')
-        // {
-        //     var div = createHtmlElement({tag:"div",className:'button_area off'});
-        // }else{
-        //     var div = createHtmlElement({tag:"div",className:'button_area'});
-        // }
-        // div.dataset.url=employee.statusUrl;
-        // var button_div =createHtmlElement({tag:"div",className:'button',id:'ball'});
-        // div.appendChild(button_div) ;
-        // outerDiv.appendChild(div);
-        // var input =createHtmlElement({tag:"input",type:'hidden',value:employee.status,id:'ball'});
-        // outerDiv.appendChild(input);
-        // //end status
-
-        //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=employee.editUrl;
-        //end action
-        // let manager = "";
-        // if(employee.manager!=null){
-        //     manager = employee.manager;
-        // }
+
         var tr=createTableBody([employee.srNo,employee['name'],employee['email'],employee['phone'],employee['doj'],employee.location,employee.designation,employee.manager,employee.role/*,outerDiv*/,img]) ;
 
         tbody.appendChild(tr);
