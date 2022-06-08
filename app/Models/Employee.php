@@ -138,9 +138,15 @@ class Employee extends Model
         foreach($holidays as $holiday){
             $pl = new \stdClass;
             $pl->day = Carbon::createFromFormat("Y-m-d", $holiday->date)->format("d");
-            // $pl->duration = $plan->duration;
-            // $pl->storeUrl=route($storeUrl, $plan->id);
             $retPlan = $retPlan->concat([$pl]);
+        }
+        while ($startDate ->greaterThanOrEqualTo($endDate)) {
+           if($startDate->dayOfWeekIso==7){
+            $pl = new \stdClass;
+            $pl->day = Carbon::createFromFormat("Y-m-d", $holiday->date)->format("d");
+            $retPlan = $retPlan->concat([$pl]);
+
+           }
         }
         return $retPlan;
     }
