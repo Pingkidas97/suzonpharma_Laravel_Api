@@ -306,20 +306,40 @@ class ReportController extends Controller
             $locations = array();
             $visitables = array();
             $chemists = array();
-            // dd($visitableIds);
+
             foreach ($visitableIds as $key => $visitableId){
                 $arr = explode("_", $visitableId);
-                $locations[$key] = Location::find($arr[0]);
-                $visitables[$key] = Visitable::find($arr[1]);
+                // $locations[$key] = Location::find($arr[0]);
+                // $visitables[$key] = Visitable::find($arr[1]);
+
+                $visitables[$arr[0]][] = $arr[1];
+
             }
             foreach ($chemistIds as $key => $chemistId){
                 $arr = explode("_", $chemistId);
-                $locations[$key] = Location::find($arr[0]);
-                $chemists[$key] = Chemist::find($arr[1]);
+                // $locations[$key] = Location::find($arr[0]);
+                // $chemists[$key] = Chemist::find($arr[1]);
+                $chemists[$arr[0]][] = $arr[1];
             }
-             dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
-            // $locationIds = collect($visiableIds)->keys()->concat(collect($chemistIds)->keys())->unique();
 
+            $locations = collect($visitables)->keys()->concat(collect($chemists)->keys())->unique();
+            dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
+            $locationReports = $report->locationReports;
+            if ($locationReports->count() == 0) {
+                $locationReport = new LocationReport();
+                $this->storeLocationReport($locationReport, $report, $arr[0]);
+            } else {
+
+                foreach ($locationReports as $i => $locationReport) {
+                    if ($i != 0) {
+                        $locationReport->delete();
+                    } else {
+                        $locationReport->deleteTransits();
+                        $locationReport->deleteVisitables();
+                        $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
+                    }
+                }
+            }
             // $count = ($locationIds->count() > $plan->locationPlans->count())?($locationIds->count()-1):($plan->locationPlans->count()-1);
             // // dd($locationIds, $chemistIds, $visiableIds, $count,$plan->locationPlans->count());
             // for(;$count>=0;$count--){
