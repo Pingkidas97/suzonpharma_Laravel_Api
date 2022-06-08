@@ -448,10 +448,10 @@ class PlanController extends Controller
 
         $today=Carbon::today();
         $carbon=$today->addMonth();
-        if($today->day > 25)
-        {
-            $carbon=$today->addMonth();
-        }
+        // if($today->day > 25)
+        // {
+        //     $carbon=$today->addMonth();
+        // }
         return $this->getcalenderDetails($carbon);
      }
 }
