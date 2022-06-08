@@ -441,6 +441,7 @@ class PlanController extends Controller
     }
 
     public function showNextCalender($monthYear){
+        return $monthYear;
         return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->addMonth());
     }
 
