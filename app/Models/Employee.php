@@ -140,8 +140,8 @@ class Employee extends Model
             $pl->day = Carbon::createFromFormat("Y-m-d", $holiday->date)->format("d");
             $retPlan = $retPlan->concat([$pl]);
         }
-        dd($startDate,$endDate);
-        while ($startDate ->greaterThanOrEqualTo($endDate)) {
+        // dd($startDate,$endDate);
+        while ($startDate->greaterThanOrEqualTo(Carbon::createFromFormat("Y-m-d",$endDate))) {
            if($startDate->dayOfWeekIso==7){
             $pl = new \stdClass;
             $pl->day = Carbon::createFromFormat("Y-m-d", $holiday->date)->format("d");
