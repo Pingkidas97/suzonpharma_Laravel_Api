@@ -381,7 +381,11 @@ function displayMainSection(mainContent){
         case 'myProfile':
             showMyProfile(mainContent);
             closePopUpForm();
-            storePopUpForm();
+            if(mainContent.type2!=undefined)
+            {
+                storePopUpForm();
+            }
+
             selectSidebar(document.querySelector("#userSection"));
             break;
         case 'employeerole':
