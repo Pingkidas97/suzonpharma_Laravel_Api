@@ -295,8 +295,12 @@ class ReportController extends Controller
                 return intval($val) > 1;
             });
             $keys = $visits->keys()->toArray();
-            $visitableIds = collect($values["visitable_id"])->only($keys);
-            $chemistIds = collect($values["chemist_id"])->only($keys);
+            $visitableIds = collect($values["visitable_id"])->only($keys)->filter(function ($val,$key){
+                return $val!=null;
+            });
+            $chemistIds = collect($values["chemist_id"])->only($keys)->filter(function ($val,$key){
+                return $val!=null;
+            });
             $visitableRemarks = collect($values["remark_visitables"])->only($keys);
             $medicines = collect($values["medicine_id"])->only($keys);
             $locations = array();
@@ -313,6 +317,7 @@ class ReportController extends Controller
                 $locations[$key] = Location::find($arr[0]);
                 $chemists[$key] = Chemist::find($arr[1]);
             }
+            dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
         }
         return $report;
     }
@@ -488,7 +493,7 @@ class ReportController extends Controller
             return response()->json([
                 'message' => "The given data was invalid.",
                 "errors" => [
-                    "location_id0" => "At least One Doctor, Cip or Chemist is Required"
+                    "location_id0" => "At least One Doctor, Cip or Chemist should have visited"
                 ]
             ], 422);
         }
