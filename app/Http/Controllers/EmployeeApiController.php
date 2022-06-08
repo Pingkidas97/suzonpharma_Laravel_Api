@@ -290,6 +290,7 @@ class EmployeeApiController extends Controller
             $search=strtolower ($request->search);
             if($page == null)$page = 1;
             $count = 6;
+            $user = Auth::user();
             $employees=$user->getAllEmployees();
             if($search!=null){
                 $employees = $employees->filter(function($emp, $i)use($search){
