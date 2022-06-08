@@ -826,7 +826,7 @@ class ReportController extends Controller
     private function getcalenderDetails($carbon)
     {
         $user = Auth::user();
-        $carbon=$carbon->clone();
+        $date=$carbon->clone();
         $year = $carbon->year;
         $month = $carbon->englishMonth;
         $day = $carbon->firstOfMonth()->day;
@@ -840,7 +840,7 @@ class ReportController extends Controller
             "csrf" => csrf_token(),
             "plans" => $plan,
             "report" => $report,
-            "carbon" => $carbon,
+            "carbon" => $date,
             "year" => $year,
             "monthNo" => $carbon->month,
             "month" => $month,
@@ -852,8 +852,8 @@ class ReportController extends Controller
             "works" => Work::getAllWorks(),
             "durations" => Utility::getDuration(),
             "holidays" => $holiday,
-            "preMnUrl" => route("employee.report.showPreviousCalender", $carbon),
-            "nextMnUrl" => route("employee.report.showNextCalender", $carbon),
+            "preMnUrl" => route("employee.report.showPreviousCalender", $date),
+            "nextMnUrl" => route("employee.report.showNextCalender", $date),
             // "adminHQ"=>$user->getHq(),
             "disabled" => $this->getPermissions($carbon->firstOfMonth())
         ]);
