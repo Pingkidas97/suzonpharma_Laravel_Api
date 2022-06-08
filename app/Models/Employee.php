@@ -145,8 +145,8 @@ class Employee extends Model
             $pl = new \stdClass;
             $pl->day = Carbon::createFromFormat("Y-m-d", $holiday->date)->format("d");
             $retPlan = $retPlan->concat([$pl]);
-
            }
+           $startDate->addDay();
         }
         return $retPlan;
     }
