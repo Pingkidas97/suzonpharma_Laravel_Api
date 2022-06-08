@@ -7,7 +7,7 @@ use App\Models\Adminrole;
 use App\Models\Cip;
 use App\Models\Deesignation;
 use App\Models\Doctor;
-use App\Models\user;
+use App\Models\User;
 use App\Models\Employeerole;
 use App\Models\Location;
 use App\Models\Plan;
