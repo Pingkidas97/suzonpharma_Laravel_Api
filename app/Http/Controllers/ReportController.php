@@ -306,7 +306,7 @@ class ReportController extends Controller
             $locations = array();
             $visitables = array();
             $chemists = array();
-            dd($visitableIds);
+            // dd($visitableIds);
             foreach ($visitableIds as $key => $visitableId){
                 $arr = explode("_", $visitableId);
                 $locations[$key] = Location::find($arr[0]);
