@@ -688,9 +688,9 @@ class ReportController extends Controller
         $locationReportVisitable->save();
     }
 
-    private function storeLocationReportVisitable(LocationReport $locRep, Model $visitable, string $remark, Collection $medicines){
+    // private function storeLocationReportVisitable(LocationReport $locRep, Model $visitable, string $remark, Collection $medicines){
 
-    }
+    // }
 
     private function storeLocationReportTransit(LocationReportTransit $LocationPlanTransit, LocationReport $locationPlan, string $transitType)
     {
