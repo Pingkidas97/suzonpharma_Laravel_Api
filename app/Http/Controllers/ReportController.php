@@ -447,13 +447,13 @@ class ReportController extends Controller
             'chemist_id' => "nullable|array",
             "visit_id" => "array",
             "visit_id.*" => 'integer|in:1,2',
-            "duration" => "required|integer|in:1,2",
+//             "duration" => "required|integer|in:1,2",
             "medicine_id" => "nullable|array",
             "medicine_id.*" => "nullable|array",
             "medicine_id.*.*" => "nullable|integer|exists:" . Medicine::class . ",id",
-            "remarks" => "nullable|string",
-            "report_date" => "required|date",
-            "type_id" => "required|integer|in:10",
+//             "remarks" => "nullable|string",
+//             "report_date" => "required|date",
+//             "type_id" => "required|integer|in:10",
             "remark_visitables" => "array",
             "remark_visitables.*" => "nullable|string"
         ];
@@ -495,23 +495,19 @@ class ReportController extends Controller
 
         dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
 
-        $noChange = true;
-        if ($report == null) {
-            $report = new Report();
-        }
-        $report->report_date = $values["report_date"];
-        $report->duration = Utility::getDurationName($values["duration"]);
-        $report->remarks = $values["remarks"];
-        $report->work()->associate(Work::find($values["type_id"]));
-        $report->employee()->associate(Auth::user());
-        if ($report->isDirty()) {
-            $noChange = false;
-            $report->save();
-        }
-
-        $report->deleteAdminPurpose();
-        $report->deleteReportCme();
-        $report->deleteReportTransit();
+//         $noChange = true;
+//         if ($report == null) {
+//             $report = new Report();
+//         }
+//         $report->report_date = $values["report_date"];
+//         $report->duration = Utility::getDurationName($values["duration"]);
+//         $report->remarks = $values["remarks"];
+//         $report->work()->associate(Work::find($values["type_id"]));
+//         $report->employee()->associate(Auth::user());
+//         if ($report->isDirty()) {
+//             $noChange = false;
+//             $report->save();
+//         }
 
         foreach ($visits as $i => $val) {}
         // $countchemist_id = isset($valuesvisitable_id["chemist_id"]) ? collect($valuesvisitable_id["chemist_id"])->filter(function ($value, $key) {
