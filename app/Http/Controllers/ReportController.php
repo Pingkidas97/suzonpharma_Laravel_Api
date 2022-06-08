@@ -317,23 +317,23 @@ class ReportController extends Controller
                 $locations[$key] = Location::find($arr[0]);
                 $chemists[$key] = Chemist::find($arr[1]);
             }
-            // dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
-            $locationIds = collect($visiableIds)->keys()->concat(collect($chemistIds)->keys())->unique();
+             dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
+            // $locationIds = collect($visiableIds)->keys()->concat(collect($chemistIds)->keys())->unique();
 
-            $count = ($locationIds->count() > $plan->locationPlans->count())?($locationIds->count()-1):($plan->locationPlans->count()-1);
-            // dd($locationIds, $chemistIds, $visiableIds, $count,$plan->locationPlans->count());
-            for(;$count>=0;$count--){
-                if(empty($locationIds[$count]) && isset($plan->locationPlans[$count])){
-                    $plan->locationPlans[$count]->delete();
-                }else if(empty($plan->locationPlans[$count]) && isset($locationIds[$count])){
-                    $this->storeLocationPlanWithVisitables(new LocationPlan(), $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
-                }else{
-                    $locationPlan = $plan->locationPlans[$count];
-                    $locationPlan->deleteTransits();
-                    $locationPlan->deleteVisitables();
-                    $this->storeLocationPlanWithVisitables($locationPlan, $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
-                }
-            }
+            // $count = ($locationIds->count() > $plan->locationPlans->count())?($locationIds->count()-1):($plan->locationPlans->count()-1);
+            // // dd($locationIds, $chemistIds, $visiableIds, $count,$plan->locationPlans->count());
+            // for(;$count>=0;$count--){
+            //     if(empty($locationIds[$count]) && isset($plan->locationPlans[$count])){
+            //         $plan->locationPlans[$count]->delete();
+            //     }else if(empty($plan->locationPlans[$count]) && isset($locationIds[$count])){
+            //         $this->storeLocationPlanWithVisitables(new LocationPlan(), $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
+            //     }else{
+            //         $locationPlan = $plan->locationPlans[$count];
+            //         $locationPlan->deleteTransits();
+            //         $locationPlan->deleteVisitables();
+            //         $this->storeLocationPlanWithVisitables($locationPlan, $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
+            //     }
+            // }
 
         }
         return $report;
