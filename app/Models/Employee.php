@@ -220,6 +220,22 @@ class Employee extends Model
         $emps->srNo=$srNo;
         return $emps;
     }
+
+    public function getRequiredDataTeam(string $editUrl,string $srNo):\stdClass{
+        $emps = new \stdClass();
+        $emps->id = $this->id;
+        $emps->name = $this->name;
+        $emps->email = $this->email;
+        $emps->phone = $this->phone;
+        $emps->doj = $this->doj;
+        $emps->location = $this->headQuarter->name;
+        $emps->manager =$this->manager?$this->manager->name:"";
+        $emps->designation = $this->designation->name;
+        $emps->role = $this->role->name;
+        $emps->editUrl = route($editUrl,$this);
+        $emps->srNo=$srNo;
+        return $emps;
+    }
     public function getHq():\stdClass{
         return $this->headQuarter->getRequiredPlanData();
     }

@@ -267,6 +267,14 @@ function displayMainSection(mainContent){
             initialiseTableSearchBox();
             selectSidebar(document.querySelector("#Employee"));
             break;
+
+        case 'employeeteamList':
+            showEmployeeTeamTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Employee"));
+            break;
         case 'adminuserlist':
             showUserTable(mainContent);
             addEventTotoggle_button();

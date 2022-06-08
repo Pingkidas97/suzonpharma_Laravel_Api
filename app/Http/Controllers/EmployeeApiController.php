@@ -305,8 +305,7 @@ class EmployeeApiController extends Controller
             foreach($employees as $employee){
                 $lastno++;
                 $editUrl = "employee.subordinate";
-                $statusUrl = "employee.subordinate.status";
-                $emps=$emps->concat([$employee->getRequiredData($editUrl,$statusUrl,$lastno)]);
+                $emps=$emps->concat([$employee->getRequiredDataTeam($editUrl,$lastno)]);
             }
 
             $parameters = array();
@@ -338,7 +337,7 @@ class EmployeeApiController extends Controller
 
             $location_type= Deesignation::all()->pluck('location_type')->first();
 
-            return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),
+            return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeteamList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),
             'locations'=>Location::all(),"roles"=>Employeerole::all(),
             "designations"=>$dee,"managers"=>$emp,"search"=>$request->search,"csrf"=>csrf_token()],201);
 
