@@ -131,7 +131,7 @@ class Employee extends Model
     public function getHolidayPlan(string $storeUrl, Carbon $startDate):Collection
     {
         // $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-d");
-        $endDate = $startDate->clone()->addMonth()->subDay()->format("Y-m-d");
+        $endDate = $startDate->clone()->addMonth()->subDay();
         $holidays=Holiday::whereBetween("date",[$startDate, $endDate])->get();
         // $plans=$this->plans->whereBetween("plan_date",[$startDate, $endDate]);
         $retPlan = collect();
@@ -141,14 +141,16 @@ class Employee extends Model
             $retPlan = $retPlan->concat([$pl]);
         }
         // dd($startDate,$endDate);
-        while ($startDate->greaterThanOrEqualTo(Carbon::createFromFormat("Y-m-d",$endDate))) {
+        while ($startDate->greaterThanOrEqualTo($endDate)) {
            if($startDate->dayOfWeekIso==7){
             $pl = new \stdClass;
             $pl->day = Carbon::createFromFormat("Y-m-d", $holiday->date)->format("d");
             $retPlan = $retPlan->concat([$pl]);
            }
            $startDate->addDay();
+           dump($startDate, $endDate);
         }
+        dd($retPlan);
         return $retPlan;
     }
 
