@@ -470,20 +470,24 @@ class ReportController extends Controller
             ], 422);
         }
         $keys = $visits->keys()->toArray();
-        $visitableIds = collect($values["visitable_id"])->only($keys);
-        $chemistIds = collect($values["chemist_id"])->only($keys);
+        $visitableIds = collect($values["visitable_id"])->only($keys)->filter(function ($val, $key) {
+            return $val != null;
+        });
+        $chemistIds = collect($values["chemist_id"])->only($keys)->filter(function ($val, $key) {
+            return $val != null;
+        });
         $visitableRemarks = collect($values["remark_visitables"])->only($keys);
         $medicines = collect($values["medicine_id"])->only($keys);
         $locations = array();
         $visitables = array();
         $chemists = array();
-        dd($visitableIds);
-        foreach ($visitableIds as $key => $visitableId){
+        
+        foreach ($visitableIds as $key => $visitableId) {
             $arr = explode("_", $visitableId);
             $locations[$key] = Location::find($arr[0]);
             $visitables[$key] = Visitable::find($arr[1]);
         }
-        foreach ($chemistIds as $key => $chemistId){
+        foreach ($chemistIds as $key => $chemistId) {
             $arr = explode("_", $chemistId);
             $locations[$key] = Location::find($arr[0]);
             $chemists[$key] = Chemist::find($arr[1]);
