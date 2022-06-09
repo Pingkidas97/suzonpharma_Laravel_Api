@@ -7,7 +7,7 @@ function chooseemployee(evt)
         button_area.nextElementSibling.classList.add('disabled');
         document.getElementById("showEmail").innerText='Employee Id';
         // document.getElementById("loginBtn").dataset.url=button_area.dataset.url;
-        if(document.getElementById("loginBtn").innerText=='Send Mail')
+        if(document.getElementById("loginBtn").innerText=='SEND MAIL')
         {
             document.getElementById("loginBtn").dataset.url=button_area.dataset.fpurl;
         }
@@ -26,8 +26,8 @@ function chooseadmin(evt)
         button_area.classList.remove('disabled');
         button_area.previousElementSibling.classList.add('disabled');
         document.getElementById("showEmail").innerText='Admin Id';
-        console.log(document.getElementById("loginBtn").innerText);
-        if(document.getElementById("loginBtn").innerText=='Send Mail')
+        // console.log(document.getElementById("loginBtn").innerText);
+        if(document.getElementById("loginBtn").innerText=='SEND MAIL')
         {
             document.getElementById("loginBtn").dataset.url=button_area.dataset.fpurl;
         }
