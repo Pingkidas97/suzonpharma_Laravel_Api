@@ -297,7 +297,7 @@ class UserApiController extends Controller
         }
         $user->save();
         $msg1='Mail Sent Successfully';
-        return response()->json(['message'=>$msg1],201);
+        return response()->json(['message'=>$msg1,'type'=>'forgotPassword'],201);
 
     }
 }
