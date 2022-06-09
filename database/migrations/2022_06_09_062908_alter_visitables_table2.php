@@ -14,7 +14,7 @@ class AlterVisitablesTable2 extends Migration
     public function up()
     {
         Schema::table('visitables', function (Blueprint $table) {
-            $table->dropUnique('phone');
+            $table->dropUnique('visitables_phone_unique');
         });
     }
 
@@ -26,7 +26,7 @@ class AlterVisitablesTable2 extends Migration
     public function down()
     {
         Schema::table('visitables', function (Blueprint $table) {
-            $table->unique('phone');
+            $table->unique('phone','visitables_phone_unique');
         });
     }
 }
