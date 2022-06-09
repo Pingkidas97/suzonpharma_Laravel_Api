@@ -279,10 +279,6 @@ class EmployeeApiController extends Controller
 
     }
     public function subordinate(Request $request,Employee $employee=null)
-    // {
-    //     $user = Auth::user();
-    //     return response()->json(['teams'=>$user->getAllEmployees()],201);
-    // }
     {
         if($employee==null)
         {
@@ -378,16 +374,17 @@ class EmployeeApiController extends Controller
     }
 
     private function getcalenderDetails($carbon){
-
+        $user = Auth::user();
         $year=$carbon->year;
         $month=$carbon->englishMonth;
         $year=$carbon->year;
         $day=$carbon->day;
         $firstday=$carbon->subDays($day-1)->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
+        $doc=$user->fetchDoctorForUpcomingAnniversary();
         return response()->json(["type"=>"dashboard","carbon"=>$carbon,"year"=>$year,"month"=>$month,"day"=>$day,"firstday"=>$firstday,
         "preMnUrl"=>route("employee.dashboard.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.dashboard.showNextCalender",$carbon),
-        "totalDay"=>$totalDay]);
+        "totalDay"=>$totalDay,'doc'=>$doc]);
     }
 
     public function showPreviousCalender($monthYear){
