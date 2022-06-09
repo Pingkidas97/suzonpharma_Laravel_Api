@@ -62,8 +62,7 @@ class Employee extends Model
         return $allDoctors->unique('id');
     }
     public function fetchDoctorForUpcomingAnniversary(){
-        $carbon=new Carbon();
-        $docList=$this->getAllDoctors()->pluck('name','anniversary')->where('anniversary','>=',$carbon);
+        $docList=$this->getAllDoctors()->pluck('name','anniversary');
         return $docList;
     }
     public function getAllLocations():Collection
