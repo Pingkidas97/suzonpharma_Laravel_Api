@@ -381,7 +381,7 @@ function displayMainSection(mainContent){
         case 'myProfile':
             showMyProfile(mainContent);
             closePopUpForm();
-            if(mainContent.type2!=undefined)
+            if(mainContent.type2==undefined)
             {
                 storePopUpForm();
             }
