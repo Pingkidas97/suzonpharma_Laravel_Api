@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,84 +9,104 @@ use stdClass;
 class Location extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'name',
-        'type',
+        'type'
     ];
-    protected $with =["parent"];
 
-    public function parent()
-    {
-        return $this->belongsTo(Location::class, "location_id");
-    }
+    // protected $with =["parent"];
+
+    // public function parent()
+    // {
+    // return $this->belongsTo(Location::class, "location_id");
+    // }
     public function locationplan()
     {
         return $this->hasMany(LocationPlan::class, "location_id");
     }
 
-    public function children()
-    {
-        return $this->hasMany(Location::class);
-    }
+    // public function children()
+    // {
+    // return $this->hasMany(Location::class);
+    // }
     public function vistables()
     {
         return $this->belongsToMany(Visitable::class);
     }
+
     public function chemists()
     {
         return $this->hasMany(Chemist::class);
     }
-    public function getAllChemists():Collection{
-        $allChemists = $this->chemists;
-        foreach($this->children as $child){
-            $allChemists = $allChemists->concat($child->getAllChemists());
-        }
-        return $allChemists;
+
+    public function employees()
+    {
+        return $this->belongsToMany(Employee::class, "employee_location")->withPivot([
+            "location_type"
+        ]);
     }
-    public function getLocationDoctors():Collection
+
+//     public function getAllChemists(): Collection
+//     {
+//         $allChemists = $this->chemists;
+//         foreach ($this->children as $child) {
+//             $allChemists = $allChemists->concat($child->getAllChemists());
+//         }
+//         return $allChemists;
+//     }
+
+    public function getLocationDoctors(): Collection
     {
         $docs = $this->vistables->whereNotNull('doctor');
         $doctors = collect();
-        foreach($docs as $doc){
-            $doctor = new \stdClass;
+        foreach ($docs as $doc) {
+            $doctor = new \stdClass();
             $doctor->name = $doc->name;
             $doctor->id = $doc->id;
-            $doctors = $doctors->concat([$doctor]);
+            $doctors = $doctors->concat([
+                $doctor
+            ]);
         }
         return $doctors;
     }
-    public function getAllDoctors():Collection
+
+    public function getAllDoctors(): Collection
     {
-        $allDoctors = $this->vistables->whereNotNull('doctor');
-        // dd($allDoctors);
-        foreach($this->children as $child){
-            $allDoctors = $allDoctors->concat($child->getAllDoctors());
-        }
-        // dump($allDoctors);
-        return $allDoctors;
-    }
-    public function getAllCips():Collection
-    {
-        $allCips = $this->vistables->whereNotNull('cip');
-        // dd($allCips);
-        foreach($this->children as $child){
-            $allCips = $allCips->concat($child->getAllCips());
-        }
-        return $allCips;
+        return $this->vistables->whereNotNull('doctor');
+//         // dd($allDoctors);
+//         foreach ($this->children as $child) {
+//             $allDoctors = $allDoctors->concat($child->getAllDoctors());
+//         }
+//         // dump($allDoctors);
+//         return $allDoctors;
     }
 
-    public function getAllLocations():Collection
+    public function getAllCips(): Collection
     {
-        $allLocations=collect([$this]);
-        foreach($this->children as $child){
-            $allLocations = $allLocations->concat($child->getAllLocations());
-        }
-        return $allLocations;
+        return $this->vistables->whereNotNull('cip');
+        // dd($allCips);
+//         foreach ($this->children as $child) {
+//             $allCips = $allCips->concat($child->getAllCips());
+//         }
+//         return $allCips;
     }
-    public function getAllVisitables():Collection
+
+//     public function getAllLocations(): Collection
+//     {
+//         $allLocations = collect([
+//             $this
+//         ]);
+//         foreach ($this->children as $child) {
+//             $allLocations = $allLocations->concat($child->getAllLocations());
+//         }
+//         return $allLocations;
+//     }
+
+    public function getAllVisitables(): Collection
     {
         $allVisitables = $this->vistables;
-        foreach($this->children as $child){
+        foreach ($this->children as $child) {
             $allVisitables = $allVisitables->concat($child->getAllVisitables());
         }
         return $allVisitables;
@@ -98,83 +117,95 @@ class Location extends Model
         return $this->morphMany(Plan::class, 'planable');
     }
 
-    public function getRequiredData(string $routeName,string $srNo):\stdClass{
+    public function getRequiredData(string $routeName, string $srNo): \stdClass
+    {
         $loc = new \stdClass();
         $loc->id = $this->id;
         $loc->name = $this->name;
         $loc->type = Utility::getLocationTypeName($this->type);
-        $loc->parent = $this->parent?$this->parent->name:"";
-        if(!empty($routeName)){
-            $loc->editUrl = route($routeName,$this);
+        $loc->parent = $this->parent ? $this->parent->name : "";
+        if (! empty($routeName)) {
+            $loc->editUrl = route($routeName, $this);
         }
-        $loc->srNo=$srNo;
+        $loc->srNo = $srNo;
         return $loc;
     }
-    public function getRequiredDataForVisitable(string $routeName):\stdClass{
+
+    public function getRequiredDataForVisitable(string $routeName): \stdClass
+    {
         $loc = new \stdClass();
         $loc->id = $this->id;
         $loc->name = $this->name;
-        if(!empty($routeName)){
-            $loc->editUrl = route($routeName,$this);
+        if (! empty($routeName)) {
+            $loc->editUrl = route($routeName, $this);
         }
         return $loc;
     }
 
-    public function getRequiredDataForPlan():\stdClass{
+    public function getRequiredDataForPlan(): \stdClass
+    {
         $loc = new \stdClass();
         $loc->id = $this->id;
         $loc->name = $this->name;
         $loc->doc = collect();
         $loc->cip = collect();
         $loc->chemist = collect();
-        foreach($this->vistables as $visitable){
+        foreach ($this->vistables as $visitable) {
             $vis = new \stdClass();
             $vis->id = $visitable->id;
             $vis->name = $visitable->name;
             $vis->phone = $visitable->phone;
-            if($visitable->doctor !=null){
+            if ($visitable->doctor != null) {
                 $vis->speciality = $visitable->doctor->speciality;
-                $loc->doc = $loc->doc->concat([$vis]);
+                $loc->doc = $loc->doc->concat([
+                    $vis
+                ]);
             }
-            if($visitable->cip != null){
+            if ($visitable->cip != null) {
                 $vis->associated_hospital = $visitable->cip->associated_hospital;
-                $loc->cip = $loc->cip->concat([$vis]);
+                $loc->cip = $loc->cip->concat([
+                    $vis
+                ]);
             }
         }
-        foreach($this->chemists as $chemist){
+        foreach ($this->chemists as $chemist) {
             $che = new \stdClass();
             $che->id = $chemist->id;
             $che->name = $chemist->name;
             $che->phone = $chemist->phone;
             $che->contact_person = $chemist->contact_person;
-            $loc->chemist =$loc->chemist->concat([$che]);
+            $loc->chemist = $loc->chemist->concat([
+                $che
+            ]);
         }
         return $loc;
     }
 
-    public function getRequiredPlanData():\stdClass{
+    public function getRequiredPlanData(): \stdClass
+    {
         $loc = new \stdClass();
         $loc->id = $this->id;
         $loc->name = $this->name;
         $loc->doc = collect();
         $loc->cip = collect();
-        foreach($this->vistables as $visitable){
+        foreach ($this->vistables as $visitable) {
             $vis = new \stdClass();
             $vis->id = $visitable->id;
             $vis->name = $visitable->name;
             $vis->phone = $visitable->phone;
-            if($visitable->doctor !=null){
+            if ($visitable->doctor != null) {
                 $vis->speciality = $visitable->doctor->speciality;
-                $loc->doc = $loc->doc->concat([$vis]);
+                $loc->doc = $loc->doc->concat([
+                    $vis
+                ]);
             }
-            if($visitable->cip != null){
+            if ($visitable->cip != null) {
                 $vis->associated_hospital = $visitable->cip->associated_hospital;
-                $loc->cip = $loc->cip->concat([$vis]);
+                $loc->cip = $loc->cip->concat([
+                    $vis
+                ]);
             }
         }
         return $loc;
     }
-
-
-
 }

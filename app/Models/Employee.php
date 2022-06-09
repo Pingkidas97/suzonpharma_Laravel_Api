@@ -1,9 +1,7 @@
 <?php
-
 namespace App\Models;
 
 use Carbon\Carbon;
-
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
@@ -20,172 +18,242 @@ class Employee extends Model
         'email',
         'password',
         'doj',
-        'status',
+        'status'
     ];
-    protected $with =["creator","headQuarter","designation","manager"];
+
+    protected $with = [
+        "creator",
+        "headQuarter",
+        "designation",
+        "manager"
+    ];
+
     public function creator()
     {
         return $this->belongsTo(User::class, "user_id");
     }
 
+    public function locations()
+    {
+        return $this->belongsToMany(Location::class, "employee_location")->withPivot([
+            "location_type"
+        ]);
+    }
+
     public function headQuarter()
     {
-        return $this->belongsTo(Location::class, "location_id");
+        return $this->belongsToMany(Location::class, "employee_location")->wherePivot("location_type", "=", "3");
     }
 
     public function designation()
     {
         return $this->belongsTo(Deesignation::class, "designation_id");
     }
+
     public function role()
     {
         return $this->belongsTo(Employeerole::class, "role_id");
     }
 
-    public function manager(){
-        return $this->belongsTo(Employee::class,"manager_id");
+    public function manager()
+    {
+        return $this->belongsTo(Employee::class, "manager_id");
     }
 
-    public function subordinates(){
-        return $this->hasMany(Employee::class,"manager_id");
+    public function subordinates()
+    {
+        return $this->hasMany(Employee::class, "manager_id");
     }
+
     public function permission()
     {
         return $this->hasMany(Permission::class);
     }
-    public function getAllDoctors(){
+
+    public function getAllDoctors()
+    {
         $allDoctors = collect();
-        $allDoctors = $allDoctors->concat($this->headQuarter->getAllDoctors());
-        foreach($this->subordinates as $subordinate){
-            $allDoctors = $allDoctors->concat($subordinate->getAllDoctors());
+        foreach ($this->getAllLocations() as $location) {
+            $allDoctors = $allDoctors->concat($location->getAllDoctors());
         }
         return $allDoctors->unique('id');
     }
 
-    public function getAllLocations():Collection
+    public function getAllLocations(): Collection
     {
-        $allLocations=$this->headQuarter->getAllLocations();
-        foreach($this->subordinates as $subordinate){
-            $allLocations = $allLocations->concat($subordinate->getAllLocations());
+        $allLocations = $this->locations;
+        foreach ($this->subordinates as $subordinate) {
+            $allLocations = $allLocations->concat($subordinate->locations);
         }
-        return $allLocations;
-
+        return $allLocations->unique("id");
+        // $allLocations = $this->headQuarter->getAllLocations();
+        // foreach ($this->subordinates as $subordinate) {
+        // $allLocations = $allLocations->concat($subordinate->getAllLocations());
+        // }
+        // return $allLocations;
     }
 
-    public function getAllCips():Collection{
-        $allCips = $this->headQuarter->getAllCips();
-        foreach($this->subordinates as $subordinate){
-            $allCips = $allCips->concat($subordinate->getAllCips());
+    public function getAllCips(): Collection
+    {
+        $allCips = collect();
+        foreach ($this->getAllLocations() as $location) {
+            $allCips = $allCips->concat($location->getAllCips());
         }
+        // $allCips = $this->headQuarter->getAllCips();
+        // foreach ($this->subordinates as $subordinate) {
+        // $allCips = $allCips->concat($subordinate->getAllCips());
+        // }
         return $allCips->unique('id');
     }
 
-    public function getAllChemists():Collection{
-        $allChemists = $this->headQuarter->getAllChemists();
-        foreach($this->subordinates as $subordinate){
-            $allChemists = $allChemists->concat($subordinate->getAllChemists());
+    public function getAllChemists(): Collection
+    {
+        $allChemists = collect();
+        foreach ($this->getAllLocations() as $location) {
+            $allChemists = $allChemists->concat($location->chemists);
         }
         return $allChemists->unique('id');
     }
 
-    public function getAllEmployees():Collection
+    public function getAllEmployees(): Collection
     {
-        $allEmployees=collect([$this]);
-        foreach($this->subordinates as $subordinate){
+        $allEmployees = collect([
+            $this
+        ]);
+        foreach ($this->subordinates as $subordinate) {
             $allEmployees = $allEmployees->concat($subordinate->getAllEmployees());
         }
         return $allEmployees;
     }
-    public function getAllVisitables():Collection{
-        $allVisitables = $this->headQuarter->getAllVisitables();
-        foreach($this->subordinates as $subordinate){
-            $allVisitables = $allVisitables->concat($subordinate->getAllVisitables());
+
+    public function getAllVisitables(): Collection
+    {
+        $allVisitables = collect();
+        foreach ($this->getAllLocations() as $location) {
+            $allVisitables = $allVisitables->concat($location->visitables);
         }
         return $allVisitables->unique('id');
     }
+
     public function reports()
     {
-        return $this->hasMany(Report::class,'employee_id');
+        return $this->hasMany(Report::class, 'employee_id');
     }
 
     public function plans()
     {
         return $this->hasMany(Plan::class);
     }
-    public function getNextMonthPlan(string $storeUrl, Carbon $startDate):Collection
+
+    public function getNextMonthPlan(string $storeUrl, Carbon $startDate): Collection
     {
         // $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-d");
-        $endDate = $startDate->clone()->addMonth()->subDay()->format("Y-m-d");
-        $plans=$this->plans->whereBetween("plan_date",[$startDate, $endDate]);
+        $endDate = $startDate->clone()
+            ->addMonth()
+            ->subDay()
+            ->format("Y-m-d");
+        $plans = $this->plans->whereBetween("plan_date", [
+            $startDate,
+            $endDate
+        ]);
         $retPlan = collect();
-        foreach($plans as $plan){
-            $pl = new \stdClass;
+        foreach ($plans as $plan) {
+            $pl = new \stdClass();
             $pl->day = Carbon::createFromFormat("Y-m-d", $plan->plan_date)->format("d");
             $pl->duration = $plan->duration;
-            $pl->storeUrl=route($storeUrl, $plan->id);
-            $retPlan = $retPlan->concat([$pl]);
+            $pl->storeUrl = route($storeUrl, $plan->id);
+            $retPlan = $retPlan->concat([
+                $pl
+            ]);
         }
         return $retPlan;
     }
 
-    public function getHolidayPlan(string $storeUrl, Carbon $startDate):Collection
+    public function getHolidayPlan(string $storeUrl, Carbon $startDate): Collection
     {
         // $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-d");
-        $endDate = $startDate->clone()->addMonth()->subDay();
-        $holidays=Holiday::whereBetween("date",[$startDate, $endDate])->get();
+        $endDate = $startDate->clone()
+            ->addMonth()
+            ->subDay();
+        $holidays = Holiday::whereBetween("date", [
+            $startDate,
+            $endDate
+        ])->get();
         // $plans=$this->plans->whereBetween("plan_date",[$startDate, $endDate]);
         $retPlan = collect();
-        foreach($holidays as $holiday){
-            $pl = new \stdClass;
+        foreach ($holidays as $holiday) {
+            $pl = new \stdClass();
             $pl->day = Carbon::createFromFormat("Y-m-d", $holiday->date)->format("d");
-            $retPlan = $retPlan->concat([$pl]);
+            $retPlan = $retPlan->concat([
+                $pl
+            ]);
         }
         // dd($startDate,$endDate);
         while ($startDate->lessThanOrEqualTo($endDate)) {
-           if($startDate->dayOfWeekIso==7){
-            $pl = new \stdClass;
-            $pl->day = $startDate->format("d");
-            $retPlan = $retPlan->concat([$pl]);
-           }
-           $startDate->addDay();
-        //    dump($startDate, $endDate);
+            if ($startDate->dayOfWeekIso == 7) {
+                $pl = new \stdClass();
+                $pl->day = $startDate->format("d");
+                $retPlan = $retPlan->concat([
+                    $pl
+                ]);
+            }
+            $startDate->addDay();
+            // dump($startDate, $endDate);
         }
         // dd($retPlan);
         return $retPlan;
     }
 
-    public function getMonthPlan(string $storeUrl, Carbon $startDate):Collection
+    public function getMonthPlan(string $storeUrl, Carbon $startDate): Collection
     {
         // $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-d");
-        $endDate = $startDate->clone()->addMonth()->subDay()->format("Y-m-d");
-        $plans=$this->plans->whereBetween("plan_date",[$startDate, $endDate]);
+        $endDate = $startDate->clone()
+            ->addMonth()
+            ->subDay()
+            ->format("Y-m-d");
+        $plans = $this->plans->whereBetween("plan_date", [
+            $startDate,
+            $endDate
+        ]);
         $retPlan = collect();
-        foreach($plans as $plan){
-            $pl = new \stdClass;
+        foreach ($plans as $plan) {
+            $pl = new \stdClass();
             $pl->day = Carbon::createFromFormat("Y-m-d", $plan->plan_date)->format("d");
             $pl->duration = $plan->duration;
-            $pl->storeUrl=route($storeUrl, $plan->id);
-            $retPlan = $retPlan->concat([$pl]);
+            $pl->storeUrl = route($storeUrl, $plan->id);
+            $retPlan = $retPlan->concat([
+                $pl
+            ]);
         }
         return $retPlan;
     }
-    public function getMonthReport(string $storeUrl, Carbon $startDate):Collection
+
+    public function getMonthReport(string $storeUrl, Carbon $startDate): Collection
     {
         // $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-d");
-        $endDate = $startDate->clone()->addMonth()->subDay()->format("Y-m-d");
-        $reports=$this->reports->whereBetween("report_date",[$startDate, $endDate]);
+        $endDate = $startDate->clone()
+            ->addMonth()
+            ->subDay()
+            ->format("Y-m-d");
+        $reports = $this->reports->whereBetween("report_date", [
+            $startDate,
+            $endDate
+        ]);
         $retPlan = collect();
-        foreach($reports as $report){
-            $pl = new \stdClass;
+        foreach ($reports as $report) {
+            $pl = new \stdClass();
             $pl->day = Carbon::createFromFormat("Y-m-d", $report->report_date)->format("d");
             $pl->duration = $report->duration;
-            $pl->storeUrl=route($storeUrl, $report->id);
-            $retPlan = $retPlan->concat([$pl]);
+            $pl->storeUrl = route($storeUrl, $report->id);
+            $retPlan = $retPlan->concat([
+                $pl
+            ]);
         }
         return $retPlan;
     }
 
-    public function getEmpDetails():\stdClass{
+    public function getEmpDetails(): \stdClass
+    {
         $emps = new \stdClass();
         $emps->id = $this->id;
         $emps->name = $this->name;
@@ -193,35 +261,22 @@ class Employee extends Model
         $emps->phone = $this->phone;
         $emps->doj = $this->doj;
         $emps->location = $this->headQuarter->name;
-        $emps->manager =$this->manager?$this->manager->name:"";
+        $emps->manager = $this->manager ? $this->manager->name : "";
         $emps->role = $this->role->name;
         $emps->designation = $this->designation->name;
-        return $emps;
-    }
-    public function getManagerDetails():\stdClass{
-        $emps = new \stdClass();
-        $emps->id = $this->id;
-        $emps->name = $this->name;
-        return $emps;
-    }
-    public function getRequiredData(string $editUrl, string $statusUrl,string $srNo):\stdClass{
-        $emps = new \stdClass();
-        $emps->id = $this->id;
-        $emps->name = $this->name;
-        $emps->email = $this->email;
-        $emps->phone = $this->phone;
-        $emps->doj = $this->doj;
-        $emps->location = $this->headQuarter->name;
-        $emps->manager =$this->manager?$this->manager->name:"";
-        $emps->designation = $this->designation->name;
-        $emps->role = $this->role->name;
-        $emps->editUrl = route($editUrl,$this);
-        $emps->statusUrl = route($statusUrl,$this);
-        $emps->srNo=$srNo;
         return $emps;
     }
 
-    public function getRequiredDataTeam(string $editUrl,string $srNo):\stdClass{
+    public function getManagerDetails(): \stdClass
+    {
+        $emps = new \stdClass();
+        $emps->id = $this->id;
+        $emps->name = $this->name;
+        return $emps;
+    }
+
+    public function getRequiredData(string $editUrl, string $statusUrl, string $srNo): \stdClass
+    {
         $emps = new \stdClass();
         $emps->id = $this->id;
         $emps->name = $this->name;
@@ -229,38 +284,67 @@ class Employee extends Model
         $emps->phone = $this->phone;
         $emps->doj = $this->doj;
         $emps->location = $this->headQuarter->name;
-        $emps->manager =$this->manager?$this->manager->name:"";
+        $emps->manager = $this->manager ? $this->manager->name : "";
         $emps->designation = $this->designation->name;
         $emps->role = $this->role->name;
-        $emps->editUrl = route($editUrl,$this);
-        $emps->srNo=$srNo;
+        $emps->editUrl = route($editUrl, $this);
+        $emps->statusUrl = route($statusUrl, $this);
+        $emps->srNo = $srNo;
         return $emps;
     }
-    public function getHq():\stdClass{
+
+    public function getRequiredDataTeam(string $editUrl, string $srNo): \stdClass
+    {
+        $emps = new \stdClass();
+        $emps->id = $this->id;
+        $emps->name = $this->name;
+        $emps->email = $this->email;
+        $emps->phone = $this->phone;
+        $emps->doj = $this->doj;
+        $emps->location = $this->headQuarter->name;
+        $emps->manager = $this->manager ? $this->manager->name : "";
+        $emps->designation = $this->designation->name;
+        $emps->role = $this->role->name;
+        $emps->editUrl = route($editUrl, $this);
+        $emps->statusUrl = route($statusUrl, $this);
+        $emps->srNo = $srNo;
+        return $emps;
+    }
+
+    public function getHq(): \stdClass
+    {
         return $this->headQuarter->getRequiredPlanData();
     }
-    public function getAllPlanLocation():Collection{
-        $locations= $this->getAllLocations();
-        $loc= collect();
-        foreach($locations as $location){
-            $loc=$loc->concat([$location->getRequiredPlanData()]);
+
+    public function getAllPlanLocation(): Collection
+    {
+        $locations = $this->getAllLocations();
+        $loc = collect();
+        foreach ($locations as $location) {
+            $loc = $loc->concat([
+                $location->getRequiredPlanData()
+            ]);
         }
         return $loc;
     }
-    public function getEmpPermissionDetails():\stdClass{
+
+    public function getEmpPermissionDetails(): \stdClass
+    {
         $emps = new \stdClass();
         $emps->id = $this->id;
-        $emps->name = $this->name.'('.$this->email.')';
+        $emps->name = $this->name . '(' . $this->email . ')';
         return $emps;
     }
 
-    public function getAllPlanDoctorLocation():Collection{
-        $locations= $this->headQuarter->getAllLocations();
-        $loc= collect();
-        foreach($locations as $location){
-            $loc=$loc->concat([$location->getRequiredDataForVisitable("employee.location.getLocationDoctors")]);
+    public function getAllPlanDoctorLocation(): Collection
+    {
+        $locations = $this->headQuarter->getAllLocations();
+        $loc = collect();
+        foreach ($locations as $location) {
+            $loc = $loc->concat([
+                $location->getRequiredDataForVisitable("employee.location.getLocationDoctors")
+            ]);
         }
         return $loc;
     }
-
 }

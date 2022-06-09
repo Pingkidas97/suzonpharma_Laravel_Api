@@ -21,3 +21,8 @@ yarn-error.log
 .env.example
 .styleci.yml
 composer.lock
+.settings/*
+/.settings/
+/.buildpath
+/composer.phar
+/.project
