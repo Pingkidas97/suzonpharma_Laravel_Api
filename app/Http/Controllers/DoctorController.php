@@ -88,7 +88,7 @@ class DoctorController extends Controller
         $date = Carbon::now()->subYears(22)->format("Y-m-d");
         $rules=[
             'name' => 'required|string|max:255',
-            'phone' => 'required|digits_between:10,15|unique:visitables,phone'.(isset($doctor)?",".$doctor->id:""),
+            'phone' => 'required|digits_between:10,15'/*|unique:visitables,phone'.(isset($doctor)?",".$doctor->id:"")*/,
             'email' => 'required|email|max:255|unique:visitables,email'.(isset($doctor)?",".$doctor->id:""),
             'dob'=> 'required|date|before:'.$date,
             'anniversary'=> 'nullable|date',

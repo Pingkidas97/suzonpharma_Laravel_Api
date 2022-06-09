@@ -81,7 +81,7 @@ class CipController extends Controller
         $date = Carbon::now()->subYears(18)->format("Y-m-d");
         $rules=[
             'name' => 'required|string|max:255',
-            'phone' => 'required|digits_between:10,15|unique:visitables,phone'.(isset($cip)?",".$cip->id:""),
+            'phone' => 'required|digits_between:10,15'/*|unique:visitables,phone'.(isset($cip)?",".$cip->id:"")*/,
             'email' => 'required|email|max:255|unique:visitables,email'.(isset($cip)?",".$cip->id:""),
             'dob'=> 'required|date|before:'.$date,
             'anniversary'=> 'nullable|date',
