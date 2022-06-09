@@ -26,6 +26,7 @@ function chooseadmin(evt)
         button_area.classList.remove('disabled');
         button_area.previousElementSibling.classList.add('disabled');
         document.getElementById("showEmail").innerText='Admin Id';
+        console.log(document.getElementById("loginBtn").innerText);
         if(document.getElementById("loginBtn").innerText=='Send Mail')
         {
             document.getElementById("loginBtn").dataset.url=button_area.dataset.fpurl;
