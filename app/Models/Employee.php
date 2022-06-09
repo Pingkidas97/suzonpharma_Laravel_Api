@@ -62,7 +62,7 @@ class Employee extends Model
         return $allDoctors->unique('id');
     }
     public function fetchDoctorForUpcomingAnniversary(){
-        $docList=$this->getAllDoctors()->pluck('name','anniversary');
+        $docList=$this->getAllDoctors()->pluck('name')->pluck('anniversary');
         return $docList;
     }
     public function getAllLocations():Collection
