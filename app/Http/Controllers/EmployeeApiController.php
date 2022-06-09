@@ -381,7 +381,7 @@ class EmployeeApiController extends Controller
         $day=$carbon->day;
         $firstday=$carbon->subDays($day-1)->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
-        $doc=$user->fetchDoctorForUpcomingAnniversary();
+        $doc=$user->getAllDoctors()->pluck('id','name','anniversary');
         return response()->json(["type"=>"dashboard","carbon"=>$carbon,"year"=>$year,"month"=>$month,"day"=>$day,"firstday"=>$firstday,
         "preMnUrl"=>route("employee.dashboard.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.dashboard.showNextCalender",$carbon),
         "totalDay"=>$totalDay,'doc'=>$doc]);
