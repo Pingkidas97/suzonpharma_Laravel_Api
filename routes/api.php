@@ -48,6 +48,10 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
             Route::post('/store/{user?}',[UserApiController::class,'storeUser'])->name("admin.user.store");
             Route::get('/{user}/status',[UserApiController::class,'statusUser'])->name("admin.user.status");
         });
+        Route::prefix("admin")->group(function(){
+               Route::post('/changePassword',[UserApiController::class,'changePasswordAdmin'])->name("admin.admin.changePassword");
+
+        });
 
         //LOCATION ROUTES
         Route::prefix("location")->group(function(){

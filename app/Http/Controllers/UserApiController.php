@@ -235,8 +235,34 @@ class UserApiController extends Controller
         $adminDashboard[]=array('name' => 'Plan', 'url' => route("admin.plan.show"), 'iconId' => 'PlanIcon');
 
 
-        return response()->json(['sidebar'=>$adminDashboard,"type"=>"sidebar","section"=>"admin","name"=>Auth::user()->name,"logoutUrl"=>route("admin.logout")]);
+        return response()->json(['sidebar'=>$adminDashboard,"type"=>"sidebar","section"=>"admin","name"=>Auth::user()->name,,"csrf"=>csrf_token(),"changePasswordUrl"=>route("admin.admin.changePassword",Auth::user()),"logoutUrl"=>route("admin.logout")]);
 
+    }
+    public function changePasswordAdmin(Request $request )
+    {
+        $user=Auth::user();
+        $rules=[
+            'old_password' => 'required|max:255|min:8',
+            'new_password' => 'required|max:255|min:8',
+            'confirm_password' => 'required_with:new_password|same:new_password|max:255|min:8',
+            ];
+        $values = $request->validate($rules);
+
+      if(!Hash::check($values["old_password"],$user->password))
+        {return response()->json([
+            'message'=>"The given data was invalid.",
+            "errors"=>[
+                "old_password"=>"Old Password Is Not Equal.Please Provide Correct Password",
+            ],],422);
+
+
+        }
+        else{
+            Auth::user()->password=Hash::make($values['confirm_password']);
+            Auth::user()->save();
+            $msg='Great! Password Successfully Changed';
+            return response()->json(['message'=>$msg,"logoutUrl"=>route("admin.logout")],201);
+        }
     }
     public function dashboard(){
         return response()->json(['type'=>"admin_dashboard","dashboardUrl"=>route("admin.dashboard"),'sidebar'=>$this->DashboardDetails()],201);
