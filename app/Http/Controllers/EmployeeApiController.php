@@ -381,7 +381,7 @@ class EmployeeApiController extends Controller
         $day=$carbon->day;
         $firstday=$carbon->subDays($day-1)->dayOfWeekIso;
         $totalDay=$carbon->daysInMonth;
-        $doc=$user->getAllDoctors()->pluck('name',/*'id',*/'anniversary')->whereBetween('anniversary', [$carbon->format('Y-m-d'), $carbon->clone()->addDays(7)->format('Y-m-d')]);
+        $doc=$user->getAllDoctors()->pluck('name',/*'id',*/'anniversary')->whereBetween(Carbon::createFromFormat('Y-m-d','anniversary')->format('m-d'), [$carbon->format('m-d'), $carbon->clone()->addDays(1)->format('m-d')]);
         return response()->json(["type"=>"dashboard","carbon"=>$carbon,"year"=>$year,"month"=>$month,"day"=>$day,"firstday"=>$firstday,
         "preMnUrl"=>route("employee.dashboard.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.dashboard.showNextCalender",$carbon),
         "totalDay"=>$totalDay,'doc'=>$doc]);
