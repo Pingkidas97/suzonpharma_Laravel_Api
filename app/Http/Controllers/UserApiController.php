@@ -235,7 +235,7 @@ class UserApiController extends Controller
         $adminDashboard[]=array('name' => 'Plan', 'url' => route("admin.plan.show"), 'iconId' => 'PlanIcon');
 
 
-        return response()->json(['sidebar'=>$adminDashboard,"type"=>"sidebar","section"=>"admin","name"=>Auth::user()->name,,"csrf"=>csrf_token(),"changePasswordUrl"=>route("admin.admin.changePassword",Auth::user()),"logoutUrl"=>route("admin.logout")]);
+        return response()->json(['sidebar'=>$adminDashboard,"type"=>"sidebar","section"=>"admin","name"=>Auth::user()->name,"csrf"=>csrf_token(),"changePasswordUrl"=>route("admin.admin.changePassword",Auth::user()),"logoutUrl"=>route("admin.logout")]);
 
     }
     public function changePasswordAdmin(Request $request )
