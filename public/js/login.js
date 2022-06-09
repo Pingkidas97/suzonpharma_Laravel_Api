@@ -6,7 +6,14 @@ function chooseemployee(evt)
         button_area.classList.remove('disabled');
         button_area.nextElementSibling.classList.add('disabled');
         document.getElementById("showEmail").innerText='Employee Id';
-        document.getElementById("loginBtn").dataset.url=button_area.dataset.url;
+        // document.getElementById("loginBtn").dataset.url=button_area.dataset.url;
+        if(document.getElementById("loginBtn").innerText=='Send Mail')
+        {
+            document.getElementById("loginBtn").dataset.url=button_area.dataset.fpurl;
+        }
+        else{
+            document.getElementById("loginBtn").dataset.url=button_area.dataset.url;
+        }
         document.getElementById("psw").dataset.url=button_area.dataset.fpurl;
         document.getElementById("psw").dataset.loginurl=button_area.dataset.url;
     }
@@ -19,7 +26,13 @@ function chooseadmin(evt)
         button_area.classList.remove('disabled');
         button_area.previousElementSibling.classList.add('disabled');
         document.getElementById("showEmail").innerText='Admin Id';
-        document.getElementById("loginBtn").dataset.url=button_area.dataset.url;
+        if(document.getElementById("loginBtn").innerText=='Send Mail')
+        {
+            document.getElementById("loginBtn").dataset.url=button_area.dataset.fpurl;
+        }
+        else{
+            document.getElementById("loginBtn").dataset.url=button_area.dataset.url;
+        }
         document.getElementById("psw").dataset.url=button_area.dataset.fpurl;
         document.getElementById("psw").dataset.loginurl=button_area.dataset.url;
     }
