@@ -163,14 +163,7 @@ function showEmployeeFormData(mainContent)
 
         tbody.appendChild(tr);
     // }
-    if(tbody.children.length == 0)
-    {
-        var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
-        td.setAttribute("colspan", 3);
-        var tr=createHtmlElement({tag:"tr"});
-        tr.appendChild(td);
-        tbody.appendChild(tr);
-    }
+
 
     table.appendChild(tbody);
     form.appendChild(table);
@@ -390,6 +383,15 @@ function createrow(mainContent)
     var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
     img.addEventListener("click", (evt)=>{
         evt.currentTarget.parentNode.parentNode.remove();
+        var tbody=document.getElementById('EmployeeLocationTableId');
+        if(tbody.children.length == 0)
+        {
+            var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+            td.setAttribute("colspan", 3);
+            var tr=createHtmlElement({tag:"tr"});
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+        }
     });
     var tr=createTableBody([selectLocation,selectLocationType,img]) ;
     return tr;
