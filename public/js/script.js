@@ -113,7 +113,7 @@ function createTableHeader(tabledata)
         }
         else
         {
-            var th = createHtmlElement({tag:"td",innerHTML:  tabledata[index]});
+            var th = createHtmlElement({tag:"td",innerText:  tabledata[index]});
             tr.appendChild(th);
         }
     }
