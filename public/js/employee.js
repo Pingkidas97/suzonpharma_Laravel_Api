@@ -141,10 +141,32 @@ function showEmployeeFormData(mainContent)
 
     form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.manager_id),id:"manager_id",name:"manager_id",innerText:"Manager",list:mainContent.managers}));
 
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.location_id),id:"location_id",name:"location_id",innerText:"Location",list:mainContent.locations}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.location_id),id:"headQuarter",name:"headQuarter",innerText:"Head Quarter",list:mainContent.locations}));
 
 
+    var table = createHtmlElement({tag:"table",id:"EmployeeLocationTable",className:'table', style:'grid-column: 1/3', });
+    var thead = createHtmlElement({tag:"thead"});
+    var outerDiv = createHtmlElement({tag:"span",title:'Add More Location',innerText:'+ Add More',className:'addmoreLocation'});
+    outerDiv.dataset.locations = JSON.stringify(mainContent.locations) ;
+    outerDiv.dataset.employeeLocation = JSON.stringify(mainContent.employeeLocation) ;
+    outerDiv.addEventListener("click", (evt)=>{
+        createNewRow({
+            locations:JSON.parse(evt.currentTarget.dataset.locations),
+            employeeLocation:JSON.parse(evt.currentTarget.dataset.employeeLocation)});
+            // deleteRow();
+    });
+    var tr=createTableHeader(['Location','Location Type',outerDiv]);
+    thead.appendChild(tr);
+    table.appendChild(thead);
+    var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
+        tr=createrow(mainContent);
 
+        tbody.appendChild(tr);
+    // }
+
+
+    table.appendChild(tbody);
+    form.appendChild(table);
 
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
@@ -325,4 +347,64 @@ function showEmployeeTeamTable(mainContent){
 
     document.querySelector("#mainSection").appendChild(table);
     document.querySelector("#mainSection").appendChild(cretePagination(mainContent));
+}
+function createrow(mainContent)
+{
+    let selectLocation = createHtmlElement({tag:"select",name:'location_id[]'});
+    for (const key in mainContent.locations) {
+        if (Object.hasOwnProperty.call(mainContent.locations, key)) {
+            object=mainContent.locations;
+            const element = object[key];
+            let optionData = {tag:"option",value:element.id,innerText:element.name};
+            // if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
+            //     optionData.selected = "1";
+            // }
+            var option =createHtmlElement(optionData);
+
+            selectLocation.appendChild(option);
+
+        }
+    }
+    let selectLocationType = createHtmlElement({tag:"select",name:'location_type[]'});
+    for (const key in mainContent.employeeLocation) {
+        if (Object.hasOwnProperty.call(mainContent.employeeLocation, key)) {
+            object=mainContent.employeeLocation;
+            const element = object[key];
+            let optionData = {tag:"option",value:element.id,innerText:element.name};
+            // if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
+            //     optionData.selected = "1";
+            // }
+            var option =createHtmlElement(optionData);
+
+            selectLocationType.appendChild(option);
+
+        }
+    }
+    var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
+    img.addEventListener("click", (evt)=>{
+        evt.currentTarget.parentNode.parentNode.remove();
+        var tbody=document.getElementById('EmployeeLocationTableId');
+        if(tbody.children.length == 0)
+        {
+            var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+            td.setAttribute("colspan", 3);
+            var tr=createHtmlElement({tag:"tr",id:'nullTd'});
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+        }
+    });
+    var tr=createTableBody([selectLocation,selectLocationType,img]) ;
+    return tr;
+}
+function createNewRow(mainContent)
+{
+    var tbody=document.getElementById('EmployeeLocationTableId');
+    if(document.getElementById('nullTd')!=undefined)
+    {
+        document.getElementById('nullTd').remove();
+    }
+    tr=createrow(mainContent);
+
+    tbody.appendChild(tr);
+
 }

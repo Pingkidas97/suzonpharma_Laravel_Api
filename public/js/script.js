@@ -101,10 +101,23 @@ function createTableHeader(tabledata)
 {
     var tr = createHtmlElement({tag:"tr"});
     for (let index = 0; index < tabledata.length; index++) {
-        var th = createHtmlElement({tag:"th",innerText:  tabledata[index]});
+
+        // var th = createHtmlElement({tag:"th",innerText:  tabledata[index]});
+        // tr.appendChild(th);
+
+
+        if(tabledata[index].nodeName!=undefined)
+        {
+            var th = createHtmlElement({tag:"th",appendChild:tabledata[index]});
         tr.appendChild(th);
+        }
+        else
+        {
+            var th = createHtmlElement({tag:"th",innerText:  tabledata[index]});
+            tr.appendChild(th);
+        }
     }
-    tr.appendChild(th);
+    // tr.appendChild(th);
     return tr;
 }
 

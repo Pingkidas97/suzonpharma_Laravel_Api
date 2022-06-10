@@ -101,7 +101,7 @@ class EmployeeApiController extends Controller
             }
         $location_type= Deesignation::where('id','=',$employee->designation_id)->get('location_type');
 
-        return response()->json(['employee'=>$employee,"type"=>"employee","roles"=>Employeerole::all(),"dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::all(),"designations"=>$dee,"managers"=>$emp,"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
+        return response()->json(['employee'=>$employee,"type"=>"employee","roles"=>Employeerole::all(),"dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::all(),"designations"=>$dee,"managers"=>$emp,"employeeLocation"=>Utility::getEmployeeLocationTypeArray(),"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
     }
 
 
@@ -128,11 +128,15 @@ class EmployeeApiController extends Controller
                 'phone' => 'required|digits_between:10,15|unique:employees,phone'.(isset($employee)?",".$employee->id:""),
                 'email' => 'required|email|max:255|unique:employees,email'.(isset($employee)?",".$employee->id:""),
                 'doj'=> 'required|date|before:'.$date,
-                'location_id'=> 'required|exists:locations,id|integer',
+                'headQuarter'=> 'required|exists:locations,id|integer',
                 'designation_id'=> 'required|exists:deesignations,id|integer',
                 'role_id'=> 'required|exists:employeeroles,id|integer',
                 'manager_id'=> 'nullable|exists:employees,id|integer',
                 'status'=> 'nullable',
+                'location_id'=>"nullable|array",
+                'location_type'=>"nullable|array",
+                "location_type.*"=>"required|array|in:4,5",
+                "location_id.*.*"=>"required|integer|exists:locations,id|integer",
                 ];
             $values = $request->validate($rules);
         }
@@ -167,7 +171,7 @@ class EmployeeApiController extends Controller
                 $employee->designation()->associate(Deesignation::find($values["designation_id"]));
                 $employee->role()->associate(Employeerole::find($values["role_id"]));
                 $employee->manager()->associate(Employee::find($values["manager_id"]));
-                $employee->headQuarter()->associate(Location::find($values["location_id"]));
+                // $employee->headQuarter()->associate(Location::find($values["location_id"]));
                 $employee->creator()->associate(Auth::user());
             }
             if(get_class($user) == Employee::class){
@@ -175,6 +179,30 @@ class EmployeeApiController extends Controller
             }
 
             $employee->save();
+
+            $headQuarter = $employee->headQuarter->first();
+            if($headQuarter == null || $headQuarter->id != $values["headQuarter"]){
+                if($headQuarter != null){
+                    $employee->detach($headQuarter);
+                }
+                $employee->locations()->attach($values["headQuarter"], ["location_type"=>3]);
+            }
+
+            foreach($employee->locations as $location){
+                if($location->pivot->location_type !== 3 && !in_array($location->id, $values["location_id"])){
+                    $employee->detach($location);
+                }
+            }
+
+            foreach($values["location_id"] as $i => $location_id){
+                $exLocation = $employee->locations->where("id","=",$location_id)->first();
+                if( $exLocation == null){
+                    $employee->locations()->attach($location_id, ["location_type"=>$values["location_type"][$i]]);
+                }elseif($exLocation->pivot->location_type != $values["location_type"][$i]){
+                    $employee->locations()->updateExistingPivot($location_id,["location_type"=>$values["location_type"][$i]]);
+                }
+            }
+
             $msg1='Mail Sent Successfully';
             $msg='Great! employee Successfully Stored ';
             return response()->json(['message'=>$msg,'email'=>$msg1],201);
