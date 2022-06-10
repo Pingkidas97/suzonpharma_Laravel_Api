@@ -386,7 +386,7 @@ function createrow(mainContent)
         var tbody=document.getElementById('EmployeeLocationTableId');
         if(tbody.children.length == 0)
         {
-            var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+            var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found",id:'nullTd'});
             td.setAttribute("colspan", 3);
             var tr=createHtmlElement({tag:"tr"});
             tr.appendChild(td);
@@ -399,7 +399,12 @@ function createrow(mainContent)
 function createNewRow(mainContent)
 {
     var tbody=document.getElementById('EmployeeLocationTableId');
+    if(document.getElementById('nullTd')!=undefined)
+    {
+        document.getElementById('nullTd').remove();
+    }
     tr=createrow(mainContent);
 
     tbody.appendChild(tr);
+
 }
