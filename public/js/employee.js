@@ -156,65 +156,7 @@ function showEmployeeFormData(mainContent)
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
-    // for (const i in mainContent.employees) {
-    //     let employee = mainContent.employees[i];
-    //     //start status
-    //     // var outerDiv = createHtmlElement({tag:"button",innerText:'Add More'});
-    //     // if(employee.status=='0')
-    //     // {
-    //     //     var div = createHtmlElement({tag:"div",className:'button_area off'});
-    //     // }else{
-    //     //     var div = createHtmlElement({tag:"div",className:'button_area'});
-    //     // }
-    //     // div.dataset.url=employee.statusUrl;
-    //     // var button_div =createHtmlElement({tag:"div",className:'button',id:'ball'});
-    //     // div.appendChild(button_div) ;
-    //     // outerDiv.appendChild(div);
-    //     // var input =createHtmlElement({tag:"input",type:'hidden',value:employee.status,id:'ball'});
-    //     // outerDiv.appendChild(input);
-    //     //end status
-
-    //     //start action
-    //     var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
-    //     img.dataset.url=employee.editUrl;
-    //     //end action
-    //     // let manager = "";
-    //     // if(employee.manager!=null){
-    //     //     manager = employee.manager;
-    //     // }
-        let selectLocation = createHtmlElement({tag:"select",name:'location_id[]'});
-        for (const key in mainContent.locations) {
-            if (Object.hasOwnProperty.call(mainContent.locations, key)) {
-                object=mainContent.locations;
-                const element = object[key];
-                let optionData = {tag:"option",value:element.id,innerText:element.name};
-                // if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
-                //     optionData.selected = "1";
-                // }
-                var option =createHtmlElement(optionData);
-
-                selectLocation.appendChild(option);
-
-            }
-        }
-        let selectLocationType = createHtmlElement({tag:"select",name:'location_id[]'});
-        for (const key in mainContent.employeeLocation) {
-            if (Object.hasOwnProperty.call(mainContent.employeeLocation, key)) {
-                object=mainContent.employeeLocation;
-                const element = object[key];
-                let optionData = {tag:"option",value:element.id,innerText:element.name};
-                // if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
-                //     optionData.selected = "1";
-                // }
-                var option =createHtmlElement(optionData);
-
-                selectLocationType.appendChild(option);
-
-            }
-        }
-        var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
-
-        var tr=createTableBody([selectLocation,selectLocationType,img]) ;
+        tr=createrow(mainContent);
 
         tbody.appendChild(tr);
     // }
@@ -409,4 +351,41 @@ function showEmployeeTeamTable(mainContent){
 
     document.querySelector("#mainSection").appendChild(table);
     document.querySelector("#mainSection").appendChild(cretePagination(mainContent));
+}
+function createrow(mainContent)
+{
+    let selectLocation = createHtmlElement({tag:"select",name:'location_id[]'});
+    for (const key in mainContent.locations) {
+        if (Object.hasOwnProperty.call(mainContent.locations, key)) {
+            object=mainContent.locations;
+            const element = object[key];
+            let optionData = {tag:"option",value:element.id,innerText:element.name};
+            // if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
+            //     optionData.selected = "1";
+            // }
+            var option =createHtmlElement(optionData);
+
+            selectLocation.appendChild(option);
+
+        }
+    }
+    let selectLocationType = createHtmlElement({tag:"select",name:'location_id[]'});
+    for (const key in mainContent.employeeLocation) {
+        if (Object.hasOwnProperty.call(mainContent.employeeLocation, key)) {
+            object=mainContent.employeeLocation;
+            const element = object[key];
+            let optionData = {tag:"option",value:element.id,innerText:element.name};
+            // if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
+            //     optionData.selected = "1";
+            // }
+            var option =createHtmlElement(optionData);
+
+            selectLocationType.appendChild(option);
+
+        }
+    }
+    var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
+
+    var tr=createTableBody([selectLocation,selectLocationType,img]) ;
+    return tr;
 }
