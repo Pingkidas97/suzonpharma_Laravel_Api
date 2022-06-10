@@ -148,6 +148,7 @@ function showEmployeeFormData(mainContent)
         tag:"table",
         id:"EmployeeLocationTable",
         className:'table',
+        style:'grid-coloumn:1 / 3'
     });
     var thead = createHtmlElement({tag:"thead"});
     var outerDiv = createHtmlElement({tag:"button",innerText:'Add More'});
