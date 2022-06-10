@@ -212,7 +212,7 @@ function showEmployeeFormData(mainContent)
 
             }
         }
-        var img =createHtmlElement({tag:"img",src:'image/close.svg',style:'width:1em',className:'editimg'});
+        var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
 
         var tr=createTableBody([selectLocation,selectLocationType,img]) ;
 
