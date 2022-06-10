@@ -146,11 +146,19 @@ function showEmployeeFormData(mainContent)
 
     var table = createHtmlElement({tag:"table",id:"EmployeeLocationTable",className:'table', style:'grid-column: 1/3', });
     var thead = createHtmlElement({tag:"thead"});
-    var outerDiv = createHtmlElement({tag:"span",title:'Add More Location',innerText:'+ More',className:'addmoreLocation'});
+    var outerDiv = createHtmlElement({tag:"span",title:'Add More Location',innerText:'+ Add More',className:'addmoreLocation'});
+    input.dataset.locations = JSON.stringify(mainContent.locations) ;
+    input.dataset.employeeLocation = JSON.stringify(mainContent.employeeLocation) ;
+    input.addEventListener("click", (evt)=>{
+        createNewRow({
+            locations:JSON.parse(evt.currentTarget.dataset.locations),
+            employeeLocation:JSON.parse(evt.currentTarget.dataset.employeeLocation)});
+            deleteRow();
+    });
     var tr=createTableHeader(['Location','Location Type',outerDiv]);
     thead.appendChild(tr);
     table.appendChild(thead);
-    var tbody = createHtmlElement({tag:"tbody"});
+    var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
         tr=createrow(mainContent);
 
         tbody.appendChild(tr);
@@ -383,4 +391,11 @@ function createrow(mainContent)
 
     var tr=createTableBody([selectLocation,selectLocationType,img]) ;
     return tr;
+}
+function createNewRow(mainContent)
+{
+    var tbody=document.getElementById('EmployeeLocationTableId');
+    tr=createrow(mainContent);
+
+    tbody.appendChild(tr);
 }
