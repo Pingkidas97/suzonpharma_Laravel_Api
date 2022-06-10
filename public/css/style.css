@@ -100,12 +100,12 @@ input[type=checkbox]{
     margin-right: 1em;
 }
 
-button:hover, .addmoreLocation:hover {
+button:hover,.addmoreLocation:hover {
 	background: #2dd1f7;
 	color: #ffffff;
 	box-shadow: none;
 }
-button, .addmoreLocation {
+button,.addmoreLocation {
     border: 1px solid #07b2d9;
     color: #f2f2f2;
     font-size: 1em;
