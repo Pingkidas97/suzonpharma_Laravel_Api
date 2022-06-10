@@ -153,7 +153,7 @@ function showEmployeeFormData(mainContent)
         createNewRow({
             locations:JSON.parse(evt.currentTarget.dataset.locations),
             employeeLocation:JSON.parse(evt.currentTarget.dataset.employeeLocation)});
-            deleteRow();
+            // deleteRow();
     });
     var tr=createTableHeader(['Location','Location Type',outerDiv]);
     thead.appendChild(tr);
@@ -388,7 +388,9 @@ function createrow(mainContent)
         }
     }
     var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
-
+    img.addEventListener("click", (evt)=>{
+        evt.currentTarget.parentNode.parentNode.remove();
+    });
     var tr=createTableBody([selectLocation,selectLocationType,img]) ;
     return tr;
 }
