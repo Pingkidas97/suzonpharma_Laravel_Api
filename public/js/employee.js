@@ -386,9 +386,9 @@ function createrow(mainContent)
         var tbody=document.getElementById('EmployeeLocationTableId');
         if(tbody.children.length == 0)
         {
-            var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found",id:'nullTd'});
+            var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
             td.setAttribute("colspan", 3);
-            var tr=createHtmlElement({tag:"tr"});
+            var tr=createHtmlElement({tag:"tr",id:'nullTd'});
             tr.appendChild(td);
             tbody.appendChild(tr);
         }
