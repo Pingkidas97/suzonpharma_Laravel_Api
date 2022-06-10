@@ -144,7 +144,58 @@ function showEmployeeFormData(mainContent)
     form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.location_id),id:"location_id",name:"location_id",innerText:"Location",list:mainContent.locations}));
 
 
+    var table = createHtmlElement({
+        tag:"table",
+        id:"EmployeeLocationTable",
+        className:'table',
+    });
+    var thead = createHtmlElement({tag:"thead"});
+    var outerDiv = createHtmlElement({tag:"button",innerText:'Add More'});
+    var tr=createTableHeader(['Location','Location Type',outerDiv]);
+    thead.appendChild(tr);
+    table.appendChild(thead);
+    var tbody = createHtmlElement({tag:"tbody"});
+    // for (const i in mainContent.employees) {
+    //     let employee = mainContent.employees[i];
+    //     //start status
+    //     // var outerDiv = createHtmlElement({tag:"button",innerText:'Add More'});
+    //     // if(employee.status=='0')
+    //     // {
+    //     //     var div = createHtmlElement({tag:"div",className:'button_area off'});
+    //     // }else{
+    //     //     var div = createHtmlElement({tag:"div",className:'button_area'});
+    //     // }
+    //     // div.dataset.url=employee.statusUrl;
+    //     // var button_div =createHtmlElement({tag:"div",className:'button',id:'ball'});
+    //     // div.appendChild(button_div) ;
+    //     // outerDiv.appendChild(div);
+    //     // var input =createHtmlElement({tag:"input",type:'hidden',value:employee.status,id:'ball'});
+    //     // outerDiv.appendChild(input);
+    //     //end status
 
+    //     //start action
+    //     var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
+    //     img.dataset.url=employee.editUrl;
+    //     //end action
+    //     // let manager = "";
+    //     // if(employee.manager!=null){
+    //     //     manager = employee.manager;
+    //     // }
+    //     var tr=createTableBody([employee.srNo,employee['name'],employee['email'],employee['phone'],employee['doj'],employee.location,employee.designation,employee.manager,employee.role,outerDiv,img]) ;
+
+    //     tbody.appendChild(tr);
+    // }
+    if(tbody.children.length == 0)
+    {
+        var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+        td.setAttribute("colspan", 3);
+        var tr=createHtmlElement({tag:"tr"});
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+    }
+
+    table.appendChild(tbody);
+    form.appendChild(table);
 
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
