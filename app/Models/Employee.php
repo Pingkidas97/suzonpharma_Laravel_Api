@@ -24,6 +24,7 @@ class Employee extends Model
     protected $with = [
         "creator",
         "headQuarter",
+        "locations",
         "designation",
         "manager"
     ];

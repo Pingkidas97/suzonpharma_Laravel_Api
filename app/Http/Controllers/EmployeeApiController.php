@@ -38,11 +38,11 @@ class EmployeeApiController extends Controller
             $employees=$employees->values()->skip(($page-1)*$count)->take($count)->all();
             $emps = collect();
             $lastno=($page-1)*$count;
-            foreach($employees as $employee){
+            foreach($employees as $emp){
                 $lastno++;
                 $editUrl = "admin.employee.show";
                 $statusUrl = "admin.employee.status";
-                $emps=$emps->concat([$employee->getRequiredData($editUrl,$statusUrl,$lastno)]);
+                $emps=$emps->concat([$emp->getRequiredData($editUrl,$statusUrl,$lastno)]);
             }
 
             $parameters = array();
