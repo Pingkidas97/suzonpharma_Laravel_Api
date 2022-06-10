@@ -21,6 +21,11 @@ class Visitable extends Model
     {
         return $this->belongsToMany(Location::class);
     }
+    
+    public function employees(){
+        return $this->belongsToMany(Employee::class, "employee_visitable")->withPivot(["status", "category"]);
+    }
+    
     public function doctor()
     {
         return $this->hasOne(Doctor::class,'id');

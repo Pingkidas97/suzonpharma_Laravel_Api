@@ -70,6 +70,10 @@ class Employee extends Model
     {
         return $this->hasMany(Permission::class);
     }
+    
+    public function visitables(){
+        $this->belongsToMany(Visitable::class, "employee_visitable")->withPivot(["status", "category"]);
+    }
 
     public function getAllDoctors()
     {
