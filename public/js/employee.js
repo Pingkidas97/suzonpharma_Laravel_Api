@@ -144,14 +144,9 @@ function showEmployeeFormData(mainContent)
     form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.location_id),id:"location_id",name:"location_id",innerText:"Location",list:mainContent.locations}));
 
 
-    var table = createHtmlElement({
-        tag:"table",
-        id:"EmployeeLocationTable",
-        className:'table',
-        style:'grid-column: 1/3',
-    });
+    var table = createHtmlElement({tag:"table",id:"EmployeeLocationTable",className:'table', style:'grid-column: 1/3', });
     var thead = createHtmlElement({tag:"thead"});
-    var outerDiv = createHtmlElement({tag:"button",innerText:'Add More'});
+    var outerDiv = createHtmlElement({tag:"input",type:'button',title:'Add More Location',innerText:'+ More'});
     var tr=createTableHeader(['Location','Location Type',outerDiv]);
     thead.appendChild(tr);
     table.appendChild(thead);
