@@ -283,7 +283,7 @@ class Employee extends Model
         $emps->email = $this->email;
         $emps->phone = $this->phone;
         $emps->doj = $this->doj;
-        $emps->location = $this->headQuarter->name;
+        $emps->location = ($this->headQuarter->count() > 0)?$this->headQuarter->first()->name:"";
         $emps->manager = $this->manager ? $this->manager->name : "";
         $emps->designation = $this->designation->name;
         $emps->role = $this->role->name;
