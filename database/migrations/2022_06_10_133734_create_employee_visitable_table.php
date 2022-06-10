@@ -18,6 +18,7 @@ class CreateEmployeeVisitableTable extends Migration
             $table->foreignId("visitable_id")->constrained("visitables");
             $table->tinyInteger("status");
             $table->tinyInteger("category");
+            $table->primary(["employee_id","visitable_id"]);
         });
     }
 
