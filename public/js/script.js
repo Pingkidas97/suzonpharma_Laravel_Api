@@ -101,8 +101,19 @@ function createTableHeader(tabledata)
 {
     var tr = createHtmlElement({tag:"tr"});
     for (let index = 0; index < tabledata.length; index++) {
-        var th = createHtmlElement({tag:"th",innerText:  tabledata[index]});
-        tr.appendChild(th);
+
+
+
+        if(tabledata[index].nodeName!=undefined)
+        {
+            var th = createHtmlElement({tag:"td",appendChild:tabledata[index]});
+        tr.appendChild(td);
+        }
+        else
+        {
+            var th = createHtmlElement({tag:"td",innerHTML:  tabledata[index]});
+            tr.appendChild(td);
+        }
     }
     tr.appendChild(th);
     return tr;
