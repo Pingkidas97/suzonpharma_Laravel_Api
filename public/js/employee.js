@@ -141,7 +141,7 @@ function showEmployeeFormData(mainContent)
 
     form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.manager_id),id:"manager_id",name:"manager_id",innerText:"Manager",list:mainContent.managers}));
 
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.location_id),id:"location_id",name:"location_id",innerText:"Location",list:mainContent.locations}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.location_id),id:"headQuarter",name:"headQuarter",innerText:"Head Quarter",list:mainContent.locations}));
 
 
     var table = createHtmlElement({tag:"table",id:"EmployeeLocationTable",className:'table', style:'grid-column: 1/3', });
@@ -365,7 +365,7 @@ function createrow(mainContent)
 
         }
     }
-    let selectLocationType = createHtmlElement({tag:"select",name:'location_id[]'});
+    let selectLocationType = createHtmlElement({tag:"select",name:'location_type[]'});
     for (const key in mainContent.employeeLocation) {
         if (Object.hasOwnProperty.call(mainContent.employeeLocation, key)) {
             object=mainContent.employeeLocation;
