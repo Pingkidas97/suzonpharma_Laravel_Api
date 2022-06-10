@@ -107,13 +107,11 @@ function createTableHeader(tabledata)
         if(tabledata[index].nodeName!=undefined)
         {
             var th = createHtmlElement({tag:"th",appendChild:tabledata[index]});
-        tr.appendChild(td);
-        }
+         }
         else
         {
             var th = createHtmlElement({tag:"th",innerHTML:  tabledata[index]});
-            tr.appendChild(td);
-        }
+             }
     }
     tr.appendChild(th);
     return tr;
