@@ -182,9 +182,41 @@ function showEmployeeFormData(mainContent)
     //     // if(employee.manager!=null){
     //     //     manager = employee.manager;
     //     // }
-    //     var tr=createTableBody([employee.srNo,employee['name'],employee['email'],employee['phone'],employee['doj'],employee.location,employee.designation,employee.manager,employee.role,outerDiv,img]) ;
+        let selectLocation = createHtmlElement({tag:"select",name:'location_id[]'});
+        for (const key in mainContent.locations) {
+            if (Object.hasOwnProperty.call(mainContent.locations, key)) {
+                object=mainContent.locations;
+                const element = object[key];
+                let optionData = {tag:"option",value:element.id,innerText:element.name};
+                // if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
+                //     optionData.selected = "1";
+                // }
+                var option =createHtmlElement(optionData);
 
-    //     tbody.appendChild(tr);
+                selectLocation.appendChild(option);
+
+            }
+        }
+        let selectLocationType = createHtmlElement({tag:"select",name:'location_id[]'});
+        for (const key in mainContent.employeeLocation) {
+            if (Object.hasOwnProperty.call(mainContent.employeeLocation, key)) {
+                object=mainContent.employeeLocation;
+                const element = object[key];
+                let optionData = {tag:"option",value:element.id,innerText:element.name};
+                // if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
+                //     optionData.selected = "1";
+                // }
+                var option =createHtmlElement(optionData);
+
+                selectLocationType.appendChild(option);
+
+            }
+        }
+        var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
+
+        var tr=createTableBody([selectLocation,selectLocationType,img]) ;
+
+        tbody.appendChild(tr);
     // }
     if(tbody.children.length == 0)
     {

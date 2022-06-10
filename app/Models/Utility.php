@@ -36,7 +36,7 @@ class Utility{
        return([['id'=>'1','name'=>"Region"],['id'=>'2','name'=>'Area'],['id'=>'3','name'=>'Head Quaters'],['id'=>'4','name'=>'Ex-Station'],['id'=>'5','name'=>'Out-Station']]);
     }
     public static function getEmployeeLocationTypeArray():array{
-        return([['id'=>'1','name'=>'Ex-Station'],['id'=>'2','name'=>'Out-Station']]);
+        return([['id'=>'4','name'=>'Ex-Station'],['id'=>'5','name'=>'Out-Station']]);
      }
     public static function getAmountRatioName(int $amount) :string{
         switch($amount){
