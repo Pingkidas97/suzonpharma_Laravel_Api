@@ -108,7 +108,7 @@ class EmployeeApiController extends Controller
     public function myProfile(Request $request,Employee $employee)
     {
 
-        return response()->json(['employee'=>$employee->getEmpDetails(),"roles"=>Employeerole::all(),"type"=>"myProfile","updateUrl"=>route("employee.employee.store",Auth::user())],201);
+        return response()->json(['employee'=>$employee->getEmpDetails(),"roles"=>Employeerole::all(),"type"=>"myProfile","employeeHQ"=>$employee->getHeadQuarter(),"employeeStoreLocation"=>$employee->getLocationRequiredData(),"updateUrl"=>route("employee.employee.store",Auth::user())],201);
     }
     public function storeEmployee(Request $request ,Employee $employee=null)
     {
