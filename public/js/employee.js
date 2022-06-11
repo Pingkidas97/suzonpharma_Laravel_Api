@@ -350,7 +350,7 @@ function showEmployeeTeamTable(mainContent){
 }
 function createrow(mainContent)
 {
-    let selectLocation = createHtmlElement({tag:"select",name:'location_id'});
+    let selectLocation = createHtmlElement({tag:"select",name:'location_id[]'});
     for (const key in mainContent.locations) {
         if (Object.hasOwnProperty.call(mainContent.locations, key)) {
             object=mainContent.locations;
@@ -365,7 +365,7 @@ function createrow(mainContent)
 
         }
     }
-    let selectLocationType = createHtmlElement({tag:"select",name:'location_type'});
+    let selectLocationType = createHtmlElement({tag:"select",name:'location_type[]'});
     for (const key in mainContent.employeeLocation) {
         if (Object.hasOwnProperty.call(mainContent.employeeLocation, key)) {
             object=mainContent.employeeLocation;
