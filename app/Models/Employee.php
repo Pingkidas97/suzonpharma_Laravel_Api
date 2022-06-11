@@ -90,7 +90,7 @@ class Employee extends Model
         foreach ($this->locations as $location) {
             if ($location->pivot->location_type != 3) {
                 $loc = $location->getLocationRequiredData();
-                $loc->location_type = $location->pivoit->location_type;
+                $loc->location_type = $location->pivot->location_type;
                 $locations = $locations->concat($loc);
             }
         }
