@@ -26,7 +26,7 @@ class AlterVisitablesTable3 extends Migration
     public function down()
     {
         Schema::table('visitables', function (Blueprint $table) {
-            //
+            $table->dropColumn("category");
         });
     }
 }
