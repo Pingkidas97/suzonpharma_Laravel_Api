@@ -135,8 +135,8 @@ class EmployeeApiController extends Controller
                 'status'=> 'nullable',
                 'location_id'=>"nullable|array",
                 'location_type'=>"nullable|array",
-                "location_type.*"=>"required|array|in:4,5",
-                "location_id.*.*"=>"required|integer|exists:locations,id|integer",
+                "location_type.*"=>"required|integer|in:4,5",
+                "location_id.*"=>"required|integer|exists:locations,id|integer",
                 ];
             $values = $request->validate($rules);
         }
@@ -183,7 +183,7 @@ class EmployeeApiController extends Controller
             $headQuarter = $employee->headQuarter->first();
             if($headQuarter == null || $headQuarter->id != $values["headQuarter"]){
                 if($headQuarter != null){
-                    $employee->detach($headQuarter);
+                    $employee->locations()->detach($headQuarter);
                 }
                 $employee->locations()->attach($values["headQuarter"], ["location_type"=>3]);
             }
