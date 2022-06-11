@@ -91,8 +91,7 @@ class Employee extends Model
             if ($location->pivot->location_type != 3) {
                 $loc = $location->getLocationRequiredData();
                 $loc->location_type = $location->pivot->location_type;
-                $locations = $locations->concat($loc);
-                dump($locations, $loc);
+                $locations = $locations->concat([$loc]);
             }
         }
         return $locations;
