@@ -359,10 +359,14 @@ function showEmployeeTeamTable(mainContent){
 }
 function createrow(mainContent, location)
 {
-    var i=0;
-    while(document.getElementsByName('location_id['+i+']').length!=0)
-    {
-        i++;
+    if(location == null){
+        var i=0;
+        while(document.getElementsByName('location_id['+i+']').length!=0)
+        {
+            i++;
+        }
+    }else{
+        i = location.id;
     }
     let selectLocation = createHtmlElement({tag:"select",name:'location_id['+i+']'});
     for (const key in mainContent.locations) {
