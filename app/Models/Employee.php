@@ -81,7 +81,7 @@ class Employee extends Model
 
     public function getHeadQuarter(): \stdClass
     {
-        return $this->headQuarter->first() ? $this->headQuarter->first()->getRequiredData() : new \stdClass();
+        return $this->headQuarter->first() ? $this->headQuarter->first()->getLocationRequiredData() : new \stdClass();
     }
 
     public function getLocationRequiredData(): Collection
@@ -89,7 +89,7 @@ class Employee extends Model
         $locations = collect();
         foreach ($this->locations as $location) {
             if ($location->pivot->location_type != 3) {
-                $loc = $location->getRequiredData();
+                $loc = $location->getLocationRequiredData();
                 $loc->location_type = $location->pivoit->location_type;
                 $locations = $locations->concat($loc);
             }
