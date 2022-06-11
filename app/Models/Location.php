@@ -122,7 +122,7 @@ class Location extends Model
         $loc = new \stdClass();
         $loc->id = $this->id;
         $loc->name = $this->name;
-        $loc->type = Utility::getLocationTypeName($this->type);
+//         $loc->type = Utility::getLocationTypeName($this->type);
         $loc->parent = $this->parent ? $this->parent->name : "";
         if (! empty($routeName)) {
             $loc->editUrl = route($routeName, $this);

@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Doctor;
@@ -15,137 +14,120 @@ use Illuminate\Support\Facades\Auth;
 
 class DoctorController extends Controller
 {
-    public function showDoctor(Request $request, Doctor $doctor=null)
+
+    public function showDoctor(Request $request, Doctor $doctor = null)
     {
         $user = Auth::user();
-        if($doctor==null)
-        {
+        if ($doctor == null) {
             $responseArray = $this->getDoctors($user, $request->page, strtolower($request->search));
             $responseArray["type"] = "doctorList";
 
-            if(get_class($user) == User::class)
-            {
+            if (get_class($user) == User::class) {
                 $responseArray["searchUrl"] = route("admin.doctor.show");
-                $responseArray["dashboardUrl"]=route("admin.dashboard");
-                $responseArray["storeUrl"]=route("admin.doctor.store");
-
-            }
-            else
-            {
-                $locations=$user->getAlllocations()->filter(function ($value, $key) {
-                    return $value['type']> 1;
+                $responseArray["dashboardUrl"] = route("admin.dashboard");
+                $responseArray["storeUrl"] = route("admin.doctor.store");
+            } else {
+                $locations = $user->getAlllocations()->filter(function ($value, $key) {
+                    return $value['type'] > 1;
                 });
                 $locs = collect();
-                foreach($locations as $locaction){
-                    $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
+                foreach ($locations as $locaction) {
+                    $locs = $locs->concat([
+                        $locaction->getRequiredDataForVisitable("")
+                    ]);
                 }
-                $responseArray["locations"]=$locs;
-                $responseArray["dashboardUrl"]=route("employee.dashboard");
-                $responseArray["storeUrl"]=route("employee.doctor.store");
+                $responseArray["locations"] = $locs;
+                $responseArray["dashboardUrl"] = route("employee.dashboard");
+                $responseArray["storeUrl"] = route("employee.doctor.store");
                 $responseArray["searchUrl"] = route("employee.doctor.show");
-
             }
-            $responseArray["search"]=$request->search;
-            $responseArray["csrf"]=csrf_token();
-            return response()->json($responseArray,200);
-
+            $responseArray["search"] = $request->search;
+            $responseArray["csrf"] = csrf_token();
+            return response()->json($responseArray, 200);
         }
-        if(get_class($user) == User::class || $user->getAllDoctors()->pluck('id')->contains($doctor->id))
-        {
-            if(get_class($user) == User::class)
-            {
-                $responseArray["dashboardUrl"]=route("admin.dashboard");
-                $responseArray["storeUrl"]=route("admin.doctor.store",$doctor);
-            }
-            else
-            {
-                $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
-                    return $value['type']> 1;
+        if (get_class($user) == User::class || $user->getAllDoctors()
+            ->pluck('id')
+            ->contains($doctor->id)) {
+            if (get_class($user) == User::class) {
+                $responseArray["dashboardUrl"] = route("admin.dashboard");
+                $responseArray["storeUrl"] = route("admin.doctor.store", $doctor);
+            } else {
+                $locations = $user->headQuarter->getAlllocations()->filter(function ($value, $key) {
+                    return $value['type'] > 1;
                 });
                 $locs = collect();
-                foreach($locations as $locaction){
-                    $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
+                foreach ($locations as $locaction) {
+                    $locs = $locs->concat([
+                        $locaction->getRequiredDataForVisitable("")
+                    ]);
                 }
-                $responseArray["locations"]=$locs;
-                $responseArray["dashboardUrl"]=route("employee.dashboard");
-                $responseArray["storeUrl"]=route("employee.doctor.store",$doctor);
-                $responseArray["selectLocation"]=$doctor->visitable->location->pluck('id');
+                $responseArray["locations"] = $locs;
+                $responseArray["dashboardUrl"] = route("employee.dashboard");
+                $responseArray["storeUrl"] = route("employee.doctor.store", $doctor);
+                $responseArray["selectLocation"] = $doctor->visitable->location->pluck('id');
             }
             $responseArray["type"] = "doctor";
             $responseArray["doctor"] = $doctor->visitable->getDoctorDetails();
 
-
-            return response()->json($responseArray,200);
+            return response()->json($responseArray, 200);
         }
         throw new AuthorizationException("You are not authorised to view this doctor");
     }
 
-
-
-    public function storeDoctor(Request $request,Doctor $doctor=null)
+    public function storeDoctor(Request $request, Doctor $doctor = null)
     {
         $user = Auth::user();
         $date = Carbon::now()->subYears(22)->format("Y-m-d");
-        $rules=[
+        $rules = [
             'name' => 'required|string|max:255',
             'phone' => 'required|digits_between:10,15'/*|unique:visitables,phone'.(isset($doctor)?",".$doctor->id:"")*/,
-            'email' => 'required|email|max:255|unique:visitables,email'.(isset($doctor)?",".$doctor->id:""),
-            'dob'=> 'required|date|before:'.$date,
-            'anniversary'=> 'nullable|date',
-            'location_id'=> (get_class($user) == Employee::class)?'required|array|max:2':"nullable",
-            'speciality'=> 'required|string|max:255',
-            'category'=> 'required',
-            "location_id.*"=>(get_class($user) == Employee::class)?"required|integer|exists:locations,id|integer":"",
+            'email' => 'required|email|max:255|unique:visitables,email' . (isset($doctor) ? "," . $doctor->id : ""),
+            'dob' => 'required|date|before:' . $date,
+            'anniversary' => 'nullable|date',
+            'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:2' : "nullable",
+            'speciality' => 'required|string|max:255',
+            'category' => 'required',
+            "location_id.*" => (get_class($user) == Employee::class) ? "required|integer|exists:locations,id|integer" : ""
             // "location_id"=>'required|array|',
         ];
 
         $values = $request->validate($rules);
 
         // dd("after validation");
-        if(get_class($user) == Employee::class)
-        {
+        if (get_class($user) == Employee::class) {
 
             foreach ($values["location_id"] as $key => $value) {
 
-                if(!$user->headQuarter->getAllLocations()->pluck("id")->contains($value)){
-                   return response()->json([
-                       'message'=>"The given data was invalid.",
-                       "errors"=>[
-                           "location_id.". $key=>"You cannot use this location ",
-                       ],],422);
-               }
-
-           }
-           foreach ($values["location_id"] as $key => $value) {
-                $parentLocation = Location::find($value);
-                if($parentLocation->type ==1)
-                    {
-                        return response()->json([
-                            'message'=>"The given data was invalid.",
-                            "errors"=>[
-                                "location_id"=>"You cannot select Region as a location ",
-                            ],],422);
-                    }
+                if (! $user->getAllLocations()
+                    ->pluck("id")
+                    ->contains($value)) {
+                    return response()->json([
+                        'message' => "The given data was invalid.",
+                        "errors" => [
+                            "location_id." . $key => "You cannot use this location "
+                        ]
+                    ], 422);
+                }
             }
-
+            foreach ($values["location_id"] as $key => $value) {
+                $parentLocation = Location::find($value);
+                if ($parentLocation->type == 1) {
+                    return response()->json([
+                        'message' => "The given data was invalid.",
+                        "errors" => [
+                            "location_id" => "You cannot select Region as a location "
+                        ]
+                    ], 422);
+                }
+            }
         }
 
-
-
-
-
-
-        if($doctor==null)
-        {
-            $doctor = new Doctor;
-            $visitable=new Visitable;
-
+        if ($doctor == null) {
+            $doctor = new Doctor();
+            $visitable = new Visitable();
+        } else {
+            $visitable = $doctor->visitable;
         }
-        else
-        {
-            $visitable=Visitable::find($doctor->id );
-        }
-
 
         $visitable->name = $values["name"];
         $visitable->phone = $values["phone"];
@@ -153,78 +135,68 @@ class DoctorController extends Controller
         $visitable->anniversary = $values["anniversary"];
         $visitable->email = $values["email"];
         $visitable->save();
-        if(get_class($user) == Employee::class)
-        {
-            foreach($user->headQuarter->getAllLocations() as $id)
-            {
+        if (get_class($user) == Employee::class) {
+            foreach ($user->getAllLocations() as $id) {
                 $visitable->location()->detach($id);
             }
-            foreach($values["location_id"] as $id)
-                {
-
-                    $visitable->location()->attach(Location::find($id));
-                }
+            foreach ($values["location_id"] as $id) {
+                $visitable->location()->attach($id);
+            }
         }
 
-
-        // if(get_class($user) == Employee::class){
-            // $visitable->location_id = $values["location_id"];
-        // }
-
-        // $visitable->status = $values["status"];
-        // $doctor->id = $visitable->id;
         $doctor->speciality = $values["speciality"];
         $doctor->category = $values["category"];
         $doctor->visitable()->associate($visitable);
         $doctor->save();
-        $responseArray = $this->getDoctors($user,$request->page,strtolower($request->search));
-        if(get_class($user) == Employee::class){
+        $responseArray = $this->getDoctors($user, $request->page, strtolower($request->search));
+        if (get_class($user) == Employee::class) {
             $responseArray["type"] = "doctorList";
-        }
-        else
-        {
+        } else {
             $responseArray["type"] = "locationDoctorPopup";
-            $responseArray["employees"]=Employee::all();
-            $responseArray["locations"]=Location::all();
+            $responseArray["employees"] = Employee::all();
+            $responseArray["locations"] = Location::all();
         }
 
-        $responseArray["url"]=route("employee.doctor.show");
-        $responseArray["message"]='Great! Doctor Successfully Stored ';
-        return response()->json($responseArray,201);
-
+        $responseArray["url"] = route("employee.doctor.show");
+        $responseArray["message"] = 'Great! Doctor Successfully Stored ';
+        return response()->json($responseArray, 201);
     }
 
-    private function getDoctors($user, $page, $search){
-        if($page == null)$page = 1;
+    private function getDoctors($user, $page, $search)
+    {
+        if ($page == null)
+            $page = 1;
         $count = 6;
         $doctors = null;
-        if(get_class($user) == User::class)
-        {
+        if (get_class($user) == User::class) {
             $doctors = Visitable::all()->whereNotNull('doctor');
             // foreach($doctors as $doctor)
             // {
-            //     $doctor->url = route("admin.doctor.show",$doctor);
+            // $doctor->url = route("admin.doctor.show",$doctor);
             // }
-        }else
-        {
+        } else {
             $doctors = $user->getAllDoctors();
             // foreach($doctors as $doctor){
 
-            //     $doctor->url = route("employee.doctor.show",$doctor);
+            // $doctor->url = route("employee.doctor.show",$doctor);
             // }
         }
 
-        if($search!=null){
-            $doctors = $doctors->filter(function($doc, $i)use($search){
-                return strpos(strtolower($doc->name), $search)!==false||strpos(strtolower($doc->email), $search)!==false||strpos(strtolower($doc->phone), $search)!==false||strpos(strtolower($doc->doctor->speciality), $search)!==false||strpos(strtolower($doc->doctor->category), $search)!==false||strpos(strtolower(implode(' ,', $doc->location->pluck("name")->all())), $search)!==false;
+        if ($search != null) {
+            $doctors = $doctors->filter(function ($doc, $i) use ($search) {
+                return strpos(strtolower($doc->name), $search) !== false || strpos(strtolower($doc->email), $search) !== false || strpos(strtolower($doc->phone), $search) !== false || strpos(strtolower($doc->doctor->speciality), $search) !== false || strpos(strtolower($doc->doctor->category), $search) !== false || strpos(strtolower(implode(' ,', $doc->location->pluck("name")
+                    ->all())), $search) !== false;
             });
         }
-        $lastPage = ($doctors->count()%$count == 0)? intdiv($doctors->count(), $count):intdiv($doctors->count(), $count)+1;
-        $doctors=$doctors->values()->skip(($page-1)*$count)->take($count)->all();
+        $lastPage = ($doctors->count() % $count == 0) ? intdiv($doctors->count(), $count) : intdiv($doctors->count(), $count) + 1;
+        $doctors = $doctors->values()
+            ->skip(($page - 1) * $count)
+            ->take($count)
+            ->all();
         $doct = collect();
-        $lastno=($page-1)*$count;
-        foreach($doctors as $doctor){
-            $lastno++;
+        $lastno = ($page - 1) * $count;
+        foreach ($doctors as $doctor) {
+            $lastno ++;
             // $doc = new \stdClass();
             // $doc->name = $doctor->name;
             // $doc->email = $doctor->email;
@@ -232,28 +204,31 @@ class DoctorController extends Controller
             // $doc->status = $doctor->status;
             // $doc->category = $doctor->doctor->category;
             // $doc->speciality = $doctor->doctor->speciality;
-            if(get_class($user) == User::class){
+            if (get_class($user) == User::class) {
                 $editUrl = "admin.doctor.show";
                 $statusUrl = "admin.doctor.status";
-            }else{
+            } else {
                 $editUrl = "employee.doctor.show";
                 $statusUrl = "employee.doctor.status";
             }
-            $doct=$doct->concat([$doctor->getRequiredDoctorData($editUrl,$statusUrl,$lastno)]);
+            $doct = $doct->concat([
+                $doctor->getRequiredDoctorData($editUrl, $statusUrl, $lastno)
+            ]);
         }
         // dd($doct, $doctors);
         $parameters = array();
-        if(!empty($search)){
+        if (! empty($search)) {
             $parameters["search"] = $search;
         }
-        if(get_class(Auth::user()) == User::class){
+        if (get_class(Auth::user()) == User::class) {
             $routeName = "admin.doctor.show";
-        }else{
+        } else {
             $routeName = "employee.doctor.show";
         }
 
-        return ["doctors"=>$doct,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$routeName)];
-
+        return [
+            "doctors" => $doct,
+            "pagination" => Utility::getPagination($page, $lastPage, $parameters, $routeName)
+        ];
     }
-
 }
