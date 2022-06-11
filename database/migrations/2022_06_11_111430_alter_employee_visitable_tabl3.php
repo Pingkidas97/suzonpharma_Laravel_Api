@@ -14,7 +14,7 @@ class AlterEmployeeVisitableTabl3 extends Migration
     public function up()
     {
         Schema::table('employee_visitable', function (Blueprint $table) {
-            $table->foreignId('category_id')->constrained('visitable_categories');
+            $table->foreignId('category_id')->constrained('visitable_categories')->default(1);
             $table->dropColumn("category");
         });
     }
