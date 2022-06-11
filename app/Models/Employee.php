@@ -265,7 +265,7 @@ class Employee extends Model
         $emps->email = $this->email;
         $emps->phone = $this->phone;
         $emps->doj = $this->doj;
-        $emps->location = $this->headQuarter->name;
+        $emps->location = $this->headQuarter->first()->name;
         $emps->manager = $this->manager ? $this->manager->name : "";
         $emps->role = $this->role->name;
         $emps->designation = $this->designation->name;
@@ -306,7 +306,7 @@ class Employee extends Model
         $emps->email = $this->email;
         $emps->phone = $this->phone;
         $emps->doj = $this->doj;
-        $emps->location = $this->headQuarter->name;
+        $emps->location = $this->headQuarter->first()->name;
         $emps->manager = $this->manager ? $this->manager->name : "";
         $emps->designation = $this->designation->name;
         $emps->role = $this->role->name;
@@ -318,7 +318,7 @@ class Employee extends Model
 
     public function getHq(): \stdClass
     {
-        return $this->headQuarter->getRequiredPlanData();
+        return $this->headQuarter->first()->getRequiredPlanData();
     }
 
     public function getAllPlanLocation(): Collection
@@ -343,7 +343,7 @@ class Employee extends Model
 
     public function getAllPlanDoctorLocation(): Collection
     {
-        $locations = $this->headQuarter->getAllLocations();
+        $locations = $this->headQuarter->first()->getAllLocations();
         $loc = collect();
         foreach ($locations as $location) {
             $loc = $loc->concat([
