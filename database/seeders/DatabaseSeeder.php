@@ -19,5 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call(LocationSeeder::class);
         $this->call(DesignationSeeder::class);
         $this->call(EmployeeSeeder::class);
+        $this->call(PlanFieldworkSeeder::class);
+        $this->call(ReportFieldworkSeeder::class);
     }
 }
