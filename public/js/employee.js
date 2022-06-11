@@ -159,6 +159,8 @@ function showEmployeeFormData(mainContent)
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
+    table.appendChild(tbody);
+    form.appendChild(table);
     let data = {locations:mainContent.locations,employeeLocation:mainContent.employeeLocation};
     if(mainContent.employeeStoreLocation == undefined){
         tr = createrow(data, null);
@@ -174,8 +176,6 @@ function showEmployeeFormData(mainContent)
     }
 
 
-    table.appendChild(tbody);
-    form.appendChild(table);
 
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
@@ -422,7 +422,7 @@ function createNewRow(mainContent)
     {
         document.getElementById('nullTd').remove();
     }
-    tr=createrow(mainContent);
+    tr=createrow(mainContent, null);
 
     tbody.appendChild(tr);
 
