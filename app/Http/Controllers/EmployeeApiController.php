@@ -135,8 +135,8 @@ class EmployeeApiController extends Controller
                 'status'=> 'nullable',
                 'location_id'=>"nullable|array",
                 'location_type'=>"nullable|array",
-                "location_type.*"=>"required|integer|in:4,5",
-                "location_id.*"=>"required|integer|exists:locations,id|integer",
+                "location_type.*"=>"nullable|integer|in:4,5",
+                "location_id.*"=>"nullable|integer|exists:locations,id|integer",
                 ];
             $values = $request->validate($rules);
         }
