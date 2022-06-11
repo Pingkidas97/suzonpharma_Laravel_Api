@@ -159,10 +159,19 @@ function showEmployeeFormData(mainContent)
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
-        tr=createrow(mainContent);
-
+    let data = {locations:mainContent.locations,employeeLocation:mainContent.employeeLocation};
+    if(mainContent.employeeStoreLocation == undefined){
+        tr = createrow(data, null);
         tbody.appendChild(tr);
-    // }
+    }else{
+        for (const key in mainContent.employeeStoreLocation) {
+            if (mainContent.employeeStoreLocation.hasOwnProperty.call(mainContent.employeeStoreLocation, key)) {
+                const location = mainContent.employeeStoreLocation[key];
+                tr = createrow(data, location);
+                tbody.appendChild(tr);
+            }
+        }
+    }
 
 
     table.appendChild(tbody);
@@ -348,7 +357,7 @@ function showEmployeeTeamTable(mainContent){
     document.querySelector("#mainSection").appendChild(table);
     document.querySelector("#mainSection").appendChild(cretePagination(mainContent));
 }
-function createrow(mainContent)
+function createrow(mainContent, location)
 {
     var i=0;
     while(document.getElementsByName('location_id['+i+']').length!=0)
@@ -365,7 +374,9 @@ function createrow(mainContent)
             //     optionData.selected = "1";
             // }
             var option =createHtmlElement(optionData);
-
+            if(location != null && element.id == location.id){
+                option.selected = true;
+            }
             selectLocation.appendChild(option);
 
         }
@@ -381,7 +392,9 @@ function createrow(mainContent)
             //     optionData.selected = "1";
             // }
             var option =createHtmlElement(optionData);
-
+            if(location != null && location.location_type == element.id){
+                option.selected = true;
+            }
             selectLocationType.appendChild(option);
 
         }
