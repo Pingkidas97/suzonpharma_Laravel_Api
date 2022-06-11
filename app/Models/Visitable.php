@@ -46,9 +46,10 @@ class Visitable extends Model
             $doc->name = $this->name;
             $doc->email = $this->email;
             $doc->phone = $this->phone;
-            $doc->status = $this->status;
-            $doc->category = $this->doctor->category;
+//             $doc->status = $this->status;
+//             $doc->category = $this->doctor->category;
             $doc->speciality = $this->doctor->speciality;
+            $doc->qualification = $this->doctor->qualification;
             $doc->editUrl = route($editUrl,$this);
             $doc->statusUrl = route($statusUrl,$this);
             $doc->srNo=$srNo;

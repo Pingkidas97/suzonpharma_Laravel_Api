@@ -213,8 +213,13 @@ class DoctorController extends Controller
                 $editUrl = "employee.doctor.show";
                 $statusUrl = "employee.doctor.status";
             }
+            $doc = $doctor->getRequiredDoctorData($editUrl, $statusUrl, $lastno);
+            if (get_class($user) == Employee::class) {
+                $doc->status = $doctor->pivot->status;
+                $doc->category = $doctor->pivot->category;
+            }
             $doct = $doct->concat([
-                $doctor->getRequiredDoctorData($editUrl, $statusUrl, $lastno)
+                $doc
             ]);
         }
         // dd($doct, $doctors);
