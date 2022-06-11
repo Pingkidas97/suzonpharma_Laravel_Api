@@ -183,7 +183,7 @@ class EmployeeApiController extends Controller
             $headQuarter = $employee->headQuarter->first();
             if($headQuarter == null || $headQuarter->id != $values["headQuarter"]){
                 if($headQuarter != null){
-                    $employee->detach($headQuarter);
+                    $employee->locations()->detach($headQuarter);
                 }
                 $employee->locations()->attach($values["headQuarter"], ["location_type"=>3]);
             }
