@@ -219,12 +219,33 @@ function showMyProfile(mainContent)
     {
         form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.dol,id:"Anniversary",name:"dol",type:"date",innerText:"Date Of Leave",disabled:"true"}));
     }
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.location,id:"Location",name:"location_id",type:"text",innerText:"Location",disabled:"true"}));
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employeeHQ.id,id:"Location",name:"location_id",type:"text",innerText:"HeadQueater",disabled:"true"}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.designation,id:"Designation",name:"designation_id",type:"text",innerText:"Designation",disabled:true}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.role,id:"Employee Role",name:"role_id",type:"text",innerText:"Employee Role",disabled:true}));
     if(mainContent.employee.manager_id!=undefined)
     {
         form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.manager,id:"Manager",name:"manager_id",type:"text",innerText:"Manager",disabled:true}));
+    }
+    if(mainContent.employeeStoreLocation.length!=0)
+    {
+        var table = createHtmlElement({tag:"table",id:"EmployeeLocationTable",className:'table', style:'grid-column: 1/3', });
+        var thead = createHtmlElement({tag:"thead"});
+
+        var tr=createTableHeader(['Location','Location Type']);
+        thead.appendChild(tr);
+        table.appendChild(thead);
+
+        var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
+        for (const i in  mainContent.employeeStoreLocation) {
+            let employeeStoreLocation =  mainContent.employeeStoreLocation[i];
+            let selectLocation = createHtmlElement({tag:"input",value:employeeStoreLocation.name,disabled:true});
+            let selectLocationType = createHtmlElement({tag:"input",value:employeeStoreLocation.location_type,disabled:true});
+            var tr=createTableBody([selectLocation,selectLocationType]) ;
+
+            tbody.appendChild(tr);
+        }
+        table.appendChild(tbody);
+        form.appendChild(table);
     }
 
 
