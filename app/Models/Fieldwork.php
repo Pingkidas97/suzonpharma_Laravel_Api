@@ -19,7 +19,7 @@ class Fieldwork extends Model
                 });
                 $locs = collect();
                 foreach($locations as $locaction){
-                    $locs = $locs->concat([$locaction->getRequiredDataForPlan("")]);
+                    $locs = $locs->concat([$locaction->getRequiredDataForPlan($user)]);
                 }
               return ["value" => $locs,"name"=>"multilocation"];
             case 2:

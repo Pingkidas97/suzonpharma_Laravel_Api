@@ -149,7 +149,7 @@ class Location extends Model
         return $loc;
     }
 
-    public function getRequiredDataForPlan(): \stdClass
+    public function getRequiredDataForPlan(Employee $user): \stdClass
     {
         $loc = new \stdClass();
         $loc->id = $this->id;
@@ -157,7 +157,7 @@ class Location extends Model
         $loc->doc = collect();
         $loc->cip = collect();
         $loc->chemist = collect();
-        foreach ($this->vistables as $visitable) {
+        foreach ($this->vistables->whereIn("id", $user->visitables->pluck("id")->all()) as $visitable) {
             $vis = new \stdClass();
             $vis->id = $visitable->id;
             $vis->name = $visitable->name;
