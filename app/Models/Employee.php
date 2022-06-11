@@ -73,7 +73,7 @@ class Employee extends Model
 
     public function visitables()
     {
-        $this->belongsToMany(Visitable::class, "employee_visitable")->withPivot([
+        return $this->belongsToMany(Visitable::class, "employee_visitable")->withPivot([
             "status",
             "category"
         ]);
