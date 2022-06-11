@@ -14,7 +14,7 @@ class ReportFieldwork extends Model
 
         switch ($this->field) {
             case 1:
-                $locations=$user->getAlllocations();
+                $locations=$user->getAllLocations();
                 $locs = collect();
                 foreach($locations as $locaction){
                     $locs = $locs->concat([$locaction->getRequiredDataForPlan($user)]);

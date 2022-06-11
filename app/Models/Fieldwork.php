@@ -14,7 +14,7 @@ class Fieldwork extends Model
 
         switch ($this->field) {
             case 1:
-                $locations=$user->getAlllocations()->filter(function ($value, $key) {
+                $locations=$user->getAllLocations()->filter(function ($value, $key) {
                     return $value['type']> 2;
                 });
                 $locs = collect();
