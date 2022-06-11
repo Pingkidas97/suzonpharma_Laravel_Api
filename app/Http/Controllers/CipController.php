@@ -30,7 +30,7 @@ class CipController extends Controller
             }
             else
             {
-                $locations=$user->getAlllocations();
+                $locations=$user->getAllLocations();
                 $locs = collect();
                 foreach($locations as $locaction){
                     $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
@@ -54,9 +54,7 @@ class CipController extends Controller
             }
             else
             {
-                $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
-                    return $value['type']> 1;
-                });
+                $locations=$user->getAllLocations();
                 $locs = collect();
                 foreach($locations as $locaction){
                     $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
@@ -93,7 +91,7 @@ class CipController extends Controller
         if(get_class($user) == Employee::class)
         {
             foreach ($values["location_id"] as $key => $value) {
-                if(!$user->headQuarter->getAllLocations()->pluck("id")->contains($value)){
+                if(!$user->getAllLocations()->pluck("id")->contains($value)){
                    return response()->json([
                        'message'=>"The given data was invalid.",
                        "errors"=>[

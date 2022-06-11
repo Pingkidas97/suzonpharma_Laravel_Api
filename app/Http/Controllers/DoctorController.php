@@ -27,9 +27,7 @@ class DoctorController extends Controller
                 $responseArray["dashboardUrl"] = route("admin.dashboard");
                 $responseArray["storeUrl"] = route("admin.doctor.store");
             } else {
-                $locations = $user->getAlllocations()->filter(function ($value, $key) {
-                    return $value['type'] > 1;
-                });
+                $locations = $user->getAllLocations();
                 $locs = collect();
                 foreach ($locations as $locaction) {
                     $locs = $locs->concat([
@@ -52,9 +50,7 @@ class DoctorController extends Controller
                 $responseArray["dashboardUrl"] = route("admin.dashboard");
                 $responseArray["storeUrl"] = route("admin.doctor.store", $doctor);
             } else {
-                $locations = $user->headQuarter->getAlllocations()->filter(function ($value, $key) {
-                    return $value['type'] > 1;
-                });
+                $locations = $user->getAllLocations();
                 $locs = collect();
                 foreach ($locations as $locaction) {
                     $locs = $locs->concat([
@@ -87,6 +83,7 @@ class DoctorController extends Controller
             'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:2' : "nullable",
             'speciality' => 'required|string|max:255',
             'category' => 'required',
+            "qualification" => "required|string|max:255",
             "location_id.*" => (get_class($user) == Employee::class) ? "required|integer|exists:locations,id|integer" : ""
             // "location_id"=>'required|array|',
         ];
@@ -109,17 +106,17 @@ class DoctorController extends Controller
                     ], 422);
                 }
             }
-            foreach ($values["location_id"] as $key => $value) {
-                $parentLocation = Location::find($value);
-                if ($parentLocation->type == 1) {
-                    return response()->json([
-                        'message' => "The given data was invalid.",
-                        "errors" => [
-                            "location_id" => "You cannot select Region as a location "
-                        ]
-                    ], 422);
-                }
-            }
+            // foreach ($values["location_id"] as $key => $value) {
+            // $parentLocation = Location::find($value);
+            // if ($parentLocation->type == 1) {
+            // return response()->json([
+            // 'message' => "The given data was invalid.",
+            // "errors" => [
+            // "location_id" => "You cannot select Region as a location "
+            // ]
+            // ], 422);
+            // }
+            // }
         }
 
         if ($doctor == null) {
@@ -134,6 +131,7 @@ class DoctorController extends Controller
         $visitable->dob = $values["dob"];
         $visitable->anniversary = $values["anniversary"];
         $visitable->email = $values["email"];
+        $visitable->category = $values["category"];
         $visitable->save();
         if (get_class($user) == Employee::class) {
             foreach ($user->getAllLocations() as $id) {
@@ -145,11 +143,15 @@ class DoctorController extends Controller
         }
 
         $doctor->speciality = $values["speciality"];
-        $doctor->category = $values["category"];
+        $doctor->qualification = $values["qualification"];
         $doctor->visitable()->associate($visitable);
         $doctor->save();
         $responseArray = $this->getDoctors($user, $request->page, strtolower($request->search));
         if (get_class($user) == Employee::class) {
+            $user->visitables()->attach($visitable, [
+                "status" => 1,
+                "category" => $values["category"]
+            ]);
             $responseArray["type"] = "doctorList";
         } else {
             $responseArray["type"] = "locationDoctorPopup";
