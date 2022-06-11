@@ -68,7 +68,7 @@ class ReportController extends Controller
             return response()->json([
                 "csrf" => csrf_token(),
                 'report' => $employee->reports->pluck('report_date'),
-                "locations" => $user->getAlllocations(),
+                "locations" => $user->getAllLocations(),
                 "type" => "report",
                 "dashboardUrl" => route("employee.dashboard"),
                 "url" => route("employee.report.show")

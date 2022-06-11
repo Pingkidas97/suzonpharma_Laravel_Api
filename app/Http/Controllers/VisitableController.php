@@ -40,9 +40,7 @@ class VisitableController extends Controller
     }
     public function showAvailableLocation()
     {
-        $locations=Auth::user()->headQuarter->getAlllocations()->filter(function ($value, $key) {
-            return $value['type']> 1;
-        });
+        $locations=Auth::user()->getAllLocations();
         $locs = collect();
         foreach($locations as $locaction){
             $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
