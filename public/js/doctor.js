@@ -6,7 +6,7 @@ function showDoctorTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Email','Ph No.','Specialisation','Category','Status','Action'])
+    var tr=createTableHeader(['#','Name','Email','Ph No.','Specialisation','Category','Qualification','Status','Action'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
@@ -32,7 +32,7 @@ function showDoctorTable(mainContent){
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=doctor.editUrl;
         //end action
-        var tr=createTableBody([doctor.srNo,doctor['name'],doctor['email'],doctor['phone'],doctor.speciality,doctor.category,outerDiv,img]) ;
+        var tr=createTableBody([doctor.srNo,doctor['name'],doctor['email'],doctor['phone'],doctor.speciality,doctor.category,doctor['qualification'],outerDiv,img]) ;
 
         tbody.appendChild(tr);
     }
@@ -101,6 +101,7 @@ function showDoctorFormData(mainContent)
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.phone),id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.dob),id:"Dob",name:"dob",type:"date",innerText:"Date Of Birth"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.anniversary),id:"Anniversary",name:"anniversary",type:"date",innerText:"Anniversary"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.qualification),id:"qualification",name:"qualification",type:"text",innerText:"Qualification"}));
     // form.appendChild(createFieldSet({tag:"select",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.location_id),id:"Location",name:"location_id",type:"date",innerText:"Location",list:mainContent.locations}));
 
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.speciality),id:"Speciality",name:"speciality",type:"text",innerText:"Speciality"}));
