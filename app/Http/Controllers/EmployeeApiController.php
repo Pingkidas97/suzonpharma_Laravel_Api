@@ -190,7 +190,7 @@ class EmployeeApiController extends Controller
 
             foreach($employee->locations as $location){
                 if($location->pivot->location_type !== 3 && !in_array($location->id, $values["location_id"])){
-                    $employee->detach($location);
+                    $employee->locations()->detach($location);
                 }
             }
 
