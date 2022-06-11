@@ -156,7 +156,7 @@ class LocationApiController extends Controller
             }
             $loc = $location->getRequiredData($editUrl,$lastno);
             if(get_class($user) == Employee::class){
-                $loc->location_type = $location->pivot->location_type;
+                $loc->type = $location->pivot->location_type;
             }
             
             $locs = $locs->concat([$loc]);

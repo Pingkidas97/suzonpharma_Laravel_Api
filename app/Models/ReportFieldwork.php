@@ -14,12 +14,10 @@ class ReportFieldwork extends Model
 
         switch ($this->field) {
             case 1:
-                $locations=$user->getAlllocations()->filter(function ($value, $key) {
-                    return $value['type']> 2;
-                });
+                $locations=$user->getAllLocations();
                 $locs = collect();
                 foreach($locations as $locaction){
-                    $locs = $locs->concat([$locaction->getRequiredDataForPlan("")]);
+                    $locs = $locs->concat([$locaction->getRequiredDataForPlan($user)]);
                 }
               return ["value" => $locs,"name"=>"multilocation"];
             case 2:
