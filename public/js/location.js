@@ -5,7 +5,7 @@ function showLocationTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Type','Parent Location'])
+    var tr=createTableHeader(['#','Name','Type'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
@@ -15,7 +15,7 @@ function showLocationTable(mainContent){
         // if(location.parent!=null){
         //     parent = location.parent.name;
         // }
-        var tr=createTableBody([location.srNo,location['name'],location['type'],location['parent']]) ;
+        var tr=createTableBody([location.srNo,location['name'],location['type']]) ;
 
         tbody.appendChild(tr);
     }
