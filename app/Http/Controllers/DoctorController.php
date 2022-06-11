@@ -150,7 +150,7 @@ class DoctorController extends Controller
         if (get_class($user) == Employee::class) {
             $user->visitables()->attach($visitable, [
                 "status" => 1,
-                "category" => values["category"]
+                "category" => $values["category"]
             ]);
             $responseArray["type"] = "doctorList";
         } else {
