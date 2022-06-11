@@ -6,33 +6,53 @@ function showDoctorTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Email','Ph No.','Specialisation','Category','Qualification','Status','Action'])
+    if(mainContent.doctors[0].length>0 && mainContent.doctors[0].statusUrl==undefined){
+        let data = ['#','Name','Email','Ph No.','Specialisation','Qualification','Action'];
+    }
+    else
+    {
+        let data = ['#','Name','Email','Ph No.','Specialisation','Category','Qualification','Status','Action'];
+    }
+
+
+    var tr=createTableHeader()
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
     for (const i in mainContent.doctors) {
         let doctor = mainContent.doctors[i];
-        //start status
-        var outerDiv = createHtmlElement({tag:"div"});
-        if(doctor.status=='0')
+        if(mainContent.doctors[0].statusUrl!=undefined)
         {
-            var div = createHtmlElement({tag:"div",className:'button_area off'});
-        }else{
-            var div = createHtmlElement({tag:"div",className:'button_area'});
+            //start status
+            var outerDiv = createHtmlElement({tag:"div"});
+            if(doctor.status=='0')
+            {
+                var div = createHtmlElement({tag:"div",className:'button_area off'});
+            }else{
+                var div = createHtmlElement({tag:"div",className:'button_area'});
+            }
+            div.dataset.url=doctor.statusUrl;
+            var button_div =createHtmlElement({tag:"div",className:'button',id:'ball'});
+            div.appendChild(button_div) ;
+            outerDiv.appendChild(div);
+            var input =createHtmlElement({tag:"input",type:'hidden',value:doctor.status,id:'ball'});
+            outerDiv.appendChild(input);
+            //end status
         }
-        div.dataset.url=doctor.statusUrl;
-        var button_div =createHtmlElement({tag:"div",className:'button',id:'ball'});
-        div.appendChild(button_div) ;
-        outerDiv.appendChild(div);
-        var input =createHtmlElement({tag:"input",type:'hidden',value:doctor.status,id:'ball'});
-        outerDiv.appendChild(input);
-        //end status
+
 
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=doctor.editUrl;
         //end action
-        var tr=createTableBody([doctor.srNo,doctor['name'],doctor['email'],doctor['phone'],doctor.speciality,doctor.category,doctor['qualification'],outerDiv,img]) ;
+        if(mainContent.doctors[0].length>0 && mainContent.doctors[0].statusUrl==undefined){
+            var tr=createTableBody([doctor.srNo,doctor['name'],doctor['email'],doctor['phone'],doctor.speciality,doctor['qualification'],img]) ;
+        }
+        else
+        {
+            var tr=createTableBody([doctor.srNo,doctor['name'],doctor['email'],doctor['phone'],doctor.speciality,doctor.category,doctor['qualification'],outerDiv,img]) ;
+        }
+
 
         tbody.appendChild(tr);
     }
