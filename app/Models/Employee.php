@@ -92,6 +92,7 @@ class Employee extends Model
                 $loc = $location->getLocationRequiredData();
                 $loc->location_type = $location->pivot->location_type;
                 $locations = $locations->concat($loc);
+                dump($locations, $loc);
             }
         }
         return $locations;
