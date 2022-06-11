@@ -146,9 +146,9 @@ class EmployeeApiController extends Controller
             // ];
             // $values = $request->validate($rules, $employeemsg);
 
-            if($employee==null)
+            if($employee==null ||$employee->email!=$request->email)
             {
-                $employee = new employee;
+                if($employee==null){$employee = new employee;}
                 $details['pwd']=Utility::generatePassword();
                 $details['email']=$request->email;
                 Mail::to($request->email)->send(new employeeMail($details));

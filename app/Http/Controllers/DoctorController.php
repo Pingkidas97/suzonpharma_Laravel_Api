@@ -32,7 +32,7 @@ class DoctorController extends Controller
             }
             else
             {
-                $locations=$user->headQuarter->getAlllocations()->filter(function ($value, $key) {
+                $locations=$user->getAlllocations()->filter(function ($value, $key) {
                     return $value['type']> 1;
                 });
                 $locs = collect();
