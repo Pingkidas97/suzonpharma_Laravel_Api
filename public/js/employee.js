@@ -130,6 +130,16 @@ function showEmployeeFormData(mainContent)
 {
     console.log(mainContent);
     var form = createHtmlElement({tag:"form",id:"employeeForm",className:'grid formDiv'});
+    var div =createHtmlElement({tag:"div",id:'PopUpForm'});
+
+    var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
+    var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.employee==undefined)?"Add New Details":'Edit  Details')});
+    header.appendChild(header1);
+    header.appendChild(img);
+    div.appendChild(header);
+
+    div.appendChild(form);
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.email),id:"Email",name:"email",type:"email",innerText:"Email Id"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.phone),id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
@@ -185,17 +195,7 @@ function showEmployeeFormData(mainContent)
 
 
 
-    var div =createHtmlElement({tag:"div",id:'PopUpForm'});
-
-    var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
-    var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.employee==undefined)?"Add New Details":'Edit  Details')});
-    header.appendChild(header1);
-    header.appendChild(img);
-    div.appendChild(header);
-
-    div.appendChild(form);
-    document.getElementsByTagName("body")[0].appendChild(div);
+     document.getElementsByTagName("body")[0].appendChild(div);
     document.querySelector("#designation_id").addEventListener('change',function(evt){
 
         let element = createHtmlElement({tag:"a"});
