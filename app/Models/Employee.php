@@ -371,9 +371,8 @@ class Employee extends Model
 
     public function getAllPlanDoctorLocation(): Collection
     {
-        $locations = $this->headQuarter->first()->getAllLocations();
         $loc = collect();
-        foreach ($locations as $location) {
+        foreach ($this->locations as $location) {
             $loc = $loc->concat([
                 $location->getRequiredDataForVisitable("employee.location.getLocationDoctors")
             ]);
