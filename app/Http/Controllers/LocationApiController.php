@@ -9,6 +9,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use stdClass;
+use App\Models\Employee;
 
 class LocationApiController extends Controller
 {
@@ -153,7 +154,12 @@ class LocationApiController extends Controller
             if(get_class($user) == User::class){
                 $editUrl = "admin.location.show";
             }
-            $locs = $locs->concat([$location->getRequiredData($editUrl,$lastno)]);
+            $loc = $location->getRequiredData($editUrl,$lastno);
+            if(get_class($user) == Employee::class){
+                $loc->location_type = $location->pivot->location_type;
+            }
+            
+            $locs = $locs->concat([$loc]);
         }
         $parmeters = array();
         if(!empty($search)){
