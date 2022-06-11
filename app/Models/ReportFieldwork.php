@@ -47,7 +47,7 @@ class ReportFieldwork extends Model
                 return ["value" => '',"name"=>"mode"];
                 break;
             case 10:
-                return ["value" => $user->headQuarter->getLocationDoctors(),"name"=>"allDoctor"];
+                return ["value" => $user->headQuarter->first()->getLocationDoctors($user),"name"=>"allDoctor"];
                 break;
             case 11:
                 return ["value" => $user->getAllPlanDoctorLocation(),"name"=>"allDoctorLocation"];

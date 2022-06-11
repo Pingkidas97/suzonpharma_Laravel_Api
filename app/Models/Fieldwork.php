@@ -29,7 +29,7 @@ class Fieldwork extends Model
                 return ["value" => $user->getAllPlanLocation(),"name"=>"allPlanLocation"];
                 break;
             case 10:
-                return ["value" => $user->headQuarter->getLocationDoctors(),"name"=>"allDoctor"];
+                return ["value" => $user->headQuarter->first()->getLocationDoctors($user),"name"=>"allDoctor"];
                 break;
             case 11:
                 return ["value" => $user->getAllPlanDoctorLocation(),"name"=>"allDoctorLocation"];
