@@ -56,9 +56,9 @@ class Location extends Model
 //         return $allChemists;
 //     }
 
-    public function getLocationDoctors(): Collection
+    public function getLocationDoctors(Employee $user): Collection
     {
-        $docs = $this->vistables->whereNotNull('doctor');
+        $docs = $this->vistables->whereNotNull('doctor')->whereIn("id", $user->getAllDoctors()->pluck("id")->all());
         $doctors = collect();
         foreach ($docs as $doc) {
             $doctor = new \stdClass();

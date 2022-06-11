@@ -487,7 +487,7 @@ class ReportController extends Controller
                 ]
             ], 422);
         }
-        if (! Location::find($valuesvisitable_id['location_id'])->getLocationDoctors()
+        if (! Location::find($valuesvisitable_id['location_id'])->getLocationDoctors(Auth::user())
             ->pluck('id')
             ->contains($valuesvisitable_id['visitable_id'])) {
             return response()->json([

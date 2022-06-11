@@ -236,7 +236,7 @@ class PlanController extends Controller
                     "location_id"=>"You Cannot Camp / Campaign In This Location",
                 ],],422);
          }
-         if(! Location::find($valuesvisitable_id['location_id'])->getLocationDoctors()->pluck('id')->contains($valuesvisitable_id['visitable_id']))
+         if(! Location::find($valuesvisitable_id['location_id'])->getLocationDoctors(Auth::user())->pluck('id')->contains($valuesvisitable_id['visitable_id']))
          {
             return response()->json([
                 'message'=>"The given data was invalid.",
