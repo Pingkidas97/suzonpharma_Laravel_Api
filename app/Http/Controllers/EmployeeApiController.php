@@ -108,7 +108,7 @@ class EmployeeApiController extends Controller
     public function myProfile(Request $request,Employee $employee)
     {
 
-        return response()->json(['employee'=>$employee->getEmpDetails(),"roles"=>Employeerole::all(),"type"=>"myProfile","updateUrl"=>route("employee.employee.store",Auth::user())],201);
+        return response()->json(['employee'=>$employee->getEmpDetails(),"roles"=>Employeerole::all(),"type"=>"myProfile","employeeHQ"=>$employee->getHeadQuarter(),"employeeStoreLocation"=>$employee->getLocationRequiredData(),"updateUrl"=>route("employee.employee.store",Auth::user())],201);
     }
     public function storeEmployee(Request $request ,Employee $employee=null)
     {
@@ -135,8 +135,8 @@ class EmployeeApiController extends Controller
                 'status'=> 'nullable',
                 'location_id'=>"nullable|array",
                 'location_type'=>"nullable|array",
-                "location_type.*"=>"required|integer|in:4,5",
-                "location_id.*"=>"required|integer|exists:locations,id|integer",
+                "location_type.*"=>"nullable|integer|in:4,5",
+                "location_id.*"=>"nullable|integer|exists:locations,id|integer",
                 ];
             $values = $request->validate($rules);
         }

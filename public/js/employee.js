@@ -130,6 +130,16 @@ function showEmployeeFormData(mainContent)
 {
     console.log(mainContent);
     var form = createHtmlElement({tag:"form",id:"employeeForm",className:'grid formDiv'});
+    var div =createHtmlElement({tag:"div",id:'PopUpForm'});
+
+    var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
+    var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.employee==undefined)?"Add New Details":'Edit  Details')});
+    header.appendChild(header1);
+    header.appendChild(img);
+    div.appendChild(header);
+
+    div.appendChild(form);
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.email),id:"Email",name:"email",type:"email",innerText:"Email Id"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.employee==undefined)?"":mainContent.employee.phone),id:"Phone",name:"phone",type:"tel",innerText:"Phone Number"}));
@@ -159,14 +169,23 @@ function showEmployeeFormData(mainContent)
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
-        tr=createrow(mainContent);
-
-        tbody.appendChild(tr);
-    // }
-
-
     table.appendChild(tbody);
     form.appendChild(table);
+    let data = {locations:mainContent.locations,employeeLocation:mainContent.employeeLocation};
+    if(mainContent.employeeStoreLocation == undefined){
+        tr = createrow(data, null);
+        tbody.appendChild(tr);
+    }else{
+        for (const key in mainContent.employeeStoreLocation) {
+            if (mainContent.employeeStoreLocation.hasOwnProperty.call(mainContent.employeeStoreLocation, key)) {
+                const location = mainContent.employeeStoreLocation[key];
+                tr = createrow(data, location);
+                tbody.appendChild(tr);
+            }
+        }
+    }
+
+
 
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
@@ -176,17 +195,7 @@ function showEmployeeFormData(mainContent)
 
 
 
-    var div =createHtmlElement({tag:"div",id:'PopUpForm'});
-
-    var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
-    var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.employee==undefined)?"Add New Details":'Edit  Details')});
-    header.appendChild(header1);
-    header.appendChild(img);
-    div.appendChild(header);
-
-    div.appendChild(form);
-    document.getElementsByTagName("body")[0].appendChild(div);
+     document.getElementsByTagName("body")[0].appendChild(div);
     document.querySelector("#designation_id").addEventListener('change',function(evt){
 
         let element = createHtmlElement({tag:"a"});
@@ -210,12 +219,33 @@ function showMyProfile(mainContent)
     {
         form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.dol,id:"Anniversary",name:"dol",type:"date",innerText:"Date Of Leave",disabled:"true"}));
     }
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.location,id:"Location",name:"location_id",type:"text",innerText:"Location",disabled:"true"}));
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employeeHQ.id,id:"Location",name:"location_id",type:"text",innerText:"HeadQueater",disabled:"true"}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.designation,id:"Designation",name:"designation_id",type:"text",innerText:"Designation",disabled:true}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.role,id:"Employee Role",name:"role_id",type:"text",innerText:"Employee Role",disabled:true}));
     if(mainContent.employee.manager_id!=undefined)
     {
         form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.manager,id:"Manager",name:"manager_id",type:"text",innerText:"Manager",disabled:true}));
+    }
+    if(mainContent.employeeStoreLocation.length!=0)
+    {
+        var table = createHtmlElement({tag:"table",id:"EmployeeLocationTable",className:'table', style:'grid-column: 1/3', });
+        var thead = createHtmlElement({tag:"thead"});
+
+        var tr=createTableHeader(['Location','Location Type']);
+        thead.appendChild(tr);
+        table.appendChild(thead);
+
+        var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
+        for (const i in  mainContent.employeeStoreLocation) {
+            let employeeStoreLocation =  mainContent.employeeStoreLocation[i];
+            let selectLocation = createHtmlElement({tag:"input",value:employeeStoreLocation.name,disabled:true});
+            let selectLocationType = createHtmlElement({tag:"input",value:employeeStoreLocation.location_type,disabled:true});
+            var tr=createTableBody([selectLocation,selectLocationType]) ;
+
+            tbody.appendChild(tr);
+        }
+        table.appendChild(tbody);
+        form.appendChild(table);
     }
 
 
@@ -348,12 +378,16 @@ function showEmployeeTeamTable(mainContent){
     document.querySelector("#mainSection").appendChild(table);
     document.querySelector("#mainSection").appendChild(cretePagination(mainContent));
 }
-function createrow(mainContent)
+function createrow(mainContent, location)
 {
-    var i=0;
-    while(document.getElementsByName('location_id['+i+']').length!=0)
-    {
-        i++;
+    if(location == null){
+        var i=0;
+        while(document.getElementsByName('location_id['+i+']').length!=0)
+        {
+            i++;
+        }
+    }else{
+        i = location.id;
     }
     let selectLocation = createHtmlElement({tag:"select",name:'location_id['+i+']'});
     for (const key in mainContent.locations) {
@@ -365,7 +399,9 @@ function createrow(mainContent)
             //     optionData.selected = "1";
             // }
             var option =createHtmlElement(optionData);
-
+            if(location != null && element.id == location.id){
+                option.selected = true;
+            }
             selectLocation.appendChild(option);
 
         }
@@ -381,7 +417,9 @@ function createrow(mainContent)
             //     optionData.selected = "1";
             // }
             var option =createHtmlElement(optionData);
-
+            if(location != null && location.location_type == element.id){
+                option.selected = true;
+            }
             selectLocationType.appendChild(option);
 
         }
@@ -409,7 +447,7 @@ function createNewRow(mainContent)
     {
         document.getElementById('nullTd').remove();
     }
-    tr=createrow(mainContent);
+    tr=createrow(mainContent, null);
 
     tbody.appendChild(tr);
 
