@@ -70,18 +70,32 @@ class Employee extends Model
     {
         return $this->hasMany(Permission::class);
     }
-    
-    public function visitables(){
-        $this->belongsToMany(Visitable::class, "employee_visitable")->withPivot(["status", "category"]);
+
+    public function visitables()
+    {
+        $this->belongsToMany(Visitable::class, "employee_visitable")->withPivot([
+            "status",
+            "category"
+        ]);
     }
 
-    public function getAllDoctors()
+    public function getAllEmployeeDoctors()
     {
-        $allDoctors = collect();
-        foreach ($this->getAllLocations() as $location) {
-            $allDoctors = $allDoctors->concat($location->getAllDoctors());
+        return $this->visitables->whereNotNull("doctor");
+    }
+
+    public function getAllEmployeeCips()
+    {
+        return $this->visitables->whereNotNull("cip");
+    }
+
+    public function getAllDoctors(): Collection
+    {
+        $doctors = $this->getAllEmployeeDoctors();
+        foreach ($this->subordinates as $subordinate) {
+            $doctors = $doctors->concat($subordinate->getAllDoctors());
         }
-        return $allDoctors->unique('id');
+        return $doctors;
     }
 
     public function getAllLocations(): Collection
@@ -100,14 +114,10 @@ class Employee extends Model
 
     public function getAllCips(): Collection
     {
-        $allCips = collect();
-        foreach ($this->getAllLocations() as $location) {
-            $allCips = $allCips->concat($location->getAllCips());
+        $allCips = $this->getAllEmployeeCips();
+        foreach ($this->subordinates as $subordinates) {
+            $allCips = $allCips->concat($subordinates->getAllCips());
         }
-        // $allCips = $this->headQuarter->getAllCips();
-        // foreach ($this->subordinates as $subordinate) {
-        // $allCips = $allCips->concat($subordinate->getAllCips());
-        // }
         return $allCips->unique('id');
     }
 
@@ -288,7 +298,7 @@ class Employee extends Model
         $emps->email = $this->email;
         $emps->phone = $this->phone;
         $emps->doj = $this->doj;
-        $emps->location = ($this->headQuarter->count() > 0)?$this->headQuarter->first()->name:"";
+        $emps->location = ($this->headQuarter->count() > 0) ? $this->headQuarter->first()->name : "";
         $emps->manager = $this->manager ? $this->manager->name : "";
         $emps->designation = $this->designation->name;
         $emps->role = $this->role->name;
