@@ -61,8 +61,8 @@ class LocationApiController extends Controller
         $location->save();
         $user = Auth::user();
         $responseArray = $this->getLocations($user,$request->page,strtolower($request->search) );
-        $responseArray["type"] = "locationList";
-        $responseArray["url"]=route("employee.location.show");
+        $responseArray["type"] = "adminlocationList";
+        $responseArray["url"]=route("admin.location.show");
         $responseArray["message"]='Great! Location Successfully Stored ';
         return response()->json($responseArray,201);
     }
@@ -100,7 +100,7 @@ class LocationApiController extends Controller
                 $location->url = route("admin.location.show",$location);
             }
          }else{
-            $locations = $user->getAlllocations();
+            $locations = $user->getAllLocations();
             $type="locationList";
 
         }
