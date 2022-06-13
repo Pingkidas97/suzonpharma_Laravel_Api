@@ -65,6 +65,10 @@ class Employee extends Model
     {
         return $this->hasMany(Employee::class, "manager_id");
     }
+    
+    public function employeeVisitables(){
+        return $this->hasMany(EmployeeVisitable::class, "employee_id");
+    }
 
     public function permission()
     {
@@ -75,7 +79,7 @@ class Employee extends Model
     {
         return $this->belongsToMany(Visitable::class, "employee_visitable")->withPivot([
             "status",
-            "category"
+            "category_id"
         ]);
     }
 
