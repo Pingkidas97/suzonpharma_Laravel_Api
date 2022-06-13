@@ -199,41 +199,21 @@ class UserApiController extends Controller
 
         $adminDashboard= array();
 
-        $adminDashboard[]= array('name' => 'Dashboard', 'url' => route("admin.dashboard"), 'iconId' => 'DashboardIcon');
-
-        $adminDashboard[]=array('name' => 'user Role', 'url' =>route("admin.employeerole.show"), 'iconId' => 'RoleIcon');
-
+        $adminDashboard[]= array('name' => 'Admin Dashboard', 'url' => route("admin.dashboard"), 'iconId' => 'DashboardIcon');
         $adminDashboard[]=array('name' => 'Admin Role', 'url' =>route("admin.role.show"), 'iconId' => 'RoleIcon');
-
-        $adminDashboard[]=array('name' => 'Designation', 'url' =>route("admin.deesignation.show"), 'iconId' => 'DesignationIcon');
-
-        $adminDashboard[]=array('name' => 'Work Type', 'url' =>route("admin.work.show"), 'iconId' => 'WorkIcon');
-
-        $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon');
-
-        $adminDashboard[]=array('name' => 'Employee', 'url' =>route("admin.employee.show"), 'iconId' => 'SubordinatesIcon');
-
         $adminDashboard[]=array('name' => 'Admin User', 'url' =>route("admin.user.show"), 'iconId' => 'SubordinatesIcon');
-
-        $adminDashboard[]=array('name' => 'Permission', 'url' =>route("admin.permission.show"), 'iconId' => 'PermissionIcon');
-
-
-        $adminDashboard[]=array('name' => 'Holiday', 'url' =>route("admin.holiday.show"), 'iconId' => 'PermissionIcon');
-
-
-        $adminDashboard[]=array('name' => 'Medicine', 'url' =>route("admin.medicine.show"), 'iconId' => 'PermissionIcon');
-
-
         $adminDashboard[]=array('name' => 'Chemist', 'url' =>route("admin.chemist.show"), 'iconId' => 'ChemistIcon');
-
-        $adminDashboard[]= array('name' => 'Doctor', 'url' =>route("admin.doctor.show"), 'iconId' => 'DoctorIcon');
-
         $adminDashboard[]= array('name' => 'Cip', 'url' =>route("admin.cip.show"), 'iconId' => 'CipIcon');
-
-        $adminDashboard[]=array('name' => 'View Report', 'url' =>route("admin.report.show"), 'iconId' => 'ReportIcon');
-
+        $adminDashboard[]=array('name' => 'Designation', 'url' =>route("admin.deesignation.show"), 'iconId' => 'DesignationIcon');
+        $adminDashboard[]= array('name' => 'Doctor', 'url' =>route("admin.doctor.show"), 'iconId' => 'DoctorIcon');$adminDashboard[]=array('name' => 'Employee', 'url' =>route("admin.employee.show"), 'iconId' => 'SubordinatesIcon');
+        $adminDashboard[]=array('name' => 'employee Role', 'url' =>route("admin.employeerole.show"), 'iconId' => 'RoleIcon');
+        $adminDashboard[]=array('name' => 'Holiday', 'url' =>route("admin.holiday.show"), 'iconId' => 'PermissionIcon');
+        $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon');
+        $adminDashboard[]=array('name' => 'Medicine', 'url' =>route("admin.medicine.show"), 'iconId' => 'PermissionIcon');
+        $adminDashboard[]=array('name' => 'Permission', 'url' =>route("admin.permission.show"), 'iconId' => 'PermissionIcon');
         $adminDashboard[]=array('name' => 'Plan', 'url' => route("admin.plan.show"), 'iconId' => 'PlanIcon');
-
+        $adminDashboard[]=array('name' => 'View Report', 'url' =>route("admin.report.show"), 'iconId' => 'ReportIcon');
+        $adminDashboard[]=array('name' => 'Work Type', 'url' =>route("admin.work.show"), 'iconId' => 'WorkIcon');
 
         return response()->json(['sidebar'=>$adminDashboard,"type"=>"sidebar","section"=>"admin","name"=>Auth::user()->name,"csrf"=>csrf_token(),"changePasswordUrl"=>route("admin.admin.changePassword",Auth::user()),"logoutUrl"=>route("admin.logout")]);
 

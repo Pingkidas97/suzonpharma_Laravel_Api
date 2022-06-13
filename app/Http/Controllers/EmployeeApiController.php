@@ -107,7 +107,6 @@ class EmployeeApiController extends Controller
 
     public function myProfile(Request $request,Employee $employee)
     {
-
         return response()->json(['employee'=>$employee->getEmpDetails(),"roles"=>Employeerole::all(),"type"=>"myProfile","employeeHQ"=>$employee->getHeadQuarter(),"employeeStoreLocation"=>$employee->getLocationRequiredData(),"updateUrl"=>route("employee.employee.store",Auth::user())],201);
     }
     public function storeEmployee(Request $request ,Employee $employee=null)
@@ -187,21 +186,23 @@ class EmployeeApiController extends Controller
                 }
                 $employee->locations()->attach($values["headQuarter"], ["location_type"=>3]);
             }
+            if(isset($values["location_id"])){
+                foreach($employee->locations as $location){
+                    if($location->pivot->location_type !== 3 && !in_array($location->id, $values["location_id"])){
+                        $employee->locations()->detach($location);
+                    }
+                }
 
-            foreach($employee->locations as $location){
-                if($location->pivot->location_type !== 3 && !in_array($location->id, $values["location_id"])){
-                    $employee->locations()->detach($location);
+                foreach($values["location_id"] as $i => $location_id){
+                    $exLocation = $employee->locations->where("id","=",$location_id)->first();
+                    if( $exLocation == null){
+                        $employee->locations()->attach($location_id, ["location_type"=>$values["location_type"][$i]]);
+                    }elseif($exLocation->pivot->location_type != $values["location_type"][$i]){
+                        $employee->locations()->updateExistingPivot($location_id,["location_type"=>$values["location_type"][$i]]);
+                    }
                 }
             }
 
-            foreach($values["location_id"] as $i => $location_id){
-                $exLocation = $employee->locations->where("id","=",$location_id)->first();
-                if( $exLocation == null){
-                    $employee->locations()->attach($location_id, ["location_type"=>$values["location_type"][$i]]);
-                }elseif($exLocation->pivot->location_type != $values["location_type"][$i]){
-                    $employee->locations()->updateExistingPivot($location_id,["location_type"=>$values["location_type"][$i]]);
-                }
-            }
 
             $msg1='Mail Sent Successfully';
             $msg='Great! employee Successfully Stored ';
