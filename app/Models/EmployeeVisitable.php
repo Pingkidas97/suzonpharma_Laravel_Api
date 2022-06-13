@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class EmployeeVisitable extends Model
 {
     use HasFactory;
+    
+    protected $table = 'employee_visitable';
 
     protected function setKeysForSaveQuery($query)
     {
