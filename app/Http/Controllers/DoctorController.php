@@ -11,6 +11,7 @@ use Carbon\Carbon;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\VisitableCategory;
 
 class DoctorController extends Controller
 {
@@ -34,6 +35,7 @@ class DoctorController extends Controller
                         $locaction->getRequiredDataForVisitable("")
                     ]);
                 }
+                $responseArray["categories"] = VisitableCategory::getAllCategories();
                 $responseArray["locations"] = $locs;
                 $responseArray["dashboardUrl"] = route("employee.dashboard");
                 $responseArray["storeUrl"] = route("employee.doctor.store");
@@ -74,24 +76,30 @@ class DoctorController extends Controller
     {
         $user = Auth::user();
         $date = Carbon::now()->subYears(22)->format("Y-m-d");
-        dump($request->location_id);
-        foreach ($request->location_id as $i => $location){
-            if($location == null){
-                unset($request->location_id[$i]);
+        $count = 0;
+        // dump($request->location_id);
+        foreach ($request->location_id as $i => $location) {
+            if ($location != null) {
+                $count ++;
             }
         }
-        dd($request->location_id);
+        if ($count > 2) {
+            $count = 2;
+        } else {
+            $count = count($request->location_id);
+        }
+        // dd($request->location_id);
         $rules = [
             'name' => 'required|string|max:255',
             'phone' => 'required|digits_between:10,15'/*|unique:visitables,phone'.(isset($doctor)?",".$doctor->id:"")*/,
             'email' => 'nullable|email|max:255|unique:visitables,email' . (isset($doctor) ? "," . $doctor->id : ""),
             'dob' => 'nullable|date|before:' . $date,
             'anniversary' => 'nullable|date',
-            'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:2' : "nullable",
+            'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:' . $count : "nullable",
             'speciality' => 'required|string|max:255',
-            'category' => 'required',
+            'category_id' => 'required',
             "qualification" => "required|string|max:255",
-            "location_id.*" => (get_class($user) == Employee::class) ? "required|integer|exists:locations,id|integer" : ""
+            "location_id.*" => (get_class($user) == Employee::class) ? "nullable|integer|exists:locations,id|integer" : ""
             // "location_id"=>'required|array|',
         ];
 
@@ -99,12 +107,10 @@ class DoctorController extends Controller
 
         // dd("after validation");
         if (get_class($user) == Employee::class) {
-
             foreach ($values["location_id"] as $key => $value) {
-
-                if (! $user->getAllLocations()
-                    ->pluck("id")
-                    ->contains($value)) {
+                if($value == null){
+                    unset($values["location_id"][$key]);
+                }elseif (! $user->locations->pluck("id")->contains($value)) {
                     return response()->json([
                         'message' => "The given data was invalid.",
                         "errors" => [
@@ -141,7 +147,7 @@ class DoctorController extends Controller
         $visitable->category = $values["category"];
         $visitable->save();
         if (get_class($user) == Employee::class) {
-            foreach ($user->getAllLocations() as $id) {
+            foreach ($user->locations as $id) {
                 $visitable->location()->detach($id);
             }
             foreach ($values["location_id"] as $id) {
@@ -207,9 +213,9 @@ class DoctorController extends Controller
             }
             $doc = $doctor->getRequiredDoctorData($editUrl, $lastno, $statusUrl);
             if (get_class($user) == Employee::class) {
-                $empVisitable = $doctor->employeeVisitable->where("employee_id","=",$user->id)->first();
+                $empVisitable = $doctor->employeeVisitable->where("employee_id", "=", $user->id)->first();
                 $doc->status = $doctor->pivot->status;
-                $doc->category = $empVisitable?$empVisitable->visitableCategory->name:"undefined";
+                $doc->category = $empVisitable ? $empVisitable->visitableCategory->name : "undefined";
             }
             $doct = $doct->concat([
                 $doc
