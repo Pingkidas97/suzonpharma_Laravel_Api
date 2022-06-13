@@ -57,11 +57,9 @@ function showAdminLocationTable(mainContent){
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Location'});
     input.dataset.url=mainContent.storeurl;
     input.dataset.csrf=mainContent.csrf;
-    input.dataset.Locatuiontype = JSON.stringify(mainContent.Locatuiontype) ;
     input.addEventListener("click", (evt)=>{
         showLocationFormData({
             url:evt.currentTarget.dataset.url,
-            Locatuiontype:JSON.parse(evt.currentTarget.dataset.Locatuiontype),
             csrf:evt.currentTarget.dataset.csrf});
         initializeTypeChange();
         closePopUpForm();
@@ -87,32 +85,6 @@ function showLocationFormData(mainContent)
     var form = createHtmlElement({tag:"form",id:"locationForm",className:'grid formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.location==undefined)?"":mainContent.location.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
 
-    // var type=[{'id':'1','name':"Region"},{'id':'2','name':'Area'},{'id':'3','name':'Head Quaters'},{'id':'4','name':'X-Station'},{'id':'5','name':'Out-Station'}];
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.location==undefined)?"":mainContent.location.type),id:"Type",name:"type",innerText:"Location Type",list:mainContent.Locatuiontype}));
-
-
-
-    var parent=mainContent.location;
-    if(mainContent.location!=undefined)
-    {
-        if(mainContent.location.location_id==null)
-        {
-            parent=undefined;
-        }
-        else
-
-        {
-            // var parent=[{'id':mainContent.location.location_id,'name':mainContent.location.parent.name}];
-            var parent=mainContent.parents;
-        }
-    }
-    form.appendChild(getParentOptions(parent, mainContent.location==undefined?null:mainContent.location.location_id));
-
-
-
-
-
-
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.location==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.location==undefined)?mainContent.url:mainContent.url+"/"+mainContent.location.id);
     input.dataset.csrf = mainContent.csrf;
@@ -134,10 +106,5 @@ function showLocationFormData(mainContent)
 
 
 }
-getParentOptions = (parent, location) =>{;
-    return createFieldSet({tag:"select",value:((location==null)?"":location),id:"Parent",name:"location_id",innerText:"Parent Location",list:parent,fieldsetId:"ParentFieldSet"})
-}
 
-updateparent = responseJSON =>{
-    document.getElementById("ParentFieldSet").replaceWith(getParentOptions(responseJSON.parents, null));
-}
+
