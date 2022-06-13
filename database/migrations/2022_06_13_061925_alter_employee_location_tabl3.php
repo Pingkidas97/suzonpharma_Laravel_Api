@@ -13,7 +13,7 @@ class AlterEmployeeLocationTabl3 extends Migration
      */
     public function up()
     {
-        Schema::table('location', function (Blueprint $table) {
+        Schema::table('locations', function (Blueprint $table) {
             $table->dropColumn("type");
             $table->dropColumn("location_id");
         });
@@ -26,7 +26,7 @@ class AlterEmployeeLocationTabl3 extends Migration
      */
     public function down()
     {
-        Schema::table('location', function (Blueprint $table) {
+        Schema::table('locations', function (Blueprint $table) {
             $table->tinyInteger('type')->unsigned();
             $table->bigInteger('location_id',false,true);
         });
