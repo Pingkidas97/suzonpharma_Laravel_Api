@@ -6,12 +6,13 @@ function showDoctorTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
+    let data=[];
     if(mainContent.doctors[0].length>0 && mainContent.doctors[0].statusUrl==undefined){
-        let data = ['#','Name','Email','Ph No.','Specialisation','Qualification','Action'];
+        data = ['#','Name','Email','Ph No.','Specialisation','Qualification','Action'];
     }
     else
     {
-        let data = ['#','Name','Email','Ph No.','Specialisation','Category','Qualification','Status','Action'];
+        data = ['#','Name','Email','Ph No.','Specialisation','Category','Qualification','Status','Action'];
     }
 
 
