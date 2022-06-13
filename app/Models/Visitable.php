@@ -95,12 +95,13 @@ class Visitable extends Model
     {
         $doc = new \stdClass();
         $doc->name = $this->name;
-        $doc->email = $this->email;
+        $doc->email = $this->email??"";
         $doc->phone = $this->phone;
         $doc->anniversary = $this->anniversary;
         $doc->dob = $this->dob;
-        $doc->category = $this->doctor->category;
+//         $doc->category = $this->doctor->category;
         $doc->speciality = $this->doctor->speciality;
+        $doc->qualification = $this->doctor->qualification;
         return $doc;
     }
 

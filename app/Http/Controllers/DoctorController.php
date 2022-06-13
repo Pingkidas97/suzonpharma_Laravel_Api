@@ -35,7 +35,10 @@ class DoctorController extends Controller
                         $locaction->getRequiredDataForVisitable("")
                     ]);
                 }
-                $responseArray["categories"] = VisitableCategory::all(["id","name"]);
+                $responseArray["categories"] = VisitableCategory::all([
+                    "id",
+                    "name"
+                ]);
                 $responseArray["locations"] = $locs;
                 $responseArray["dashboardUrl"] = route("employee.dashboard");
                 $responseArray["storeUrl"] = route("employee.doctor.store");
@@ -52,7 +55,10 @@ class DoctorController extends Controller
                 $responseArray["dashboardUrl"] = route("admin.dashboard");
                 $responseArray["storeUrl"] = route("admin.doctor.store", $doctor);
             } else {
-                $responseArray["categories"] = VisitableCategory::all(["id","name"]);
+                $responseArray["categories"] = VisitableCategory::all([
+                    "id",
+                    "name"
+                ]);
                 $locations = $user->getAllLocations();
                 $locs = collect();
                 foreach ($locations as $locaction) {
@@ -66,8 +72,9 @@ class DoctorController extends Controller
                 $responseArray["selectLocation"] = $doctor->visitable->location->pluck('id');
             }
             $responseArray["type"] = "doctor";
-            $responseArray["doctor"] = $doctor->visitable->getDoctorDetails();
-
+            $doc = $doctor->visitable->getDoctorDetails();
+            $doc->category = $doctor->visitable->employeeVisitable->category_id;
+            $responseArray["doctor"] = $doc;
             return response()->json($responseArray, 200);
         }
         throw new AuthorizationException("You are not authorised to view this doctor");
@@ -98,7 +105,7 @@ class DoctorController extends Controller
             'anniversary' => 'nullable|date',
             'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:' . $count : "nullable",
             'speciality' => 'required|string|max:255',
-            'category_id' => (get_class($user) == Employee::class) ?'required|integer|exists:visitable_categories,id':"",
+            'category_id' => (get_class($user) == Employee::class) ? 'required|integer|exists:visitable_categories,id' : "",
             "qualification" => "required|string|max:255",
             "location_id.*" => (get_class($user) == Employee::class) ? "nullable|integer|exists:locations,id|integer" : ""
             // "location_id"=>'required|array|',
@@ -109,9 +116,9 @@ class DoctorController extends Controller
         // dd("after validation");
         if (get_class($user) == Employee::class) {
             foreach ($values["location_id"] as $key => $value) {
-                if($value == null){
+                if ($value == null) {
                     unset($values["location_id"][$key]);
-                }elseif (! $user->locations->pluck("id")->contains($value)) {
+                } elseif (! $user->locations->pluck("id")->contains($value)) {
                     return response()->json([
                         'message' => "The given data was invalid.",
                         "errors" => [
@@ -145,7 +152,7 @@ class DoctorController extends Controller
         $visitable->dob = $values["dob"];
         $visitable->anniversary = $values["anniversary"];
         $visitable->email = $values["email"];
-//         $visitable->category = $values["category"];
+        // $visitable->category = $values["category"];
         $visitable->save();
         if (get_class($user) == Employee::class) {
             foreach ($user->locations as $id) {
