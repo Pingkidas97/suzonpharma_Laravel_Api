@@ -70,7 +70,9 @@ class Visitable extends Model
         $doc->speciality = $this->doctor->speciality;
         $doc->qualification = $this->doctor->qualification;
         $doc->editUrl = route($editUrl, $this);
-        $doc->statusUrl = route($statusUrl, $this);
+        if(isset($statusUrl)){
+            $doc->statusUrl = route($statusUrl, $this);
+        }
         $doc->srNo = $srNo;
         return $doc;
     }

@@ -208,7 +208,7 @@ class DoctorController extends Controller
             // $doc->speciality = $doctor->doctor->speciality;
             if (get_class($user) == User::class) {
                 $editUrl = "admin.doctor.show";
-//                 $statusUrl = "admin.doctor.status";
+                $statusUrl = null;
             } else {
                 $editUrl = "employee.doctor.show";
                 $statusUrl = "employee.doctor.status";
