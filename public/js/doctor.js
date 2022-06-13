@@ -7,7 +7,7 @@ function showDoctorTable(mainContent){
     });
     var thead = createHtmlElement({tag:"thead"});
     let data=[];
-    if(mainContent.doctors[0].length>0 && mainContent.doctors[0].statusUrl==undefined){
+    if(mainContent.doctors.length>0 && mainContent.doctors[0].length>0 && mainContent.doctors[0].statusUrl==undefined){
         data = ['#','Name','Email','Ph No.','Specialisation','Qualification','Action'];
     }
     else
