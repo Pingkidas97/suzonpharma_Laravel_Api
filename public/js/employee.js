@@ -172,7 +172,7 @@ function showEmployeeFormData(mainContent)
     table.appendChild(tbody);
     form.appendChild(table);
     let data = {locations:mainContent.locations,employeeLocation:mainContent.employeeLocation};
-    if(mainContent.employeeStoreLocation == undefined){
+    if(mainContent.employeeStoreLocation.length== 0){
         tr = createrow(data, null);
         tbody.appendChild(tr);
     }else{
@@ -417,7 +417,7 @@ function createrow(mainContent, location)
             //     optionData.selected = "1";
             // }
             var option =createHtmlElement(optionData);
-            if(location != null && location.location_type == element.id){
+            if(location != null && location.location_type == element.name){
                 option.selected = true;
             }
             selectLocationType.appendChild(option);
