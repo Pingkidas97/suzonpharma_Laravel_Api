@@ -1,12 +1,3 @@
-initializeTypeChange=()=>{
-    document.querySelector("#Type").addEventListener('change',function(evt){
-        let element = createHtmlElement({tag:"a"});
-            element.dataset.url = window.sessionStorage.getItem("url")+'/'+evt.currentTarget.value+'/parent';
-            CallForshowTable(element);
-        });
-
-}
-
 function showAdminLocationTable(mainContent){
     var table = createHtmlElement({
         tag:"table",
