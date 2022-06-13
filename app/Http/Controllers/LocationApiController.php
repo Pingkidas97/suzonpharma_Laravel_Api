@@ -46,7 +46,7 @@ class LocationApiController extends Controller
     public function storelocation(Request $request, Location $location = null)
     {
         $rules = [
-            'name' => 'required|string|max:255'
+            'name' => 'required|string|max:255|unique:locations,name'.(isset($location)?','.$location->id:"")
         ];
         $locationmsg = [
             'name.required' => 'Name is required'
