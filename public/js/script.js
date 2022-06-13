@@ -445,7 +445,6 @@ function displayMainSection(mainContent){
             break;
         case 'location':
             showLocationFormData(mainContent);
-            initializeTypeChange();
             closePopUpForm();
             storePopUpForm();
             selectSidebar(document.querySelector("#Location"));
