@@ -35,7 +35,7 @@ class DoctorController extends Controller
                         $locaction->getRequiredDataForVisitable("")
                     ]);
                 }
-                $responseArray["categories"] = VisitableCategory::getAllCategories();
+                $responseArray["categories"] = VisitableCategory::all(["id","name"]);
                 $responseArray["locations"] = $locs;
                 $responseArray["dashboardUrl"] = route("employee.dashboard");
                 $responseArray["storeUrl"] = route("employee.doctor.store");
@@ -52,6 +52,7 @@ class DoctorController extends Controller
                 $responseArray["dashboardUrl"] = route("admin.dashboard");
                 $responseArray["storeUrl"] = route("admin.doctor.store", $doctor);
             } else {
+                $responseArray["categories"] = VisitableCategory::all(["id","name"]);
                 $locations = $user->getAllLocations();
                 $locs = collect();
                 foreach ($locations as $locaction) {
@@ -97,7 +98,7 @@ class DoctorController extends Controller
             'anniversary' => 'nullable|date',
             'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:' . $count : "nullable",
             'speciality' => 'required|string|max:255',
-            'category_id' => 'required',
+            'category_id' => (get_class($user) == Employee::class) ?'required|integer|exists:visitable_categories,id':"",
             "qualification" => "required|string|max:255",
             "location_id.*" => (get_class($user) == Employee::class) ? "nullable|integer|exists:locations,id|integer" : ""
             // "location_id"=>'required|array|',
@@ -163,7 +164,7 @@ class DoctorController extends Controller
         if (get_class($user) == Employee::class) {
             $user->visitables()->attach($visitable, [
                 "status" => 1,
-                "category" => $values["category"]
+                "category" => $values["category_id"]
             ]);
             $responseArray["type"] = "doctorList";
         } else {

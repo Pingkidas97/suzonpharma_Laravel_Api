@@ -13,8 +13,4 @@ class VisitableCategory extends Model
         return $this->hasMany(EmployeeVisitable::class, "category_id");
     }
     
-    public static function getAllCategories() {
-        $categories = VisitableCategory::all(["id","name"]);
-        return $categories;
-    }
 }
