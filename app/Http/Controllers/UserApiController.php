@@ -201,9 +201,9 @@ class UserApiController extends Controller
 
         $adminDashboard[]= array('name' => 'Dashboard', 'url' => route("admin.dashboard"), 'iconId' => 'DashboardIcon');
 
-        $adminDashboard[]=array('name' => 'user Role', 'url' =>route("admin.employeerole.show"), 'iconId' => 'RoleIcon');
+        $adminDashboard[]=array('name' => 'employee Role', 'url' =>route("admin.employeerole.show"), 'iconId' => 'RoleIcon');
 
-        $adminDashboard[]=array('name' => 'Admin Role', 'url' =>route("admin.role.show"), 'iconId' => 'RoleIcon');
+
 
         $adminDashboard[]=array('name' => 'Designation', 'url' =>route("admin.deesignation.show"), 'iconId' => 'DesignationIcon');
 
@@ -213,7 +213,7 @@ class UserApiController extends Controller
 
         $adminDashboard[]=array('name' => 'Employee', 'url' =>route("admin.employee.show"), 'iconId' => 'SubordinatesIcon');
 
-        $adminDashboard[]=array('name' => 'Admin User', 'url' =>route("admin.user.show"), 'iconId' => 'SubordinatesIcon');
+
 
         $adminDashboard[]=array('name' => 'Permission', 'url' =>route("admin.permission.show"), 'iconId' => 'PermissionIcon');
 
@@ -234,6 +234,9 @@ class UserApiController extends Controller
 
         $adminDashboard[]=array('name' => 'Plan', 'url' => route("admin.plan.show"), 'iconId' => 'PlanIcon');
 
+
+        $adminDashboard[]=array('name' => 'Admin Role', 'url' =>route("admin.role.show"), 'iconId' => 'RoleIcon');
+        $adminDashboard[]=array('name' => 'Admin User', 'url' =>route("admin.user.show"), 'iconId' => 'SubordinatesIcon');
 
         return response()->json(['sidebar'=>$adminDashboard,"type"=>"sidebar","section"=>"admin","name"=>Auth::user()->name,"csrf"=>csrf_token(),"changePasswordUrl"=>route("admin.admin.changePassword",Auth::user()),"logoutUrl"=>route("admin.logout")]);
 

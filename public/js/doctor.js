@@ -15,7 +15,7 @@ function showDoctorTable(mainContent){
     }
 
 
-    var tr=createTableHeader()
+    var tr=createTableHeader(data)
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
