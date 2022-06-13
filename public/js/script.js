@@ -124,6 +124,12 @@ function createTableHeader(tabledata)
 function createHtmlElement(data)
 {
    var htmlTag= document.createElement(data.tag);
+   if(data.tag=='input')
+   {
+    htmlTag.addEventListener('change',evt=>{
+        evt.currentTarget.value = evt.currentTarget.value.toUpperCase();
+    });
+   }
    htmlTag.className=(data.className!= undefined) ? data.className : '';
    htmlTag.id=(data.id!= undefined) ? data.id : '';
    htmlTag.htmlFor=(data.for!= undefined) ? data.for : '';
