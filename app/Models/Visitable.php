@@ -59,7 +59,7 @@ class Visitable extends Model
         return $this->hasMany(EmployeeVisitable::class, "visitable_id");
     }
 
-    public function getRequiredDoctorData(string $editUrl, string $statusUrl, string $srNo): \stdClass
+    public function getRequiredDoctorData(string $editUrl, string $srNo, string $statusUrl=null): \stdClass
     {
         $doc = new \stdClass();
         $doc->name = $this->name;
