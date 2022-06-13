@@ -52,7 +52,6 @@ function showAdminLocationTable(mainContent){
         showLocationFormData({
             url:evt.currentTarget.dataset.url,
             csrf:evt.currentTarget.dataset.csrf});
-        initializeTypeChange();
         closePopUpForm();
         storePopUpForm();
     });
