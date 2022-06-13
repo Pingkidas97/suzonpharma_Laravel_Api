@@ -46,12 +46,12 @@ function showDoctorTable(mainContent){
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=doctor.editUrl;
         //end action
-        if(mainContent.doctors[0].length>0 && mainContent.doctors[0].statusUrl==undefined){
-            var tr=createTableBody([doctor.srNo,doctor['name'],doctor['email'],doctor['phone'],doctor.speciality,doctor['qualification'],img]) ;
+        if(doctor.statusUrl==undefined){
+            var tr=createTableBody([doctor.srNo,doctor.name,doctor.email,doctor.phone,doctor.speciality,doctor.qualification,img]) ;
         }
         else
         {
-            var tr=createTableBody([doctor.srNo,doctor['name'],doctor['email'],doctor['phone'],doctor.speciality,doctor.category,doctor['qualification'],outerDiv,img]) ;
+            var tr=createTableBody([doctor.srNo,doctor.name,doctor.email,doctor.phone,doctor.speciality,doctor.category,doctor.qualification,outerDiv,img]) ;
         }
 
 
