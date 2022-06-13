@@ -8,4 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class VisitableCategory extends Model
 {
     use HasFactory;
+
+    public function employeeVisitables(){
+        return $this->hasMany(EmployeeVisitable::class, "category_id");
+    }
 }
