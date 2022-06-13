@@ -74,11 +74,18 @@ class DoctorController extends Controller
     {
         $user = Auth::user();
         $date = Carbon::now()->subYears(22)->format("Y-m-d");
+        dump($request->location_id);
+        foreach ($request->location_id as $i => $location){
+            if($location == null){
+                unset($request->location_id[$i]);
+            }
+        }
+        dd($request->location_id);
         $rules = [
             'name' => 'required|string|max:255',
             'phone' => 'required|digits_between:10,15'/*|unique:visitables,phone'.(isset($doctor)?",".$doctor->id:"")*/,
-            'email' => 'required|email|max:255|unique:visitables,email' . (isset($doctor) ? "," . $doctor->id : ""),
-            'dob' => 'required|date|before:' . $date,
+            'email' => 'nullable|email|max:255|unique:visitables,email' . (isset($doctor) ? "," . $doctor->id : ""),
+            'dob' => 'nullable|date|before:' . $date,
             'anniversary' => 'nullable|date',
             'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:2' : "nullable",
             'speciality' => 'required|string|max:255',
@@ -172,16 +179,8 @@ class DoctorController extends Controller
         $doctors = null;
         if (get_class($user) == User::class) {
             $doctors = Visitable::all()->whereNotNull('doctor');
-            // foreach($doctors as $doctor)
-            // {
-            // $doctor->url = route("admin.doctor.show",$doctor);
-            // }
         } else {
             $doctors = $user->getAllDoctors();
-            // foreach($doctors as $doctor){
-
-            // $doctor->url = route("employee.doctor.show",$doctor);
-            // }
         }
 
         if ($search != null) {
@@ -199,13 +198,6 @@ class DoctorController extends Controller
         $lastno = ($page - 1) * $count;
         foreach ($doctors as $doctor) {
             $lastno ++;
-            // $doc = new \stdClass();
-            // $doc->name = $doctor->name;
-            // $doc->email = $doctor->email;
-            // $doc->phone = $doctor->phone;
-            // $doc->status = $doctor->status;
-            // $doc->category = $doctor->doctor->category;
-            // $doc->speciality = $doctor->doctor->speciality;
             if (get_class($user) == User::class) {
                 $editUrl = "admin.doctor.show";
                 $statusUrl = null;
