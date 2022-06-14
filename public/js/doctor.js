@@ -86,14 +86,16 @@ function showDoctorTable(mainContent){
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Doctor'});
     input.dataset.url=mainContent.storeUrl;
-    input.dataset.locations = JSON.stringify((mainContent.locations!=undefined)?mainContent.locations:"undefined") ;
+    input.dataset.locations = JSON.stringify((mainContent.locations!=undefined)?mainContent.locations:undefined) ;
     input.dataset.csrf=mainContent.csrf;
-    input.dataset.categories = JSON.stringify((mainContent.categories!=undefined)?mainContent.categories:"undefined") ;
+    input.dataset.categories = JSON.stringify((mainContent.categories!=undefined)?mainContent.categories:undefined) ;
+    input.dataset.employees = JSON.stringify((mainContent.employees!=undefined)?mainContent.employees:undefined) ;
 
     input.addEventListener("click", (evt)=>{
         showDoctorFormData({
             locations:JSON.parse(evt.currentTarget.dataset.locations),
             categories:JSON.parse(evt.currentTarget.dataset.categories),
+            employees:JSON.parse(evt.currentTarget.dataset.employees),
             url:evt.currentTarget.dataset.url,
             csrf:evt.currentTarget.dataset.csrf});
         closePopUpForm();
