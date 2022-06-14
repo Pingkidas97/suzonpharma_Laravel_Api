@@ -144,7 +144,7 @@ class LocationApiController extends Controller
     }
     
     public function getEmployeeLocation(Employee $employee){
-        return response()->json(["locations"=>$employee->getAllRequiredLocationData()],200);
+        return response()->json(["locations"=>$employee->getAllRequiredLocationData(),"type"=>"eachEmployeeLocationList"],200);
     }
 
     public function getLocationDoctors(Location $location){
