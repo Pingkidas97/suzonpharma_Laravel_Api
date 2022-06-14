@@ -400,6 +400,9 @@ class Employee extends Model
             "name",
             "id"
         ]);
+        $employees = $employees->filter(function ($value, $key) {
+            return $value->locations->count() > 0;
+        });
         foreach ($employees as $employee) {
             $employee->url = route("admin.employee.location", $employee);
         }
