@@ -350,7 +350,7 @@ function displayMainSection(mainContent){
             addEventTotoggle_button();
             editForm();
             initialiseTableSearchBox();
-            selectSidebar(document.querySelector("#EmployeeRole"));
+            selectSidebar(document.querySelector("#employeeRole"));
             break;
         case 'adminroleList':
             showRoleTable(mainContent);
