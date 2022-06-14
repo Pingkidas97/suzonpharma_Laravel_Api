@@ -178,7 +178,7 @@ class DoctorController extends Controller
         $doctor->save();
         $responseArray = $this->getDoctors($user, $request->page, strtolower($request->search));
         if (get_class($user) == Employee::class) {
-            if ($user->visitables->where("visitable_id", "=", $doctor->id)->first() == null) {
+            if ($user->visitables->where("visitable_id", "=", $doctor->id)->count() == 0) {
                 $user->visitables()->attach($visitable, [
                     "status" => 1,
                     "category_id" => $values["category_id"]
