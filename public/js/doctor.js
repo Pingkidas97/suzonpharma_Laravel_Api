@@ -346,3 +346,27 @@ function createNewRowEmployee(mainContent)
     tbody.appendChild(tr);
 
 }
+function eachEmployeeLocationList(mainContent){
+    let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
+            var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
+            fieldset.appendChild(label);
+            var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
+            let inp = createHtmlElement({tag:"input",type:"hidden",name:"location_id"});
+            inp.disabled = true;
+            fieldset.appendChild(inp);
+            fieldset.appendChild(div);
+            for (const i in mainContent.locations) {
+                let location = mainContent.locations[i];
+                var fieldsetdiv = createHtmlElement({tag:"div"});
+                    var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id["+i+"][]",type:"checkbox",id:"location"+location['id']})
+                    if((mainContent.selectEmployee!=undefined) && (mainContent.selectEmployee.indexOf(location['id']) !== -1)){
+                        checkbox.checked=true;
+                    }
+                    fieldsetdiv.appendChild(checkbox);
+                    var label=createHtmlElement({tag:"label",for:"location"+location['id'],innerText:location['name']})
+                    fieldsetdiv.appendChild(label);
+                div.appendChild(fieldsetdiv);
+
+            }
+            form.appendChild(fieldset);
+}

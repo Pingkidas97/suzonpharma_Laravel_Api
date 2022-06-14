@@ -558,6 +558,9 @@ function displayMainSection(mainContent){
         case "deesignationValuation":
             changeLocationForEmployee(mainContent);
             break;
+        case "eachEmployeeLocationList":
+            eachEmployeeLocationList(mainContent);
+            break;
     }
     if(mainContent.type!="login" && mainContent.type!='forgotPassword')
     {
