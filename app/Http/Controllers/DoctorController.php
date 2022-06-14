@@ -27,6 +27,7 @@ class DoctorController extends Controller
                 $responseArray["searchUrl"] = route("admin.doctor.show");
                 $responseArray["dashboardUrl"] = route("admin.dashboard");
                 $responseArray["storeUrl"] = route("admin.doctor.store");
+                $responseArray["employees"] = Employee::where("status",1)->get(["name","id"]);
             } else {
                 $locations = $user->getAllLocations();
                 $locs = collect();
