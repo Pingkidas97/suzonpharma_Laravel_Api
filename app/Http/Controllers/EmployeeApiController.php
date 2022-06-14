@@ -79,7 +79,7 @@ class EmployeeApiController extends Controller
             $location_type= Deesignation::all()->pluck('location_type')->first();
 
             return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),
-            'locations'=>Location::all(),"roles"=>Employeerole::all(),
+            'locations'=>Location::all(),"roles"=>Employeerole::all(),"employeeLocation"=>Utility::getEmployeeLocationTypeArray(),
             "designations"=>$dee,"managers"=>$emp,"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
