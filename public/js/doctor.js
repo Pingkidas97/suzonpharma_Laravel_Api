@@ -338,7 +338,7 @@ function createNewRowEmployee(mainContent)
     {
         document.getElementById('nullTd').remove();
     }
-    tr=createrow(mainContent, null);
+    tr=createrowEmployee(mainContent, null);
 
     tbody.appendChild(tr);
 
