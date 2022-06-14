@@ -136,7 +136,7 @@ function showDoctorFormData(mainContent)
     // form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.category),id:"Category",name:"category",type:"text",innerText:"Category"}));
     if(mainContent.view!="admin")
     {
-            if(mainContent.categories!=undefined)
+        if(mainContent.categories!=undefined)
         {
             form.appendChild(createFieldSet({tag:"select",value:((mainContent.doctor==undefined)?"":mainContent.doctor.category),id:"Category",name:"category_id",type:"date",innerText:"Category",list:mainContent.categories}));
 
@@ -289,6 +289,9 @@ function createrowEmployee(mainContent, location)
         i = location.id;
     }
     let selectLocation = createHtmlElement({tag:"select",name:'location_id['+i+']'});
+    let optionData = {tag:"option",value:element.id,innerText:"Select Employee"};
+    var option =createHtmlElement(optionData);
+    selectLocation.appendChild(option);
     for (const key in mainContent.employees) {
         if (Object.hasOwnProperty.call(mainContent.employees, key)) {
             object=mainContent.employees;
@@ -306,7 +309,7 @@ function createrowEmployee(mainContent, location)
         }
     }
 
-    let selectLocationType = createHtmlElement({tag:"select",name:'location_type['+i+']'});
+    let selectLocationType = createHtmlElement({tag:"span",name:'location['+i+']'});
     // for (const key in mainContent.employeeLocation) {
     //     if (Object.hasOwnProperty.call(mainContent.employeeLocation, key)) {
     //         object=mainContent.employeeLocation;
