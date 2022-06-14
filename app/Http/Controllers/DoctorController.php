@@ -54,6 +54,7 @@ class DoctorController extends Controller
             if (get_class($user) == User::class) {
                 $responseArray["dashboardUrl"] = route("admin.dashboard");
                 $responseArray["storeUrl"] = route("admin.doctor.store", $doctor);
+                $responseArray["employees"] = Employee::where("status",1)->get(["name","id"]);
             } else {
                 $responseArray["categories"] = VisitableCategory::all([
                     "id",
