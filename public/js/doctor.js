@@ -314,9 +314,10 @@ function createrowEmployee(mainContent, location)
     selectEmployee.addEventListener('change',function(evt){
         let element = createHtmlElement({tag:"a"});
             element.dataset.url = evt.target.selectedOptions[0].dataset.url;
+            element.dataset.srNo=i;
             CallForshowTable(element);
         });
-    let selectLocation = createHtmlElement({tag:"span",name:'location['+i+']'});
+    let selectLocation = createHtmlElement({tag:"span",name:'location['+i+']' , id:'Locationsection['+i+']'});
 
     var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
     img.addEventListener("click", (evt)=>{
@@ -348,7 +349,7 @@ function createNewRowEmployee(mainContent)
 }
 function eachEmployeeLocationList(mainContent){
     let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
-            var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
+            var label = createHtmlElement({tag:"label",for:"Location"});
             fieldset.appendChild(label);
             var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
             let inp = createHtmlElement({tag:"input",type:"hidden",name:"location_id"});
@@ -368,5 +369,5 @@ function eachEmployeeLocationList(mainContent){
                 div.appendChild(fieldsetdiv);
 
             }
-            form.appendChild(fieldset);
+            document.getElementById('Locationsection['+srNo+']').appendChild(fieldset);
 }
