@@ -301,6 +301,9 @@ function createrowEmployee(mainContent, location)
             //     optionData.selected = "1";
             // }
             var option =createHtmlElement(optionData);
+            if(object[key].url !== undefined){
+                option.dataset.url = object[key].url;
+            }
             if(location != null && element.id == location.id){
                 option.selected = true;
             }
@@ -338,7 +341,7 @@ function createNewRowEmployee(mainContent)
     {
         document.getElementById('nullTd').remove();
     }
-    tr=createrow(mainContent, null);
+    tr=createrowEmployee(mainContent, null);
 
     tbody.appendChild(tr);
 
