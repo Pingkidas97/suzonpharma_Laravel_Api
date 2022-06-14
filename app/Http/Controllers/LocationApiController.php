@@ -142,6 +142,10 @@ class LocationApiController extends Controller
 
         return ["locations"=>$locs,"pagination"=>Utility::getPagination($page, $lastPage, $parmeters, $routeName)];
     }
+    
+    public function getEmployeeLocation(Employee $employee){
+        return response()->json(["locations"=>$employee->getAllRequiredLocationData()],200);
+    }
 
     public function getLocationDoctors(Location $location){
         return response()->json(['Doctors'=>$location->getLocationDoctors(Auth::user()),"type"=>"locationDoctor"],200);
