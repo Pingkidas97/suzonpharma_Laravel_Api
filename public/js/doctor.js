@@ -289,7 +289,7 @@ function createrowEmployee(mainContent, location)
         i = location.id;
     }
     let selectLocation = createHtmlElement({tag:"select",name:'location_id['+i+']'});
-    let optionData = {tag:"option",value:element.id,innerText:"Select Employee"};
+    let optionData = {tag:"option",value:'',innerText:"Select Employee"};
     var option =createHtmlElement(optionData);
     selectLocation.appendChild(option);
     for (const key in mainContent.employees) {
