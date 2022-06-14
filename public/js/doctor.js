@@ -312,10 +312,10 @@ function createrowEmployee(mainContent, location)
         }
     }
     selectEmployee.addEventListener('change',function(evt){
-        let element = createHtmlElement({tag:"a"});
-            element.dataset.url = evt.target.selectedOptions[0].dataset.url;
-            element.dataset.srNo=i;
-            CallForshowTable(element);
+        // let element = createHtmlElement({tag:"a"});
+        //     element.dataset.url = evt.target.selectedOptions[0].dataset.url;
+
+            CallForshowTable(evt.target.selectedOptions[0]);
         });
     let selectLocation = createHtmlElement({tag:"span",name:'location['+i+']' , id:'Locationsection'+i});
 
@@ -369,5 +369,5 @@ function eachEmployeeLocationList(mainContent){
                 div.appendChild(fieldsetdiv);
 
             }
-            document.getElementById('Locationsection'+mainContent.srNo).appendChild(fieldset);
+            document.getElementById('Locationsection').appendChild(fieldset);
 }

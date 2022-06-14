@@ -591,6 +591,7 @@ function CallForshowTable(element)
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
         }
+        console.log(element.id);
         // window.sessionStorage.setItem("url", element.dataset.url);
         return response.json();
         })
