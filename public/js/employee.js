@@ -73,11 +73,13 @@ function showEmployeeTable(mainContent){
     input.dataset.designations = JSON.stringify(mainContent.designations) ;
     input.dataset.managers = JSON.stringify(mainContent.managers) ;
     input.dataset.csrf=mainContent.csrf;
+    input.dataset.employeeLocation = JSON.stringify(mainContent.employeeLocation) ;
     input.addEventListener("click", (evt)=>{
         showEmployeeFormData({
             locations:JSON.parse(evt.currentTarget.dataset.locations),
             designations:JSON.parse(evt.currentTarget.dataset.designations),
             managers:JSON.parse(evt.currentTarget.dataset.managers),
+            employeeLocation:JSON.parse(evt.currentTarget.dataset.employeeLocation),
             url:evt.currentTarget.dataset.url,
             csrf:evt.currentTarget.dataset.csrf});
         closePopUpForm();
