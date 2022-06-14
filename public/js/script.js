@@ -558,6 +558,9 @@ function displayMainSection(mainContent){
         case "deesignationValuation":
             changeLocationForEmployee(mainContent);
             break;
+        case "eachEmployeeLocationList":
+            eachEmployeeLocationList(mainContent);
+            break;
     }
     if(mainContent.type!="login" && mainContent.type!='forgotPassword')
     {
@@ -578,7 +581,7 @@ function CallForshowTable(element)
     myHeaders.append("X-Requested-With", "XMLHttpRequest");
     // alert(element.dataset.url);
     // alert(window.sessionStorage.getItem("api-token"));
-    fetch(element.dataset.url,{headers: myHeaders}).then(function(response) {
+    fetch(element.dataset.url,{headers: myHeaders}).then((response)=> {
         if (!response.ok) {
             if(response.status == 401){
                 window.sessionStorage.removeItem("api-token");
@@ -589,8 +592,8 @@ function CallForshowTable(element)
             }
         }
         // window.sessionStorage.setItem("url", element.dataset.url);
-        return response.json();
-        })
+       return response.json();
+    })
     .then(displayMainSection);
 
 }

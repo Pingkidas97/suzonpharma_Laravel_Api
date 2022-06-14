@@ -288,7 +288,7 @@ function createrowEmployee(mainContent, location)
     }else{
         i = location.id;
     }
-    let selectEmployee = createHtmlElement({tag:"select",id:'employee',name:'employee_id['+i+']'});
+    let selectEmployee = createHtmlElement({tag:"select",id:'employee'+i,name:'employee_id['+i+']'});
     let optionData = {tag:"option",value:'',innerText:"Select Employee"};
     var option =createHtmlElement(optionData);
     selectEmployee.appendChild(option);
@@ -304,6 +304,7 @@ function createrowEmployee(mainContent, location)
             if(object[key].url !== undefined){
                 option.dataset.url = object[key].url;
             }
+            option.dataset.targetId = "Locationsection"+i;
             if(location != null && element.id == location.id){
                 option.selected = true;
             }
@@ -312,11 +313,10 @@ function createrowEmployee(mainContent, location)
         }
     }
     selectEmployee.addEventListener('change',function(evt){
-        let element = createHtmlElement({tag:"a"});
-            element.dataset.url = evt.target.selectedOptions[0].dataset.url;
-            CallForshowTable(element);
+            window.sessionStorage.setItem("targetElement", evt.currentTarget.selectedOptions[0].dataset.targetId );
+            CallForshowTable(evt.target.selectedOptions[0]);
         });
-    let selectLocation = createHtmlElement({tag:"span",name:'location['+i+']'});
+    let selectLocation = createHtmlElement({tag:"span",name:'location['+i+']' , id:'Locationsection'+i});
 
     var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
     img.addEventListener("click", (evt)=>{
@@ -345,4 +345,30 @@ function createNewRowEmployee(mainContent)
 
     tbody.appendChild(tr);
 
+}
+function eachEmployeeLocationList(mainContent){
+    let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
+            var label = createHtmlElement({tag:"label",for:"Location"});
+            fieldset.appendChild(label);
+            var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
+            let inp = createHtmlElement({tag:"input",type:"hidden",name:"location_id"});
+            inp.disabled = true;
+            fieldset.appendChild(inp);
+            fieldset.appendChild(div);
+            for (const i in mainContent.locations) {
+                let location = mainContent.locations[i];
+                var fieldsetdiv = createHtmlElement({tag:"div"});
+                    var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id["+i+"][]",type:"checkbox",id:"location"+location['id']})
+                    if((mainContent.selectEmployee!=undefined) && (mainContent.selectEmployee.indexOf(location['id']) !== -1)){
+                        checkbox.checked=true;
+                    }
+                    fieldsetdiv.appendChild(checkbox);
+                    var label=createHtmlElement({tag:"label",for:"location"+location['id'],innerText:location['name']})
+                    fieldsetdiv.appendChild(label);
+                div.appendChild(fieldsetdiv);
+
+            }
+            console.log(mainContent);
+            document.getElementById(window.sessionStorage.getItem("targetElement")).appendChild(fieldset);
+            window.sessionStorage.removeItem("targetElement");
 }
