@@ -369,5 +369,5 @@ function eachEmployeeLocationList(mainContent){
                 div.appendChild(fieldsetdiv);
 
             }
-            document.getElementById('Locationsection['+srNo+']').appendChild(fieldset);
+            document.getElementById('Locationsection['+mainContent.srNo+']').appendChild(fieldset);
 }
