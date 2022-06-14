@@ -181,7 +181,7 @@ function showDoctorFormData(mainContent)
                 employees:JSON.parse(evt.currentTarget.dataset.employees)});
                 // deleteRow();
         });
-        var tr=createTableHeader(['Location','Location Type',outerDiv]);
+        var tr=createTableHeader(['Employee','Location',outerDiv]);
         thead.appendChild(tr);
         table.appendChild(thead);
         var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
