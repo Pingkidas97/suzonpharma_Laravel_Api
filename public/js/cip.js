@@ -5,7 +5,7 @@ function showCipTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Email','Ph No.','associated_hospital','Status','Action']);
+    var tr=createTableHeader(['#','Name','Email','Ph No.','Associated Hospital','Status','Action']);
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
