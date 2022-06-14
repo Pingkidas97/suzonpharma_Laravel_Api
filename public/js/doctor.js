@@ -313,9 +313,7 @@ function createrowEmployee(mainContent, location)
         }
     }
     selectEmployee.addEventListener('change',function(evt){
-        // let element = createHtmlElement({tag:"a"});
-        //     element.dataset.url = evt.target.selectedOptions[0].dataset.url;
-
+            window.sessionStorage.setItem("targetElement", evt.currentTarget.selectedOptions[0].dataset.targetId );
             CallForshowTable(evt.target.selectedOptions[0]);
         });
     let selectLocation = createHtmlElement({tag:"span",name:'location['+i+']' , id:'Locationsection'+i});
@@ -371,5 +369,6 @@ function eachEmployeeLocationList(mainContent){
 
             }
             console.log(mainContent);
-            document.getElementById(mainContent.target).appendChild(fieldset);
+            document.getElementById(window.sessionStorage.getItem("targetElement")).appendChild(fieldset);
+            window.sessionStorage.removeItem("targetElement");
 }
