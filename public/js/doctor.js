@@ -288,7 +288,7 @@ function createrowEmployee(mainContent, location)
     }else{
         i = location.id;
     }
-    let selectEmployee = createHtmlElement({tag:"select",id:'employee',name:'employee_id['+i+']'});
+    let selectEmployee = createHtmlElement({tag:"select",id:'employee'+i,name:'employee_id['+i+']'});
     let optionData = {tag:"option",value:'',innerText:"Select Employee"};
     var option =createHtmlElement(optionData);
     selectEmployee.appendChild(option);
@@ -296,7 +296,7 @@ function createrowEmployee(mainContent, location)
         if (Object.hasOwnProperty.call(mainContent.employees, key)) {
             object=mainContent.employees;
             const element = object[key];
-            let optionData = {tag:"option",value:element.id,innerText:element.name};
+            let optionData = {tag:"option",id:"option"+i,value:element.id,innerText:element.name};
             // if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
             //     optionData.selected = "1";
             // }
