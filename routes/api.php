@@ -57,6 +57,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
         Route::prefix("location")->group(function(){
             Route::get('/{location?}',[LocationApiController::class,'showLocation'])->name("admin.location.show");
             Route::get('/{type}/parent',[LocationApiController::class,'getParentLocations'])->name("admin.location.getparents");
+            Route::get("/employee/{employee}",[LocationApiController::class, "getEmployeeLocation"])->name("admin.employee.location");
 
             //FOR STORING NEW LOCATION AND UPDATING STORING LOCATION
             Route::post('/store/{location?}',[LocationApiController::class,'storeLocation'])->name("admin.location.store");

@@ -65,8 +65,9 @@ class Employee extends Model
     {
         return $this->hasMany(Employee::class, "manager_id");
     }
-    
-    public function employeeVisitables(){
+
+    public function employeeVisitables()
+    {
         return $this->hasMany(EmployeeVisitable::class, "employee_id");
     }
 
@@ -95,7 +96,9 @@ class Employee extends Model
             if ($location->pivot->location_type != 3) {
                 $loc = $location->getLocationRequiredData();
                 $loc->location_type = Utility::getLocationTypeName($location->pivot->location_type);
-                $locations = $locations->concat([$loc]);
+                $locations = $locations->concat([
+                    $loc
+                ]);
             }
         }
         return $locations;
@@ -127,11 +130,18 @@ class Employee extends Model
             $allLocations = $allLocations->concat($subordinate->locations);
         }
         return $allLocations->unique("id");
-        // $allLocations = $this->headQuarter->getAllLocations();
-        // foreach ($this->subordinates as $subordinate) {
-        // $allLocations = $allLocations->concat($subordinate->getAllLocations());
-        // }
-        // return $allLocations;
+    }
+
+    public function getAllRequiredLocationData(): array
+    {
+        $locations = array();
+        foreach ($this->getAllLocations() as $location) {
+            $loc = new \stdClass();
+            $loc->id = $location->id;
+            $loc->name = $location->name;
+            $locations[] = $loc;
+        }
+        return $locations;
     }
 
     public function getAllCips(): Collection
@@ -382,5 +392,17 @@ class Employee extends Model
             ]);
         }
         return $loc;
+    }
+
+    public static function getDataForAdminVisitable(): Collection
+    {
+        $employees = Employee::where("status", 1)->get([
+            "name",
+            "id"
+        ]);
+        foreach ($employees as $employee) {
+            $employee->url = route("admin.employee.location", $employee);
+        }
+        return $employees;
     }
 }
