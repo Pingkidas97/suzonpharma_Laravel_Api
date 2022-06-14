@@ -172,7 +172,7 @@ function showEmployeeFormData(mainContent)
     table.appendChild(tbody);
     form.appendChild(table);
     let data = {locations:mainContent.locations,employeeLocation:mainContent.employeeLocation};
-    if(mainContent.employeeStoreLocation.length== 0){
+    if(mainContent.employeeStoreLocation==undefined || mainContent.employeeStoreLocation.length== 0){
         tr = createrow(data, null);
         tbody.appendChild(tr);
     }else{
