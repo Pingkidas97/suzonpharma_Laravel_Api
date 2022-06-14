@@ -296,7 +296,7 @@ function createrowEmployee(mainContent, location)
         if (Object.hasOwnProperty.call(mainContent.employees, key)) {
             object=mainContent.employees;
             const element = object[key];
-            let optionData = {tag:"option",id:"option"+i,value:element.id,innerText:element.name};
+            let optionData = {tag:"option",value:element.id,innerText:element.name};
             // if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
             //     optionData.selected = "1";
             // }
@@ -304,6 +304,7 @@ function createrowEmployee(mainContent, location)
             if(object[key].url !== undefined){
                 option.dataset.url = object[key].url;
             }
+            option.dataset.targetId = "Locationsection"+i;
             if(location != null && element.id == location.id){
                 option.selected = true;
             }
