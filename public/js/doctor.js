@@ -172,6 +172,38 @@ function showDoctorFormData(mainContent)
     }
 
 
+    var table = createHtmlElement({tag:"table",id:"EmployeeLocationTable",className:'table', style:'grid-column: 1/3', });
+    var thead = createHtmlElement({tag:"thead"});
+    var outerDiv = createHtmlElement({tag:"span",title:'Add More Location',innerText:'+ Add More',className:'addmoreLocation'});
+    outerDiv.dataset.employees = JSON.stringify(mainContent.employees) ;
+    outerDiv.addEventListener("click", (evt)=>{
+        createNewRowEmployee({
+            employees:JSON.parse(evt.currentTarget.dataset.employees)});
+            // deleteRow();
+    });
+    var tr=createTableHeader(['Location','Location Type',outerDiv]);
+    thead.appendChild(tr);
+    table.appendChild(thead);
+    var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
+    table.appendChild(tbody);
+    form.appendChild(table);
+    let data = {employees:mainContent.employees,employeeLocation:mainContent.employeeLocation};
+    if(mainContent.employeeStoreLocation==undefined || mainContent.employeeStoreLocation.length== 0){
+        tr = createrowEmployee(data, null);
+        tbody.appendChild(tr);
+    }
+    // else{
+    //     for (const key in mainContent.employeeStoreLocation) {
+    //         if (mainContent.employeeStoreLocation.hasOwnProperty.call(mainContent.employeeStoreLocation, key)) {
+    //             const location = mainContent.employeeStoreLocation[key];
+    //             tr = createrow(data, location);
+    //             tbody.appendChild(tr);
+    //         }
+    //     }
+    // }
+
+
+
 
     var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.doctor==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.doctor==undefined)?mainContent.url:mainContent.storeUrl);
@@ -242,4 +274,78 @@ function locationPopupForm(mainContent){
 
     div.appendChild(form);
     document.getElementsByTagName("body")[0].appendChild(div);
+}
+function createrow(mainContent, location)
+{
+    if(location == null){
+        var i=0;
+        while(document.getElementsByName('location_id['+i+']').length!=0)
+        {
+            i++;
+        }
+    }else{
+        i = location.id;
+    }
+    let selectLocation = createHtmlElement({tag:"select",name:'location_id['+i+']'});
+    for (const key in mainContent.employees) {
+        if (Object.hasOwnProperty.call(mainContent.employees, key)) {
+            object=mainContent.employees;
+            const element = object[key];
+            let optionData = {tag:"option",value:element.id,innerText:element.name};
+            // if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
+            //     optionData.selected = "1";
+            // }
+            var option =createHtmlElement(optionData);
+            if(location != null && element.id == location.id){
+                option.selected = true;
+            }
+            selectLocation.appendChild(option);
+
+        }
+    }
+
+    let selectLocationType = createHtmlElement({tag:"select",name:'location_type['+i+']'});
+    // for (const key in mainContent.employeeLocation) {
+    //     if (Object.hasOwnProperty.call(mainContent.employeeLocation, key)) {
+    //         object=mainContent.employeeLocation;
+    //         const element = object[key];
+    //         let optionData = {tag:"option",value:element.id,innerText:element.name};
+    //         // if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
+    //         //     optionData.selected = "1";
+    //         // }
+    //         var option =createHtmlElement(optionData);
+    //         if(location != null && location.location_type == element.name){
+    //             option.selected = true;
+    //         }
+    //         selectLocationType.appendChild(option);
+
+    //     }
+    // }
+    var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
+    img.addEventListener("click", (evt)=>{
+        evt.currentTarget.parentNode.parentNode.remove();
+        var tbody=document.getElementById('EmployeeLocationTableId');
+        if(tbody.children.length == 0)
+        {
+            var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
+            td.setAttribute("colspan", 3);
+            var tr=createHtmlElement({tag:"tr",id:'nullTd'});
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+        }
+    });
+    var tr=createTableBody([selectLocation,selectLocationType,img]) ;
+    return tr;
+}
+function createNewRowEmployee(mainContent)
+{
+    var tbody=document.getElementById('EmployeeLocationTableId');
+    if(document.getElementById('nullTd')!=undefined)
+    {
+        document.getElementById('nullTd').remove();
+    }
+    tr=createrow(mainContent, null);
+
+    tbody.appendChild(tr);
+
 }
