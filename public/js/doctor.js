@@ -369,6 +369,6 @@ function eachEmployeeLocationList(mainContent){
 
             }
             let span = document.getElementById(window.sessionStorage.getItem("targetElement"));
-            span.replace(fieldset, span.firstChild);
+            span.replaceChild(fieldset, span.firstChild);
             window.sessionStorage.removeItem("targetElement");
 }
