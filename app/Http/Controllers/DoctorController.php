@@ -27,7 +27,10 @@ class DoctorController extends Controller
                 $responseArray["searchUrl"] = route("admin.doctor.show");
                 $responseArray["dashboardUrl"] = route("admin.dashboard");
                 $responseArray["storeUrl"] = route("admin.doctor.store");
-                $responseArray["employees"] = Employee::where("status",1)->get(["name","id"]);
+                $responseArray["employees"] = Employee::where("status", 1)->get([
+                    "name",
+                    "id"
+                ]);
             } else {
                 $locations = $user->getAllLocations();
                 $locs = collect();
@@ -55,7 +58,10 @@ class DoctorController extends Controller
             if (get_class($user) == User::class) {
                 $responseArray["dashboardUrl"] = route("admin.dashboard");
                 $responseArray["storeUrl"] = route("admin.doctor.store", $doctor);
-                $responseArray["employees"] = Employee::where("status",1)->get(["name","id"]);
+                $responseArray["employees"] = Employee::where("status", 1)->get([
+                    "name",
+                    "id"
+                ]);
             } else {
                 $responseArray["categories"] = VisitableCategory::all([
                     "id",
@@ -74,9 +80,9 @@ class DoctorController extends Controller
                 $responseArray["selectLocation"] = $doctor->visitable->location->pluck('id');
             }
             $responseArray["type"] = "doctor";
-            $empVisitable = $doctor->visitable->employeeVisitable->where("employee_id","=",$user->id)->first();
+            $empVisitable = $doctor->visitable->employeeVisitable->where("employee_id", "=", $user->id)->first();
             $doc = $doctor->visitable->getDoctorDetails();
-            $doc->category = $empVisitable?$empVisitable->category_id:-1;
+            $doc->category = $empVisitable ? $empVisitable->category_id : - 1;
             $responseArray["doctor"] = $doc;
             return response()->json($responseArray, 200);
         }
@@ -171,17 +177,26 @@ class DoctorController extends Controller
         $doctor->visitable()->associate($visitable);
         $doctor->save();
         $responseArray = $this->getDoctors($user, $request->page, strtolower($request->search));
+        dd($user->visitables, $user->visitables->where("visitable_id", "=", $doctor->id),$doctor->id);
         if (get_class($user) == Employee::class) {
-            $user->visitables()->attach($visitable, [
-                "status" => 1,
-                "category_id" => $values["category_id"]
-            ]);
-            $responseArray["type"] = "doctorList";
-        } else {
-            $responseArray["type"] = "locationDoctorPopup";
-            $responseArray["employees"] = Employee::all();
-            $responseArray["locations"] = Location::all();
+            if ($user->visitables->where("visitable_id", "=", $doctor->id)->count() == 0) {
+                $user->visitables()->attach($visitable, [
+                    "status" => 1,
+                    "category_id" => $values["category_id"]
+                ]);
+            } else {
+                $user->visitables()->updateExistingPivot($visitable, [
+                    "status" => 1,
+                    "category_id" => $values["category_id"]
+                ]);
+            }
         }
+        $responseArray["type"] = "doctorList";
+        // } else {
+        // $responseArray["type"] = "locationDoctorPopup";
+        // $responseArray["employees"] = Employee::all();
+        // $responseArray["locations"] = Location::all();
+        // }
 
         $responseArray["url"] = route("employee.doctor.show");
         $responseArray["message"] = 'Great! Doctor Successfully Stored ';
