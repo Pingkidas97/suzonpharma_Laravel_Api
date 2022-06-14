@@ -593,7 +593,11 @@ function CallForshowTable(element)
         }
         // window.sessionStorage.setItem("url", element.dataset.url);
         let resp = response.json();
-        resp.target = element.dataset.targetId;
+        if(element.dataset.targetId != undefined){
+            resp.target = element.dataset.targetId;
+        }
+        console.log(resp + "\n");
+        console.log(element.dataset.targetId);
         return resp;
         })
     .then(displayMainSection);
