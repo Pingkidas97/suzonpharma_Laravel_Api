@@ -86,10 +86,10 @@ function showDoctorTable(mainContent){
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Doctor'});
     input.dataset.url=mainContent.storeUrl;
-    input.dataset.locations = JSON.stringify((mainContent.locations!=undefined)?mainContent.locations:" ") ;
+    input.dataset.locations = JSON.stringify((mainContent.locations!=undefined)?mainContent.locations:'undefined') ;
     input.dataset.csrf=mainContent.csrf;
-    input.dataset.categories = JSON.stringify((mainContent.categories!=undefined)?mainContent.categories:" ") ;
-    input.dataset.employees = JSON.stringify((mainContent.employees!=undefined)?mainContent.employees:" ") ;
+    input.dataset.categories = JSON.stringify((mainContent.categories!=undefined)?mainContent.categories:'undefined') ;
+    input.dataset.employees = JSON.stringify((mainContent.employees!=undefined)?mainContent.employees:'undefined') ;
 
     input.addEventListener("click", (evt)=>{
         showDoctorFormData({
@@ -132,14 +132,14 @@ function showDoctorFormData(mainContent)
 
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.speciality),id:"Speciality",name:"speciality",type:"text",innerText:"Speciality"}));
     // form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.category),id:"Category",name:"category",type:"text",innerText:"Category"}));
-    if(mainContent.categories!=undefined || mainContent.categories!=" ")
+    if(mainContent.categories!=undefined || mainContent.categories!='undefined')
     {
         form.appendChild(createFieldSet({tag:"select",value:((mainContent.doctor==undefined)?"":mainContent.doctor.category),id:"Category",name:"category_id",type:"date",innerText:"Category",list:mainContent.categories}));
 
     }
 
 
-    if(mainContent.locations!=undefined || mainContent.locations!=" ")
+    if(mainContent.locations!=undefined || mainContent.locations!='undefined')
     {
        let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
         var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
