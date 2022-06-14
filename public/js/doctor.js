@@ -317,7 +317,7 @@ function createrowEmployee(mainContent, location)
             element.dataset.srNo=i;
             CallForshowTable(element);
         });
-    let selectLocation = createHtmlElement({tag:"span",name:'location['+i+']' , id:'Locationsection['+i+']'});
+    let selectLocation = createHtmlElement({tag:"span",name:'location['+i+']' , id:'Locationsection'+i});
 
     var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
     img.addEventListener("click", (evt)=>{
@@ -369,5 +369,5 @@ function eachEmployeeLocationList(mainContent){
                 div.appendChild(fieldsetdiv);
 
             }
-            document.getElementById('Locationsection['+mainContent.srNo+']').appendChild(fieldset);
+            document.getElementById('Locationsection'+mainContent.srNo).appendChild(fieldset);
 }
