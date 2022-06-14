@@ -596,6 +596,7 @@ function CallForshowTable(element)
         if(element.dataset.targetId != undefined){
             resp.target = element.dataset.targetId;
         }
+        console.log(response+"\n");
         console.log(resp + "\n");
         console.log(element.dataset.targetId);
         return resp;
