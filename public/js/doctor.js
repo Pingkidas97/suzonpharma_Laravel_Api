@@ -171,36 +171,38 @@ function showDoctorFormData(mainContent)
 
     }
 
+    if(mainContent.view=="admin"){
+        var table = createHtmlElement({tag:"table",id:"EmployeeLocationTable",className:'table', style:'grid-column: 1/3', });
+        var thead = createHtmlElement({tag:"thead"});
+        var outerDiv = createHtmlElement({tag:"span",title:'Add More Location',innerText:'+ Add More',className:'addmoreLocation'});
+        outerDiv.dataset.employees = JSON.stringify(mainContent.employees) ;
+        outerDiv.addEventListener("click", (evt)=>{
+            createNewRowEmployee({
+                employees:JSON.parse(evt.currentTarget.dataset.employees)});
+                // deleteRow();
+        });
+        var tr=createTableHeader(['Location','Location Type',outerDiv]);
+        thead.appendChild(tr);
+        table.appendChild(thead);
+        var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
+        table.appendChild(tbody);
+        form.appendChild(table);
+        let data = {employees:mainContent.employees,employeeLocation:mainContent.employeeLocation};
+        if(mainContent.employeeStoreLocation==undefined || mainContent.employeeStoreLocation.length== 0){
+            tr = createrowEmployee(data, null);
+            tbody.appendChild(tr);
+        }
+        // else{
+        //     for (const key in mainContent.employeeStoreLocation) {
+        //         if (mainContent.employeeStoreLocation.hasOwnProperty.call(mainContent.employeeStoreLocation, key)) {
+        //             const location = mainContent.employeeStoreLocation[key];
+        //             tr = createrow(data, location);
+        //             tbody.appendChild(tr);
+        //         }
+        //     }
+        // }
 
-    var table = createHtmlElement({tag:"table",id:"EmployeeLocationTable",className:'table', style:'grid-column: 1/3', });
-    var thead = createHtmlElement({tag:"thead"});
-    var outerDiv = createHtmlElement({tag:"span",title:'Add More Location',innerText:'+ Add More',className:'addmoreLocation'});
-    outerDiv.dataset.employees = JSON.stringify(mainContent.employees) ;
-    outerDiv.addEventListener("click", (evt)=>{
-        createNewRowEmployee({
-            employees:JSON.parse(evt.currentTarget.dataset.employees)});
-            // deleteRow();
-    });
-    var tr=createTableHeader(['Location','Location Type',outerDiv]);
-    thead.appendChild(tr);
-    table.appendChild(thead);
-    var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
-    table.appendChild(tbody);
-    form.appendChild(table);
-    let data = {employees:mainContent.employees,employeeLocation:mainContent.employeeLocation};
-    if(mainContent.employeeStoreLocation==undefined || mainContent.employeeStoreLocation.length== 0){
-        tr = createrowEmployee(data, null);
-        tbody.appendChild(tr);
     }
-    // else{
-    //     for (const key in mainContent.employeeStoreLocation) {
-    //         if (mainContent.employeeStoreLocation.hasOwnProperty.call(mainContent.employeeStoreLocation, key)) {
-    //             const location = mainContent.employeeStoreLocation[key];
-    //             tr = createrow(data, location);
-    //             tbody.appendChild(tr);
-    //         }
-    //     }
-    // }
 
 
 
@@ -275,7 +277,7 @@ function locationPopupForm(mainContent){
     div.appendChild(form);
     document.getElementsByTagName("body")[0].appendChild(div);
 }
-function createrow(mainContent, location)
+function createrowEmployee(mainContent, location)
 {
     if(location == null){
         var i=0;
