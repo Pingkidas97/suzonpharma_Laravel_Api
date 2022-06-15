@@ -104,7 +104,7 @@ class CipController extends Controller
             'associated_hospital' => 'required|string|max:255',
             'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:' . $count : "nullable",
             'category_id' => (get_class($user) == Employee::class) ? 'required|integer|exists:visitable_categories,id' : "",
-            "location_id.*" => (get_class($user) == Employee::class) ? "required|integer|exists:locations,id|integer" : ""
+            "location_id.*" => (get_class($user) == Employee::class) ? "nullable|integer|exists:locations,id|integer" : ""
         ];
         $values = $request->validate($rules);
 
