@@ -105,7 +105,6 @@ class Visitable extends Model
         if(get_class($user) == User::class){
             $employees = array();
             foreach ($this->employees as $employee){
-                dd($employee, $this->employees);
                 $emp = new \stdClass();
                 $emp->id = $employee->id;
                 $locs = array();
@@ -114,6 +113,7 @@ class Visitable extends Model
                 }
                 $emp->locations = $locs;
                 $employees[] = $emp;
+                dd($employee, $emp, $employees);
             }
             $doc->employees = $employees;
         }else{
