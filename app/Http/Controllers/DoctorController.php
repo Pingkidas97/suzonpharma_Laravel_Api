@@ -89,7 +89,7 @@ class DoctorController extends Controller
         $date = Carbon::now()->subYears(22)->format("Y-m-d");
         $count = 0;
         // dump($request->location_id);
-        foreach ($request->location_id as $i => $location) {
+        foreach ($request->location_id as $location) {
             if ($location != null) {
                 $count ++;
             }

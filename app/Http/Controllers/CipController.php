@@ -50,8 +50,7 @@ class CipController extends Controller
         }
         if (get_class($user) == User::class || $user->getAllCips()
             ->pluck('id')
-            ->contains($cip->id)) 
-        {
+            ->contains($cip->id)) {
             if (get_class($user) == User::class) {
                 $responseArray["dashboardUrl"] = route("admin.dashboard");
                 $responseArray["storeUrl"] = route("admin.cip.store", $cip);
@@ -85,6 +84,16 @@ class CipController extends Controller
     {
         $user = Auth::user();
         $date = Carbon::now()->subYears(18)->format("Y-m-d");
+        foreach ($request->location_id as $location) {
+            if ($location != null) {
+                $count ++;
+            }
+        }
+        if ($count > 1) {
+            $count = 1;
+        } else {
+            $count = count($request->location_id);
+        }
         $rules = [
             'name' => 'required|string|max:255',
             'phone' => 'required|digits_between:10,15'/*|unique:visitables,phone'.(isset($cip)?",".$cip->id:"")*/,
@@ -92,7 +101,8 @@ class CipController extends Controller
             'dob' => 'required|date|before:' . $date,
             'anniversary' => 'nullable|date',
             'associated_hospital' => 'required|string|max:255',
-            'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:1' : "nullable",
+            'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:' . $count : "nullable",
+            'category_id' => (get_class($user) == Employee::class) ? 'required|integer|exists:visitable_categories,id' : "",
             "location_id.*" => (get_class($user) == Employee::class) ? "required|integer|exists:locations,id|integer" : ""
         ];
         $values = $request->validate($rules);
@@ -110,24 +120,24 @@ class CipController extends Controller
                     ], 422);
                 }
             }
-            foreach ($values["location_id"] as $key => $value) {
-                $parentLocation = Location::find($value);
-                if ($parentLocation->type == 1) {
-                    return response()->json([
-                        'message' => "The given data was invalid.",
-                        "errors" => [
-                            "location_id" => "You cannot select Region as a location "
-                        ]
-                    ], 422);
-                }
-            }
+            // foreach ($values["location_id"] as $key => $value) {
+            // $parentLocation = Location::find($value);
+            // if ($parentLocation->type == 1) {
+            // return response()->json([
+            // 'message' => "The given data was invalid.",
+            // "errors" => [
+            // "location_id" => "You cannot select Region as a location "
+            // ]
+            // ], 422);
+            // }
+            // }
         }
 
         if ($cip == null) {
             $cip = new Cip();
             $visitable = new Visitable();
         } else {
-            $visitable = Visitable::find($cip->id);
+            $visitable = $cip->visitable;
         }
 
         $visitable->name = $values["name"];
@@ -150,12 +160,19 @@ class CipController extends Controller
         $cip->save();
         $responseArray = $this->getCips($user, $request->page, strtolower($request->search));
         if (get_class($user) == Employee::class) {
-            $responseArray["type"] = "cipList";
-        } else {
-            $responseArray["type"] = "locationCipPopup";
-            $responseArray["employees"] = Employee::all();
-            $responseArray["locations"] = Location::all();
+            if ($user->visitables->where("id", "=", $visitable->id)->count() == 0) {
+                $user->visitables()->attach($visitable, [
+                    "status" => 1,
+                    "category_id" => $values["category_id"]
+                ]);
+            } else {
+                $user->visitables()->updateExistingPivot($visitable, [
+                    "status" => 1,
+                    "category_id" => $values["category_id"]
+                ]);
+            }
         }
+        $responseArray["type"] = "cipList";
         $responseArray["url"] = route("employee.cip.show");
 
         $responseArray["message"] = 'Great! Cip Successfully Store ';
