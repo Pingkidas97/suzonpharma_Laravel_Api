@@ -113,9 +113,9 @@ class Visitable extends Model
                 }
                 $emp->locations = $locs;
                 $employees[] = $emp;
-                dd($employee, $emp, $employees);
             }
             $doc->employees = $employees;
+                dd($doc, $employees);
         }else{
             $locations = array();
             foreach ($this->location->whereIn("id", $user->locations->pluck("id")->all()) as $location){
