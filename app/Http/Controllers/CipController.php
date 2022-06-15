@@ -98,8 +98,8 @@ class CipController extends Controller
         $rules = [
             'name' => 'required|string|max:255',
             'phone' => 'required|digits_between:10,15'/*|unique:visitables,phone'.(isset($cip)?",".$cip->id:"")*/,
-            'email' => 'required|email|max:255|unique:visitables,email' . (isset($cip) ? "," . $cip->id : ""),
-            'dob' => 'required|date|before:' . $date,
+            'email' => 'nullable|email|max:255|unique:visitables,email' . (isset($cip) ? "," . $cip->id : ""),
+            'dob' => 'nullable|date|before:' . $date,
             'anniversary' => 'nullable|date',
             'associated_hospital' => 'required|string|max:255',
             'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:' . $count : "nullable",
