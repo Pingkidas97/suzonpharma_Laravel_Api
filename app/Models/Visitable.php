@@ -17,10 +17,9 @@ class Visitable extends Model
         'dob'
     ];
 
-//     protected $with = [
-//         "location"
-//     ];
-
+    // protected $with = [
+    // "location"
+    // ];
     public function location()
     {
         return $this->belongsToMany(Location::class);
@@ -59,18 +58,18 @@ class Visitable extends Model
         return $this->hasMany(EmployeeVisitable::class, "visitable_id");
     }
 
-    public function getRequiredDoctorData(string $editUrl, string $srNo, string $statusUrl=null): \stdClass
+    public function getRequiredDoctorData(string $editUrl, string $srNo, string $statusUrl = null): \stdClass
     {
         $doc = new \stdClass();
         $doc->name = $this->name;
-        $doc->email = $this->email??"N.A.";
+        $doc->email = $this->email ?? "N.A.";
         $doc->phone = $this->phone;
         // $doc->status = $this->status;
         // $doc->category = $this->doctor->category;
         $doc->speciality = $this->doctor->speciality;
         $doc->qualification = $this->doctor->qualification;
         $doc->editUrl = route($editUrl, $this);
-        if(isset($statusUrl)){
+        if (isset($statusUrl)) {
             $doc->statusUrl = route($statusUrl, $this);
         }
         $doc->srNo = $srNo;
@@ -95,31 +94,32 @@ class Visitable extends Model
     {
         $doc = new \stdClass();
         $doc->name = $this->name;
-        $doc->email = $this->email??"";
+        $doc->email = $this->email ?? "N.A.";
         $doc->phone = $this->phone;
         $doc->anniversary = $this->anniversary;
         $doc->dob = $this->dob;
-//         $doc->category = $this->doctor->category;
+        // $doc->category = $this->doctor->category;
         $doc->speciality = $this->doctor->speciality;
         $doc->qualification = $this->doctor->qualification;
-        if(get_class($user) == User::class){
+        if (get_class($user) == User::class) {
             $employees = array();
-            foreach ($this->employees as $employee){
+            foreach ($this->employees as $employee) {
                 $emp = new \stdClass();
                 $emp->id = $employee->id;
                 $emp->category = $employee->pivot->category_id;
                 $locs = array();
-                foreach ($this->location->whereIn("id", $employee->locations->pluck("id")->all()) as $location){
-                    $locs[] = $location->id; 
+                foreach ($this->location->whereIn("id", $employee->locations->pluck("id")
+                    ->all()) as $location) {
+                    $locs[] = $location->id;
                 }
                 $emp->locations = $locs;
                 $employees[] = $emp;
             }
             $doc->employees = $employees;
-                dd($doc, $employees);
-        }else{
+        } else {
             $locations = array();
-            foreach ($this->location->whereIn("id", $user->locations->pluck("id")->all()) as $location){
+            foreach ($this->location->whereIn("id", $user->locations->pluck("id")
+                ->all()) as $location) {
                 $locations[] = $location->id;
             }
             $doc->locations = $locations;
