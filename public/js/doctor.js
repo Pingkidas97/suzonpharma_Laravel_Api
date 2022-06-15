@@ -368,7 +368,11 @@ function eachEmployeeLocationList(mainContent){
                 div.appendChild(fieldsetdiv);
 
             }
-            console.log(mainContent);
-            document.getElementById(window.sessionStorage.getItem("targetElement")).appendChild(fieldset);
+            let span = document.getElementById(window.sessionStorage.getItem("targetElement"));
+            if(span.firstChild == undefined){
+                span.appendChild(fieldset);
+            }else{
+                span.replaceChild(fieldset, span.firstChild);
+            }
             window.sessionStorage.removeItem("targetElement");
 }
