@@ -76,8 +76,8 @@ class DoctorController extends Controller
             }
             $responseArray["type"] = "doctor";
             $empVisitable = $doctor->visitable->employeeVisitable->where("employee_id", "=", $user->id)->first();
-            $doc = $doctor->visitable->getDoctorDetails();
-            $doc->category = $empVisitable ? $empVisitable->category_id : - 1;
+            $doc = $doctor->visitable->getDoctorDetails($user);
+//             $doc->category = $empVisitable ? $empVisitable->category_id : - 1;
             $responseArray["doctor"] = $doc;
             return response()->json($responseArray, 200);
         }

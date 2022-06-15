@@ -91,7 +91,7 @@ class Visitable extends Model
         return $cip;
     }
 
-    public function getDoctorDetails(): \stdClass
+    public function getDoctorDetails($user): \stdClass
     {
         $doc = new \stdClass();
         $doc->name = $this->name;
@@ -102,6 +102,26 @@ class Visitable extends Model
 //         $doc->category = $this->doctor->category;
         $doc->speciality = $this->doctor->speciality;
         $doc->qualification = $this->doctor->qualification;
+        if(get_class($user) == User::class){
+            $employees = array();
+            foreach ($this->employees as $employee){
+                $emp = new \stdClass();
+                $emp->id = $employee->id;
+                $locs = array();
+                foreach ($this->location->whereIn("id", $employee->locations->pluck("id")->all()) as $location){
+                    $locs[] = $location->id; 
+                }
+                $emp->locations = $locs;
+                $employees[] = $emp;
+            }
+            $doc->employees = $employees;
+        }else{
+            $locations = array();
+            foreach ($this->location->whereIn("id", $user->locations->pluck("id")->all()) as $location){
+                $locations[] = $location->id;
+            }
+            $doc->locations = $locations;
+        }
         return $doc;
     }
 
