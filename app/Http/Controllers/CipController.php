@@ -84,6 +84,7 @@ class CipController extends Controller
     {
         $user = Auth::user();
         $date = Carbon::now()->subYears(18)->format("Y-m-d");
+        $count = 0;
         foreach ($request->location_id as $location) {
             if ($location != null) {
                 $count ++;
