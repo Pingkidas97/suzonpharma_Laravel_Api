@@ -21,13 +21,13 @@ class Employee extends Model
         'status'
     ];
 
-    protected $with = [
-        "creator",
-        "headQuarter",
-        "locations",
-        "designation",
-        "manager"
-    ];
+//     protected $with = [
+//         "creator",
+//         "headQuarter",
+//         "locations",
+//         "designation",
+//         "manager"
+//     ];
 
     public function creator()
     {
