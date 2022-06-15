@@ -107,6 +107,7 @@ class Visitable extends Model
             foreach ($this->employees as $employee){
                 $emp = new \stdClass();
                 $emp->id = $employee->id;
+                $emp->category = $employee->pivot->category_id;
                 $locs = array();
                 foreach ($this->location->whereIn("id", $employee->locations->pluck("id")->all()) as $location){
                     $locs[] = $location->id; 
