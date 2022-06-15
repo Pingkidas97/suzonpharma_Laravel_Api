@@ -17,9 +17,9 @@ class Visitable extends Model
         'dob'
     ];
 
-    protected $with = [
-        "location"
-    ];
+//     protected $with = [
+//         "location"
+//     ];
 
     public function location()
     {
