@@ -82,10 +82,12 @@ class Visitable extends Model
         $cip->name = $this->name;
         $cip->email = $this->email;
         $cip->phone = $this->phone;
-        $cip->status = $this->status;
+        // $cip->status = $this->status;
         $cip->associated_hospital = $this->cip->associated_hospital;
         $cip->editUrl = route($editUrl, $this);
-        $cip->statusUrl = route($statusUrl, $this);
+        if (isset($statusUrl)) {
+            $cip->statusUrl = route($statusUrl, $this);
+        }
         $cip->srNo = $srNo;
         return $cip;
     }
@@ -102,40 +104,51 @@ class Visitable extends Model
         $doc->speciality = $this->doctor->speciality;
         $doc->qualification = $this->doctor->qualification;
         if (get_class($user) == User::class) {
-            $employees = array();
-            foreach ($this->employees as $employee) {
-                $emp = new \stdClass();
-                $emp->id = $employee->id;
-                $emp->category = $employee->pivot->category_id;
-                $locs = array();
-                foreach ($this->location->whereIn("id", $employee->locations->pluck("id")
-                    ->all()) as $location) {
-                    $locs[] = $location->id;
-                }
-                $emp->locations = $locs;
-                $employees[] = $emp;
-            }
-            $doc->employees = $employees;
+            $doc->employees = $this->getAdminVisitableEmployeeDetails();
         } else {
-            $locations = array();
-            foreach ($this->location->whereIn("id", $user->locations->pluck("id")
-                ->all()) as $location) {
-                $locations[] = $location->id;
-            }
-            $doc->locations = $locations;
+            $doc->locations = $this->getEmployeeLocationDetails($user);
         }
         return $doc;
     }
 
-    public function getCipDetails(): \stdClass
+    public function getCipDetails($user): \stdClass
     {
         $cip = new \stdClass();
         $cip->name = $this->name;
-        $cip->email = $this->email;
+        $cip->email = $this->email ?? "N.A.";
         $cip->phone = $this->phone;
         $cip->anniversary = $this->anniversary;
         $cip->dob = $this->dob;
         $cip->associated_hospital = $this->cip->associated_hospital;
+        if (get_class($user) == User::class) {
+
+            $cip->employees = $this->getAdminVisitableEmployeeDetails();
+        } else {
+            $cip->locations = $this->getEmployeeLocationDetails($user);
+        }
         return $cip;
+    }
+
+    private function getAdminVisitableEmployeeDetails()
+    {
+        $employees = array();
+        foreach ($this->employees as $employee) {
+            $emp = new \stdClass();
+            $emp->id = $employee->id;
+            $emp->category = $employee->pivot->category_id;
+            $emp->locations = $this->getEmployeeLocationDetails($employee);
+            $employees[] = $emp;
+        }
+        return $employees;
+    }
+
+    private function getEmployeeLocationDetails(Employee $employee)
+    {
+        $locs = array();
+        foreach ($this->location->whereIn("id", $employee->locations->pluck("id")
+            ->all()) as $location) {
+            $locs[] = $location->id;
+        }
+        return $locs;
     }
 }

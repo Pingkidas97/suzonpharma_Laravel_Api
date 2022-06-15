@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Cip;
@@ -8,6 +7,7 @@ use App\Models\Employee;
 use App\Models\Location;
 use App\Models\Utility;
 use App\Models\Visitable;
+use App\Models\VisitableCategory;
 use Carbon\Carbon;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
@@ -15,117 +15,120 @@ use Illuminate\Support\Facades\Auth;
 
 class CipController extends Controller
 {
-    public function showCip(Request $request, Cip $cip=null)
+
+    public function showCip(Request $request, Cip $cip = null)
     {
         $user = Auth::user();
-        if($cip==null)
-        {
+        if ($cip == null) {
             $responseArray = $this->getCips($user, $request->page, strtolower($request->search));
             $responseArray["type"] = "cipList";
-            if(get_class($user) == User::class)
-            {
+            if (get_class($user) == User::class) {
                 $responseArray["searchUrl"] = route("admin.cip.show");
-                $responseArray["dashboardUrl"]=route("admin.dashboard");
-                $responseArray["storeUrl"]=route("admin.cip.store");
-            }
-            else
-            {
-                $locations=$user->getAllLocations();
+                $responseArray["dashboardUrl"] = route("admin.dashboard");
+                $responseArray["storeUrl"] = route("admin.cip.store");
+                $responseArray["employees"] = Employee::getDataForAdminVisitable();
+            } else {
+                $locations = $user->getAllLocations();
                 $locs = collect();
-                foreach($locations as $locaction){
-                    $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
+                foreach ($locations as $locaction) {
+                    $locs = $locs->concat([
+                        $locaction->getRequiredDataForVisitable("")
+                    ]);
                 }
-                $responseArray["locations"]=$locs;
-                $responseArray["dashboardUrl"]=route("employee.dashboard");
-                $responseArray["storeUrl"]=route("employee.cip.store");
+                $responseArray["categories"] = VisitableCategory::all([
+                    "id",
+                    "name"
+                ]);
+                $responseArray["locations"] = $locs;
+                $responseArray["dashboardUrl"] = route("employee.dashboard");
+                $responseArray["storeUrl"] = route("employee.cip.store");
                 $responseArray["searchUrl"] = route("employee.cip.show");
             }
-            $responseArray["search"]=$request->search;
-            $responseArray["csrf"]=csrf_token();
-            return response()->json($responseArray,200);
+            $responseArray["search"] = $request->search;
+            $responseArray["csrf"] = csrf_token();
+            return response()->json($responseArray, 200);
         }
-        if(get_class($user) == User::class || $user->getAllCips()->pluck('id')->contains($cip->id))
-
+        if (get_class($user) == User::class || $user->getAllCips()
+            ->pluck('id')
+            ->contains($cip->id)) 
         {
-            if(get_class($user) == User::class)
-            {
-                $responseArray["dashboardUrl"]=route("admin.dashboard");
-                $responseArray["storeUrl"]=route("admin.cip.store",$cip);
-            }
-            else
-            {
-                $locations=$user->getAllLocations();
+            if (get_class($user) == User::class) {
+                $responseArray["dashboardUrl"] = route("admin.dashboard");
+                $responseArray["storeUrl"] = route("admin.cip.store", $cip);
+                $responseArray["employees"] = Employee::getDataForAdminVisitable();
+                $responseArray["view"] = "admin";
+            } else {
+                $responseArray["categories"] = VisitableCategory::all([
+                    "id",
+                    "name"
+                ]);
+                $locations = $user->getAllLocations();
                 $locs = collect();
-                foreach($locations as $locaction){
-                    $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
+                foreach ($locations as $locaction) {
+                    $locs = $locs->concat([
+                        $locaction->getRequiredDataForVisitable("")
+                    ]);
                 }
-                $responseArray["locations"]=$locs;
-                $responseArray["dashboardUrl"]=route("employee.dashboard");
-                $responseArray["storeUrl"]=route("employee.cip.store",$cip);
-                $responseArray["selectLocation"]=$cip->visitable->location->pluck('id');
+                $responseArray["locations"] = $locs;
+                $responseArray["dashboardUrl"] = route("employee.dashboard");
+                $responseArray["storeUrl"] = route("employee.cip.store", $cip);
+                $responseArray["selectLocation"] = $cip->visitable->location->pluck('id');
             }
             $responseArray["type"] = "cip";
-            $responseArray["cip"] = $cip->visitable->getCipDetails();
-            return response()->json($responseArray,200);
+            $responseArray["cip"] = $cip->visitable->getCipDetails($user);
+            return response()->json($responseArray, 200);
         }
         throw new AuthorizationException("You are not authorised to view this cip");
     }
 
-    public function storeCip(Request $request ,Cip $cip=null)
+    public function storeCip(Request $request, Cip $cip = null)
     {
         $user = Auth::user();
         $date = Carbon::now()->subYears(18)->format("Y-m-d");
-        $rules=[
+        $rules = [
             'name' => 'required|string|max:255',
             'phone' => 'required|digits_between:10,15'/*|unique:visitables,phone'.(isset($cip)?",".$cip->id:"")*/,
-            'email' => 'required|email|max:255|unique:visitables,email'.(isset($cip)?",".$cip->id:""),
-            'dob'=> 'required|date|before:'.$date,
-            'anniversary'=> 'nullable|date',
-            'associated_hospital'=> 'required|string|max:255',
-            'location_id'=> (get_class($user) == Employee::class)?'required|array|max:1':"nullable",
-            "location_id.*"=>(get_class($user) == Employee::class)?"required|integer|exists:locations,id|integer":"",
-
+            'email' => 'required|email|max:255|unique:visitables,email' . (isset($cip) ? "," . $cip->id : ""),
+            'dob' => 'required|date|before:' . $date,
+            'anniversary' => 'nullable|date',
+            'associated_hospital' => 'required|string|max:255',
+            'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:1' : "nullable",
+            "location_id.*" => (get_class($user) == Employee::class) ? "required|integer|exists:locations,id|integer" : ""
         ];
         $values = $request->validate($rules);
 
-        if(get_class($user) == Employee::class)
-        {
+        if (get_class($user) == Employee::class) {
             foreach ($values["location_id"] as $key => $value) {
-                if(!$user->getAllLocations()->pluck("id")->contains($value)){
-                   return response()->json([
-                       'message'=>"The given data was invalid.",
-                       "errors"=>[
-                           "location_id.". $key=>"You cannot use this location ",
-                       ],],422);
-               }
-
-           }
-           foreach ($values["location_id"] as $key => $value) {
-                $parentLocation = Location::find($value);
-                if($parentLocation->type ==1)
-                    {
-                        return response()->json([
-                            'message'=>"The given data was invalid.",
-                            "errors"=>[
-                                "location_id"=>"You cannot select Region as a location ",
-                            ],],422);
-                    }
+                if (! $user->getAllLocations()
+                    ->pluck("id")
+                    ->contains($value)) {
+                    return response()->json([
+                        'message' => "The given data was invalid.",
+                        "errors" => [
+                            "location_id." . $key => "You cannot use this location "
+                        ]
+                    ], 422);
+                }
             }
-
+            foreach ($values["location_id"] as $key => $value) {
+                $parentLocation = Location::find($value);
+                if ($parentLocation->type == 1) {
+                    return response()->json([
+                        'message' => "The given data was invalid.",
+                        "errors" => [
+                            "location_id" => "You cannot select Region as a location "
+                        ]
+                    ], 422);
+                }
+            }
         }
 
-
-        if($cip==null)
-        {
-            $cip = new Cip;
-            $visitable=new Visitable;
-
+        if ($cip == null) {
+            $cip = new Cip();
+            $visitable = new Visitable();
+        } else {
+            $visitable = Visitable::find($cip->id);
         }
-        else
-        {
-            $visitable=Visitable::find($cip->id );
-        }
-
 
         $visitable->name = $values["name"];
         $visitable->phone = $values["phone"];
@@ -133,80 +136,87 @@ class CipController extends Controller
         $visitable->anniversary = $values["anniversary"];
         $visitable->email = $values["email"];
         $visitable->save();
-        if(get_class($user) == Employee::class)
-        {
-            foreach($user->headQuarter->getAllLocations() as $id)
-            {
+        if (get_class($user) == Employee::class) {
+            foreach ($user->headQuarter->getAllLocations() as $id) {
                 $visitable->location()->detach($id);
             }
-            foreach($values["location_id"] as $id)
-                {
+            foreach ($values["location_id"] as $id) {
 
-                    $visitable->location()->attach(Location::find($id));
-                }
+                $visitable->location()->attach(Location::find($id));
+            }
         }
         $cip->associated_hospital = $values["associated_hospital"];
         $cip->visitable()->associate($visitable);
         $cip->save();
-        $responseArray = $this->getCips($user,$request->page,strtolower($request->search));
-        if(get_class($user) == Employee::class){
+        $responseArray = $this->getCips($user, $request->page, strtolower($request->search));
+        if (get_class($user) == Employee::class) {
             $responseArray["type"] = "cipList";
-        }
-        else
-        {
+        } else {
             $responseArray["type"] = "locationCipPopup";
-            $responseArray["employees"]=Employee::all();
-            $responseArray["locations"]=Location::all();
+            $responseArray["employees"] = Employee::all();
+            $responseArray["locations"] = Location::all();
         }
-        $responseArray["url"]=route("employee.cip.show");
+        $responseArray["url"] = route("employee.cip.show");
 
-        $responseArray["message"]='Great! Cip Successfully Store ';
-        return response()->json($responseArray,201);
-
+        $responseArray["message"] = 'Great! Cip Successfully Store ';
+        return response()->json($responseArray, 201);
     }
 
-
-    private function getCips($user, $page, $search){
-        if($page == null)$page = 1;
+    private function getCips($user, $page, $search)
+    {
+        if ($page == null)
+            $page = 1;
         $count = 6;
         $cips = null;
-        if(get_class($user) == User::class)
-        {
+        if (get_class($user) == User::class) {
             $cips = Visitable::all()->whereNotNull('cip');
-        }else
-        {
+        } else {
             $cips = $user->getAllCips();
         }
-        if($search!=null){
-            $cips = $cips->filter(function($cip, $i)use($search){
-                return strpos(strtolower($cip->name), $search)!==false||strpos(strtolower($cip->email), $search)!==false||strpos(strtolower($cip->phone), $search)!==false||strpos(strtolower(implode(' ,', $cip->location->pluck("name")->all())), $search)!==false||strpos(strtolower($cip->cip->associated_hospital), $search)!==false;
+        if ($search != null) {
+            $cips = $cips->filter(function ($cip, $i) use ($search) {
+                return strpos(strtolower($cip->name), $search) !== false || strpos(strtolower($cip->email), $search) !== false || strpos(strtolower($cip->phone), $search) !== false || strpos(strtolower(implode(' ,', $cip->location->pluck("name")
+                    ->all())), $search) !== false || strpos(strtolower($cip->cip->associated_hospital), $search) !== false;
             });
         }
-        $lastPage = ($cips->count()%$count == 0 )? intdiv($cips->count(), $count):intdiv($cips->count(), $count)+1;
-        $cips=$cips->values()->skip(($page-1)*$count)->take($count)->all();
-        $cip1 = collect();
-        $lastno=($page-1)*$count;
-        foreach($cips as $cip){
-            $lastno++;
-            if(get_class($user) == User::class){
+        $lastPage = ($cips->count() % $count == 0) ? intdiv($cips->count(), $count) : intdiv($cips->count(), $count) + 1;
+        $cips = $cips->values()
+            ->skip(($page - 1) * $count)
+            ->take($count)
+            ->all();
+        $cips = collect();
+        $lastno = ($page - 1) * $count;
+        foreach ($cips as $cip) {
+            $lastno ++;
+            if (get_class($user) == User::class) {
                 $editUrl = "admin.cip.show";
-                $statusUrl = "admin.cip.status";
-            }else{
+                $statusUrl = null;
+            } else {
                 $editUrl = "employee.cip.show";
                 $statusUrl = "employee.cip.status";
             }
-            $cip1=$cip1->concat([$cip->getRequiredCipData($editUrl,$statusUrl,$lastno)]);
+            $cip1 = $cip->getRequiredCipData($editUrl, $statusUrl, $lastno);
+            if (get_class($user) == Employee::class) {
+                $empVisitable = $cip->employeeVisitable->where("employee_id", "=", $user->id)->first();
+                $cip1->status = $cip->pivot->status;
+                $cip->category = $empVisitable ? $empVisitable->visitableCategory->name : "undefined";
+            }
+            $cips = $cips->concat([
+                $cip
+            ]);
         }
         $parameters = array();
-        if(!empty($search)){
+        if (! empty($search)) {
             $parameters["search"] = $search;
         }
-        if(get_class(Auth::user()) == User::class){
+        if (get_class(Auth::user()) == User::class) {
             $routeName = "admin.cip.show";
-        }else{
+        } else {
             $routeName = "employee.cip.show";
         }
-        return ["cips"=>$cip1,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$routeName)];
+        return [
+            "cips" => $cips,
+            "pagination" => Utility::getPagination($page, $lastPage, $parameters, $routeName)
+        ];
     }
-
 }

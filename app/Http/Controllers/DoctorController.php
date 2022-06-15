@@ -75,10 +75,9 @@ class DoctorController extends Controller
                 $responseArray["selectLocation"] = $doctor->visitable->location->pluck('id');
             }
             $responseArray["type"] = "doctor";
-            $empVisitable = $doctor->visitable->employeeVisitable->where("employee_id", "=", $user->id)->first();
-            $doc = $doctor->visitable->getDoctorDetails($user);
-//             $doc->category = $empVisitable ? $empVisitable->category_id : - 1;
-            $responseArray["doctor"] = $doc;
+            // $empVisitable = $doctor->visitable->employeeVisitable->where("employee_id", "=", $user->id)->first();
+            $responseArray["doctor"] = $doctor->visitable->getDoctorDetails($user);
+            // $doc->category = $empVisitable ? $empVisitable->category_id : - 1;
             return response()->json($responseArray, 200);
         }
         throw new AuthorizationException("You are not authorised to view this doctor");
@@ -172,7 +171,7 @@ class DoctorController extends Controller
         $doctor->visitable()->associate($visitable);
         $doctor->save();
         $responseArray = $this->getDoctors($user, $request->page, strtolower($request->search));
-//         dd($user->visitables, $user->visitables->where("id", "=", $doctor->id),$doctor->id);
+        // dd($user->visitables, $user->visitables->where("id", "=", $doctor->id),$doctor->id);
         if (get_class($user) == Employee::class) {
             if ($user->visitables->where("id", "=", $doctor->id)->count() == 0) {
                 $user->visitables()->attach($visitable, [
