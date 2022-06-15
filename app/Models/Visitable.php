@@ -104,8 +104,8 @@ class Visitable extends Model
         $doc->qualification = $this->doctor->qualification;
         if(get_class($user) == User::class){
             $employees = array();
-            dd($this->employees);
             foreach ($this->employees as $employee){
+                dd($this->employee);
                 $emp = new \stdClass();
                 $emp->id = $employee->id;
                 $locs = array();
