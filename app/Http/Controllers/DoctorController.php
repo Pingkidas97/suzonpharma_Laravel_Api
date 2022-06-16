@@ -116,29 +116,9 @@ class DoctorController extends Controller
 
         // dd("after validation");
         if (get_class($user) == Employee::class) {
-            foreach ($values["location_id"] as $key => $value) {
-                if ($value == null) {
-                    unset($values["location_id"][$key]);
-                } elseif (! $user->locations->pluck("id")->contains($value)) {
-                    return response()->json([
-                        'message' => "The given data was invalid.",
-                        "errors" => [
-                            "location_id." . $key => "You cannot use this location "
-                        ]
-                    ], 422);
-                }
-            }
-            // foreach ($values["location_id"] as $key => $value) {
-            // $parentLocation = Location::find($value);
-            // if ($parentLocation->type == 1) {
-            // return response()->json([
-            // 'message' => "The given data was invalid.",
-            // "errors" => [
-            // "location_id" => "You cannot select Region as a location "
-            // ]
-            // ], 422);
-            // }
-            // }
+            $values["location_id"] = $this->checkEmployeeLocation($values["location_id"], $user);
+        } else {
+            $values["location_id"] = $this->checkAdminLocation($values["location_id"], $values["employee_id"]);
         }
 
         if ($doctor == null) {
@@ -155,14 +135,6 @@ class DoctorController extends Controller
         $visitable->email = $values["email"];
         // $visitable->category = $values["category"];
         $visitable->save();
-        if (get_class($user) == Employee::class) {
-            foreach ($user->locations as $id) {
-                $visitable->location()->detach($id);
-            }
-            foreach ($values["location_id"] as $id) {
-                $visitable->location()->attach($id);
-            }
-        }
 
         $doctor->speciality = $values["speciality"];
         $doctor->qualification = $values["qualification"];
@@ -171,17 +143,9 @@ class DoctorController extends Controller
         $responseArray = $this->getDoctors($user, $request->page, strtolower($request->search));
         // dd($user->visitables, $user->visitables->where("id", "=", $doctor->id),$doctor->id);
         if (get_class($user) == Employee::class) {
-            if ($user->visitables->where("id", "=", $doctor->id)->count() == 0) {
-                $user->visitables()->attach($visitable, [
-                    "status" => 1,
-                    "category_id" => $values["category_id"]
-                ]);
-            } else {
-                $user->visitables()->updateExistingPivot($visitable, [
-                    "status" => 1,
-                    "category_id" => $values["category_id"]
-                ]);
-            }
+            $this->attachEmployee($visitable, $user, $values["category_id"], $values["location_id"]);
+        } else {
+            $this->attachAdminEmployees($visitable, $values["employee_id"], $values["category_id"], $values["location_id"]);
         }
         $responseArray["type"] = "doctorList";
         // } else {
@@ -256,6 +220,36 @@ class DoctorController extends Controller
         ];
     }
 
+    private function getAdminValidators($request): array
+    {
+        $size = count($request->employee_id);
+        $validationArray = [
+            "category_id" => "nullable|array|size:" . $size,
+            "category_id.*" => "required|integer|exists:visitable_categories,id",
+            "employee_id" => "nullable|array|size:" . $size,
+            "employee_id.*" => "required|integer|exists:employees,id",
+            "location_id" => "nullable|array|size:" . $size,
+            "location_id.*.*" => "nullable|integer|exists:locations,id|integer"
+        ];
+        foreach ($request->location_id as $i => $location_id) {
+            $count = 0;
+            foreach ($location_id as $location) {
+                if ($location != null) {
+                    $count ++;
+                }
+            }
+            if ($count > 2) {
+                $count = 2;
+            } else {
+                $count = count($request->location_id);
+            }
+            $validationArray = array_merge($validationArray, [
+                'location_id.' . $i => 'required|array|max:' . $count
+            ]);
+        }
+        return $validationArray;
+    }
+
     private function getEmployeeValidators(Request $request): array
     {
         $count = 0;
@@ -276,4 +270,58 @@ class DoctorController extends Controller
             "location_id.*" => "nullable|integer|exists:locations,id|integer"
         ];
     }
+
+    private function checkAdminLocation(array $locations, array $employeeIds): array
+    {
+        foreach ($employeeIds as $i => $employeeId) {
+            $locations[$i] = $this->checkEmployeeLocation($locations, Employee::find($employeeId));
+        }
+        return $locations;
+    }
+
+    private function checkEmployeeLocation(array $locations, Employee $user): array
+    {
+        foreach ($locations as $key => $value) {
+            if ($value == null) {
+                unset($locations[$key]);
+            } elseif (! $user->locations->pluck("id")->contains($value)) {
+                return response()->json([
+                    'message' => "The given data was invalid.",
+                    "errors" => [
+                        "location_id." . $key => "You cannot use this location "
+                    ]
+                ], 422);
+            }
+        }
+        $locations;
+    }
+
+    private function attachAdminEmployees(Visitable $visitable, array $employeeIds, array $categoryIds, array $locationIds)
+    {
+        foreach ($employeeIds as $i => $employeeId) {
+            $this->attachEmployeeLocations($visitable, Employee::find($employeeId), $categoryIds[$i], $locationIds[$i]);
+        }
+    }
+
+    private function attachEmployee(Visitable $visitable, Employee $user, int $categoryId, array $locationIds)
+    {
+        if ($user->visitables->where("id", "=", $visitable->id)->count() == 0) {
+            $user->visitables()->attach($visitable, [
+                "status" => 1,
+                "category_id" => $categoryId
+            ]);
+        } else {
+            $user->visitables()->updateExistingPivot($visitable, [
+                "status" => 1,
+                "category_id" => $categoryId
+            ]);
+        }
+        foreach ($user->locations as $id) {
+            $visitable->location()->detach($id);
+        }
+        foreach ($locationIds as $id) {
+            $visitable->location()->attach($id);
+        }
+    }
+    
 }
