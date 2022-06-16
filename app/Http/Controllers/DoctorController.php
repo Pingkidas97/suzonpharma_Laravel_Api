@@ -247,7 +247,6 @@ class DoctorController extends Controller
                 'employee_location_id.' . $i => 'required|array|max:' . $count
             ]);
         }
-        dd($validationArray);
         return $validationArray;
     }
 
