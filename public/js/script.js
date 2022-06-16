@@ -214,8 +214,7 @@ function callForStoreForm(element)
         // console.log(key, value);
        if(key.indexOf(searchTerm,-1)==-1)       {
         object[key] = value;
-       }
-       else {
+       }else {
            keyName = key.substring(0, key.indexOf("["));
            let keyIndex = key.substring(key.indexOf("[")+1, key.indexOf("]"));
         //    arr[key][]=value;
