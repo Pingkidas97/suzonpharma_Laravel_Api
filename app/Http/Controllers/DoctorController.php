@@ -145,7 +145,7 @@ class DoctorController extends Controller
         if (get_class($user) == Employee::class) {
             $this->attachEmployee($visitable, $user, $values["category_id"], $values["location_id"]);
         } else {
-            $this->attachAdminEmployees($visitable, $values["employee_id"], $values["category_id"], $values["location_id"]);
+            $this->attachAdminEmployees($visitable, $values["employee_id"], $values["category_id"], $values["employee_location_id"]);
         }
         $responseArray["type"] = "doctorList";
         // } else {
@@ -228,10 +228,10 @@ class DoctorController extends Controller
             "category_id.*" => "required|integer|exists:visitable_categories,id",
             "employee_id" => "nullable|array|size:" . $size,
             "employee_id.*" => "required|integer|exists:employees,id",
-            "location_id" => "nullable|array|size:" . $size,
-            "location_id.*.*" => "nullable|integer|exists:locations,id|integer"
+            "employee_location_id" => "nullable|array|size:" . $size,
+            "employee_location_id.*.*" => "nullable|integer|exists:locations,id|integer"
         ];
-        foreach ($request->location_id as $i => $location_id) {
+        foreach ($request->employee_location_id as $i => $location_id) {
             $count = 0;
             foreach ($location_id as $location) {
                 if ($location != null) {
@@ -244,7 +244,7 @@ class DoctorController extends Controller
                 $count = count($request->location_id);
             }
             $validationArray = array_merge($validationArray, [
-                'location_id.' . $i => 'required|array|max:' . $count
+                'employee_location_id.' . $i => 'required|array|max:' . $count
             ]);
         }
         return $validationArray;
