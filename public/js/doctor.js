@@ -347,7 +347,7 @@ function createrowEmployee(mainContent, location)
     let selectLocation = createHtmlElement({tag:"span",name:'location['+i+']',className:'Locationsection' , id:'Locationsection'+i});
 
     if(location != null){
-
+        eachEmployeeLocationList(location);
     }
     var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
     img.addEventListener("click", (evt)=>{
