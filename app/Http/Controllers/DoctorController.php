@@ -246,7 +246,9 @@ class DoctorController extends Controller
             $validationArray = array_merge($validationArray, [
                 'employee_location_id.' . $i => 'required|array|max:' . $count
             ]);
+            dump($i, $count);
         }
+        dd($validationArray);
         return $validationArray;
     }
 
