@@ -348,7 +348,7 @@ function createrowEmployee(mainContent, doctorEmployeeLocation)
 
     if(doctorEmployeeLocation != null){
         // eachEmployeeLocationList(location);
-
+        let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
         for (const ii in doctorEmployeeLocation.locations) {
             let doctorEmployeeLocatiodata = doctorEmployeeLocation.locations[ii];
             var fieldsetdiv = createHtmlElement({tag:"div"});
@@ -359,10 +359,14 @@ function createrowEmployee(mainContent, doctorEmployeeLocation)
                 fieldsetdiv.appendChild(checkbox);
                 var label=createHtmlElement({tag:"label",for:"location"+i+doctorEmployeeLocatiodata['id'],innerText:doctorEmployeeLocatiodata['name']})
                 fieldsetdiv.appendChild(label);
-                selectLocation.appendChild(fieldsetdiv);
+                fieldset.appendChild(fieldsetdiv);
 
         }
-
+        if(selectLocation.firstChild == undefined){
+            selectLocation.appendChild(fieldset);
+        }else{
+            selectLocation.replaceChild(fieldset, selectLocation.firstChild);
+        }
     }
     var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
     img.addEventListener("click", (evt)=>{
