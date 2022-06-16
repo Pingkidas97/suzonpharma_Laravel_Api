@@ -357,7 +357,7 @@ function createrowEmployee(mainContent, doctorEmployeeLocation)
                     checkbox.checked=true;
                 }
                 fieldsetdiv.appendChild(checkbox);
-                var label=createHtmlElement({tag:"label",for:"location"+index+doctorEmployeeLocatiodata['id'],innerText:doctorEmployeeLocatiodata['name']})
+                var label=createHtmlElement({tag:"label",for:"location"+i+doctorEmployeeLocatiodata['id'],innerText:doctorEmployeeLocatiodata['name']})
                 fieldsetdiv.appendChild(label);
                 selectLocation.appendChild(fieldsetdiv);
 
