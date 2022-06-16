@@ -190,15 +190,15 @@ function showDoctorFormData(mainContent)
         table.appendChild(tbody);
         form.appendChild(table);
         let data = {employees:mainContent.employees,employeeLocation:mainContent.employeeLocation,categories:mainContent.categories};
-        if(mainContent.doctor.employees==undefined || mainContent.doctor.employees.length== 0){
+        if(mainContent.doctor==undefined || mainContent.doctor.length== 0){
             tr = createrowEmployee(data, null);
             tbody.appendChild(tr);
         }
         else{
             for (const key in mainContent.doctor.employees) {
                 if (mainContent.doctor.employees.hasOwnProperty.call(mainContent.doctor.employees, key)) {
-                    const location = mainContent.doctor.employees[key];
-                    tr = createrowEmployee(data, location);
+                    const doctorEmployeeLocation = mainContent.doctor.employees[key];
+                    tr = createrowEmployee(data, doctorEmployeeLocation);
                     tbody.appendChild(tr);
                 }
             }
@@ -279,16 +279,16 @@ function locationPopupForm(mainContent){
     div.appendChild(form);
     document.getElementsByTagName("body")[0].appendChild(div);
 }
-function createrowEmployee(mainContent, location)
+function createrowEmployee(mainContent, doctorEmployeeLocation)
 {
-    if(location == null){
+    if(doctorEmployeeLocation == null){
         var i=0;
         while(document.getElementsByName('employee_id['+i+']').length!=0)
         {
             i++;
         }
     }else{
-        i = location.id;
+        i = doctorEmployeeLocation.id;
     }
     let selectEmployee = createHtmlElement({tag:"select",id:'employee'+i,name:'employee_id['+i+']'});
     let optionData = {tag:"option",value:'',innerText:"Select Employee"};
@@ -308,7 +308,7 @@ function createrowEmployee(mainContent, location)
             }
             option.dataset.targetId = "Locationsection"+i;
             option.dataset.targetIndex = i;
-            if(location != null && element.id == location.id){
+            if(doctorEmployeeLocation != null && element.id == doctorEmployeeLocation.id){
                 option.selected = true;
             }
             selectEmployee.appendChild(option);
@@ -329,7 +329,7 @@ function createrowEmployee(mainContent, location)
             //     optionData.selected = "1";
             // }
             var option =createHtmlElement(optionData1);
-            if(location != null && element.id == location.category){
+            if(doctorEmployeeLocation != null && element.id == doctorEmployeeLocation.category){
                 option.selected = true;
             }
             selectCategories.appendChild(option);
@@ -346,8 +346,27 @@ function createrowEmployee(mainContent, location)
     );
     let selectLocation = createHtmlElement({tag:"span",name:'location['+i+']',className:'Locationsection' , id:'Locationsection'+i});
 
-    if(location != null){
+    if(doctorEmployeeLocation != null){
+        // eachEmployeeLocationList(location);
+        let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
+        for (const ii in doctorEmployeeLocation.locations) {
+            let doctorEmployeeLocatiodata = doctorEmployeeLocation.locations[ii];
+            var fieldsetdiv = createHtmlElement({tag:"div"});
+                var checkbox=createHtmlElement({tag:"input",value:doctorEmployeeLocatiodata['id'],name:"employee_location_id["+i+"]["+ii+"]",type:"checkbox",id:"location"+i+doctorEmployeeLocatiodata['id']})
+                if((doctorEmployeeLocation.selectedLocations!=undefined) && (doctorEmployeeLocation.selectedLocations.findIndex(itm => itm==doctorEmployeeLocatiodata.id) !== -1)){
+                    checkbox.checked=true;
+                }
+                fieldsetdiv.appendChild(checkbox);
+                var label=createHtmlElement({tag:"label",for:"location"+i+doctorEmployeeLocatiodata['id'],innerText:doctorEmployeeLocatiodata['name']})
+                fieldsetdiv.appendChild(label);
+                fieldset.appendChild(fieldsetdiv);
 
+        }
+        if(selectLocation.firstChild == undefined){
+            selectLocation.appendChild(fieldset);
+        }else{
+            selectLocation.replaceChild(fieldset, selectLocation.firstChild);
+        }
     }
     var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
     img.addEventListener("click", (evt)=>{
