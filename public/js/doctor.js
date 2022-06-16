@@ -387,7 +387,7 @@ function eachEmployeeLocationList(mainContent){
             for (const i in mainContent.locations) {
                 let location = mainContent.locations[i];
                 var fieldsetdiv = createHtmlElement({tag:"div"});
-                    var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id["+index+"]["+i+"]",type:"checkbox",id:"location"+index+location['id']})
+                    var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"employee_location_id["+index+"]["+i+"]",type:"checkbox",id:"location"+index+location['id']})
                     if((mainContent.selectEmployee!=undefined) && (mainContent.selectEmployee.indexOf(location['id']) !== -1)){
                         checkbox.checked=true;
                     }
