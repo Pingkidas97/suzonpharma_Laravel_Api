@@ -271,7 +271,7 @@ class DoctorController extends Controller
         ];
     }
 
-    private function checkAdminLocation(array $locations, array $employeeIds): array
+    private function checkAdminLocation(array $locations, array $employeeIds)
     {
         foreach ($employeeIds as $i => $employeeId) {
             $locations[$i] = $this->checkEmployeeLocation($locations, Employee::find($employeeId));
@@ -279,7 +279,7 @@ class DoctorController extends Controller
         return $locations;
     }
 
-    private function checkEmployeeLocation(array $locations, Employee $user): array
+    private function checkEmployeeLocation(array $locations, Employee $user)
     {
         foreach ($locations as $key => $value) {
             if ($value == null) {
