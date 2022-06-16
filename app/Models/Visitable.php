@@ -136,7 +136,8 @@ class Visitable extends Model
             $emp = new \stdClass();
             $emp->id = $employee->id;
             $emp->category = $employee->pivot->category_id;
-            $emp->locations = $this->getEmployeeLocationDetails($employee);
+            $emp->locations = $employee->getAllRequiredLocationData();
+            $emp->selectedLocations = $this->getEmployeeLocationDetails($employee);
             $employees[] = $emp;
         }
         return $employees;

@@ -87,18 +87,6 @@ class DoctorController extends Controller
     {
         $user = Auth::user();
         $date = Carbon::now()->subYears(22)->format("Y-m-d");
-        $count = 0;
-        // dump($request->location_id);
-        foreach ($request->location_id as $location) {
-            if ($location != null) {
-                $count ++;
-            }
-        }
-        if ($count > 2) {
-            $count = 2;
-        } else {
-            $count = count($request->location_id);
-        }
         // dd($request->location_id);
         $rules = [
             'name' => 'required|string|max:255',
@@ -106,14 +94,15 @@ class DoctorController extends Controller
             'email' => 'nullable|email|max:255|unique:visitables,email' . (isset($doctor) ? "," . $doctor->id : ""),
             'dob' => 'nullable|date|before:' . $date,
             'anniversary' => 'nullable|date',
-            'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:' . $count : "nullable",
             'speciality' => 'required|string|max:255',
-            'category_id' => (get_class($user) == Employee::class) ? 'required|integer|exists:visitable_categories,id' : "",
-            "qualification" => "required|string|max:255",
-            "location_id.*" => (get_class($user) == Employee::class) ? "nullable|integer|exists:locations,id|integer" : ""
+            "qualification" => "required|string|max:255"
             // "location_id"=>'required|array|',
         ];
-
+        if (get_class($user) == Employee::class) {
+            $rules = array_merge($rules, $this->getEmployeeValidators($request));
+        } else {
+            $rules = array_merge($rules, $this->getAdminValidators($request));
+        }
         $values = $request->validate($rules);
 
         // dd("after validation");
@@ -255,6 +244,27 @@ class DoctorController extends Controller
         return [
             "doctors" => $doct,
             "pagination" => Utility::getPagination($page, $lastPage, $parameters, $routeName)
+        ];
+    }
+
+    private function getEmployeeValidators(Request $request): array
+    {
+        $count = 0;
+        // dump($request->location_id);
+        foreach ($request->location_id as $location) {
+            if ($location != null) {
+                $count ++;
+            }
+        }
+        if ($count > 2) {
+            $count = 2;
+        } else {
+            $count = count($request->location_id);
+        }
+        return [
+            'category_id' => 'required|integer|exists:visitable_categories,id',
+            'location_id' => 'required|array|max:' . $count,
+            "location_id.*" => "nullable|integer|exists:locations,id|integer"
         ];
     }
 }
