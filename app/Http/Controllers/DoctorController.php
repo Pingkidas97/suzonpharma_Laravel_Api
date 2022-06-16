@@ -12,6 +12,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\VisitableCategory;
+use Illuminate\Http\Response;
 
 class DoctorController extends Controller
 {
@@ -274,7 +275,11 @@ class DoctorController extends Controller
     private function checkAdminLocation(array $locations, array $employeeIds)
     {
         foreach ($employeeIds as $i => $employeeId) {
-            $locations[$i] = $this->checkEmployeeLocation($locations, Employee::find($employeeId));
+            $retValue = $this->checkEmployeeLocation($locations, Employee::find($employeeId));
+            if(get_class($retValue) == Response::class){
+                return $retValue;
+            }
+            $locations[$i] = $retValue;
         }
         return $locations;
     }
