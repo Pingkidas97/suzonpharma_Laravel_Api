@@ -190,7 +190,7 @@ function showDoctorFormData(mainContent)
         table.appendChild(tbody);
         form.appendChild(table);
         let data = {employees:mainContent.employees,employeeLocation:mainContent.employeeLocation,categories:mainContent.categories};
-        if(mainContent.doctor.employees==undefined || mainContent.doctor.employees.length== 0){
+        if(mainContent.doctor==undefined || mainContent.doctor.length== 0){
             tr = createrowEmployee(data, null);
             tbody.appendChild(tr);
         }
