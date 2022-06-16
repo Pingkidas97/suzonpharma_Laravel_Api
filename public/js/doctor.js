@@ -349,10 +349,10 @@ function createrowEmployee(mainContent, doctorEmployeeLocation)
     if(doctorEmployeeLocation != null){
         // eachEmployeeLocationList(location);
 
-        for (const i in doctorEmployeeLocation.locations) {
+        for (const ii in doctorEmployeeLocation.locations) {
             let doctorEmployeeLocatiodata = doctorEmployeeLocation.locations[i];
             var fieldsetdiv = createHtmlElement({tag:"div"});
-                var checkbox=createHtmlElement({tag:"input",value:doctorEmployeeLocatiodata['id'],name:"employee_location_id["+index+"]["+i+"]",type:"checkbox",id:"location"+index+doctorEmployeeLocatiodata['id']})
+                var checkbox=createHtmlElement({tag:"input",value:doctorEmployeeLocatiodata['id'],name:"employee_location_id["+i+"]["+ii+"]",type:"checkbox",id:"location"+index+doctorEmployeeLocatiodata['id']})
                 if((doctorEmployeeLocation.selectedLocations!=undefined) && (doctorEmployeeLocation.selectedLocations.indexOf(doctorEmployeeLocation['id']) !== -1)){
                     checkbox.checked=true;
                 }
