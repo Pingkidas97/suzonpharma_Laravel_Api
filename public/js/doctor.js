@@ -329,7 +329,7 @@ function createrowEmployee(mainContent, location)
             //     optionData.selected = "1";
             // }
             var option =createHtmlElement(optionData1);
-            if(location != null && element.id == location.id){
+            if(location != null && element.id == location.category){
                 option.selected = true;
             }
             selectCategories.appendChild(option);
@@ -346,6 +346,9 @@ function createrowEmployee(mainContent, location)
     );
     let selectLocation = createHtmlElement({tag:"span",name:'location['+i+']',className:'Locationsection' , id:'Locationsection'+i});
 
+    if(location != null){
+
+    }
     var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
     img.addEventListener("click", (evt)=>{
         evt.currentTarget.parentNode.parentNode.remove();
