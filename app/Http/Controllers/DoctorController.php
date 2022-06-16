@@ -237,6 +237,7 @@ class DoctorController extends Controller
                 if ($location != null) {
                     $count ++;
                 }
+                dump($count, $location);
             }
             if ($count > 2) {
                 $count = 2;
