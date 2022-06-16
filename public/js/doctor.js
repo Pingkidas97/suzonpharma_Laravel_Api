@@ -197,8 +197,8 @@ function showDoctorFormData(mainContent)
         else{
             for (const key in mainContent.doctor.employees) {
                 if (mainContent.doctor.employees.hasOwnProperty.call(mainContent.doctor.employees, key)) {
-                    const location = mainContent.doctor.employees[key];
-                    tr = createrowEmployee(data, location);
+                    const doctorEmployeeLocation = mainContent.doctor.employees[key];
+                    tr = createrowEmployee(data, doctorEmployeeLocation);
                     tbody.appendChild(tr);
                 }
             }
@@ -281,14 +281,14 @@ function locationPopupForm(mainContent){
 }
 function createrowEmployee(mainContent, location)
 {
-    if(location == null){
+    if(doctorEmployeeLocation == null){
         var i=0;
         while(document.getElementsByName('employee_id['+i+']').length!=0)
         {
             i++;
         }
     }else{
-        i = location.id;
+        i = doctorEmployeeLocation.id;
     }
     let selectEmployee = createHtmlElement({tag:"select",id:'employee'+i,name:'employee_id['+i+']'});
     let optionData = {tag:"option",value:'',innerText:"Select Employee"};
@@ -308,7 +308,7 @@ function createrowEmployee(mainContent, location)
             }
             option.dataset.targetId = "Locationsection"+i;
             option.dataset.targetIndex = i;
-            if(location != null && element.id == location.id){
+            if(doctorEmployeeLocation != null && element.id == doctorEmployeeLocation.id){
                 option.selected = true;
             }
             selectEmployee.appendChild(option);
@@ -329,7 +329,7 @@ function createrowEmployee(mainContent, location)
             //     optionData.selected = "1";
             // }
             var option =createHtmlElement(optionData1);
-            if(location != null && element.id == location.category){
+            if(doctorEmployeeLocation != null && element.id == doctorEmployeeLocation.category){
                 option.selected = true;
             }
             selectCategories.appendChild(option);
@@ -346,18 +346,18 @@ function createrowEmployee(mainContent, location)
     );
     let selectLocation = createHtmlElement({tag:"span",name:'location['+i+']',className:'Locationsection' , id:'Locationsection'+i});
 
-    if(location != null){
+    if(doctorEmployeeLocation != null){
         // eachEmployeeLocationList(location);
 
-        for (const i in location.locations) {
-            let location = location.locations[i];
+        for (const i in doctorEmployeeLocation.locations) {
+            let doctorEmployeeLocation = doctorEmployeeLocation.locations[i];
             var fieldsetdiv = createHtmlElement({tag:"div"});
-                var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"employee_location_id["+index+"]["+i+"]",type:"checkbox",id:"location"+index+location['id']})
-                if((location.selectedLocations!=undefined) && (location.selectedLocations.indexOf(location['id']) !== -1)){
+                var checkbox=createHtmlElement({tag:"input",value:doctorEmployeeLocation['id'],name:"employee_location_id["+index+"]["+i+"]",type:"checkbox",id:"location"+index+doctorEmployeeLocation['id']})
+                if((doctorEmployeeLocation.selectedLocations!=undefined) && (doctorEmployeeLocation.selectedLocations.indexOf(doctorEmployeeLocation['id']) !== -1)){
                     checkbox.checked=true;
                 }
                 fieldsetdiv.appendChild(checkbox);
-                var label=createHtmlElement({tag:"label",for:"location"+index+location['id'],innerText:location['name']})
+                var label=createHtmlElement({tag:"label",for:"location"+index+doctorEmployeeLocation['id'],innerText:doctorEmployeeLocation['name']})
                 fieldsetdiv.appendChild(label);
                 selectLocation.appendChild(fieldsetdiv);
 
