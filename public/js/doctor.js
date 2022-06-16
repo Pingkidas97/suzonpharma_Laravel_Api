@@ -194,15 +194,15 @@ function showDoctorFormData(mainContent)
             tr = createrowEmployee(data, null);
             tbody.appendChild(tr);
         }
-        // else{
-        //     for (const key in mainContent.employeeStoreLocation) {
-        //         if (mainContent.employeeStoreLocation.hasOwnProperty.call(mainContent.employeeStoreLocation, key)) {
-        //             const location = mainContent.employeeStoreLocation[key];
-        //             tr = createrow(data, location);
-        //             tbody.appendChild(tr);
-        //         }
-        //     }
-        // }
+        else{
+            for (const key in mainContent.employees) {
+                if (mainContent.employees.hasOwnProperty.call(mainContent.employees, key)) {
+                    const location = mainContent.employees[key];
+                    tr = createrowEmployee(data, location);
+                    tbody.appendChild(tr);
+                }
+            }
+        }
 
     }
 
