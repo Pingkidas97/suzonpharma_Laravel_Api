@@ -307,6 +307,7 @@ function createrowEmployee(mainContent, location)
                 option.dataset.url = object[key].url;
             }
             option.dataset.targetId = "Locationsection"+i;
+            option.dataset.targetIndex = i;
             if(location != null && element.id == location.id){
                 option.selected = true;
             }
@@ -336,10 +337,13 @@ function createrowEmployee(mainContent, location)
         }
     }
 
-    selectEmployee.addEventListener('change',function(evt){
+    selectEmployee.addEventListener('change',
+        function(evt){
+            window.sessionStorage.setItem("targetIndex", evt.currentTarget.selectedOptions[0].dataset.targetIndex );
             window.sessionStorage.setItem("targetElement", evt.currentTarget.selectedOptions[0].dataset.targetId );
             CallForshowTable(evt.target.selectedOptions[0]);
-        });
+        }
+    );
     let selectLocation = createHtmlElement({tag:"span",name:'location['+i+']',className:'Locationsection' , id:'Locationsection'+i});
 
     var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
@@ -371,6 +375,7 @@ function createNewRowEmployee(mainContent)
 
 }
 function eachEmployeeLocationList(mainContent){
+    let index=window.sessionStorage.getItem("targetIndex");
     let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
             var label = createHtmlElement({tag:"label",for:"Location"});
             fieldset.appendChild(label);
@@ -382,7 +387,7 @@ function eachEmployeeLocationList(mainContent){
             for (const i in mainContent.locations) {
                 let location = mainContent.locations[i];
                 var fieldsetdiv = createHtmlElement({tag:"div"});
-                    var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id["+i+"][]",type:"checkbox",id:"location"+location['id']})
+                    var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id["+index+"]["+i+"]",type:"checkbox",id:"location"+location['id']})
                     if((mainContent.selectEmployee!=undefined) && (mainContent.selectEmployee.indexOf(location['id']) !== -1)){
                         checkbox.checked=true;
                     }
@@ -399,4 +404,5 @@ function eachEmployeeLocationList(mainContent){
                 span.replaceChild(fieldset, span.firstChild);
             }
             window.sessionStorage.removeItem("targetElement");
+            window.sessionStorage.removeItem("targetIndex");
 }
