@@ -190,14 +190,14 @@ function showDoctorFormData(mainContent)
         table.appendChild(tbody);
         form.appendChild(table);
         let data = {employees:mainContent.employees,employeeLocation:mainContent.employeeLocation,categories:mainContent.categories};
-        if(mainContent.employeeStoreLocation==undefined || mainContent.employeeStoreLocation.length== 0){
+        if(mainContent.doctor.employees==undefined || mainContent.doctor.employees.length== 0){
             tr = createrowEmployee(data, null);
             tbody.appendChild(tr);
         }
         else{
-            for (const key in mainContent.employees) {
-                if (mainContent.employees.hasOwnProperty.call(mainContent.employees, key)) {
-                    const location = mainContent.employees[key];
+            for (const key in mainContent.doctor.employees) {
+                if (mainContent.doctor.employees.hasOwnProperty.call(mainContent.doctor.employees, key)) {
+                    const location = mainContent.doctor.employees[key];
                     tr = createrowEmployee(data, location);
                     tbody.appendChild(tr);
                 }
