@@ -90,7 +90,7 @@ function showDoctorTable(mainContent){
     input.dataset.csrf=mainContent.csrf;
     input.dataset.categories = JSON.stringify((mainContent.categories!=undefined)?mainContent.categories:"undefined") ;
     input.dataset.employees = JSON.stringify((mainContent.employees!=undefined)?mainContent.employees:"undefined") ;
-    input.dataset.view = (mainContent.employees!=undefined)?'admin':"" ;
+    input.dataset.view = mainContent.view;
 
     input.addEventListener("click", (evt)=>{
         showDoctorFormData({

@@ -28,6 +28,11 @@ class DoctorController extends Controller
                 $responseArray["dashboardUrl"] = route("admin.dashboard");
                 $responseArray["storeUrl"] = route("admin.doctor.store");
                 $responseArray["employees"] = Employee::getDataForAdminVisitable();
+                $responseArray["categories"] = VisitableCategory::all([
+                    "id",
+                    "name"
+                ]);
+                $responseArray["view"] = "admin";
             } else {
                 $locations = $user->getAllLocations();
                 $locs = collect();
@@ -57,6 +62,10 @@ class DoctorController extends Controller
                 $responseArray["storeUrl"] = route("admin.doctor.store", $doctor);
                 $responseArray["employees"] = Employee::getDataForAdminVisitable();
                 $responseArray["view"] = "admin";
+                $responseArray["categories"] = VisitableCategory::all([
+                    "id",
+                    "name"
+                ]);
             } else {
                 $responseArray["categories"] = VisitableCategory::all([
                     "id",
