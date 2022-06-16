@@ -283,7 +283,7 @@ function createrowEmployee(mainContent, location)
 {
     if(location == null){
         var i=0;
-        while(document.getElementsByName('location_id['+i+']').length!=0)
+        while(document.getElementsByName('employee_id['+i+']').length!=0)
         {
             i++;
         }
@@ -314,6 +314,7 @@ function createrowEmployee(mainContent, location)
 
         }
     }
+
     let selectCategories = createHtmlElement({tag:"select",id:'category'+i,name:'category_id['+i+']'});
     let optionData1 = {tag:"option",value:'',innerText:"Select Category"};
     var option =createHtmlElement(optionData1);
@@ -334,6 +335,7 @@ function createrowEmployee(mainContent, location)
 
         }
     }
+
     selectEmployee.addEventListener('change',function(evt){
             window.sessionStorage.setItem("targetElement", evt.currentTarget.selectedOptions[0].dataset.targetId );
             CallForshowTable(evt.target.selectedOptions[0]);
