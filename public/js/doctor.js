@@ -279,7 +279,7 @@ function locationPopupForm(mainContent){
     div.appendChild(form);
     document.getElementsByTagName("body")[0].appendChild(div);
 }
-function createrowEmployee(mainContent, location)
+function createrowEmployee(mainContent, doctorEmployeeLocation)
 {
     if(doctorEmployeeLocation == null){
         var i=0;
