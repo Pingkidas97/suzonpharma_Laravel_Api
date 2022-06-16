@@ -350,14 +350,14 @@ function createrowEmployee(mainContent, doctorEmployeeLocation)
         // eachEmployeeLocationList(location);
 
         for (const i in doctorEmployeeLocation.locations) {
-            let doctorEmployeeLocation = doctorEmployeeLocation.locations[i];
+            let doctorEmployeeLocatiodata = doctorEmployeeLocation.locations[i];
             var fieldsetdiv = createHtmlElement({tag:"div"});
-                var checkbox=createHtmlElement({tag:"input",value:doctorEmployeeLocation['id'],name:"employee_location_id["+index+"]["+i+"]",type:"checkbox",id:"location"+index+doctorEmployeeLocation['id']})
+                var checkbox=createHtmlElement({tag:"input",value:doctorEmployeeLocatiodata['id'],name:"employee_location_id["+index+"]["+i+"]",type:"checkbox",id:"location"+index+doctorEmployeeLocatiodata['id']})
                 if((doctorEmployeeLocation.selectedLocations!=undefined) && (doctorEmployeeLocation.selectedLocations.indexOf(doctorEmployeeLocation['id']) !== -1)){
                     checkbox.checked=true;
                 }
                 fieldsetdiv.appendChild(checkbox);
-                var label=createHtmlElement({tag:"label",for:"location"+index+doctorEmployeeLocation['id'],innerText:doctorEmployeeLocation['name']})
+                var label=createHtmlElement({tag:"label",for:"location"+index+doctorEmployeeLocatiodata['id'],innerText:doctorEmployeeLocatiodata['name']})
                 fieldsetdiv.appendChild(label);
                 selectLocation.appendChild(fieldsetdiv);
 
