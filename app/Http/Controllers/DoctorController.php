@@ -241,7 +241,7 @@ class DoctorController extends Controller
             if ($count > 2) {
                 $count = 2;
             } else {
-                $count = count($request->location_id);
+                $count = count($request->employee_location_id);
             }
             $validationArray = array_merge($validationArray, [
                 'employee_location_id.' . $i => 'required|array|max:' . $count
