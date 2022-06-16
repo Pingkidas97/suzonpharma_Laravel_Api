@@ -94,3 +94,6 @@ td input:not([type="checkbox"]), td select, td textarea {
 	max-width: calc((85vw - 30px) / 11);
 	overflow: hidden;
 }
+.Locationsection{
+    text-align: left;
+}
