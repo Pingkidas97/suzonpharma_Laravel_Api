@@ -347,7 +347,22 @@ function createrowEmployee(mainContent, location)
     let selectLocation = createHtmlElement({tag:"span",name:'location['+i+']',className:'Locationsection' , id:'Locationsection'+i});
 
     if(location != null){
-        eachEmployeeLocationList(location);
+        // eachEmployeeLocationList(location);
+
+        for (const i in location.locations) {
+            let location = location.locations[i];
+            var fieldsetdiv = createHtmlElement({tag:"div"});
+                var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"employee_location_id["+index+"]["+i+"]",type:"checkbox",id:"location"+index+location['id']})
+                if((location.selectedLocations!=undefined) && (location.selectedLocations.indexOf(location['id']) !== -1)){
+                    checkbox.checked=true;
+                }
+                fieldsetdiv.appendChild(checkbox);
+                var label=createHtmlElement({tag:"label",for:"location"+index+location['id'],innerText:location['name']})
+                fieldsetdiv.appendChild(label);
+                selectLocation.appendChild(fieldsetdiv);
+
+        }
+
     }
     var img =createHtmlElement({tag:"img",src:'image/closeBlue.svg',style:'width:1em',className:'editimg'});
     img.addEventListener("click", (evt)=>{
