@@ -189,7 +189,7 @@ function showDoctorFormData(mainContent)
         var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
         table.appendChild(tbody);
         form.appendChild(table);
-        let data = {employees:mainContent.employees,employeeLocation:mainContent.employeeLocation};
+        let data = {employees:mainContent.employees,employeeLocation:mainContent.employeeLocation,categories:mainContent.categories};
         if(mainContent.employeeStoreLocation==undefined || mainContent.employeeStoreLocation.length== 0){
             tr = createrowEmployee(data, null);
             tbody.appendChild(tr);
