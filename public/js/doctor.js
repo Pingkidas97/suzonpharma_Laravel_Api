@@ -176,12 +176,14 @@ function showDoctorFormData(mainContent)
         var thead = createHtmlElement({tag:"thead"});
         var outerDiv = createHtmlElement({tag:"span",title:'Add More Location',innerText:'+ Add More',className:'addmoreLocation'});
         outerDiv.dataset.employees = JSON.stringify(mainContent.employees) ;
+        outerDiv.dataset.categories = JSON.stringify(mainContent.categories) ;
         outerDiv.addEventListener("click", (evt)=>{
             createNewRowEmployee({
-                employees:JSON.parse(evt.currentTarget.dataset.employees)});
+                employees:JSON.parse(evt.currentTarget.dataset.employees),
+                categories:JSON.parse(evt.currentTarget.dataset.categories)});
                 // deleteRow();
         });
-        var tr=createTableHeader(['Employee','Location',outerDiv]);
+        var tr=createTableHeader(['Employee','Location','Category',outerDiv]);
         thead.appendChild(tr);
         table.appendChild(thead);
         var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
@@ -312,6 +314,26 @@ function createrowEmployee(mainContent, location)
 
         }
     }
+    let selectCategories = createHtmlElement({tag:"select",id:'category'+i,name:'category_id['+i+']'});
+    let optionData1 = {tag:"option",value:'',innerText:"Select Category"};
+    var option =createHtmlElement(optionData1);
+    selectCategories.appendChild(option);
+    for (const key in mainContent.categories) {
+        if (Object.hasOwnProperty.call(mainContent.categories, key)) {
+            object=mainContent.categories;
+            const element = object[key];
+            let optionData1 = {tag:"option",value:element.id,innerText:element.name};
+            // if(select.dataset.selectedOptions !== undefined && element.id == select.dataset.selectedOptions){
+            //     optionData.selected = "1";
+            // }
+            var option =createHtmlElement(optionData1);
+            if(location != null && element.id == location.id){
+                option.selected = true;
+            }
+            selectCategories.appendChild(option);
+
+        }
+    }
     selectEmployee.addEventListener('change',function(evt){
             window.sessionStorage.setItem("targetElement", evt.currentTarget.selectedOptions[0].dataset.targetId );
             CallForshowTable(evt.target.selectedOptions[0]);
@@ -331,7 +353,7 @@ function createrowEmployee(mainContent, location)
             tbody.appendChild(tr);
         }
     });
-    var tr=createTableBody([selectEmployee,selectLocation,img]) ;
+    var tr=createTableBody([selectEmployee,selectLocation,selectCategories,img]) ;
     return tr;
 }
 function createNewRowEmployee(mainContent)
