@@ -238,10 +238,10 @@ class DoctorController extends Controller
                 } else {
                     $count = count($request->employee_location_id[$i]);
                 }
+                $validationArray = array_merge($validationArray, [
+                    'employee_location_id.' . $i => 'required|array|max:' . $count
+                ]);
             }
-            $validationArray = array_merge($validationArray, [
-                'employee_location_id.' . $i => 'required|array|max:' . $count
-            ]);
         }
         return $validationArray;
     }
