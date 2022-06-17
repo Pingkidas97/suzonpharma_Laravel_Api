@@ -276,7 +276,7 @@ class DoctorController extends Controller
     {
         foreach ($employeeIds as $i => $employeeId) {
             $retValue = $this->checkEmployeeLocation($locations[$i], Employee::find($employeeId));
-            if(get_class($retValue) == Response::class){
+            if(!is_array($retValue)){
                 return $retValue;
             }
             $locations[$i] = $retValue;
