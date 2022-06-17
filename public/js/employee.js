@@ -71,6 +71,7 @@ function showEmployeeTable(mainContent){
     input.dataset.url=mainContent.storeUrl;
     input.dataset.locations = JSON.stringify(mainContent.locations) ;
     input.dataset.designations = JSON.stringify(mainContent.designations) ;
+    input.dataset.roles = JSON.stringify(mainContent.roles) ;
     input.dataset.managers = JSON.stringify(mainContent.managers) ;
     input.dataset.csrf=mainContent.csrf;
     input.dataset.employeeLocation = JSON.stringify(mainContent.employeeLocation) ;
@@ -78,6 +79,7 @@ function showEmployeeTable(mainContent){
         showEmployeeFormData({
             locations:JSON.parse(evt.currentTarget.dataset.locations),
             designations:JSON.parse(evt.currentTarget.dataset.designations),
+            roles:JSON.parse(evt.currentTarget.dataset.roles),
             managers:JSON.parse(evt.currentTarget.dataset.managers),
             employeeLocation:JSON.parse(evt.currentTarget.dataset.employeeLocation),
             url:evt.currentTarget.dataset.url,
