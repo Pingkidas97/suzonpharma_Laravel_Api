@@ -139,6 +139,7 @@ class CipController extends Controller
         if (get_class($user) == Employee::class) {
             $this->attachEmployee($visitable, $user, $values["category_id"], $values["location_id"]);
         } else {
+            dd($values["employee_id"], $values["category_id"], $values["employee_location_id"]);
             $this->attachAdminEmployees($visitable, $values["employee_id"], $values["category_id"], $values["employee_location_id"]);
         }
         
