@@ -63,7 +63,7 @@ class ChemistController extends Controller
                 $searchUrl=route("admin.chemist.show");
                 $storeUrl=route("admin.chemist.store");
                 $dashboardUrl=route("admin.dashboard");
-                $locations=Location::where('type','>','1')->get();
+                $locations=Location::all();
                 $locs = collect();
                 foreach($locations as $locaction){
                     $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
@@ -90,7 +90,7 @@ class ChemistController extends Controller
         if(get_class($user) == User::class)
         {
             $storeUrl=route("admin.chemist.store",$chemist);
-            $locations=Location::where('type','>','1')->get();
+            $locations=Location::all();
             $locs = collect();
             foreach($locations as $locaction){
                 $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
