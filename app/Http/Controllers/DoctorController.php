@@ -219,9 +219,9 @@ class DoctorController extends Controller
         $size = count($request->employee_id);
         $validationArray = [
             "category_id" => "nullable|array|size:" . $size,
-            "category_id.*" => "required|integer|exists:visitable_categories,id",
+            "category_id.*" => "nullable|integer|exists:visitable_categories,id",
             "employee_id" => "nullable|array|size:" . $size,
-            "employee_id.*" => "required|integer|exists:employees,id",
+            "employee_id.*" => "nullable|integer|exists:employees,id",
             "employee_location_id" => "nullable|array|size:" . $size,
             "employee_location_id.*.*" => "nullable|integer|exists:locations,id|integer"
         ];
