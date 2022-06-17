@@ -50,7 +50,7 @@ class EmployeeApiController extends Controller
                 $parameters["search"] = $search;
             }
             $editUrl = "admin.employee.show";
-            $employee_type= Deesignation::all()->pluck('id')->first();
+//             $employee_type= Deesignation::all()->pluck('id')->first();
 
             // $managers=Employee::where('designation_id','=',$employee_type)->get();
             // $man = collect();
