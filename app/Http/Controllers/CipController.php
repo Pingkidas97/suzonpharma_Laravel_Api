@@ -183,7 +183,7 @@ class CipController extends Controller
                 $editUrl = "employee.cip.show";
                 $statusUrl = "employee.cip.status";
             }
-            $cip1 = $cip->getRequiredCipData($editUrl, $statusUrl, $lastno);
+            $cip1 = $cip->getRequiredCipData($editUrl, $lastno, $statusUrl);
             if (get_class($user) == Employee::class) {
                 $empVisitable = $cip->employeeVisitable->where("employee_id", "=", $user->id)->first();
                 $cip1->status = $empVisitable? $empVisitable->status: 0;
