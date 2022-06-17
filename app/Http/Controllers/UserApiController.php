@@ -76,7 +76,7 @@ class UserApiController extends Controller
                 ];
             $usermsg=[
                 'name.required' => 'Name is required',
-                'role_id.required' => 'Role is required'
+                'role.required' => 'Role is required'
             ];
             $values = $request->validate($rules, $usermsg);
             // $validator=FacadesValidator::make($data,$rules,$usermsg);
