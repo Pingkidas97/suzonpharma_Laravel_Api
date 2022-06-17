@@ -270,11 +270,16 @@ class DoctorController extends Controller
     private function checkAdminLocation(array $locations, array $employeeIds)
     {
         foreach ($employeeIds as $i => $employeeId) {
-            $retValue = $this->checkEmployeeLocation($locations[$i], Employee::find($employeeId));
-            if (! is_array($retValue)) {
-                return $retValue;
+            if ($employeeId == null) {
+                unset($employeeIds[$i]);
+                unset($locations[$i]);
+            } else {
+                $retValue = $this->checkEmployeeLocation($locations[$i], Employee::find($employeeId));
+                if (! is_array($retValue)) {
+                    return $retValue;
+                }
+                $locations[$i] = $retValue;
             }
-            $locations[$i] = $retValue;
         }
         return $locations;
     }
