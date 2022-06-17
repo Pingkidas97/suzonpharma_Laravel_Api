@@ -8,12 +8,12 @@ function showCipTable(mainContent){
     let data=[];
     let colspan=0;
     if(mainContent.view=='admin'){
-        data = ['#','Name','Email','Ph No.','Specialisation','Action'];
+        data = ['#','Name','Email','Ph No.','Associated Hospital','Action'];
         colspan=6;
     }
     else
     {
-        data = ['#','Name','Email','Ph No.','Specialisation','Category','Status','Action'];
+        data = ['#','Name','Email','Ph No.','Associated Hospital','Category','Status','Action'];
         colspan=8;
     }
     var tr=createTableHeader(data);
