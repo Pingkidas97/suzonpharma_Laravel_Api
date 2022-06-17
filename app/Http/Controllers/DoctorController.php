@@ -192,7 +192,7 @@ class DoctorController extends Controller
             $doc = $doctor->getRequiredDoctorData($editUrl, $lastno, $statusUrl);
             if (get_class($user) == Employee::class) {
                 $empVisitable = $doctor->employeeVisitable->where("employee_id", "=", $user->id)->first();
-                $doc->status = $doctor->pivot->status;
+                $doc->status = $empVisitable ? $empVisitable->status : 0;
                 $doc->category = $empVisitable ? $empVisitable->visitableCategory->name : "undefined";
             }
             $doct = $doct->concat([

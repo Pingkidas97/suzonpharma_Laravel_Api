@@ -186,7 +186,7 @@ class CipController extends Controller
             $cip1 = $cip->getRequiredCipData($editUrl, $statusUrl, $lastno);
             if (get_class($user) == Employee::class) {
                 $empVisitable = $cip->employeeVisitable->where("employee_id", "=", $user->id)->first();
-                $cip1->status = $cip->pivot->status;
+                $cip1->status = $empVisitable? $empVisitable->status: 0;
                 $cip1->category = $empVisitable ? $empVisitable->visitableCategory->name : "undefined";
             }
             $cips = $cips->concat([
