@@ -39,7 +39,7 @@ function showDeesignationTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' > Deesignation',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Deesignation Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Designation Details'});
     header.appendChild(div);
     header.appendChild(h1);
 
@@ -48,7 +48,7 @@ function showDeesignationTable(mainContent){
     document.getElementById("mainSection").innerHTML='';
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
-    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Deesignation'});
+    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Designation'});
     input.dataset.url=mainContent.storeUrl;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
