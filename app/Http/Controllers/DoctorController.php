@@ -119,6 +119,7 @@ class DoctorController extends Controller
         if (get_class($user) == Employee::class) {
             $values["location_id"] = $this->checkEmployeeLocation($values["location_id"], $user);
         } else {
+            dd($values["employee_location_id"]);
             $values["employee_location_id"] = $this->checkAdminLocation($values["employee_location_id"], $values["employee_id"]);
         }
 
