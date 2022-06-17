@@ -14,7 +14,7 @@ class AlterUsersTable2 extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn("role_id");
+            $table->dropForeign("users_role_id_foreign");
             // $table->foreignId('role_id')->constrained('adminroles');
         });
     }
