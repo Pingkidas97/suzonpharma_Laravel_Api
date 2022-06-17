@@ -119,7 +119,6 @@ class DoctorController extends Controller
         if (get_class($user) == Employee::class) {
             $values["location_id"] = $this->checkEmployeeLocation($values["location_id"], $user);
         } else {
-            dd($values["employee_location_id"]);
             $values["employee_location_id"] = $this->checkAdminLocation($values["employee_location_id"], $values["employee_id"]);
         }
 
@@ -276,7 +275,7 @@ class DoctorController extends Controller
     private function checkAdminLocation(array $locations, array $employeeIds)
     {
         foreach ($employeeIds as $i => $employeeId) {
-            $retValue = $this->checkEmployeeLocation($locations, Employee::find($employeeId));
+            $retValue = $this->checkEmployeeLocation($locations[$i], Employee::find($employeeId));
             if(get_class($retValue) == Response::class){
                 return $retValue;
             }
