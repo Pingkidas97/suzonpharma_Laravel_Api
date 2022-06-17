@@ -134,27 +134,20 @@ class DoctorController extends Controller
         $visitable->dob = $values["dob"];
         $visitable->anniversary = $values["anniversary"];
         $visitable->email = $values["email"];
-        // $visitable->category = $values["category"];
         $visitable->save();
 
         $doctor->speciality = $values["speciality"];
         $doctor->qualification = $values["qualification"];
         $doctor->visitable()->associate($visitable);
         $doctor->save();
-        $responseArray = $this->getDoctors($user, $request->page, strtolower($request->search));
         // dd($user->visitables, $user->visitables->where("id", "=", $doctor->id),$doctor->id);
         if (get_class($user) == Employee::class) {
             $this->attachEmployee($visitable, $user, $values["category_id"], $values["location_id"]);
         } else {
             $this->attachAdminEmployees($visitable, $values["employee_id"], $values["category_id"], $values["employee_location_id"]);
         }
+        $responseArray = $this->getDoctors($user, $request->page, strtolower($request->search));
         $responseArray["type"] = "doctorList";
-        // } else {
-        // $responseArray["type"] = "locationDoctorPopup";
-        // $responseArray["employees"] = Employee::all();
-        // $responseArray["locations"] = Location::all();
-        // }
-
         $responseArray["url"] = route("employee.doctor.show");
         $responseArray["message"] = 'Great! Doctor Successfully Stored ';
         return response()->json($responseArray, 201);
