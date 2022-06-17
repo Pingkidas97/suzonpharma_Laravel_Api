@@ -297,7 +297,7 @@ class EmployeeApiController extends Controller
 
     public function deesignationValuation(int $id)
     {
-        $availablevaluations = Deesignation::where('valuation', '<', $id)->get();
+        $availablevaluations = Deesignation::where('valuation', '>', $id)->get();
         $dee = collect();
         $emp = collect();
         foreach ($availablevaluations as $availablevaluation) {
