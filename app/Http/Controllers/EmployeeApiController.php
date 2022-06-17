@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Mail\employeeMail;
@@ -19,417 +18,558 @@ use Illuminate\Validation\ValidationException;
 
 class EmployeeApiController extends Controller
 {
-    public function showEmployee(Request $request,Employee $employee=null)
+
+    public function showEmployee(Request $request, Employee $employee = null)
     {
-        if($employee==null)
-        {
-            $page=$request->page;
-            $search=strtolower ($request->search);
-            if($page == null)$page = 1;
+        if ($employee == null) {
+            $page = $request->page;
+            $search = strtolower($request->search);
+            if ($page == null)
+                $page = 1;
             $count = 6;
-            $employees=Employee::all();
-            if($search!=null){
-                $employees = $employees->filter(function($emp, $i)use($search){
-                    return strpos(strtolower($emp->name), $search)!==false||strpos(strtolower($emp->email), $search)!==false||strpos($emp->phone, $search)!==false||strpos(strtolower($emp->headQuarter->name), $search)!==false||strpos(strtolower($emp->designation->name), $search)!==false||strpos(strtolower($emp->creator->name), $search)!==false||strpos(strtolower($emp->role->name), $search)!==false;
+            $employees = Employee::all();
+            if ($search != null) {
+                $employees = $employees->filter(function ($emp, $i) use ($search) {
+                    return strpos(strtolower($emp->name), $search) !== false || strpos(strtolower($emp->email), $search) !== false || strpos($emp->phone, $search) !== false || strpos(strtolower($emp->headQuarter->name), $search) !== false || strpos(strtolower($emp->designation->name), $search) !== false || strpos(strtolower($emp->creator->name), $search) !== false || strpos(strtolower($emp->role->name), $search) !== false;
                 });
             }
-            $lastPage = ($employees->count()%$count == 0)? intdiv($employees->count(), $count):intdiv($employees->count(), $count)+1;
+            $lastPage = ($employees->count() % $count == 0) ? intdiv($employees->count(), $count) : intdiv($employees->count(), $count) + 1;
 
-            $employees=$employees->values()->skip(($page-1)*$count)->take($count)->all();
+            $employees = $employees->values()
+                ->skip(($page - 1) * $count)
+                ->take($count)
+                ->all();
             $emps = collect();
-            $lastno=($page-1)*$count;
-            foreach($employees as $emp){
-                $lastno++;
+            $lastno = ($page - 1) * $count;
+            foreach ($employees as $emp) {
+                $lastno ++;
                 $editUrl = "admin.employee.show";
                 $statusUrl = "admin.employee.status";
-                $emps=$emps->concat([$emp->getRequiredData($editUrl,$statusUrl,$lastno)]);
+                $emps = $emps->concat([
+                    $emp->getRequiredData($editUrl, $statusUrl, $lastno)
+                ]);
             }
 
             $parameters = array();
-            if(!empty($search)){
+            if (! empty($search)) {
                 $parameters["search"] = $search;
             }
             $editUrl = "admin.employee.show";
-//             $employee_type= Deesignation::all()->pluck('id')->first();
+            // $employee_type= Deesignation::all()->pluck('id')->first();
 
             // $managers=Employee::where('designation_id','=',$employee_type)->get();
             // $man = collect();
             // foreach($managers as $manager){
-            //     $man=$man->concat([$manager->getManagerDetails()]);
+            // $man=$man->concat([$manager->getManagerDetails()]);
             // }
             $valuation = Deesignation::all()->pluck('valuation')->first();
-            $availablevaluations= Deesignation::where('valuation','<',$valuation)->get();
-            $dees=collect();
-            $emp=collect();
+            $availablevaluations = Deesignation::where('valuation', '<', $valuation)->get();
+            $dees = collect();
+            $emp = collect();
             foreach ($availablevaluations as $availablevaluation) {
-                 $dees = $dees->concat($availablevaluation->employees);
+                $dees = $dees->concat($availablevaluation->employees);
             }
             foreach ($dees as $de) {
-                $emp = $emp->concat([$de->getManagerDetails()]);
+                $emp = $emp->concat([
+                    $de->getManagerDetails()
+                ]);
             }
 
-
-
-            $Deesignations=Deesignation::all();
+            $Deesignations = Deesignation::all();
             $dee = collect();
-            foreach($Deesignations as $Deesignation){
-                $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.deesignationValuation")]);
+            foreach ($Deesignations as $Deesignation) {
+                $dee = $dee->concat([
+                    $Deesignation->getForEmployeeRequireData("admin.employee.deesignationValuation")
+                ]);
             }
 
-            $location_type= Deesignation::all()->pluck('location_type')->first();
+            // $location_type = Deesignation::all()->pluck('location_type')->first();
 
-            return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),
-            'locations'=>Location::all(),"roles"=>Employeerole::all(),"employeeLocation"=>Utility::getEmployeeLocationTypeArray(),
-            "designations"=>$dee,"managers"=>$emp,"search"=>$request->search,"csrf"=>csrf_token()],201);
-
+            return response()->json([
+                "employees" => $emps,
+                "pagination" => Utility::getPagination($page, $lastPage, $parameters, $editUrl),
+                "type" => "employeeList",
+                "dashboardUrl" => route("admin.dashboard"),
+                "searchUrl" => route("admin.employee.show"),
+                "storeUrl" => route("admin.employee.store"),
+                'locations' => Location::all(),
+                "roles" => Employeerole::all(),
+                "employeeLocation" => Utility::getEmployeeLocationTypeArray(),
+                "designations" => $dee,
+                "managers" => $emp,
+                "search" => $request->search,
+                "csrf" => csrf_token()
+            ], 201);
         }
         $valuation = $employee->designation->valuation;
-        $availablevaluations= Deesignation::where('valuation','<',$valuation)->get();
-        $dee=collect();
-        $emp=collect();
+        $availablevaluations = Deesignation::where('valuation', '<', $valuation)->get();
+        $dee = collect();
+        $emp = collect();
         foreach ($availablevaluations as $availablevaluation) {
-             $dee = $dee->concat($availablevaluation->employees);
+            $dee = $dee->concat($availablevaluation->employees);
         }
         foreach ($dee as $de) {
-            $emp = $emp->concat([$de->getManagerDetails()]);
+            $emp = $emp->concat([
+                $de->getManagerDetails()
+            ]);
         }
 
-        $Deesignations=Deesignation::all();
+        $Deesignations = Deesignation::all();
         $dee = collect();
-        foreach($Deesignations as $Deesignation){
-                $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.deesignationValuation")]);
-            }
-        $location_type= Deesignation::where('id','=',$employee->designation_id)->get('location_type');
+        foreach ($Deesignations as $Deesignation) {
+            $dee = $dee->concat([
+                $Deesignation->getForEmployeeRequireData("admin.employee.deesignationValuation")
+            ]);
+        }
+        // $location_type = Deesignation::where('id', '=', $employee->designation_id)->get('location_type');
 
-        return response()->json(['employee'=>$employee,"type"=>"employee","roles"=>Employeerole::all(),"dashboardUrl"=>route("admin.dashboard"),'locations'=>Location::all(),"designations"=>$dee,"managers"=>$emp,"employeeLocation"=>Utility::getEmployeeLocationTypeArray(),"employeeHQ"=>$employee->getHeadQuarter(),"employeeStoreLocation"=>$employee->getLocationRequiredData(),"url"=>route("admin.employee.show"),"csrf"=>csrf_token()],201);
+        return response()->json([
+            'employee' => $employee,
+            "type" => "employee",
+            "roles" => Employeerole::all(),
+            "dashboardUrl" => route("admin.dashboard"),
+            'locations' => Location::all(),
+            "designations" => $dee,
+            "managers" => $emp,
+            "employeeLocation" => Utility::getEmployeeLocationTypeArray(),
+            "employeeHQ" => $employee->getHeadQuarter(),
+            "employeeStoreLocation" => $employee->getLocationRequiredData(),
+            "url" => route("admin.employee.show"),
+            "csrf" => csrf_token()
+        ], 201);
     }
 
-
-    public function myProfile(Request $request,Employee $employee)
+    public function myProfile(Request $request, Employee $employee)
     {
-        return response()->json(['employee'=>$employee->getEmpDetails(),"roles"=>Employeerole::all(),"type"=>"myProfile","employeeHQ"=>$employee->getHeadQuarter(),"employeeStoreLocation"=>$employee->getLocationRequiredData(),"updateUrl"=>route("employee.employee.store",Auth::user())],201);
+        return response()->json([
+            'employee' => $employee->getEmpDetails(),
+            "roles" => Employeerole::all(),
+            "type" => "myProfile",
+            "employeeHQ" => $employee->getHeadQuarter(),
+            "employeeStoreLocation" => $employee->getLocationRequiredData(),
+            "updateUrl" => route("employee.employee.store", Auth::user())
+        ], 201);
     }
-    public function storeEmployee(Request $request ,Employee $employee=null)
-    {
 
-       $values=[];
+    public function storeEmployee(Request $request, Employee $employee = null)
+    {
+        $values = [];
         $user = Auth::user();
-        if(get_class($user) == Employee::class){
-            $rules=[
-                'phone' => 'required|digits_between:10,15|unique:employees,phone'.(isset($employee)?",".$employee->id:"")."|prohibits:name,email,doj,location_id,designation_id,manager_id,status",
-                ];
+        if (get_class($user) == Employee::class) {
+            $rules = [
+                'phone' => 'required|digits_between:10,15|unique:employees,phone' . (isset($employee) ? "," . $employee->id : "") . "|prohibits:name,email,doj,location_id,designation_id,manager_id,status"
+            ];
             $values = $request->validate($rules);
         }
-        if(get_class($user) == User::class){
-              $date = Carbon::now()->format("Y-m-d");
-            $rules=[
+        if (get_class($user) == User::class) {
+            $date = Carbon::now()->format("Y-m-d");
+            $rules = [
                 'name' => 'required|string|max:255',
-                'phone' => 'required|digits_between:10,15|unique:employees,phone'.(isset($employee)?",".$employee->id:""),
-                'email' => 'required|email|max:255|unique:employees,email'.(isset($employee)?",".$employee->id:""),
-                'doj'=> 'required|date|before:'.$date,
-                'headQuarter'=> 'required|exists:locations,id|integer',
-                'designation_id'=> 'required|exists:deesignations,id|integer',
-                'role_id'=> 'required|exists:employeeroles,id|integer',
-                'manager_id'=> 'nullable|exists:employees,id|integer',
-                'status'=> 'nullable',
-                'location_id'=>"nullable|array",
-                'location_type'=>"nullable|array",
-                "location_type.*"=>"nullable|integer|in:4,5",
-                "location_id.*"=>"nullable|integer|exists:locations,id|integer",
-                ];
+                'phone' => 'required|digits_between:10,15|unique:employees,phone' . (isset($employee) ? "," . $employee->id : ""),
+                'email' => 'required|email|max:255|unique:employees,email' . (isset($employee) ? "," . $employee->id : ""),
+                'doj' => 'required|date|before:' . $date,
+                'headQuarter' => 'required|exists:locations,id|integer',
+                'designation_id' => 'required|exists:deesignations,id|integer',
+                'role_id' => 'required|exists:employeeroles,id|integer',
+                'manager_id' => 'nullable|exists:employees,id|integer',
+                'status' => 'nullable',
+                'location_id' => "nullable|array",
+                'location_type' => "nullable|array",
+                "location_type.*" => "nullable|integer|in:4,5",
+                "location_id.*" => "nullable|integer|exists:locations,id|integer"
+            ];
             $values = $request->validate($rules);
         }
-            // $employeemsg=[
-            //     'name.required' => 'Name is required',
-            //     'role.required' => 'Role is required'
-            // ];
-            // $values = $request->validate($rules, $employeemsg);
+        // $employeemsg=[
+        // 'name.required' => 'Name is required',
+        // 'role.required' => 'Role is required'
+        // ];
+        // $values = $request->validate($rules, $employeemsg);
 
-            if($employee==null ||$employee->email!=$request->email)
-            {
-                if($employee==null){$employee = new employee;}
-                $details['pwd']=Utility::generatePassword();
-                $details['email']=$request->email;
-                Mail::to($request->email)->send(new employeeMail($details));
-                $employee->password=Hash::make($details['pwd']);
-                // $employee->password=Hash::make('1234');
-                if (Mail::failures()) {
-                    dd(Mail::failures());
-                    return response()->Fail('Sorry! Please try again latter');
-                }
-
+        if ($employee == null || $employee->email != $request->email) {
+            if ($employee == null) {
+                $employee = new employee();
             }
-
-            // $user = Auth::user();
-            if(get_class($user) == User::class){
-                $employee->name = $values["name"];
-                $employee->doj = $values["doj"];
-                $employee->email = $values["email"];
-                $employee->status = $values["status"]??1;
-                $employee->phone = $values["phone"];
-                $employee->designation()->associate(Deesignation::find($values["designation_id"]));
-                $employee->role()->associate(Employeerole::find($values["role_id"]));
-                $employee->manager()->associate(Employee::find($values["manager_id"]));
-                // $employee->headQuarter()->associate(Location::find($values["location_id"]));
-                $employee->creator()->associate(Auth::user());
+            $details['pwd'] = Utility::generatePassword();
+            $details['email'] = $request->email;
+            Mail::to($request->email)->send(new employeeMail($details));
+            $employee->password = Hash::make($details['pwd']);
+            // $employee->password=Hash::make('1234');
+            if (Mail::failures()) {
+                dd(Mail::failures());
+                return response()->Fail('Sorry! Please try again latter');
             }
-            if(get_class($user) == Employee::class){
+        }
+
+        // $user = Auth::user();
+        if (get_class($user) == User::class) {
+            $employee->name = $values["name"];
+            $employee->doj = $values["doj"];
+            $employee->email = $values["email"];
+            $employee->status = $values["status"] ?? 1;
             $employee->phone = $values["phone"];
+            $employee->designation()->associate(Deesignation::find($values["designation_id"]));
+            $employee->role()->associate(Employeerole::find($values["role_id"]));
+            $employee->manager()->associate(Employee::find($values["manager_id"]));
+            // $employee->headQuarter()->associate(Location::find($values["location_id"]));
+            $employee->creator()->associate(Auth::user());
+        }
+        if (get_class($user) == Employee::class) {
+            $employee->phone = $values["phone"];
+        }
+
+        $employee->save();
+
+        $headQuarter = $employee->headQuarter->first();
+        if ($headQuarter == null || $headQuarter->id != $values["headQuarter"]) {
+            if ($headQuarter != null) {
+                $employee->locations()->detach($headQuarter);
+            }
+            $employee->locations()->attach($values["headQuarter"], [
+                "location_type" => 3
+            ]);
+        }
+        if (isset($values["location_id"])) {
+            foreach ($employee->locations as $location) {
+                if ($location->pivot->location_type !== 3 && ! in_array($location->id, $values["location_id"])) {
+                    $employee->locations()->detach($location);
+                }
             }
 
-            $employee->save();
-
-            $headQuarter = $employee->headQuarter->first();
-            if($headQuarter == null || $headQuarter->id != $values["headQuarter"]){
-                if($headQuarter != null){
-                    $employee->locations()->detach($headQuarter);
-                }
-                $employee->locations()->attach($values["headQuarter"], ["location_type"=>3]);
-            }
-            if(isset($values["location_id"])){
-                foreach($employee->locations as $location){
-                    if($location->pivot->location_type !== 3 && !in_array($location->id, $values["location_id"])){
-                        $employee->locations()->detach($location);
-                    }
-                }
-
-                foreach($values["location_id"] as $i => $location_id){
-                    $exLocation = $employee->locations->where("id","=",$location_id)->first();
-                    if( $exLocation == null){
-                        $employee->locations()->attach($location_id, ["location_type"=>$values["location_type"][$i]]);
-                    }elseif($exLocation->pivot->location_type != $values["location_type"][$i]){
-                        $employee->locations()->updateExistingPivot($location_id,["location_type"=>$values["location_type"][$i]]);
-                    }
+            foreach ($values["location_id"] as $i => $location_id) {
+                $exLocation = $employee->locations->where("id", "=", $location_id)->first();
+                if ($exLocation == null) {
+                    $employee->locations()->attach($location_id, [
+                        "location_type" => $values["location_type"][$i]
+                    ]);
+                } elseif ($exLocation->pivot->location_type != $values["location_type"][$i]) {
+                    $employee->locations()->updateExistingPivot($location_id, [
+                        "location_type" => $values["location_type"][$i]
+                    ]);
                 }
             }
+        }
 
-
-            $msg1='Mail Sent Successfully';
-            $msg='Great! employee Successfully Stored ';
-            return response()->json(['message'=>$msg,'email'=>$msg1],201);
-
-
+        $msg1 = 'Mail Sent Successfully';
+        $msg = 'Great! employee Successfully Stored ';
+        return response()->json([
+            'message' => $msg,
+            'email' => $msg1
+        ], 201);
     }
 
-    public function changePasswordEmployee(Request $request )
+    public function changePasswordEmployee(Request $request)
     {
-        $employee=Auth::user();
-        $rules=[
+        $employee = Auth::user();
+        $rules = [
             'old_password' => 'required|max:255|min:8',
             'new_password' => 'required|max:255|min:8',
-            'confirm_password' => 'required_with:new_password|same:new_password|max:255|min:8',
-            ];
+            'confirm_password' => 'required_with:new_password|same:new_password|max:255|min:8'
+        ];
         $values = $request->validate($rules);
 
-      if(!Hash::check($values["old_password"],$employee->password))
-        {return response()->json([
-            'message'=>"The given data was invalid.",
-            "errors"=>[
-                "old_password"=>"Old Password Is Not Equal.Please Provide Correct Password",
-            ],],422);
-
-
-        }
-        else{
-            Auth::user()->password=Hash::make($values['confirm_password']);
+        if (! Hash::check($values["old_password"], $employee->password)) {
+            return response()->json([
+                'message' => "The given data was invalid.",
+                "errors" => [
+                    "old_password" => "Old Password Is Not Equal.Please Provide Correct Password"
+                ]
+            ], 422);
+        } else {
+            Auth::user()->password = Hash::make($values['confirm_password']);
             Auth::user()->save();
-            $msg='Great! Password Successfully Changed';
-            return response()->json(['message'=>$msg,"logoutUrl"=>route("employee.logout")],201);
+            $msg = 'Great! Password Successfully Changed';
+            return response()->json([
+                'message' => $msg,
+                "logoutUrl" => route("employee.logout")
+            ], 201);
         }
     }
+
     public function statusEmployee(Employee $employee)
     {
-        $employee->status=($employee->status=='1')? '0':'1';
+        $employee->status = ($employee->status == '1') ? '0' : '1';
         $employee->save();
-       return response()->json(['message'=>'Status Update Succesfully'],201);
-
+        return response()->json([
+            'message' => 'Status Update Succesfully'
+        ], 201);
     }
 
     public function deesignationValuation(int $id)
     {
-        $availablevaluations= Deesignation::where('valuation','<',$id)->get();
-        $dee=collect();
-        $emp=collect();
+        $availablevaluations = Deesignation::where('valuation', '<', $id)->get();
+        $dee = collect();
+        $emp = collect();
         foreach ($availablevaluations as $availablevaluation) {
-             $dee = $dee->concat($availablevaluation->employees);
+            $dee = $dee->concat($availablevaluation->employees);
         }
         foreach ($dee as $de) {
-            $emp = $emp->concat([$de->getManagerDetails()]);
+            $emp = $emp->concat([
+                $de->getManagerDetails()
+            ]);
         }
-        return response()->json(['managers'=>$emp,'type'=>'deesignationValuation'],201);
+        return response()->json([
+            'managers' => $emp,
+            'type' => 'deesignationValuation'
+        ], 201);
     }
+
     public function forgotPassword(Request $request)
     {
-
         $request->validate([
-            'email' => 'required|email',
+            'email' => 'required|email'
         ]);
 
         $employee = Employee::where('email', $request->email)->first();
-        if (!$employee) {
+        if (! $employee) {
             throw ValidationException::withMessages([
-                   'email' => ['The provided email are incorrect.'],
-               ]);
-           }
-        $details['pwd']=Utility::generatePassword();
-        $details['email']=$request->email;
+                'email' => [
+                    'The provided email are incorrect.'
+                ]
+            ]);
+        }
+        $details['pwd'] = Utility::generatePassword();
+        $details['email'] = $request->email;
         Mail::to($request->email)->send(new employeeMail($details));
-        $employee->password=Hash::make($details['pwd']);
+        $employee->password = Hash::make($details['pwd']);
         if (Mail::failures()) {
             dd(Mail::failures());
             return response()->Fail('Sorry! Please try again latter');
         }
         $employee->save();
-        $msg1='Mail Sent Successfully';
-        return response()->json(['message'=>$msg1,'type'=>'forgotPassword'],201);
-
+        $msg1 = 'Mail Sent Successfully';
+        return response()->json([
+            'message' => $msg1,
+            'type' => 'forgotPassword'
+        ], 201);
     }
+
     public function login(Request $request)
     {
-
         $request->validate([
             'email' => 'required|email',
-            'password' => 'required',
+            'password' => 'required'
         ]);
 
         $employee = Employee::where('email', $request->email)->first();
-        if (!$employee || !Hash::check($request->password, $employee->password)) {
-         throw ValidationException::withMessages([
-                'email' => ['The provided credentials are incorrect.'],
+        if (! $employee || ! Hash::check($request->password, $employee->password)) {
+            throw ValidationException::withMessages([
+                'email' => [
+                    'The provided credentials are incorrect.'
+                ]
             ]);
         }
 
         return response()->json([
             'url' => route("employee.dashboard"),
             'sidebarUrl' => route("employee.sidebar"),
-            'csrf'=>csrf_token(),
-            'token' => $employee->createToken('mobile', ['role:employee'])->plainTextToken
+            'csrf' => csrf_token(),
+            'token' => $employee->createToken('mobile', [
+                'role:employee'
+            ])->plainTextToken
         ]);
-
-
     }
-    public function subordinate(Request $request,Employee $employee=null)
+
+    public function subordinate(Request $request, Employee $employee = null)
     {
-        if($employee==null)
-        {
-            $page=$request->page;
-            $search=strtolower ($request->search);
-            if($page == null)$page = 1;
+        if ($employee == null) {
+            $page = $request->page;
+            $search = strtolower($request->search);
+            if ($page == null)
+                $page = 1;
             $count = 6;
             $user = Auth::user();
-            $employees=$user->getAllEmployees();
-            if($search!=null){
-                $employees = $employees->filter(function($emp, $i)use($search){
-                    return strpos(strtolower($emp->name), $search)!==false||strpos(strtolower($emp->email), $search)!==false||strpos($emp->phone, $search)!==false||strpos(strtolower($emp->headQuarter->name), $search)!==false||strpos(strtolower($emp->designation->name), $search)!==false||strpos(strtolower($emp->creator->name), $search)!==false||strpos(strtolower($emp->role->name), $search)!==false;
+            $employees = $user->getAllEmployees();
+            if ($search != null) {
+                $employees = $employees->filter(function ($emp, $i) use ($search) {
+                    return strpos(strtolower($emp->name), $search) !== false || strpos(strtolower($emp->email), $search) !== false || strpos($emp->phone, $search) !== false || strpos(strtolower($emp->headQuarter->name), $search) !== false || strpos(strtolower($emp->designation->name), $search) !== false || strpos(strtolower($emp->creator->name), $search) !== false || strpos(strtolower($emp->role->name), $search) !== false;
                 });
             }
-            $lastPage = ($employees->count()%$count == 0)? intdiv($employees->count(), $count):intdiv($employees->count(), $count)+1;
+            $lastPage = ($employees->count() % $count == 0) ? intdiv($employees->count(), $count) : intdiv($employees->count(), $count) + 1;
 
-            $employees=$employees->values()->skip(($page-1)*$count)->take($count)->all();
+            $employees = $employees->values()
+                ->skip(($page - 1) * $count)
+                ->take($count)
+                ->all();
             $emps = collect();
-            $lastno=($page-1)*$count;
-            foreach($employees as $employee){
-                $lastno++;
+            $lastno = ($page - 1) * $count;
+            foreach ($employees as $employee) {
+                $lastno ++;
                 $editUrl = "employee.subordinate";
-                $emps=$emps->concat([$employee->getRequiredDataTeam($editUrl,$lastno)]);
+                $emps = $emps->concat([
+                    $employee->getRequiredDataTeam($editUrl, $lastno)
+                ]);
             }
 
             $parameters = array();
-            if(!empty($search)){
+            if (! empty($search)) {
                 $parameters["search"] = $search;
             }
             $editUrl = "employee.subordinate";
-            $employee_type= Deesignation::all()->pluck('id')->first();
-
+            $employee_type = Deesignation::all()->pluck('id')->first();
 
             $valuation = Deesignation::all()->pluck('valuation')->first();
-            $availablevaluations= Deesignation::where('valuation','<',$valuation)->get();
-            $dees=collect();
-            $emp=collect();
+            $availablevaluations = Deesignation::where('valuation', '<', $valuation)->get();
+            $dees = collect();
+            $emp = collect();
             foreach ($availablevaluations as $availablevaluation) {
-                 $dees = $dees->concat($availablevaluation->employees);
+                $dees = $dees->concat($availablevaluation->employees);
             }
             foreach ($dees as $de) {
-                $emp = $emp->concat([$de->getManagerDetails()]);
+                $emp = $emp->concat([
+                    $de->getManagerDetails()
+                ]);
             }
 
-
-
-            $Deesignations=Deesignation::all();
+            $Deesignations = Deesignation::all();
             $dee = collect();
-            foreach($Deesignations as $Deesignation){
-                $dee=$dee->concat([$Deesignation->getForEmployeeRequireData("admin.employee.deesignationValuation")]);
+            foreach ($Deesignations as $Deesignation) {
+                $dee = $dee->concat([
+                    $Deesignation->getForEmployeeRequireData("admin.employee.deesignationValuation")
+                ]);
             }
 
-            $location_type= Deesignation::all()->pluck('location_type')->first();
+            $location_type = Deesignation::all()->pluck('location_type')->first();
 
-            return response()->json(["employees"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"employeeteamList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.employee.show"),"storeUrl"=>route("admin.employee.store"),
-            'locations'=>Location::all(),"roles"=>Employeerole::all(),
-            "designations"=>$dee,"managers"=>$emp,"search"=>$request->search,"csrf"=>csrf_token()],201);
-
+            return response()->json([
+                "employees" => $emps,
+                "pagination" => Utility::getPagination($page, $lastPage, $parameters, $editUrl),
+                "type" => "employeeteamList",
+                "dashboardUrl" => route("admin.dashboard"),
+                "searchUrl" => route("admin.employee.show"),
+                "storeUrl" => route("admin.employee.store"),
+                'locations' => Location::all(),
+                "roles" => Employeerole::all(),
+                "designations" => $dee,
+                "managers" => $emp,
+                "search" => $request->search,
+                "csrf" => csrf_token()
+            ], 201);
         }
 
-        return response()->json(['employee'=>$employee->getEmpDetails(),"roles"=>Employeerole::all(),"type"=>"myProfile","type2"=>"team","updateUrl"=>route("employee.subordinate.store",Auth::user())],201);
-    }
-    public function sidebar(){
-        $user = Auth::user();
-        $employeeList=$user->getAllEmployees();
-        $employeeListLength=count($employeeList);
-        $employeeDashboard= array();
-        $employeeDashboard[]= array('name' => 'Dashboard', 'url' => route("employee.dashboard"), 'iconId' => 'DashboardIcon');
-
-        $employeeDashboard[]= array('name' => 'Doctor', 'url' =>route("employee.doctor.show"), 'iconId' => 'DoctorIcon');
-
-        $employeeDashboard[]= array('name' => 'Cip', 'url' =>route("employee.cip.show"), 'iconId' => 'CipIcon');
-
-        $employeeDashboard[]=array('name' => 'View Report', 'url' =>route("employee.report.show"), 'iconId' => 'ReportIcon');
-
-        $employeeDashboard[]=array('name' => 'Location', 'url' =>route("employee.location.show"), 'iconId' => 'LocationIcon');
-
-        $employeeDashboard[]=array('name' => 'Plan', 'url' => route("employee.plan.nextMonthPlan"), 'iconId' => 'PlanIcon');
-
-        $employeeDashboard[]=array('name' => 'Chemist', 'url' =>route("employee.chemist.show"), 'iconId' => 'SubordinatesIcon');
-
-        $employeeDashboard[]=array('name' => 'Report', 'url' => route("employee.report.nextMonthReport"), 'iconId' => 'PlanIcon');
-
-
-
-        if($employeeListLength>1)
-            {$employeeDashboard[]=
-                array('name' => 'Team', 'url' =>route("employee.subordinate"), 'iconId' => 'SubordinatesIcon');
-            }
-
-        return response()->json(['sidebar'=>$employeeDashboard,"type"=>"sidebar","section"=>"","name"=>Auth::user()->name,"logoutUrl"=>route("employee.logout"),"csrf"=>csrf_token(),"changePasswordUrl"=>route("employee.employee.changePassword",Auth::user()),"profileUrl"=>route("employee.employee.show",Auth::user())]);
-
+        return response()->json([
+            'employee' => $employee->getEmpDetails(),
+            "roles" => Employeerole::all(),
+            "type" => "myProfile",
+            "type2" => "team",
+            "updateUrl" => route("employee.subordinate.store", Auth::user())
+        ], 201);
     }
 
-    private function getcalenderDetails($carbon){
+    public function sidebar()
+    {
         $user = Auth::user();
-        $year=$carbon->year;
-        $month=$carbon->englishMonth;
-        $year=$carbon->year;
-        $day=$carbon->day;
-        $firstday=$carbon->subDays($day-1)->dayOfWeekIso;
-        $totalDay=$carbon->daysInMonth;
-        $plan=$user->plans;
+        $employeeList = $user->getAllEmployees();
+        $employeeListLength = count($employeeList);
+        $employeeDashboard = array();
+        $employeeDashboard[] = array(
+            'name' => 'Dashboard',
+            'url' => route("employee.dashboard"),
+            'iconId' => 'DashboardIcon'
+        );
+
+        $employeeDashboard[] = array(
+            'name' => 'Doctor',
+            'url' => route("employee.doctor.show"),
+            'iconId' => 'DoctorIcon'
+        );
+
+        $employeeDashboard[] = array(
+            'name' => 'Cip',
+            'url' => route("employee.cip.show"),
+            'iconId' => 'CipIcon'
+        );
+
+        $employeeDashboard[] = array(
+            'name' => 'View Report',
+            'url' => route("employee.report.show"),
+            'iconId' => 'ReportIcon'
+        );
+
+        $employeeDashboard[] = array(
+            'name' => 'Location',
+            'url' => route("employee.location.show"),
+            'iconId' => 'LocationIcon'
+        );
+
+        $employeeDashboard[] = array(
+            'name' => 'Plan',
+            'url' => route("employee.plan.nextMonthPlan"),
+            'iconId' => 'PlanIcon'
+        );
+
+        $employeeDashboard[] = array(
+            'name' => 'Chemist',
+            'url' => route("employee.chemist.show"),
+            'iconId' => 'SubordinatesIcon'
+        );
+
+        $employeeDashboard[] = array(
+            'name' => 'Report',
+            'url' => route("employee.report.nextMonthReport"),
+            'iconId' => 'PlanIcon'
+        );
+
+        if ($employeeListLength > 1) {
+            $employeeDashboard[] = array(
+                'name' => 'Team',
+                'url' => route("employee.subordinate"),
+                'iconId' => 'SubordinatesIcon'
+            );
+        }
+
+        return response()->json([
+            'sidebar' => $employeeDashboard,
+            "type" => "sidebar",
+            "section" => "",
+            "name" => Auth::user()->name,
+            "logoutUrl" => route("employee.logout"),
+            "csrf" => csrf_token(),
+            "changePasswordUrl" => route("employee.employee.changePassword", Auth::user()),
+            "profileUrl" => route("employee.employee.show", Auth::user())
+        ]);
+    }
+
+    private function getcalenderDetails($carbon)
+    {
+        $user = Auth::user();
+        $year = $carbon->year;
+        $month = $carbon->englishMonth;
+        $year = $carbon->year;
+        $day = $carbon->day;
+        $firstday = $carbon->subDays($day - 1)->dayOfWeekIso;
+        $totalDay = $carbon->daysInMonth;
+        $plan = $user->plans;
         // dd($user->getAllDoctors()->whereNotNull('anniversary')->pluck("anniversary"));
         // $docs = Doctor::join("visitables as v", "v.id", "=", "doctor.id")->join("locations as l", )
         // // $doc=$user->getAllDoctors()->whereNotNull('anniversary')/*->pluck('anniversary','name'/*'id',)*/->whereBetween(Carbon::createFromFormat('Y-m-d','anniversary')->setYear($year), [$carbon, $carbon->clone()->addDays(60)]);
-        return response()->json(["type"=>"dashboard","carbon"=>$carbon,"year"=>$year,"month"=>$month,"day"=>$day,"firstday"=>$firstday,"preMnUrl"=>route("employee.dashboard.showPreviousCalender",$carbon),"nextMnUrl"=>route("employee.dashboard.showNextCalender",$carbon),
-    "totalDay"=>$totalDay,'plan'=>$plan]);
+        return response()->json([
+            "type" => "dashboard",
+            "carbon" => $carbon,
+            "year" => $year,
+            "month" => $month,
+            "day" => $day,
+            "firstday" => $firstday,
+            "preMnUrl" => route("employee.dashboard.showPreviousCalender", $carbon),
+            "nextMnUrl" => route("employee.dashboard.showNextCalender", $carbon),
+            "totalDay" => $totalDay,
+            'plan' => $plan
+        ]);
     }
 
-    public function showPreviousCalender($monthYear){
+    public function showPreviousCalender($monthYear)
+    {
         return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->subMonth());
     }
 
-    public function showNextCalender($monthYear){
+    public function showNextCalender($monthYear)
+    {
         return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->addMonth());
     }
 
-    public function dashboard(){
-
-        $carbon=new Carbon();
+    public function dashboard()
+    {
+        $carbon = new Carbon();
 
         return $this->getcalenderDetails($carbon);
     }
@@ -437,8 +577,8 @@ class EmployeeApiController extends Controller
     public function logout()
     {
         Auth::user()->tokens()->delete();
-        return response()->json(['message'=>'Logged out'],210);
-
+        return response()->json([
+            'message' => 'Logged out'
+        ], 210);
     }
-
 }

@@ -172,7 +172,7 @@ class CipController extends Controller
             ->skip(($page - 1) * $count)
             ->take($count)
             ->all();
-        $cips = collect();
+        $returnCips = collect();
         $lastno = ($page - 1) * $count;
         foreach ($cips as $cip) {
             $lastno ++;
@@ -186,12 +186,13 @@ class CipController extends Controller
             $cip1 = $cip->getRequiredCipData($editUrl, $statusUrl, $lastno);
             if (get_class($user) == Employee::class) {
                 $empVisitable = $cip->employeeVisitable->where("employee_id", "=", $user->id)->first();
-                $cip1->status = $cip->pivot->status;
-                $cip->category = $empVisitable ? $empVisitable->visitableCategory->name : "undefined";
+                $cip1->status = $empVisitable? $empVisitable->status: 0;
+                $cip1->category = $empVisitable ? $empVisitable->visitableCategory->name : "undefined";
             }
-            $cips = $cips->concat([
-                $cip
+            $returnCips = $returnCips->concat([
+                $cip1
             ]);
+            
         }
         $parameters = array();
         if (! empty($search)) {
@@ -203,7 +204,7 @@ class CipController extends Controller
             $routeName = "employee.cip.show";
         }
         return [
-            "cips" => $cips,
+            "cips" => $returnCips,
             "pagination" => Utility::getPagination($page, $lastPage, $parameters, $routeName)
         ];
     }

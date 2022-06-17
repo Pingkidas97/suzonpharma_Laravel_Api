@@ -107,6 +107,7 @@ class Visitable extends Model
             $doc->employees = $this->getAdminVisitableEmployeeDetails();
         } else {
             $doc->locations = $this->getEmployeeLocationDetails($user);
+            $doc->category = $this->employeeVisitable->where("employee_id",$user->id)->first()->visitableCategory->id;
         }
         return $doc;
     }

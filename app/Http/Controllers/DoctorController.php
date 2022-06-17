@@ -82,7 +82,7 @@ class DoctorController extends Controller
                 $responseArray["locations"] = $locs;
                 $responseArray["dashboardUrl"] = route("employee.dashboard");
                 $responseArray["storeUrl"] = route("employee.doctor.store", $doctor);
-//                 $responseArray["selectLocation"] = $doctor->visitable->location->pluck('id');
+                // $responseArray["selectLocation"] = $doctor->visitable->location->pluck('id');
             }
             $responseArray["type"] = "doctor";
             // $empVisitable = $doctor->visitable->employeeVisitable->where("employee_id", "=", $user->id)->first();
@@ -119,7 +119,9 @@ class DoctorController extends Controller
         if (get_class($user) == Employee::class) {
             $values["location_id"] = $this->checkEmployeeLocation($values["location_id"], $user);
         } else {
-            $values["employee_location_id"] = $this->checkAdminLocation($values["employee_location_id"], $values["employee_id"]);
+            $returnValue = $this->checkAdminLocation($values["employee_location_id"], $values["employee_id"]);
+            $values["employee_location_id"] = $returnValue["locations"];
+            $values["employee_id"] = $returnValue["employees"];
         }
 
         if ($doctor == null) {
@@ -190,7 +192,7 @@ class DoctorController extends Controller
             $doc = $doctor->getRequiredDoctorData($editUrl, $lastno, $statusUrl);
             if (get_class($user) == Employee::class) {
                 $empVisitable = $doctor->employeeVisitable->where("employee_id", "=", $user->id)->first();
-                $doc->status = $doctor->pivot->status;
+                $doc->status = $empVisitable ? $empVisitable->status : 0;
                 $doc->category = $empVisitable ? $empVisitable->visitableCategory->name : "undefined";
             }
             $doct = $doct->concat([
@@ -219,27 +221,29 @@ class DoctorController extends Controller
         $size = count($request->employee_id);
         $validationArray = [
             "category_id" => "nullable|array|size:" . $size,
-            "category_id.*" => "required|integer|exists:visitable_categories,id",
+            "category_id.*" => "nullable|integer|exists:visitable_categories,id",
             "employee_id" => "nullable|array|size:" . $size,
-            "employee_id.*" => "required|integer|exists:employees,id",
+            "employee_id.*" => "nullable|integer|exists:employees,id",
             "employee_location_id" => "nullable|array|size:" . $size,
             "employee_location_id.*.*" => "nullable|integer|exists:locations,id|integer"
         ];
         foreach ($request->employee_location_id as $i => $location_id) {
             $count = 0;
-            foreach ($location_id as $location) {
-                if ($location != null) {
-                    $count ++;
+            if ($location_id !== null) {
+                foreach ($location_id as $location) {
+                    if ($location != null) {
+                        $count ++;
+                    }
                 }
+                if ($count > 2) {
+                    $count = 2;
+                } else {
+                    $count = count($request->employee_location_id[$i]);
+                }
+                $validationArray = array_merge($validationArray, [
+                    'employee_location_id.' . $i => 'required|array|max:' . $count
+                ]);
             }
-            if ($count > 2) {
-                $count = 2;
-            } else {
-                $count = count($request->employee_location_id[$i]);
-            }
-            $validationArray = array_merge($validationArray, [
-                'employee_location_id.' . $i => 'required|array|max:' . $count
-            ]);
         }
         return $validationArray;
     }
@@ -268,13 +272,21 @@ class DoctorController extends Controller
     private function checkAdminLocation(array $locations, array $employeeIds)
     {
         foreach ($employeeIds as $i => $employeeId) {
-            $retValue = $this->checkEmployeeLocation($locations[$i], Employee::find($employeeId));
-            if(!is_array($retValue)){
-                return $retValue;
+            if ($employeeId == null) {
+                unset($employeeIds[$i]);
+                unset($locations[$i]);
+            } else {
+                $retValue = $this->checkEmployeeLocation($locations[$i], Employee::find($employeeId));
+                if (! is_array($retValue)) {
+                    return $retValue;
+                }
+                $locations[$i] = $retValue;
             }
-            $locations[$i] = $retValue;
         }
-        return $locations;
+        return [
+            "locations" => $locations,
+            "employees" => $employeeIds
+        ];
     }
 
     private function checkEmployeeLocation(array $locations, Employee $user)
@@ -291,7 +303,7 @@ class DoctorController extends Controller
                 ], 422);
             }
         }
-        
+
         return $locations;
     }
 
@@ -322,5 +334,4 @@ class DoctorController extends Controller
             $visitable->location()->attach($id);
         }
     }
-    
 }
