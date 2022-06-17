@@ -82,7 +82,7 @@ class DoctorController extends Controller
                 $responseArray["locations"] = $locs;
                 $responseArray["dashboardUrl"] = route("employee.dashboard");
                 $responseArray["storeUrl"] = route("employee.doctor.store", $doctor);
-                $responseArray["selectLocation"] = $doctor->visitable->location->pluck('id');
+//                 $responseArray["selectLocation"] = $doctor->visitable->location->pluck('id');
             }
             $responseArray["type"] = "doctor";
             // $empVisitable = $doctor->visitable->employeeVisitable->where("employee_id", "=", $user->id)->first();
