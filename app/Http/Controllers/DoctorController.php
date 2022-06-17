@@ -82,7 +82,7 @@ class DoctorController extends Controller
                 $responseArray["locations"] = $locs;
                 $responseArray["dashboardUrl"] = route("employee.dashboard");
                 $responseArray["storeUrl"] = route("employee.doctor.store", $doctor);
-//                 $responseArray["selectLocation"] = $doctor->visitable->location->pluck('id');
+                // $responseArray["selectLocation"] = $doctor->visitable->location->pluck('id');
             }
             $responseArray["type"] = "doctor";
             // $empVisitable = $doctor->visitable->employeeVisitable->where("employee_id", "=", $user->id)->first();
@@ -227,15 +227,17 @@ class DoctorController extends Controller
         ];
         foreach ($request->employee_location_id as $i => $location_id) {
             $count = 0;
-            foreach ($location_id as $location) {
-                if ($location != null) {
-                    $count ++;
+            if ($location_id !== null) {
+                foreach ($location_id as $location) {
+                    if ($location != null) {
+                        $count ++;
+                    }
                 }
-            }
-            if ($count > 2) {
-                $count = 2;
-            } else {
-                $count = count($request->employee_location_id[$i]);
+                if ($count > 2) {
+                    $count = 2;
+                } else {
+                    $count = count($request->employee_location_id[$i]);
+                }
             }
             $validationArray = array_merge($validationArray, [
                 'employee_location_id.' . $i => 'required|array|max:' . $count
@@ -269,7 +271,7 @@ class DoctorController extends Controller
     {
         foreach ($employeeIds as $i => $employeeId) {
             $retValue = $this->checkEmployeeLocation($locations[$i], Employee::find($employeeId));
-            if(!is_array($retValue)){
+            if (! is_array($retValue)) {
                 return $retValue;
             }
             $locations[$i] = $retValue;
@@ -291,7 +293,7 @@ class DoctorController extends Controller
                 ], 422);
             }
         }
-        
+
         return $locations;
     }
 
@@ -322,5 +324,4 @@ class DoctorController extends Controller
             $visitable->location()->attach($id);
         }
     }
-    
 }
