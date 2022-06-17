@@ -100,7 +100,7 @@ class UserApiController extends Controller
             $user->name = $values["name"];
             $user->email = $values["email"];
             $user->status = $values["status"]??1;
-            $user->role()->associate(Role::find($values["role_id"]));
+            $user->role()->associate(Adminrole::find($values["role_id"]));
             $user->creator()->associate(Auth::user());
             $user->save();
             $msg1='Mail Sent Successfully';
