@@ -6,7 +6,7 @@ function showDeesignationTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Location Type','Valuation','Action'])
+    var tr=createTableHeader(['#','Name'/*,'Location Type','Valuation'*/,'Action'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
@@ -17,7 +17,7 @@ function showDeesignationTable(mainContent){
         img.dataset.url=deesignation.editUrl;
         //end action
 
-        var tr=createTableBody([deesignation.srNo,deesignation['name'],deesignation['location_type'],deesignation['valuation'],img]) ;
+        var tr=createTableBody([deesignation.srNo,deesignation['name']/*,deesignation['location_type'],deesignation['valuation']*/,img]) ;
 
         tbody.appendChild(tr);
     }
