@@ -309,7 +309,6 @@ class DoctorController extends Controller
 
     private function attachAdminEmployees(Visitable $visitable, array $employeeIds, array $categoryIds, array $locationIds)
     {
-        dd($employeeIds, $categoryIds, $locationIds);
         foreach ($employeeIds as $i => $employeeId) {
             $this->attachEmployee($visitable, Employee::find($employeeId), $categoryIds[$i], $locationIds[$i]);
         }
