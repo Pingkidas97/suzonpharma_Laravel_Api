@@ -71,12 +71,12 @@ class UserApiController extends Controller
             $rules=[
                 'name' => 'required|string|max:255',
                 'email' => 'required|email|max:255|unique:users,email'.(isset($user)?",".$user->id:""),
-                'role_id'=> 'required|exists:roles,id|integer',
+                'role_id'=> 'required|exists:adminroles,id|integer',
                 'status'=> 'nullable',
                 ];
             $usermsg=[
                 'name.required' => 'Name is required',
-                'role.required' => 'Role is required'
+                'role_id.required' => 'Role is required'
             ];
             $values = $request->validate($rules, $usermsg);
             // $validator=FacadesValidator::make($data,$rules,$usermsg);
