@@ -76,7 +76,7 @@ class Visitable extends Model
         return $doc;
     }
 
-    public function getRequiredCipData(string $editUrl, string $statusUrl, string $srNo): \stdClass
+    public function getRequiredCipData(string $editUrl, string $srNo, string $statusUrl=null): \stdClass
     {
         $cip = new \stdClass();
         $cip->name = $this->name;
