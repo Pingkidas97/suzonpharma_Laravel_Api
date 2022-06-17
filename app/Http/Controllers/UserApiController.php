@@ -84,6 +84,7 @@ class UserApiController extends Controller
             // {
             //     return response()->json($validator->errors(),422);
             // }
+            return($values['role_id']);
             if($user==null)
             {
                 $user = new user;
