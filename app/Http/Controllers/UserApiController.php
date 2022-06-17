@@ -67,23 +67,21 @@ class UserApiController extends Controller
 
     public function storeUser(Request $request ,User $user=null)
     {
-        $data=$request->all();
+        // $data=$request->all();
             $rules=[
                 'name' => 'required|string|max:255',
                 'email' => 'required|email|max:255|unique:users,email'.(isset($user)?",".$user->id:""),
-                'role_id'=> 'required|exists:roles,id|integer',
+                'role_id'=> 'required|exists:adminroles,id|integer',
                 'status'=> 'nullable',
                 ];
-            $usermsg=[
-                'name.required' => 'Name is required',
-                'role.required' => 'Role is required'
-            ];
-            $values = $request->validate($rules, $usermsg);
+
+            $values = $request->validate($rules);
             // $validator=FacadesValidator::make($data,$rules,$usermsg);
             // if($validator->fails())
             // {
             //     return response()->json($validator->errors(),422);
             // }
+            // return($values['role_id']);
             if($user==null)
             {
                 $user = new user;
@@ -102,7 +100,7 @@ class UserApiController extends Controller
             $user->name = $values["name"];
             $user->email = $values["email"];
             $user->status = $values["status"]??1;
-            $user->role()->associate(Role::find($values["role_id"]));
+            $user->role()->associate(Adminrole::find($values["role_id"]));
             $user->creator()->associate(Auth::user());
             $user->save();
             $msg1='Mail Sent Successfully';
