@@ -298,7 +298,8 @@ class DoctorController extends Controller
                 ], 422);
             }
         }
-        $locations;
+        
+        return $locations;
     }
 
     private function attachAdminEmployees(Visitable $visitable, array $employeeIds, array $categoryIds, array $locationIds)
