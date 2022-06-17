@@ -14,6 +14,7 @@ class AlterEmployeesTable3 extends Migration
     public function up()
     {
         Schema::table('employees', function (Blueprint $table) {
+            $table->dropForeign('employees_location_id_foreign');
             $table->dropColumn("location_id");
         });
     }
