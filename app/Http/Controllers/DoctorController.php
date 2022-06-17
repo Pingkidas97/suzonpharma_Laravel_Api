@@ -120,6 +120,9 @@ class DoctorController extends Controller
             $values["location_id"] = $this->checkEmployeeLocation($values["location_id"], $user);
         } else {
             $returnValue = $this->checkAdminLocation($values["employee_location_id"], $values["employee_id"]);
+            if(!is_array($returnValue)){
+                return $returnValue;
+            }
             $values["employee_location_id"] = $returnValue["locations"];
             $values["employee_id"] = $returnValue["employees"];
         }

@@ -115,7 +115,12 @@ class CipController extends Controller
         if (get_class($user) == Employee::class) {
             $values["location_id"] = $this->checkEmployeeLocation($values["location_id"], $user);
         } else {
-            $values["employee_location_id"] = $this->checkAdminLocation($values["employee_location_id"], $values["employee_id"]);
+            $returnValue = $this->checkAdminLocation($values["employee_location_id"], $values["employee_id"]);
+            if(!is_array($returnValue)){
+                return $returnValue;
+            }
+            $values["employee_location_id"] = $returnValue["locations"];
+            $values["employee_id"] = $returnValue["employees"];
         }
         
         if ($cip == null) {
@@ -139,7 +144,7 @@ class CipController extends Controller
         if (get_class($user) == Employee::class) {
             $this->attachEmployee($visitable, $user, $values["category_id"], $values["location_id"]);
         } else {
-            dd($values["employee_id"], $values["category_id"], $values["employee_location_id"]);
+//             dd($values["employee_id"], $values["category_id"], $values["employee_location_id"]);
             $this->attachAdminEmployees($visitable, $values["employee_id"], $values["category_id"], $values["employee_location_id"]);
         }
         
@@ -264,13 +269,21 @@ class CipController extends Controller
     private function checkAdminLocation(array $locations, array $employeeIds)
     {
         foreach ($employeeIds as $i => $employeeId) {
-            $retValue = $this->checkEmployeeLocation($locations[$i], Employee::find($employeeId));
-            if (! is_array($retValue)) {
-                return $retValue;
+            if ($employeeId == null) {
+                unset($employeeIds[$i]);
+                unset($locations[$i]);
+            } else {
+                $retValue = $this->checkEmployeeLocation($locations[$i], Employee::find($employeeId));
+                if (! is_array($retValue)) {
+                    return $retValue;
+                }
+                $locations[$i] = $retValue;
             }
-            $locations[$i] = $retValue;
         }
-        return $locations;
+        return [
+            "locations" => $locations,
+            "employees" => $employeeIds
+        ];
     }
 
     private function checkEmployeeLocation(array $locations, Employee $user)
