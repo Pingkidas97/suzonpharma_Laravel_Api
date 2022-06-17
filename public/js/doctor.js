@@ -7,12 +7,15 @@ function showDoctorTable(mainContent){
     });
     var thead = createHtmlElement({tag:"thead"});
     let data=[];
-    if(mainContent.doctors.length>0 && mainContent.doctors[0].statusUrl==undefined){
+    let colspan=0;
+    if(mainContent.view=='admin'){
         data = ['#','Name','Email','Ph No.','Specialisation','Qualification','Action'];
+        colspan=7;
     }
     else
     {
         data = ['#','Name','Email','Ph No.','Specialisation','Category','Qualification','Status','Action'];
+        colspan=9;
     }
 
 
@@ -60,7 +63,7 @@ function showDoctorTable(mainContent){
     if(tbody.children.length == 0)
     {
         var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
-        td.setAttribute("colspan", 9);
+        td.setAttribute("colspan", colspan);
         var tr=createHtmlElement({tag:"tr"});
         tr.appendChild(td);
         tbody.appendChild(tr);
@@ -90,7 +93,7 @@ function showDoctorTable(mainContent){
     input.dataset.csrf=mainContent.csrf;
     input.dataset.categories = JSON.stringify((mainContent.categories!=undefined)?mainContent.categories:"undefined") ;
     input.dataset.employees = JSON.stringify((mainContent.employees!=undefined)?mainContent.employees:"undefined") ;
-    input.dataset.view = mainContent.view;
+    input.dataset.view = (mainContent.view!=undefined)?mainContent.view:"undefined";
 
     input.addEventListener("click", (evt)=>{
         showDoctorFormData({
@@ -143,7 +146,7 @@ function showDoctorFormData(mainContent)
         }
 
 
-        if(mainContent.locations!=undefined)
+        if(mainContent.locations!=undefined || mainContent.locations!=="undefined" )
         {
             let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
             var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});

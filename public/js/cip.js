@@ -5,7 +5,18 @@ function showCipTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Email','Ph No.','Associated Hospital','Status','Action']);
+    let data=[];
+    let colspan=0;
+    if(mainContent.view=='admin'){
+        data = ['#','Name','Email','Ph No.','Specialisation','Action'];
+        colspan=6;
+    }
+    else
+    {
+        data = ['#','Name','Email','Ph No.','Specialisation','Category','Status','Action'];
+        colspan=8;
+    }
+    var tr=createTableHeader(data);
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
@@ -38,7 +49,7 @@ function showCipTable(mainContent){
     if(mainContent.cips.length==0)
     {
         var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
-        td.setAttribute("colspan", 8);
+        td.setAttribute("colspan", colspan);
         var tr=createHtmlElement({tag:"tr"});
         tr.appendChild(td);
         tbody.appendChild(tr);
@@ -66,8 +77,17 @@ function showCipTable(mainContent){
     input.dataset.url=mainContent.storeUrl;
     input.dataset.locations = JSON.stringify((mainContent.locations!=undefined)?mainContent.locations:"undefined") ;
     input.dataset.csrf=mainContent.csrf;
+    input.dataset.categories = JSON.stringify((mainContent.categories!=undefined)?mainContent.categories:"undefined") ;
+    input.dataset.employees = JSON.stringify((mainContent.employees!=undefined)?mainContent.employees:"undefined") ;
+    input.dataset.view = (mainContent.view!=undefined)?mainContent.view:"undefined";
     input.addEventListener("click", (evt)=>{
-        showCipFormData({locations:JSON.parse(evt.currentTarget.dataset.locations),url:evt.currentTarget.dataset.url,csrf:evt.currentTarget.dataset.csrf});
+        showCipFormData({
+            locations:JSON.parse(evt.currentTarget.dataset.locations),
+            categories:JSON.parse(evt.currentTarget.dataset.categories),
+            employees:JSON.parse(evt.currentTarget.dataset.employees),
+            url:evt.currentTarget.dataset.url,
+            view:evt.currentTarget.dataset.view,
+            csrf:evt.currentTarget.dataset.csrf});
         closePopUpForm();
         storePopUpForm();
     });
@@ -98,50 +118,38 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
 
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.cip==undefined)?"":mainContent.cip.associated_hospital),id:"Associated_hospital",name:"associated_hospital",type:"text",innerText:"Associated Hospital"}));
 
-    // if(mainContent.locations!==undefined)
-    // {
-    //    let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
-    //     var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
-    //     fieldset.appendChild(label);
-    //     var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
-    //     fieldset.appendChild(div);
-    //     for (const i in mainContent.locations) {
-    //         let location = mainContent.locations[i];
-    //         var fieldsetdiv = createHtmlElement({tag:"div"});
-    //             var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id[]",type:"checkbox",id:"location"+location['id']})
-    //             fieldsetdiv.appendChild(checkbox);
-    //             var label=createHtmlElement({tag:"label",for:"location"+location['id'],innerText:location['name']})
-    //             fieldsetdiv.appendChild(label);
-    //         div.appendChild(fieldsetdiv);
-
-    //     }
-    //     form.appendChild(fieldset);
-    // }
-    // alert(mainContent.locations);
-    if(mainContent.locations!==undefined || mainContent.locations!=="undefined" )
+    if(mainContent.view!="admin")
     {
-       let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
-        var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
-        fieldset.appendChild(label);
-        var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
-        let inp = createHtmlElement({tag:"input",type:"hidden",name:"location_id"});
-        inp.disabled = true;
-        fieldset.appendChild(inp);
-        fieldset.appendChild(div);
-        for (const i in mainContent.locations) {
-            let location = mainContent.locations[i];
-            var fieldsetdiv = createHtmlElement({tag:"div"});
-                var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+location['id']})
-                if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(location['id']) !== -1)){
-                    checkbox.checked=true;
-                }
-                fieldsetdiv.appendChild(checkbox);
-                var label=createHtmlElement({tag:"label",for:"location"+location['id'],innerText:location['name']})
-                fieldsetdiv.appendChild(label);
-            div.appendChild(fieldsetdiv);
+        if(mainContent.categories!=undefined)
+        {
+            form.appendChild(createFieldSet({tag:"select",value:((mainContent.doctor==undefined)?"":mainContent.doctor.category),id:"Category",name:"category_id",type:"date",innerText:"Category",list:mainContent.categories}));
 
         }
-        form.appendChild(fieldset);
+        if(mainContent.locations!==undefined || mainContent.locations!=="undefined" )
+        {
+        let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset'});
+            var label = createHtmlElement({tag:"label",for:"Location",innerText:"Location"});
+            fieldset.appendChild(label);
+            var div = createHtmlElement({tag:"div",className:"LocationCheckbox"});
+            let inp = createHtmlElement({tag:"input",type:"hidden",name:"location_id"});
+            inp.disabled = true;
+            fieldset.appendChild(inp);
+            fieldset.appendChild(div);
+            for (const i in mainContent.locations) {
+                let location = mainContent.locations[i];
+                var fieldsetdiv = createHtmlElement({tag:"div"});
+                    var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+location['id']})
+                    if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(location['id']) !== -1)){
+                        checkbox.checked=true;
+                    }
+                    fieldsetdiv.appendChild(checkbox);
+                    var label=createHtmlElement({tag:"label",for:"location"+location['id'],innerText:location['name']})
+                    fieldsetdiv.appendChild(label);
+                div.appendChild(fieldsetdiv);
+
+            }
+            form.appendChild(fieldset);
+        }
     }
 
 

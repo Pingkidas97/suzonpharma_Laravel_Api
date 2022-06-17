@@ -91,7 +91,7 @@ var form = createHtmlElement({tag:"form",id:"MedicineForm",className:'formDiv'})
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.medicines==undefined)?"Add New Holiday Details":'Edit Holiday Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.medicines==undefined)?"Add New Medicine Details":'Edit Holiday Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
