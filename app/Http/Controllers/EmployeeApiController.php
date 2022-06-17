@@ -83,7 +83,7 @@ class EmployeeApiController extends Controller
                 ]);
             }
 
-//             $location_type = Deesignation::all()->pluck('location_type')->first();
+            // $location_type = Deesignation::all()->pluck('location_type')->first();
 
             return response()->json([
                 "employees" => $emps,
@@ -121,7 +121,7 @@ class EmployeeApiController extends Controller
                 $Deesignation->getForEmployeeRequireData("admin.employee.deesignationValuation")
             ]);
         }
-        $location_type = Deesignation::where('id', '=', $employee->designation_id)->get('location_type');
+        // $location_type = Deesignation::where('id', '=', $employee->designation_id)->get('location_type');
 
         return response()->json([
             'employee' => $employee,
