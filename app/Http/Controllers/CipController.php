@@ -27,6 +27,11 @@ class CipController extends Controller
                 $responseArray["dashboardUrl"] = route("admin.dashboard");
                 $responseArray["storeUrl"] = route("admin.cip.store");
                 $responseArray["employees"] = Employee::getDataForAdminVisitable();
+                $responseArray["categories"] = VisitableCategory::all([
+                    "id",
+                    "name"
+                ]);
+                $responseArray["view"] = "admin";
             } else {
                 $locations = $user->getAllLocations();
                 $locs = collect();
@@ -56,6 +61,10 @@ class CipController extends Controller
                 $responseArray["storeUrl"] = route("admin.cip.store", $cip);
                 $responseArray["employees"] = Employee::getDataForAdminVisitable();
                 $responseArray["view"] = "admin";
+                $responseArray["categories"] = VisitableCategory::all([
+                    "id",
+                    "name"
+                ]);
             } else {
                 $responseArray["categories"] = VisitableCategory::all([
                     "id",
@@ -71,7 +80,7 @@ class CipController extends Controller
                 $responseArray["locations"] = $locs;
                 $responseArray["dashboardUrl"] = route("employee.dashboard");
                 $responseArray["storeUrl"] = route("employee.cip.store", $cip);
-                $responseArray["selectLocation"] = $cip->visitable->location->pluck('id');
+                // $responseArray["selectLocation"] = $cip->visitable->location->pluck('id');
             }
             $responseArray["type"] = "cip";
             $responseArray["cip"] = $cip->visitable->getCipDetails($user);
@@ -84,56 +93,31 @@ class CipController extends Controller
     {
         $user = Auth::user();
         $date = Carbon::now()->subYears(18)->format("Y-m-d");
-        $count = 0;
-        foreach ($request->location_id as $location) {
-            if ($location != null) {
-                $count ++;
-            }
-        }
-        if ($count > 1) {
-            $count = 1;
-        } else {
-            $count = count($request->location_id);
-        }
+
         $rules = [
             'name' => 'required|string|max:255',
             'phone' => 'required|digits_between:10,15'/*|unique:visitables,phone'.(isset($cip)?",".$cip->id:"")*/,
             'email' => 'nullable|email|max:255|unique:visitables,email' . (isset($cip) ? "," . $cip->id : ""),
             'dob' => 'nullable|date|before:' . $date,
             'anniversary' => 'nullable|date',
-            'associated_hospital' => 'required|string|max:255',
-            'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:' . $count : "nullable",
-            'category_id' => (get_class($user) == Employee::class) ? 'required|integer|exists:visitable_categories,id' : "",
-            "location_id.*" => (get_class($user) == Employee::class) ? "nullable|integer|exists:locations,id|integer" : ""
+            'associated_hospital' => 'required|string|max:255'
+            // 'location_id' => (get_class($user) == Employee::class) ? 'required|array|max:' . $count : "nullable",
+            // 'category_id' => (get_class($user) == Employee::class) ? 'required|integer|exists:visitable_categories,id' : "",
+            // "location_id.*" => (get_class($user) == Employee::class) ? "nullable|integer|exists:locations,id|integer" : ""
         ];
+        if (get_class($user) == Employee::class) {
+            $rules = array_merge($rules, $this->getEmployeeValidators($request));
+        } else {
+            $rules = array_merge($rules, $this->getAdminValidators($request));
+        }
         $values = $request->validate($rules);
 
         if (get_class($user) == Employee::class) {
-            foreach ($values["location_id"] as $key => $value) {
-                if (! $user->getAllLocations()
-                    ->pluck("id")
-                    ->contains($value)) {
-                    return response()->json([
-                        'message' => "The given data was invalid.",
-                        "errors" => [
-                            "location_id." . $key => "You cannot use this location "
-                        ]
-                    ], 422);
-                }
-            }
-            // foreach ($values["location_id"] as $key => $value) {
-            // $parentLocation = Location::find($value);
-            // if ($parentLocation->type == 1) {
-            // return response()->json([
-            // 'message' => "The given data was invalid.",
-            // "errors" => [
-            // "location_id" => "You cannot select Region as a location "
-            // ]
-            // ], 422);
-            // }
-            // }
+            $values["location_id"] = $this->checkEmployeeLocation($values["location_id"], $user);
+        } else {
+            $values["employee_location_id"] = $this->checkAdminLocation($values["employee_location_id"], $values["employee_id"]);
         }
-
+        
         if ($cip == null) {
             $cip = new Cip();
             $visitable = new Visitable();
@@ -147,32 +131,18 @@ class CipController extends Controller
         $visitable->anniversary = $values["anniversary"];
         $visitable->email = $values["email"];
         $visitable->save();
-        if (get_class($user) == Employee::class) {
-            foreach ($user->headQuarter->getAllLocations() as $id) {
-                $visitable->location()->detach($id);
-            }
-            foreach ($values["location_id"] as $id) {
 
-                $visitable->location()->attach(Location::find($id));
-            }
-        }
         $cip->associated_hospital = $values["associated_hospital"];
         $cip->visitable()->associate($visitable);
         $cip->save();
-        $responseArray = $this->getCips($user, $request->page, strtolower($request->search));
+        
         if (get_class($user) == Employee::class) {
-            if ($user->visitables->where("id", "=", $visitable->id)->count() == 0) {
-                $user->visitables()->attach($visitable, [
-                    "status" => 1,
-                    "category_id" => $values["category_id"]
-                ]);
-            } else {
-                $user->visitables()->updateExistingPivot($visitable, [
-                    "status" => 1,
-                    "category_id" => $values["category_id"]
-                ]);
-            }
+            $this->attachEmployee($visitable, $user, $values["category_id"], $values["location_id"]);
+        } else {
+            $this->attachAdminEmployees($visitable, $values["employee_id"], $values["category_id"], $values["employee_location_id"]);
         }
+        
+        $responseArray = $this->getCips($user, $request->page, strtolower($request->search));
         $responseArray["type"] = "cipList";
         $responseArray["url"] = route("employee.cip.show");
 
@@ -236,5 +206,114 @@ class CipController extends Controller
             "cips" => $cips,
             "pagination" => Utility::getPagination($page, $lastPage, $parameters, $routeName)
         ];
+    }
+
+    private function getAdminValidators($request): array
+    {
+        $size = count($request->employee_id);
+        $validationArray = [
+            "category_id" => "nullable|array|size:" . $size,
+            "category_id.*" => "required|integer|exists:visitable_categories,id",
+            "employee_id" => "nullable|array|size:" . $size,
+            "employee_id.*" => "required|integer|exists:employees,id",
+            "employee_location_id" => "nullable|array|size:" . $size,
+            "employee_location_id.*.*" => "nullable|integer|exists:locations,id|integer"
+        ];
+        foreach ($request->employee_location_id as $i => $location_id) {
+            $count = 0;
+            foreach ($location_id as $location) {
+                if ($location != null) {
+                    $count ++;
+                }
+            }
+            if ($count > 2) {
+                $count = 2;
+            } else {
+                $count = count($request->employee_location_id[$i]);
+            }
+            $validationArray = array_merge($validationArray, [
+                'employee_location_id.' . $i => 'required|array|max:' . $count
+            ]);
+        }
+        return $validationArray;
+    }
+
+    private function getEmployeeValidators(Request $request): array
+    {
+        $count = 0;
+        // dump($request->location_id);
+        foreach ($request->location_id as $location) {
+            if ($location != null) {
+                $count ++;
+            }
+        }
+        if ($count > 2) {
+            $count = 2;
+        } else {
+            $count = count($request->location_id);
+        }
+        return [
+            'category_id' => 'required|integer|exists:visitable_categories,id',
+            'location_id' => 'required|array|max:' . $count,
+            "location_id.*" => "nullable|integer|exists:locations,id|integer"
+        ];
+    }
+
+    private function checkAdminLocation(array $locations, array $employeeIds)
+    {
+        foreach ($employeeIds as $i => $employeeId) {
+            $retValue = $this->checkEmployeeLocation($locations[$i], Employee::find($employeeId));
+            if (! is_array($retValue)) {
+                return $retValue;
+            }
+            $locations[$i] = $retValue;
+        }
+        return $locations;
+    }
+
+    private function checkEmployeeLocation(array $locations, Employee $user)
+    {
+        foreach ($locations as $key => $value) {
+            if ($value == null) {
+                unset($locations[$key]);
+            } elseif (! $user->locations->pluck("id")->contains($value)) {
+                return response()->json([
+                    'message' => "The given data was invalid.",
+                    "errors" => [
+                        "location_id." . $key => "You cannot use this location "
+                    ]
+                ], 422);
+            }
+        }
+
+        return $locations;
+    }
+
+    private function attachAdminEmployees(Visitable $visitable, array $employeeIds, array $categoryIds, array $locationIds)
+    {
+        foreach ($employeeIds as $i => $employeeId) {
+            $this->attachEmployee($visitable, Employee::find($employeeId), $categoryIds[$i], $locationIds[$i]);
+        }
+    }
+
+    private function attachEmployee(Visitable $visitable, Employee $user, int $categoryId, array $locationIds)
+    {
+        if ($user->visitables->where("id", "=", $visitable->id)->count() == 0) {
+            $user->visitables()->attach($visitable, [
+                "status" => 1,
+                "category_id" => $categoryId
+            ]);
+        } else {
+            $user->visitables()->updateExistingPivot($visitable, [
+                "status" => 1,
+                "category_id" => $categoryId
+            ]);
+        }
+        foreach ($user->locations as $id) {
+            $visitable->location()->detach($id);
+        }
+        foreach ($locationIds as $id) {
+            $visitable->location()->attach($id);
+        }
     }
 }
