@@ -53,7 +53,7 @@ class DeesignationApiController extends Controller
 
             $rules=[
                 'name' => 'required|string|max:255|unique:deesignations,name'.(isset($deesignation)?",".$deesignation->id:""),
-                'location_type' => 'required|integer|max:5|min:1',
+//                 'location_type' => 'required|integer|max:5|min:1',
                 'valuation' => 'required|integer|max:5|min:1',
                 ];
             $deesignationmsg=[
@@ -67,7 +67,7 @@ class DeesignationApiController extends Controller
             }
 
             $deesignation->name = $values["name"];
-            $deesignation->location_type = $values["location_type"];
+//             $deesignation->location_type = $values["location_type"];
             $deesignation->valuation = $values["valuation"];
             $deesignation->save();
             $msg='Great! Deesignation Successfully Stored ';
