@@ -227,6 +227,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
             //FOR STORING NEW USER AND UPDATING STORING USER
             Route::post('/store/{doctor?}',[DoctorController::class,'storeDoctor'])->name("employee.doctor.store");
             Route::get('/{visitable}/status',[VisitableController::class,'status'])->name("employee.doctor.status");
+            Route::post("/tagLocation/{visitable}/{location}", [VisitableController::class, "tagLocation"])->name("employee.doctor.tagLocation");
         });
 
         //CIP ROUTES
@@ -236,6 +237,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
             //FOR STORING NEW USER AND UPDATING STORING USER
             Route::post('/store/{cip?}',[CipController::class,'storeCip'])->name("employee.cip.store");
             Route::get('/{visitable}/status',[VisitableController::class,'status'])->name("employee.cip.status");
+            Route::post("/tagLocation/{visitable}/{location}", [VisitableController::class, "tagLocation"])->name("employee.cip.tagLocation");
         });
         Route::get('visitables/showAvailableLocation',[VisitableController::class,'showAvailableLocation'])->name("employee.visitable.showAvailableLocation");
 

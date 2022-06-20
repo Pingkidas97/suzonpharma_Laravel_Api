@@ -1,51 +1,99 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
 use App\Models\Visitable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Location;
 
 class VisitableController extends Controller
 {
+
     public function status(Visitable $visitable)
     {
         $user = Auth::user();
-        if(get_class($user) == Employee::class)
-        {
-            if($visitable->doctor!=Null){
-                if(!$user->getAllDoctors()->pluck('id')->contains($visitable->id)){
+        if (get_class($user) == Employee::class) {
+            if ($visitable->doctor != Null) {
+                if (! $user->getAllDoctors()
+                    ->pluck('id')
+                    ->contains($visitable->id)) {
                     return response()->json([
-                        'message'=>"The given data was invalid.",
-                        "errors"=>[
-                            "Doctor"=>"You cannot change status of this doctor ",
-                        ],],422);
+                        'message' => "The given data was invalid.",
+                        "errors" => [
+                            "Doctor" => "You cannot change status of this doctor "
+                        ]
+                    ], 422);
                 }
             }
-            if($visitable->cip!=Null){
-                if(!$user->getAllCips()->pluck('id')->contains($visitable->id)){
+            if ($visitable->cip != Null) {
+                if (! $user->getAllCips()
+                    ->pluck('id')
+                    ->contains($visitable->id)) {
                     return response()->json([
-                        'message'=>"The given data was invalid.",
-                        "errors"=>[
-                            "Cip"=>"You cannot change status of this cip ",
-                        ],],422);
+                        'message' => "The given data was invalid.",
+                        "errors" => [
+                            "Cip" => "You cannot change status of this cip "
+                        ]
+                    ], 422);
                 }
             }
         }
-        $visitable->status=($visitable->status=='1')? '0':'1';
+        $visitable->status = ($visitable->status == '1') ? '0' : '1';
         $visitable->save();
-       return response()->json(['message'=>'Status Update Succesfully'],201);
-
+        return response()->json([
+            'message' => 'Status Update Succesfully'
+        ], 201);
     }
+
+    public function tagLocation(Request $request, Visitable $visitable, Location $location)
+    {
+        $values = $request->validate([
+            "lat" => "required|numeric",
+            "long" => "required|numeric"
+        ]);
+        $user = Auth::user();
+        if (! $user->locations->pluck("id")->contains($location->id)) {
+            return response()->json([
+                'message' => "The given data was invalid.",
+                "errors" => [
+                    "location" => "You cannot tag for this location!"
+                ]
+            ], 422);
+        }
+        if (! $user->visitables->pluck("id")->contains($visitable->id)) {
+            return response()->json([
+                'message' => "The given data was invalid.",
+                "errors" => [
+                    "visitable" => "You cannot tag this doctor/cip!"
+                ]
+            ], 422);
+        }
+        if (! $visitable->location->pluck("id")->contains($location->id)) {
+            return response()->json([
+                'message' => "The given data was invalid.",
+                "errors" => [
+                    "visitable" => "The doctor/cip does not belong to this location"
+                ]
+            ], 422);
+        }
+        $visitable->location()->updateExistingPivot($location, [
+            "lat" => $values["lat"],
+            "long" => $values["long"]
+        ]);
+        
+    }
+
     public function showAvailableLocation()
     {
-        $locations=Auth::user()->getAllLocations();
+        $locations = Auth::user()->getAllLocations();
         $locs = collect();
-        foreach($locations as $locaction){
-            $locs = $locs->concat([$locaction->getRequiredDataForVisitable("")]);
+        foreach ($locations as $locaction) {
+            $locs = $locs->concat([
+                $locaction->getRequiredDataForVisitable("")
+            ]);
         }
-        $responseArray["locations"]=$locs;
-        return response()->json($responseArray,200);
+        $responseArray["locations"] = $locs;
+        return response()->json($responseArray, 200);
     }
 }

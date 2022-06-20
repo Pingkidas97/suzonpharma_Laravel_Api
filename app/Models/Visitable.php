@@ -4,6 +4,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Routing\Route;
 
 class Visitable extends Model
 {
@@ -22,7 +23,10 @@ class Visitable extends Model
     // ];
     public function location()
     {
-        return $this->belongsToMany(Location::class);
+        return $this->belongsToMany(Location::class)->withPivot([
+            "lat",
+            "long"
+        ]);
     }
 
     public function employees()
@@ -76,7 +80,7 @@ class Visitable extends Model
         return $doc;
     }
 
-    public function getRequiredCipData(string $editUrl, string $srNo, string $statusUrl=null): \stdClass
+    public function getRequiredCipData(string $editUrl, string $srNo, string $statusUrl = null): \stdClass
     {
         $cip = new \stdClass();
         $cip->name = $this->name;
@@ -107,7 +111,7 @@ class Visitable extends Model
             $doc->employees = $this->getAdminVisitableEmployeeDetails();
         } else {
             $doc->locations = $this->getEmployeeLocationDetails($user);
-            $doc->category = $this->employeeVisitable->where("employee_id",$user->id)->first()->visitableCategory->id;
+            $doc->category = $this->employeeVisitable->where("employee_id", $user->id)->first()->visitableCategory->id;
         }
         return $doc;
     }
@@ -149,7 +153,14 @@ class Visitable extends Model
         $locs = array();
         foreach ($this->location->whereIn("id", $employee->locations->pluck("id")
             ->all()) as $location) {
-            $locs[] = $location->id;
+            $loc = new \stdClass();
+            $loc->id = $location->id;
+            $routeName = ($this->cip != null) ? "employee.cip.tagLocation" : "employee.doctor.tagLocation";
+            $loc->tagUrl = route($routeName, [
+                $this,
+                $location
+            ]);
+            $locs[] = $loc;
         }
         return $locs;
     }
