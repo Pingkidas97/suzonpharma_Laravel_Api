@@ -169,7 +169,7 @@ class PlanController extends Controller
         $visiableIds = array();
         if ($countvisitable_id != 0) {
             foreach ($values["visitable_id"] as $visitable_id) {
-                if ($values["visitable_id"] == null) {
+                if ($visitable_id == null) {
                     continue;
                 }
                 foreach ($visitable_id as $vId) {
@@ -181,7 +181,7 @@ class PlanController extends Controller
         $chemistIds = array();
         if ($countchemist_id != 0) {
             foreach ($values["chemist_id"] as $chemist_id) {
-                if ($values["chemist_id"] == null) {
+                if ($chemist_id == null) {
                     continue;
                 }
                 foreach ($chemist_id as $cId) {
