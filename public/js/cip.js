@@ -42,7 +42,14 @@ function showCipTable(mainContent){
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=cip.editUrl;
         //end action
-        var tr=createTableBody([cip.srNo,cip['name'],cip['email'],cip['phone'],cip.associated_hospital,outerDiv,img]) ;
+        if(mainContent.view=='admin'){
+             var tr=createTableBody([cip.srNo,cip['name'],cip['email'],cip['phone'],cip.associated_hospital,img]) ;
+        }
+        else
+        {
+            var tr=createTableBody([cip.srNo,cip['name'],cip['email'],cip['phone'],cip.associated_hospital,cip['category'],outerDiv,img]) ;
+        }
+
 
         tbody.appendChild(tr);
     }

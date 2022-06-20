@@ -49,7 +49,7 @@ function showDoctorTable(mainContent){
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=doctor.editUrl;
         //end action
-        if(doctor.statusUrl==undefined){
+        if(mainContent.view=='admin'){
             var tr=createTableBody([doctor.srNo,doctor.name,doctor.email,doctor.phone,doctor.speciality,doctor.qualification,img]) ;
         }
         else
