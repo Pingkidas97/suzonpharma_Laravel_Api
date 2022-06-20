@@ -380,7 +380,7 @@ function createrowEmployee(mainContent, doctorEmployeeLocation)
         td.setAttribute("colspan", 4);
         var tr=createHtmlElement({tag:"tr"});
         tr.appendChild(td);
-        tbody.appendChild(tr);
+        // tbody.appendChild(tr);
     }
     return tr;
 }
