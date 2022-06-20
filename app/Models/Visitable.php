@@ -80,7 +80,7 @@ class Visitable extends Model
     {
         $cip = new \stdClass();
         $cip->name = $this->name;
-        $cip->email = $this->email;
+        $cip->email = $this->email ?? "N.A.";
         $cip->phone = $this->phone;
         // $cip->status = $this->status;
         $cip->associated_hospital = $this->cip->associated_hospital;
@@ -96,7 +96,7 @@ class Visitable extends Model
     {
         $doc = new \stdClass();
         $doc->name = $this->name;
-        $doc->email = $this->email ?? "N.A.";
+        $doc->email = $this->email ?? "";
         $doc->phone = $this->phone;
         $doc->anniversary = $this->anniversary;
         $doc->dob = $this->dob;
@@ -116,7 +116,7 @@ class Visitable extends Model
     {
         $cip = new \stdClass();
         $cip->name = $this->name;
-        $cip->email = $this->email ?? "N.A.";
+        $cip->email = $this->email ?? "";
         $cip->phone = $this->phone;
         $cip->anniversary = $this->anniversary;
         $cip->dob = $this->dob;
