@@ -150,6 +150,7 @@ class DoctorController extends Controller
             $this->attachEmployee($visitable, $user, $values["category_id"], $values["location_id"]);
         } else {
             $this->attachAdminEmployees($visitable, $values["employee_id"], $values["category_id"], $values["employee_location_id"]);
+            $responseArray["view"] = "admin";
         }
         $responseArray = $this->getDoctors($user, $request->page, strtolower($request->search));
         $responseArray["type"] = "doctorList";

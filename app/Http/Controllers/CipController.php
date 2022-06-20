@@ -40,7 +40,7 @@ class CipController extends Controller
                         $locaction->getRequiredDataForVisitable("")
                     ]);
                 }
-                $responseArray["categories"] = VisitableCategory::all([
+                $responseArray["categories"] = VisitableCategory::all([required
                     "id",
                     "name"
                 ]);
@@ -146,6 +146,7 @@ class CipController extends Controller
         } else {
             // dd($values["employee_id"], $values["category_id"], $values["employee_location_id"]);
             $this->attachAdminEmployees($visitable, $values["employee_id"], $values["category_id"], $values["employee_location_id"]);
+            $responseArray["view"] = "admin";
         }
 
         $responseArray = $this->getCips($user, $request->page, strtolower($request->search));
