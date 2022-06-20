@@ -103,6 +103,7 @@ class PlanController extends Controller
                 ]
             ], 422);
         }
+        dd($valuesvisitable_id["visitable_id"]);
         if ($countvisitable_id != 0) {
             foreach ($valuesvisitable_id["visitable_id"] as $id) {
                 if($id == null){
