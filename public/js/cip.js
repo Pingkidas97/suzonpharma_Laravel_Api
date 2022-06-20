@@ -129,7 +129,7 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
     {
         if(mainContent.categories!=undefined)
         {
-            form.appendChild(createFieldSet({tag:"select",value:((mainContent.doctor==undefined)?"":mainContent.doctor.category),id:"Category",name:"category_id",type:"date",innerText:"Category",list:mainContent.categories}));
+            form.appendChild(createFieldSet({tag:"select",value:((mainContent.cip==undefined)?"":mainContent.cip.category),id:"Category",name:"category_id",type:"date",innerText:"Category",list:mainContent.categories}));
 
         }
         if(mainContent.locations!==undefined || mainContent.locations!=="undefined" )
@@ -180,14 +180,14 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
         table.appendChild(tbody);
         form.appendChild(table);
         let data = {employees:mainContent.employees,employeeLocation:mainContent.employeeLocation,categories:mainContent.categories};
-        if(mainContent.doctor==undefined || mainContent.doctor.length== 0){
+        if(mainContent.cip==undefined || mainContent.cip.length== 0){
             tr = createrowEmployee(data, null);
             tbody.appendChild(tr);
         }
         else{
-            for (const key in mainContent.doctor.employees) {
-                if (mainContent.doctor.employees.hasOwnProperty.call(mainContent.doctor.employees, key)) {
-                    const doctorEmployeeLocation = mainContent.doctor.employees[key];
+            for (const key in mainContent.cip.employees) {
+                if (mainContent.cip.employees.hasOwnProperty.call(mainContent.cip.employees, key)) {
+                    const doctorEmployeeLocation = mainContent.cip.employees[key];
                     tr = createrowEmployee(data, doctorEmployeeLocation);
                     tbody.appendChild(tr);
                 }
@@ -210,7 +210,7 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.doctor==undefined)?"Add New Cip Details":'Cip Edit Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.cip==undefined)?"Add New Cip Details":'Cip Edit Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
@@ -221,10 +221,10 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
 function locationPopupForm(mainContent){
     var form = createHtmlElement({tag:"form",id:"doctorLocationForm",className:'grid formDiv'});
 
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.doctor==undefined)?"":mainContent.doctor.visitable.location_id),id:"Location",name:"location_id",type:"date",innerText:"Location",list:mainContent.locations}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.cip==undefined)?"":mainContent.cip.visitable.location_id),id:"Location",name:"location_id",type:"date",innerText:"Location",list:mainContent.locations}));
 
-    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.speciality),id:"Speciality",name:"speciality",type:"text",innerText:"Speciality"}));
-    form.appendChild(createFieldSet({tag:"input",value:((mainContent.doctor==undefined)?"":mainContent.doctor.category),id:"Category",name:"category",type:"text",innerText:"Category"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.cip==undefined)?"":mainContent.cip.speciality),id:"Speciality",name:"speciality",type:"text",innerText:"Speciality"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.cip==undefined)?"":mainContent.cip.category),id:"Category",name:"category",type:"text",innerText:"Category"}));
 
 
     if(mainContent.locations!==undefined ||mainContent.locations!=="" )
@@ -249,8 +249,8 @@ function locationPopupForm(mainContent){
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.doctor==undefined)?"Save":'Update'),});
-    input.dataset.url=((mainContent.doctor==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.doctor.id);
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.cip==undefined)?"Save":'Update'),});
+    input.dataset.url=((mainContent.cip==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.cip.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
 
@@ -260,7 +260,7 @@ function locationPopupForm(mainContent){
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.doctor==undefined)?"Add New Details":'Edit  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.cip==undefined)?"Add New Details":'Edit  Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
@@ -342,7 +342,9 @@ function createrowEmployee(mainContent, doctorEmployeeLocation)
             let doctorEmployeeLocatiodata = doctorEmployeeLocation.locations[ii];
             var fieldsetdiv = createHtmlElement({tag:"div"});
                 var checkbox=createHtmlElement({tag:"input",value:doctorEmployeeLocatiodata['id'],name:"employee_location_id["+i+"]["+ii+"]",type:"checkbox",id:"location"+i+doctorEmployeeLocatiodata['id']})
-                if((doctorEmployeeLocation.selectedLocations!=undefined) && (doctorEmployeeLocation.selectedLocations.findIndex(itm => itm==doctorEmployeeLocatiodata.id) !== -1)){
+                if((doctorEmployeeLocation.selectedLocations!=undefined) && (checkLocationIsSelected(doctorEmployeeLocation.selectedLocations,doctorEmployeeLocatiodata['id']))
+                // (doctorEmployeeLocation.selectedLocations.findIndex(itm => itm==doctorEmployeeLocatiodata.id) !== -1)
+                ){
                     checkbox.checked=true;
                 }
                 fieldsetdiv.appendChild(checkbox);
@@ -371,6 +373,8 @@ function createrowEmployee(mainContent, doctorEmployeeLocation)
         }
     });
     var tr=createTableBody([selectEmployee,selectLocation,selectCategories,img]) ;
+
+
     return tr;
 }
 function createNewRowEmployee(mainContent)
