@@ -166,15 +166,16 @@ class PlanController extends Controller
         $this->checkForDoublePlan($values, $plan);
         $plan = $this->storePlanModel($values, $plan);
 
-        dd($values["visitable_id"]);
         $visiableIds = array();
         if ($countvisitable_id != 0) {
             foreach ($values["visitable_id"] as $visitable_id) {
                 if ($values["visitable_id"] == null) {
                     continue;
                 }
-                $ids = explode("_", $visitable_id);
-                $visiableIds[$ids[0]][] = $ids[1];
+                foreach ($visitable_id as $vId) {
+                    $ids = explode("_", $vId);
+                    $visiableIds[$ids[0]][] = $ids[1];
+                }
             }
         }
         $chemistIds = array();
@@ -183,8 +184,10 @@ class PlanController extends Controller
                 if ($values["chemist_id"] == null) {
                     continue;
                 }
-                $ids = explode("_", $chemist_id);
-                $chemistIds[$ids[0]][] = $ids[1];
+                foreach ($chemist_id as $cId) {
+                    $ids = explode("_", $cId);
+                    $chemistIds[$ids[0]][] = $ids[1];
+                }
             }
         }
         $locationIds = collect($visiableIds)->keys()
