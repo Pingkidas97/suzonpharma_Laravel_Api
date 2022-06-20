@@ -228,6 +228,9 @@ class CipController extends Controller
         ];
         foreach ($request->employee_location_id as $i => $location_id) {
             $count = 0;
+            if($location_id == null){
+                continue;
+            }
             foreach ($location_id as $location) {
                 if ($location != null) {
                     $count ++;
