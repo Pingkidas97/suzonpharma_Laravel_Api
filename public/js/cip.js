@@ -139,7 +139,9 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
                 let location = mainContent.locations[i];
                 var fieldsetdiv = createHtmlElement({tag:"div"});
                     var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+location['id']})
-                    if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(location['id']) !== -1)){
+                    if((mainContent.cip.locations!=undefined) && (checkLocationIsSelected(mainContent.cip.locations,location['id']))
+                    // (mainContent.selectLocation.indexOf(location['id']) !== -1)
+                    ){
                         checkbox.checked=true;
                     }
                     fieldsetdiv.appendChild(checkbox);
@@ -407,4 +409,17 @@ function eachEmployeeLocationList(mainContent){
             }
             window.sessionStorage.removeItem("targetElement");
             window.sessionStorage.removeItem("targetIndex");
+}
+function checkLocationIsSelected(mainContent,location)
+{
+    for (const key in mainContent) {
+        if (Object.hasOwnProperty.call(mainContent, key)) {
+            const element = mainContent[key];
+            if(element.id==location)
+            {
+                return true;
+            }
+        }
+    }
+    return false;
 }
