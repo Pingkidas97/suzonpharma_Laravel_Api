@@ -374,14 +374,7 @@ function createrowEmployee(mainContent, doctorEmployeeLocation)
     });
     var tr=createTableBody([selectEmployee,selectLocation,selectCategories,img]) ;
 
-    if(i==0)
-    {
-        var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
-        td.setAttribute("colspan", 4);
-        var tr=createHtmlElement({tag:"tr"});
-        tr.appendChild(td);
-        // tbody.appendChild(tr);
-    }
+
     return tr;
 }
 function createNewRowEmployee(mainContent)
