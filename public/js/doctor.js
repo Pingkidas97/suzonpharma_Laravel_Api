@@ -49,7 +49,7 @@ function showDoctorTable(mainContent){
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=doctor.editUrl;
         //end action
-        if(doctor.statusUrl==undefined){
+        if(mainContent.view=='admin'){
             var tr=createTableBody([doctor.srNo,doctor.name,doctor.email,doctor.phone,doctor.speciality,doctor.qualification,img]) ;
         }
         else
@@ -160,7 +160,7 @@ function showDoctorFormData(mainContent)
                 let location = mainContent.locations[i];
                 var fieldsetdiv = createHtmlElement({tag:"div"});
                     var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+location['id']})
-                    if((mainContent.doctor!=undefined) && (mainContent.doctor.locations.indexOf(location['id']) !== -1)){
+                    if((mainContent.doctor!=undefined) && (checkLocationIsSelected(mainContent.doctor.locations,location['id']))){
                         checkbox.checked=true;
                     }
                     fieldsetdiv.appendChild(checkbox);
