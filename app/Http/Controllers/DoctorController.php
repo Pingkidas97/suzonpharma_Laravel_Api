@@ -145,6 +145,7 @@ class DoctorController extends Controller
         $doctor->qualification = $values["qualification"];
         $doctor->visitable()->associate($visitable);
         $doctor->save();
+        $responseArray = $this->getDoctors($user, $request->page, strtolower($request->search));
         // dd($user->visitables, $user->visitables->where("id", "=", $doctor->id),$doctor->id);
         if (get_class($user) == Employee::class) {
             $this->attachEmployee($visitable, $user, $values["category_id"], $values["location_id"]);
@@ -152,7 +153,6 @@ class DoctorController extends Controller
             $this->attachAdminEmployees($visitable, $values["employee_id"], $values["category_id"], $values["employee_location_id"]);
             $responseArray["view"] = "admin";
         }
-        $responseArray = $this->getDoctors($user, $request->page, strtolower($request->search));
         $responseArray["type"] = "doctorList";
         $responseArray["url"] = route("employee.doctor.show");
         $responseArray["message"] = 'Great! Doctor Successfully Stored ';

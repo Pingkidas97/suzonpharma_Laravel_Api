@@ -140,6 +140,7 @@ class CipController extends Controller
         $cip->associated_hospital = $values["associated_hospital"];
         $cip->visitable()->associate($visitable);
         $cip->save();
+        $responseArray = $this->getCips($user, $request->page, strtolower($request->search));
 
         if (get_class($user) == Employee::class) {
             $this->attachEmployee($visitable, $user, $values["category_id"], $values["location_id"]);
@@ -149,7 +150,6 @@ class CipController extends Controller
             $responseArray["view"] = "admin";
         }
 
-        $responseArray = $this->getCips($user, $request->page, strtolower($request->search));
         $responseArray["type"] = "cipList";
         $responseArray["url"] = route("employee.cip.show");
 
