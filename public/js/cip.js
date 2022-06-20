@@ -342,7 +342,9 @@ function createrowEmployee(mainContent, doctorEmployeeLocation)
             let doctorEmployeeLocatiodata = doctorEmployeeLocation.locations[ii];
             var fieldsetdiv = createHtmlElement({tag:"div"});
                 var checkbox=createHtmlElement({tag:"input",value:doctorEmployeeLocatiodata['id'],name:"employee_location_id["+i+"]["+ii+"]",type:"checkbox",id:"location"+i+doctorEmployeeLocatiodata['id']})
-                if((doctorEmployeeLocation.selectedLocations!=undefined) && (doctorEmployeeLocation.selectedLocations.findIndex(itm => itm==doctorEmployeeLocatiodata.id) !== -1)){
+                if((doctorEmployeeLocation.selectedLocations!=undefined) && (checkLocationIsSelected(doctorEmployeeLocation.selectedLocations,doctorEmployeeLocatiodata['id']))
+                // (doctorEmployeeLocation.selectedLocations.findIndex(itm => itm==doctorEmployeeLocatiodata.id) !== -1)
+                ){
                     checkbox.checked=true;
                 }
                 fieldsetdiv.appendChild(checkbox);
