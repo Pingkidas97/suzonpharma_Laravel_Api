@@ -106,10 +106,10 @@ class PlanController extends Controller
         // dd($valuesvisitable_id["visitable_id"]);
         if ($countvisitable_id != 0) {
             foreach ($valuesvisitable_id["visitable_id"] as $arr) {
+                if ($arr == null) {
+                    continue;
+                }
                 foreach ($arr as $id) {
-                    if ($id == null) {
-                        continue;
-                    }
                     $idArray = explode("_", $id);
                     $location_id = $idArray[0];
                     $visitable_id = $idArray[1];
@@ -134,10 +134,10 @@ class PlanController extends Controller
         }
         if ($countchemist_id != 0) {
             foreach ($valuesvisitable_id["chemist_id"] as $arr) {
+                if ($arr == null) {
+                    continue;
+                }
                 foreach ($arr as $id) {
-                    if ($id == null) {
-                        continue;
-                    }
                     $idArray = explode("_", $id);
                     $location_id = $idArray[0];
                     $chemist_id = $idArray[1];
