@@ -40,7 +40,7 @@ class CipController extends Controller
                         $locaction->getRequiredDataForVisitable("")
                     ]);
                 }
-                $responseArray["categories"] = VisitableCategory::all([required
+                $responseArray["categories"] = VisitableCategory::all([
                     "id",
                     "name"
                 ]);
