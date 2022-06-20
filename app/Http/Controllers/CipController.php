@@ -116,13 +116,13 @@ class CipController extends Controller
             $values["location_id"] = $this->checkEmployeeLocation($values["location_id"], $user);
         } else {
             $returnValue = $this->checkAdminLocation($values["employee_location_id"], $values["employee_id"]);
-            if(!is_array($returnValue)){
+            if (! is_array($returnValue)) {
                 return $returnValue;
             }
             $values["employee_location_id"] = $returnValue["locations"];
             $values["employee_id"] = $returnValue["employees"];
         }
-        
+
         if ($cip == null) {
             $cip = new Cip();
             $visitable = new Visitable();
@@ -140,14 +140,14 @@ class CipController extends Controller
         $cip->associated_hospital = $values["associated_hospital"];
         $cip->visitable()->associate($visitable);
         $cip->save();
-        
+
         if (get_class($user) == Employee::class) {
             $this->attachEmployee($visitable, $user, $values["category_id"], $values["location_id"]);
         } else {
-//             dd($values["employee_id"], $values["category_id"], $values["employee_location_id"]);
+            // dd($values["employee_id"], $values["category_id"], $values["employee_location_id"]);
             $this->attachAdminEmployees($visitable, $values["employee_id"], $values["category_id"], $values["employee_location_id"]);
         }
-        
+
         $responseArray = $this->getCips($user, $request->page, strtolower($request->search));
         $responseArray["type"] = "cipList";
         $responseArray["url"] = route("employee.cip.show");
@@ -192,13 +192,12 @@ class CipController extends Controller
             $cip1 = $cip->getRequiredCipData($editUrl, $lastno, $statusUrl);
             if (get_class($user) == Employee::class) {
                 $empVisitable = $cip->employeeVisitable->where("employee_id", "=", $user->id)->first();
-                $cip1->status = $empVisitable? $empVisitable->status: 0;
+                $cip1->status = $empVisitable ? $empVisitable->status : 0;
                 $cip1->category = $empVisitable ? $empVisitable->visitableCategory->name : "undefined";
             }
             $returnCips = $returnCips->concat([
                 $cip1
             ]);
-            
         }
         $parameters = array();
         if (! empty($search)) {
@@ -220,15 +219,15 @@ class CipController extends Controller
         $size = count($request->employee_id);
         $validationArray = [
             "category_id" => "nullable|array|size:" . $size,
-            "category_id.*" => "required|integer|exists:visitable_categories,id",
+            "category_id.*" => "nullable|integer|exists:visitable_categories,id",
             "employee_id" => "nullable|array|size:" . $size,
-            "employee_id.*" => "required|integer|exists:employees,id",
+            "employee_id.*" => "nullable|integer|exists:employees,id",
             "employee_location_id" => "nullable|array|size:" . $size,
             "employee_location_id.*.*" => "nullable|integer|exists:locations,id|integer"
         ];
         foreach ($request->employee_location_id as $i => $location_id) {
             $count = 0;
-            if($location_id == null){
+            if ($location_id == null) {
                 continue;
             }
             foreach ($location_id as $location) {

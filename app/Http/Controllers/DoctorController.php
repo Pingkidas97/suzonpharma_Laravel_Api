@@ -120,7 +120,7 @@ class DoctorController extends Controller
             $values["location_id"] = $this->checkEmployeeLocation($values["location_id"], $user);
         } else {
             $returnValue = $this->checkAdminLocation($values["employee_location_id"], $values["employee_id"]);
-            if(!is_array($returnValue)){
+            if (! is_array($returnValue)) {
                 return $returnValue;
             }
             $values["employee_location_id"] = $returnValue["locations"];
@@ -232,7 +232,7 @@ class DoctorController extends Controller
         ];
         foreach ($request->employee_location_id as $i => $location_id) {
             $count = 0;
-            if($location_id == null){
+            if ($location_id == null) {
                 continue;
             }
             if ($location_id !== null) {
