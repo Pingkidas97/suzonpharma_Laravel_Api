@@ -129,7 +129,7 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
     {
         if(mainContent.categories!=undefined)
         {
-            form.appendChild(createFieldSet({tag:"select",value:((mainContent.doctor==undefined)?"":mainContent.doctor.category),id:"Category",name:"category_id",type:"date",innerText:"Category",list:mainContent.categories}));
+            form.appendChild(createFieldSet({tag:"select",value:((mainContent.doctor==undefined)?"":mainContent.cip.category),id:"Category",name:"category_id",type:"date",innerText:"Category",list:mainContent.categories}));
 
         }
         if(mainContent.locations!==undefined || mainContent.locations!=="undefined" )
