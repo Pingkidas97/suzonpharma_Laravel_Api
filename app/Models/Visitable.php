@@ -126,10 +126,10 @@ class Visitable extends Model
         $cip->dob = $this->dob;
         $cip->associated_hospital = $this->cip->associated_hospital;
         if (get_class($user) == User::class) {
-
             $cip->employees = $this->getAdminVisitableEmployeeDetails();
         } else {
             $cip->locations = $this->getEmployeeLocationDetails($user);
+            $cip->category = $this->employeeVisitable->where("employee_id", $user->id)->first()->visitableCategory->id;
         }
         return $cip;
     }
