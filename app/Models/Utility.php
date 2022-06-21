@@ -66,7 +66,7 @@ class Utility{
         return $page;
     }
 
-    public static function getPagination(int $page, int $lastPage, array $parmeters, string $routeName):Collection
+    public static function getPagination(int $page, int $lastPage, array $parmeters, string $routeName):array
     {
         $pagination = array();
         if($page < $lastPage){
