@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Sfc extends Model
 {
     use HasFactory;
+    public $timestamps=false;
     public function Location1()
     {
         return $this->belongsTo(Location::class, "location_id1");
