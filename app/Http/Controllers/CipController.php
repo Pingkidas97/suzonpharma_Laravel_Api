@@ -208,6 +208,7 @@ class CipController extends Controller
         } else {
             $routeName = "employee.cip.show";
         }
+        dd(Utility::getPagination($page, $lastPage, $parmeters, $routeName));
         return [
             "cips" => $returnCips,
             "pagination" => Utility::getPagination($page, $lastPage, $parameters, $routeName)
