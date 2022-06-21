@@ -6,6 +6,7 @@ use App\Models\Visitable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Location;
+use App\Models\VisitableCategory;
 
 class VisitableController extends Controller
 {
@@ -81,7 +82,29 @@ class VisitableController extends Controller
             "lat" => $values["lat"],
             "long" => $values["long"]
         ]);
-        
+        $responseArray = array();
+        $responseArray["categories"] = VisitableCategory::all([
+            "id",
+            "name"
+        ]);
+        $locations = $user->getAllLocations();
+        $locs = collect();
+        foreach ($locations as $locaction) {
+            $locs = $locs->concat([
+                $locaction->getRequiredDataForVisitable("")
+            ]);
+        }
+        $responseArray["locations"] = $locs;
+        $responseArray["dashboardUrl"] = route("employee.dashboard");
+        $responseArray["storeUrl"] = route("employee.cip.store", $cip);
+        if ($visitable->cip == null) {
+            $responseArray["type"] = "cip";
+            $responseArray["cip"] = $visitable->getCipDetails($user);
+        } else {
+            $responseArray["type"] = "doctor";
+            $responseArray["doctor"] = $visitable->getDoctorDetails($user);
+        }
+        return response()->json($responseArray, 201);
     }
 
     public function showAvailableLocation()
