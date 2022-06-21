@@ -47,4 +47,31 @@ class SfcController extends Controller
         'locations' => Location::all(),"csrf"=>csrf_token()],201);
     }
 
+    public function storesfc(Request $request ,Sfc $sfc=null)
+    {
+
+            $rules=[
+                'location_id1' => 'required|exists:locations,id|integer',
+                'location_id2' => 'required|exists:locations,id|integer',
+                'distance' => 'required|string',
+                ];
+            $employeerolemsg=[
+                'name.required' => 'Name is required'
+            ];
+            $values = $request->validate($rules, $employeerolemsg);
+            if($sfc==null)
+            {
+                $sfc = new Sfc;
+
+            }
+
+            $sfc->location_id1 = $values["location_id1"];
+            $sfc->location_id2 = $values["location_id2"];
+            $sfc->distance = $values["distance"];
+            $sfc->save();
+            $msg='Great! SFC Successfully Stored ';
+            return response()->json(['message'=>$msg],201);
+
+
+    }
 }
