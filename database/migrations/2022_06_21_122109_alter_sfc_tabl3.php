@@ -15,6 +15,7 @@ class AlterSfcTabl3 extends Migration
     {
         Schema::table('sfcs', function (Blueprint $table) {
             $table->id();
+
         });
     }
 
@@ -27,6 +28,7 @@ class AlterSfcTabl3 extends Migration
     {
         Schema::table('sfcs', function (Blueprint $table) {
             $table->dropColumn('id');
+
         });
     }
 }
