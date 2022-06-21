@@ -211,7 +211,7 @@ class UserApiController extends Controller
         $adminDashboard[]=array('name' => 'Permission', 'url' =>route("admin.permission.show"), 'iconId' => 'PermissionIcon');
         $adminDashboard[]=array('name' => 'Plan', 'url' => route("admin.plan.show"), 'iconId' => 'PlanIcon');
         $adminDashboard[]=array('name' => 'View Report', 'url' =>route("admin.report.show"), 'iconId' => 'ReportIcon');
-        $adminDashboard[]=array('name' => 'Sfc', 'url' =>route("admin.sfc.show"), 'iconId' => 'ReportIcon');
+        $adminDashboard[]=array('name' => 'S f c', 'url' =>route("admin.sfc.show"), 'iconId' => 'ReportIcon');
         $adminDashboard[]=array('name' => 'Work Type', 'url' =>route("admin.work.show"), 'iconId' => 'WorkIcon');
 
         return response()->json(['sidebar'=>$adminDashboard,"type"=>"sidebar","section"=>"admin","name"=>Auth::user()->name,"csrf"=>csrf_token(),"changePasswordUrl"=>route("admin.admin.changePassword",Auth::user()),"logoutUrl"=>route("admin.logout")]);
