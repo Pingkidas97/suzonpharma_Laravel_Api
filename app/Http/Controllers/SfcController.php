@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StoreSfcRequest;
+use App\Http\Requests\UpdateSfcRequest;
+use App\Models\Sfc;
+use App\Models\Utility;
+use GuzzleHttp\Psr7\Request;
+
+class SfcController extends Controller
+{
+    public function showsfc(Request $request,Sfc $sfc=null)
+    {
+        if($sfc==null)
+        {
+            $page=$request->page;
+            $search=strtolower($request->search) ;
+            if($page == null)$page = 1;
+            $count = 6;
+            $sfcs=Sfc::all();
+            if($search!=null){
+                $sfcs = $sfcs->filter(function($emp, $i)use($search){
+                    return strpos(strtolower($emp->distance), $search)!==false;
+                });
+            }
+            $lastPage = ($sfcs->count()%$count == 0)? intdiv($sfcs->count(), $count):intdiv($sfcs->count(), $count)+1;
+
+            $sfcs=$sfcs->values()->skip(($page-1)*$count)->take($count)->all();
+            $emps = collect();
+            $lastno=($page-1)*$count;
+            foreach($sfcs as $sfc){
+                $lastno++;
+                $editUrl = "admin.sfc.show";
+                $emps=$emps->concat([$sfc->getRequiredData($editUrl,$lastno)]);
+            }
+
+            $parameters = array();
+            if(!empty($search)){
+                $parameters["search"] = $search;
+            }
+            $editUrl = "admin.sfc.show";
+
+            return response()->json(["sfcs"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"adminroleList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.sfc.show"),"storeUrl"=>route("admin.sfc.store"),"search"=>$request->search,"csrf"=>csrf_token()],201);
+
+        }
+        return response()->json(['sfc'=>$sfc,"type"=>"sfc","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.sfc.show"),"csrf"=>csrf_token()],201);
+    }
+
+}
