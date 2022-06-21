@@ -72,7 +72,7 @@ class Utility{
         if($page < $lastPage){
             $pagination["nextPage"]=Utility::getPaginationPage($parmeters, $page+1, $routeName);
             $pagination ["lastPage"]=Utility::getPaginationPage($parmeters, $lastPage, $routeName);
-            dd($pagination);
+//             dd($pagination);
         }
         if($page > 1){
             $pagination ["firstPage"]=Utility::getPaginationPage($parmeters, 1, $routeName);
@@ -82,7 +82,6 @@ class Utility{
         $details->page =( $lastPage==0)?0: $page;
         $details->last = $lastPage;
         $pagination["currentPage"]=$details;
-dd($pagination, $page, $lastPage);
         return $pagination;
     }
     public static function getDuration():array{
