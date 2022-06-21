@@ -21,7 +21,6 @@ class CipController extends Controller
         $user = Auth::user();
         if ($cip == null) {
             $responseArray = $this->getCips($user, $request->page, strtolower($request->search));
-            dd($responseArray);
             $responseArray["type"] = "cipList";
             if (get_class($user) == User::class) {
                 $responseArray["searchUrl"] = route("admin.cip.show");
@@ -52,6 +51,7 @@ class CipController extends Controller
             }
             $responseArray["search"] = $request->search;
             $responseArray["csrf"] = csrf_token();
+            dd($responseArray);
             return response()->json($responseArray, 200);
         }
         if (get_class($user) == User::class || $user->getAllCips()
