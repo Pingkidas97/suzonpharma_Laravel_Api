@@ -16,6 +16,7 @@ use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\PlanController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoleApiController;
+use App\Http\Controllers\SfcController;
 use App\Http\Controllers\UserApiController;
 use App\Http\Controllers\VisitableController;
 use App\Http\Controllers\WorkController;
@@ -77,6 +78,14 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
 
             //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
             Route::post('/store/{role?}',[AdminroleController::class,'storerole'])->name("admin.role.store");
+        });
+
+        //SFC ROUTES
+        Route::prefix("sfc")->group(function(){
+            Route::get('/{sfc?}',[SfcController::class,'showsfc'])->name("admin.sfc.show");
+
+            //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
+            Route::post('/store/{sfc?}',[SfcController::class,'storesfc'])->name("admin.sfc.store");
         });
 
         //DESIGNATION ROLE ROUTES
