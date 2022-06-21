@@ -21,6 +21,7 @@ class CipController extends Controller
         $user = Auth::user();
         if ($cip == null) {
             $responseArray = $this->getCips($user, $request->page, strtolower($request->search));
+            dd($responseArray);
             $responseArray["type"] = "cipList";
             if (get_class($user) == User::class) {
                 $responseArray["searchUrl"] = route("admin.cip.show");
@@ -208,7 +209,6 @@ class CipController extends Controller
         } else {
             $routeName = "employee.cip.show";
         }
-        dd(Utility::getPagination($page, $lastPage, $parameters, $routeName));
         return [
             "cips" => $returnCips,
             "pagination" => Utility::getPagination($page, $lastPage, $parameters, $routeName)
