@@ -83,6 +83,7 @@ class VisitableController extends Controller
             "long" => $values["long"]
         ]);
         $responseArray = array();
+        $responseArray["message"] = "Location tagged successfully";
         $responseArray["categories"] = VisitableCategory::all([
             "id",
             "name"
@@ -99,11 +100,11 @@ class VisitableController extends Controller
         if ($visitable->cip == null) {
             $responseArray["storeUrl"] = route("employee.doctor.store", $visitable->doctor);
             $responseArray["type"] = "doctor";
-            $responseArray["cip"] = $visitable->getDoctorDetails($user);
+            $responseArray["doctor"] = $visitable->getDoctorDetails($user);
         } else {
             $responseArray["storeUrl"] = route("employee.cip.store", $visitable->cip);
             $responseArray["type"] = "cip";
-            $responseArray["doctor"] = $visitable->getCipDetails($user);
+            $responseArray["cip"] = $visitable->getCipDetails($user);
         }
         return response()->json($responseArray, 201);
     }
