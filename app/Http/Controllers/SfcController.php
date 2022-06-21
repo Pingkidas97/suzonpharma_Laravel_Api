@@ -21,7 +21,7 @@ class SfcController extends Controller
             $sfcs=Sfc::all();
             if($search!=null){
                 $sfcs = $sfcs->filter(function($emp, $i)use($search){
-                    return strpos(strtolower($emp->distance), $search)!==false;
+                    return strpos($emp->distance, $search)!==false;
                 });
             }
             $lastPage = ($sfcs->count()%$count == 0)? intdiv($sfcs->count(), $count):intdiv($sfcs->count(), $count)+1;

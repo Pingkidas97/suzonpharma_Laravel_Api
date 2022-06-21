@@ -42,6 +42,7 @@
         <script src="js/holiday.js"></script>
         <script src="js/medicine.js"></script>
         <script src="js/role.js"></script>
+        <script src="js/sfc.js"></script>
         <script src="js/adminuser.js"></script>
     </body>
  </html>

@@ -8,4 +8,5 @@ use Illuminate\Database\Eloquent\Model;
 class Sfc extends Model
 {
     use HasFactory;
+    getRequiredData
 }

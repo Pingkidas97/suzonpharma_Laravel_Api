@@ -412,6 +412,19 @@ function displayMainSection(mainContent){
             storePopUpForm();
             selectSidebar(document.querySelector("#AdminRole"));
             break;
+        case 'sfc':
+            showSfcFormData(mainContent);
+            closePopUpForm();
+            storePopUpForm();
+            selectSidebar(document.querySelector("#Sfc"));
+            break;
+        case 'sfcs':
+            showSfcTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Sfc"));
+            break;
         case 'deesignation':
             showDesignationFormData(mainContent);
             closePopUpForm();
