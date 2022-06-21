@@ -51,7 +51,7 @@ class CipController extends Controller
             }
             $responseArray["search"] = $request->search;
             $responseArray["csrf"] = csrf_token();
-            dd($responseArray);
+//             dd($responseArray);
             return response()->json($responseArray, 200);
         }
         if (get_class($user) == User::class || $user->getAllCips()
