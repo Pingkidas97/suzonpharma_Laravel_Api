@@ -51,6 +51,7 @@ class CipController extends Controller
             }
             $responseArray["search"] = $request->search;
             $responseArray["csrf"] = csrf_token();
+//             dd($responseArray);
             return response()->json($responseArray, 200);
         }
         if (get_class($user) == User::class || $user->getAllCips()
@@ -208,10 +209,9 @@ class CipController extends Controller
         } else {
             $routeName = "employee.cip.show";
         }
-        dd(Utility::getPagination($page, $lastPage, $parmeters, $routeName));
         return [
             "cips" => $returnCips,
-            "pagination" => Utility::getPagination($page, $lastPage, $parameters, $routeName)
+            "pagination" => collect(Utility::getPagination($page, $lastPage, $parameters, $routeName))
         ];
     }
 
