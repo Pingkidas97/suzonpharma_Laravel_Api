@@ -98,12 +98,12 @@ class VisitableController extends Controller
         $responseArray["dashboardUrl"] = route("employee.dashboard");
         if ($visitable->cip == null) {
             $responseArray["storeUrl"] = route("employee.doctor.store", $visitable->doctor);
-            $responseArray["type"] = "cip";
-            $responseArray["cip"] = $visitable->getCipDetails($user);
+            $responseArray["type"] = "doctor";
+            $responseArray["cip"] = $visitable->getDoctorDetails($user);
         } else {
             $responseArray["storeUrl"] = route("employee.cip.store", $visitable->cip);
-            $responseArray["type"] = "doctor";
-            $responseArray["doctor"] = $visitable->getDoctorDetails($user);
+            $responseArray["type"] = "cip";
+            $responseArray["doctor"] = $visitable->getCipDetails($user);
         }
         return response()->json($responseArray, 201);
     }
