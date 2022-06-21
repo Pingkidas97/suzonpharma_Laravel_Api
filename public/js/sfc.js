@@ -5,7 +5,7 @@ function showSfcTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Location','Location','distance','Action'])
+    var tr=createTableHeader(['#','Location','Location','distance (KM)','Action'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
