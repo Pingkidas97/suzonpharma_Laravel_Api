@@ -10,20 +10,20 @@ function showSfcTable(mainContent){
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
     for (const i in mainContent.sfcs) {
-        let role = mainContent.sfcs[i];
+        let sfc = mainContent.sfcs[i];
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
-        img.dataset.url=role.editUrl;
+        img.dataset.url=sfc.editUrl;
         //end action
 
-        var tr=createTableBody([role.srNo,role['distance'],img]) ;
+        var tr=createTableBody([sfc.srNo,sfc['location1'] ,sfc['location1'],sfc['distance'],img]) ;
 
         tbody.appendChild(tr);
     }
     if(tbody.children.length == 0)
     {
         var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
-        td.setAttribute("colspan", 9);
+        td.setAttribute("colspan", 5);
         var tr=createHtmlElement({tag:"tr"});
         tr.appendChild(td);
         tbody.appendChild(tr);
@@ -36,9 +36,9 @@ function showSfcTable(mainContent){
     var span = createHtmlElement({tag:"span",innerText:'Dashboard',className:'sidebar_item'});
     span.dataset.url=mainContent.dashboardUrl;
     div.appendChild(span);
-    var span = createHtmlElement({tag:"span",innerText:' > Role',});
+    var span = createHtmlElement({tag:"span",innerText:' > SFC',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Role Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'SFC Details'});
     header.appendChild(div);
     header.appendChild(h1);
 
