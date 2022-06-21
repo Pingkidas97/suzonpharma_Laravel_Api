@@ -5,7 +5,7 @@ function showSfcTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Action'])
+    var tr=createTableHeader(['#','Location','Location','distance','Action'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
@@ -47,11 +47,13 @@ function showSfcTable(mainContent){
     document.getElementById("mainSection").innerHTML='';
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
-    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Role'});
+    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add SFC'});
     input.dataset.url=mainContent.storeUrl;
+    input.dataset.locations = JSON.stringify(mainContent.locations) ;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
-        showRoleFormData({
+        showSfcFormData({
+            locations:JSON.parse(evt.currentTarget.dataset.locations),
             url:evt.currentTarget.dataset.url,
             csrf:evt.currentTarget.dataset.csrf});
         closePopUpForm();
@@ -70,4 +72,33 @@ function showSfcTable(mainContent){
 
     document.querySelector("#mainSection").appendChild(table);
     document.querySelector("#mainSection").appendChild(cretePagination(mainContent));
+}
+
+function showSfcFormData(mainContent)
+{
+    var form = createHtmlElement({tag:"form",id:"roleForm",className:'formDiv'});
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.sfc==undefined)?"":mainContent.location_id1),id:"location_id1",name:"location_id1",innerText:"Location",list:mainContent.locations}));
+
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.sfc==undefined)?"":mainContent.location_id2),id:"location_id2",name:"location_id2",innerText:"Location",list:mainContent.locations}));
+
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.sfc==undefined)?"":mainContent.sfc.distance),id:"distance",name:"distance",type:"text",innerText:"Distance"}));
+
+    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.role==undefined)?"Save":'Update'),});
+    input.dataset.url=((mainContent.role==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.role.id);
+    input.dataset.csrf = mainContent.csrf;
+    form.appendChild(input);
+
+
+
+    var div =createHtmlElement({tag:"div",id:'PopUpForm'});
+
+    var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
+    var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.role==undefined)?"Add New Details":'Edit  Details')});
+    header.appendChild(header1);
+    header.appendChild(img);
+    div.appendChild(header);
+
+    div.appendChild(form);
+    document.getElementsByTagName("body")[0].appendChild(div);
 }

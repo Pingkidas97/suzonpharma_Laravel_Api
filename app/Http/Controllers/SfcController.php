@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Location;
 use App\Models\Sfc;
 use App\Models\Utility;
 use Illuminate\Http\Request;
@@ -38,10 +39,12 @@ class SfcController extends Controller
             }
             $editUrl = "admin.sfc.show";
 
-            return response()->json(["sfcs"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"adminroleList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.sfc.show"),"storeUrl"=>route("admin.sfc.store"),"search"=>$request->search,"csrf"=>csrf_token()],201);
+            return response()->json(["sfcs"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"adminroleList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.sfc.show"),
+            'locations' => Location::all(),"storeUrl"=>route("admin.sfc.store"),"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
-        return response()->json(['sfc'=>$sfc,"type"=>"sfc","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.sfc.show"),"csrf"=>csrf_token()],201);
+        return response()->json(['sfc'=>$sfc,"type"=>"sfc","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.sfc.show"),
+        'locations' => Location::all(),"csrf"=>csrf_token()],201);
     }
 
 }
