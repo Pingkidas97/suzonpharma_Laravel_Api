@@ -43,7 +43,7 @@ class SfcController extends Controller
             'locations' => Location::all(),"storeUrl"=>route("admin.sfc.store"),"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
-        return response()->json(['sfc'=>$sfc,"type"=>"sfc","dashboardUrl"=>route("admin.dashboard"),"storeUrl"=>route("admin.sfc.store",$sfc),
+        return response()->json(['sfc'=>$sfc,"type"=>"sfc","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.sfc.store",$sfc),
         'locations' => Location::all(),"csrf"=>csrf_token()],201);
     }
 
