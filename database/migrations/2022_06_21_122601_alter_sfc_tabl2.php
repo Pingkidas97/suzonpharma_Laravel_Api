@@ -14,6 +14,7 @@ class AlterSfcTabl2 extends Migration
     public function up()
     {
         Schema::table('sfcs', function (Blueprint $table) {
+            $table->index("location_id1", "sfcs_location_id1_foreign");
             $table->dropPrimary();
         });
     }
