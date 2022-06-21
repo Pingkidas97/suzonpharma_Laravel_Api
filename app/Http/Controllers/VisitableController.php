@@ -96,11 +96,12 @@ class VisitableController extends Controller
         }
         $responseArray["locations"] = $locs;
         $responseArray["dashboardUrl"] = route("employee.dashboard");
-        $responseArray["storeUrl"] = route("employee.cip.store", $cip);
         if ($visitable->cip == null) {
+            $responseArray["storeUrl"] = route("employee.doctor.store", $visitable->doctor);
             $responseArray["type"] = "cip";
             $responseArray["cip"] = $visitable->getCipDetails($user);
         } else {
+            $responseArray["storeUrl"] = route("employee.cip.store", $visitable->cip);
             $responseArray["type"] = "doctor";
             $responseArray["doctor"] = $visitable->getDoctorDetails($user);
         }
