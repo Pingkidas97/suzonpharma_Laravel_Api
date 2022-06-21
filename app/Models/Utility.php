@@ -82,7 +82,7 @@ class Utility{
         $details->page =( $lastPage==0)?0: $page;
         $details->last = $lastPage;
         $pagination["currentPage"]=$details;
-
+dd($pagination, $page, $lastPage);
         return $pagination;
     }
     public static function getDuration():array{
