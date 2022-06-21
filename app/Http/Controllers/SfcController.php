@@ -2,12 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreSfcRequest;
-use App\Http\Requests\UpdateSfcRequest;
 use App\Models\Sfc;
 use App\Models\Utility;
-use GuzzleHttp\Psr7\Request;
-
+use Illuminate\Http\Request;
 class SfcController extends Controller
 {
     public function showsfc(Request $request,Sfc $sfc=null)
