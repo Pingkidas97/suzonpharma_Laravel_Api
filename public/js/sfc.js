@@ -16,7 +16,7 @@ function showSfcTable(mainContent){
         img.dataset.url=sfc.editUrl;
         //end action
 
-        var tr=createTableBody([sfc.srNo,sfc['location1'] ,sfc['location1'],sfc['distance'],img]) ;
+        var tr=createTableBody([sfc.srNo,sfc['location1'] ,sfc['location2'],sfc['distance'],img]) ;
 
         tbody.appendChild(tr);
     }
