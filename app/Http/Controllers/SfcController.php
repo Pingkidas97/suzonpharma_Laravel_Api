@@ -39,7 +39,7 @@ class SfcController extends Controller
             }
             $editUrl = "admin.sfc.show";
 
-            return response()->json(["sfcs"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"adminroleList","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.sfc.show"),
+            return response()->json(["sfcs"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"sfcs","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.sfc.show"),
             'locations' => Location::all(),"storeUrl"=>route("admin.sfc.store"),"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
