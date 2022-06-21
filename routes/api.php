@@ -16,6 +16,7 @@ use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\PlanController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoleApiController;
+use App\Http\Controllers\SfcController;
 use App\Http\Controllers\UserApiController;
 use App\Http\Controllers\VisitableController;
 use App\Http\Controllers\WorkController;
