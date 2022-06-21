@@ -211,7 +211,7 @@ class CipController extends Controller
         }
         return [
             "cips" => $returnCips,
-            "pagination" => collect(Utility::getPagination($page, $lastPage, $parameters, $routeName))
+            "pagination" => Utility::getPagination($page, $lastPage, $parameters, $routeName)
         ];
     }
 
