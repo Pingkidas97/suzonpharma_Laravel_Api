@@ -77,9 +77,9 @@ function showSfcTable(mainContent){
 function showSfcFormData(mainContent)
 {
     var form = createHtmlElement({tag:"form",id:"roleForm",className:'formDiv'});
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.sfc==undefined)?"":mainContent.location_id1),id:"location_id1",name:"location_id1",innerText:"Location",list:mainContent.locations}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.sfc==undefined)?"":mainContent.sfc.location_id1),id:"location_id1",name:"location_id1",innerText:"Location",list:mainContent.locations}));
 
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.sfc==undefined)?"":mainContent.location_id2),id:"location_id2",name:"location_id2",innerText:"Location",list:mainContent.locations}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.sfc==undefined)?"":mainContent.sfc.location_id2),id:"location_id2",name:"location_id2",innerText:"Location",list:mainContent.locations}));
 
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.sfc==undefined)?"":mainContent.sfc.distance),id:"distance",name:"distance",type:"text",innerText:"Distance"}));
 
