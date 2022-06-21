@@ -25,12 +25,12 @@ class SfcController extends Controller
             $lastPage = ($sfcs->count()%$count == 0)? intdiv($sfcs->count(), $count):intdiv($sfcs->count(), $count)+1;
 
             $sfcs=$sfcs->values()->skip(($page-1)*$count)->take($count)->all();
-            $sfcs = collect();
+            $emps = collect();
             $lastno=($page-1)*$count;
             foreach($sfcs as $sfc){
                 $lastno++;
                 $editUrl = "admin.sfc.show";
-                $sfcs=$sfcs->concat([$sfc->getRequiredData($editUrl,$lastno)]);
+                $emps=$emps->concat([$sfc->getRequiredData($editUrl,$lastno)]);
             }
 
             $parameters = array();
@@ -39,8 +39,8 @@ class SfcController extends Controller
             }
             $editUrl = "admin.sfc.show";
 
-            return response()->json(["sfcs"=>$sfcs,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"sfcs","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.sfc.show"),
-            'locations' => Location::all(),"storeUrl"=>route("admin.sfc.store",$sfcs),"search"=>$request->search,"csrf"=>csrf_token()],201);
+            return response()->json(["sfcs"=>$emps,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"sfcs","dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.sfc.show"),
+            'locations' => Location::all(),"storeUrl"=>route("admin.sfc.store"),"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
         return response()->json(['sfc'=>$sfc,"type"=>"sfc","dashboardUrl"=>route("admin.dashboard"),"url"=>route("admin.sfc.show"),
