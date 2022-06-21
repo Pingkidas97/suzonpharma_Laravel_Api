@@ -72,7 +72,6 @@ class Utility{
         if($page < $lastPage){
             $pagination["nextPage"]=Utility::getPaginationPage($parmeters, $page+1, $routeName);
             $pagination ["lastPage"]=Utility::getPaginationPage($parmeters, $lastPage, $routeName);
-//             dd($pagination);
         }
         if($page > 1){
             $pagination ["firstPage"]=Utility::getPaginationPage($parmeters, 1, $routeName);
