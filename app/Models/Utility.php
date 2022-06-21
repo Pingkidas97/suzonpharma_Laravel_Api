@@ -82,7 +82,7 @@ class Utility{
         $details->last = $lastPage;
         $pagination["currentPage"]=$details;
 
-        return collect($pagination);
+        return $pagination;
     }
     public static function getDuration():array{
         return([['id'=>'1','name'=>"Full Day"],['id'=>'2','name'=>'Half Day']]);
