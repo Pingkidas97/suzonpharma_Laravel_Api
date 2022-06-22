@@ -83,6 +83,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
         //SFC ROUTES
         Route::prefix("sfc")->group(function(){
             Route::get('/{sfc?}',[SfcController::class,'showsfc'])->name("admin.sfc.show");
+            Route::get('getDistance/{l1}/{l2}',[SfcController::class,'getDistance'])->name("admin.sfc.distance");
 
             //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
             Route::post('/store/{sfc?}',[SfcController::class,'storesfc'])->name("admin.sfc.store");

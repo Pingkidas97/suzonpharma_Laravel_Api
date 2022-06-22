@@ -144,6 +144,10 @@ class Utility{
                 $responseArray[$i]['medicine']=Medicine::all();
                 $responseArray[$i]['visit']=Utility::getVisitOption();
             }
+            if($responseArray[$i]['field']=='3')
+            {
+                $responseArray[$i]['url']=route("admin.sfc.distance");
+            }
         }
 
         return $responseArray;

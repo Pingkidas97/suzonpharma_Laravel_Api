@@ -67,6 +67,38 @@ class SfcController extends Controller
         ], 201);
     }
 
+    public function getDistance(Request $request,Location $l1,Location $l2)
+    {
+        $distance = Sfc::where([
+            [
+                "location_id1",
+                "=",
+                $l1->id
+            ],
+            [
+                "location_id2",
+                "=",
+                $l2->id
+            ]
+        ])->orWhere([
+            [
+                "location_id1",
+                "=",
+                $l2->id
+            ],
+            [
+                "location_id2",
+                "=",
+                $l1->id
+            ]
+        ])->get('distance')->first();
+        if($distance==null){
+            $distance=0;
+        }
+        return response()->json([
+            'distance' => $distance,'type'=>'showDistance'
+        ]);
+    }
     public function storesfc(Request $request, Sfc $sfc = null)
     {
         $rules = [
