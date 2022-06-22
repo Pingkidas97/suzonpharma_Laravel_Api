@@ -52,7 +52,7 @@ class SfcController extends Controller
 
             $rules=[
                 'location_id1' => 'required|exists:locations,id|integer',
-                'location_id2' => 'required|exists:locations,id|integer|different',
+                'location_id2' => 'required|exists:locations,id|integer|different:location_id1',
                 'distance' => 'required|string',
                 ];
 
