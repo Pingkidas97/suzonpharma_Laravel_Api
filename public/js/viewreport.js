@@ -499,7 +499,7 @@ function fieldDetailsContentReport(mainContent) {
 
                             hiddenele.dataset.url=url
                             div.appendChild(hiddenele);
-                            select=createFieldSet({ tag: "select", value: value, id: id, name: name, innerText: innerText, list: element1.allPlanLocation, className:"distancefind"});
+                            select=createFieldSet({ tag: "select", value: value, id: id, name: name, innerText: innerText, list: element1.allPlanLocation, className: "distancefind"});
 
 							div.appendChild(select);
 						}
