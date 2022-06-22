@@ -578,15 +578,8 @@ function fieldDetailsContentReport(mainContent) {
 
     if (casefield == "distancefind") {
 		document.querySelectorAll(".distancefind").forEach((ele,i,arr)=>{
-            ele.addEventListener('change', function(evt) {
-                findDistance();
-            });
+            ele.addEventListener('change', findDistance);
         });
-
-
-
-
-
 	}
 }
 function CreateRow(value, name, element1, i, dataname, checked) {
@@ -662,7 +655,7 @@ function checkCheked(multilocation, className, value) {
 }
 function findDistance()
 {
-    locationdata=document.querySelectorAll(".distancefind");
+    locationData=document.querySelectorAll(".distancefind");
     if(locationData[0].value==undefined || locationData[1].value==undefined)
     {
         return;
