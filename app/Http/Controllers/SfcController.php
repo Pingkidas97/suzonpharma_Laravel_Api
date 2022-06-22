@@ -65,7 +65,7 @@ class SfcController extends Controller
                     return response()->json([
                         'message' => "The given data was invalid.",
                         "errors" => [
-                            "location_id1" => "SFC for choosen location already exists."
+                            "location_id2" => "SFC for choosen locations already exists."
                         ]
                     ], 422);
                 }
