@@ -47,7 +47,7 @@ class PlanController extends Controller
             ->get();
 
         $disabled = false;
-        $disabled = (Utility::checkDisallowedDate(Carbon::createFromFormat("Y-m-d", $plan->plan_date)) || Utility::isDisabled(Carbon::createFromFormat("Y-m-d", $plan->plan_date), $permissions));
+        $disabled = (Utility::checkDisallowedDate(Carbon::createFromFormat("Y-m-d", $plan->plan_date)) && Utility::isDisabled(Carbon::createFromFormat("Y-m-d", $plan->plan_date), $permissions));
 
         $fieldworks = Fieldwork::where('work_id', '=', $plan->type_id)->get();
         return response()->json([
