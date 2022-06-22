@@ -475,25 +475,35 @@ function fieldDetailsContentReport(mainContent) {
 							var id = "location_id";
 							var name = "location_id";
 							var innerText = "Location";
+                            var url='';
 							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[0].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[0].location_id : '');
 							if (element1.field == "3") {
-
+                                casefield='distancefind';
 								div.className = 'grid';
 								if (index == 1) {
 									id = "location_idTo";
 									name = "location_idTo";
 									innerText = "To Location";
 									var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[0].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[0].location_id : '');
+                                    url=element1.url;
 								}
 								else if (index == 0) {
 									id = "location_idFrom";
 									name = "location_idFrom";
 									innerText = "From Location";
 									var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[1].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[1].location_id : '');
+                                    url=element1.url;
 								}
 							}
-							div.appendChild(createFieldSet({ tag: "select", value: value, id: id, name: name, innerText: innerText, list: element1.allPlanLocation, }));
+                            hiddenele=createHtmlElement({ tag: "input", type: "hidden",id:'distanceUrl' })
+
+                            hiddenele.dataset.url=url
+                            div.appendChild(hiddenele);
+                            select=createFieldSet({ tag: "select", value: value, id: id, name: name, innerText: innerText, list: element1.allPlanLocation, className:"distancefind"});
+
+							div.appendChild(select);
 						}
+
 						break;
 					case "remarks":
 						for (let index = 0; index < element1.count; index++) {
@@ -563,6 +573,19 @@ function fieldDetailsContentReport(mainContent) {
 			CallForshowTable(document.querySelector("#location_id").selectedOptions[0]);
 		}
 		document.querySelector("#visitable_id").dataset.selectedOptions = mainContent.plans.locplan[0].visitables[0].id;
+
+	}
+
+    if (casefield == "distancefind") {
+		document.querySelectorAll(".distancefind").forEach((ele,i,arr)=>{
+            ele.addEventListener('change', function(evt) {
+                findDistance();
+            });
+        });
+
+
+
+
 
 	}
 }
@@ -636,4 +659,15 @@ function checkCheked(multilocation, className, value) {
 		}
 	}
 	return checked;
+}
+function findDistance()
+{
+    locationdata=document.querySelectorAll(".distancefind");
+    if(locationData[0].value==undefined || locationData[1].value==undefined)
+    {
+        return;
+    }
+    distanceUrl=document.getElementById('distanceUrl');
+    distanceUrl.dataset.url=distanceUrl.dataset.url+'/'+locationData[0].value+'/'+locationData[1].value;
+    CallForshowTable(distanceUrl);
 }
