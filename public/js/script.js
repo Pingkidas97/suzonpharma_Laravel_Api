@@ -144,7 +144,7 @@ function createHtmlElement(data)
 function createFieldSet(data){
     let fieldset=createHtmlElement({tag:"fieldset", className:'fieldset',id:data.fieldsetId==undefined?"":data.fieldsetId});
     var label = createHtmlElement({tag:"label",for:data.id,innerText:data.innerText});
-    var field =createHtmlElement({tag:data.tag,id:data.id,name:data.name,type:data.type,value:data.value,readOnly:data.readOnly,disabled:data.disabled,list:data.list});
+    var field =createHtmlElement({tag:data.tag, className: data.className,id:data.id,name:data.name,type:data.type,value:data.value,readOnly:data.readOnly,disabled:data.disabled,list:data.list});
     if(data.list!=undefined)
     {   if(data.innerText=='Manager')
         {
