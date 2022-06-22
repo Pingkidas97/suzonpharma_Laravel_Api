@@ -55,8 +55,8 @@ class SfcController extends Controller
                 'location_id2' => 'required|exists:locations,id|integer|different:location_id1',
                 'distance' => 'required|string',
                 ];
-
-            $values = $request->validate($rules);
+            $rulemsg=['location_id2.different'=>"Both the location must be different."];
+            $values = $request->validate($rules,$rulemsg);
             if($sfc==null)
             {
                 $sfc = new Sfc;
