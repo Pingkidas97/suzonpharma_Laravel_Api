@@ -57,6 +57,17 @@ class SfcController extends Controller
                 ];
             $rulemsg=['location_id2.different'=>"Both the location must be different."];
             $values = $request->validate($rules,$rulemsg);
+            if($sfc !=null){
+                $existing = Sfc::where([["location_id1","=", $sfc->location1->id],["location_id2","=",$sfc->Location2->id]])->orWhere([["location_id1","=", $sfc->location2->id],["location_id2","=",$sfc->Location1->id]])->get();
+                if($existing->count() > 0){
+                    return response()->json([
+                        'message' => "The given data was invalid.",
+                        "errors" => [
+                            "location_id1" => "SFC for choosen location already exists."
+                        ]
+                    ], 422);
+                }
+            }
             if($sfc==null)
             {
                 $sfc = new Sfc;
