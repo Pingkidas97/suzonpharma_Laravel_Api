@@ -573,6 +573,9 @@ function displayMainSection(mainContent){
         case "eachEmployeeLocationList":
             eachEmployeeLocationList(mainContent);
             break;
+        case "showDistance":
+            showDistance(mainContent);
+            break;
     }
     if(mainContent.type!="login" && mainContent.type!='forgotPassword')
     {

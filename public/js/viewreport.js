@@ -664,3 +664,7 @@ function findDistance()
     distanceUrl.dataset.url=distanceUrl.dataset.url+'/'+locationData[0].value+'/'+locationData[1].value;
     CallForshowTable(distanceUrl);
 }
+function showDistance(mainContent)
+{
+    document.getElementById('km').value=mainContent.distance;
+}

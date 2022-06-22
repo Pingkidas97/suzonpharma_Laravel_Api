@@ -94,6 +94,8 @@ class SfcController extends Controller
         ])->get('distance')->first();
         if($distance==null){
             $distance=0;
+        }else{
+            $distance = $distance->distance;
         }
         return response()->json([
             'distance' => $distance,'type'=>'showDistance'
