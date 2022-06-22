@@ -52,13 +52,11 @@ class SfcController extends Controller
 
             $rules=[
                 'location_id1' => 'required|exists:locations,id|integer',
-                'location_id2' => 'required|exists:locations,id|integer',
+                'location_id2' => 'required|exists:locations,id|integer|different',
                 'distance' => 'required|string',
                 ];
-            $employeerolemsg=[
-                'name.required' => 'Name is required'
-            ];
-            $values = $request->validate($rules, $employeerolemsg);
+
+            $values = $request->validate($rules);
             if($sfc==null)
             {
                 $sfc = new Sfc;
