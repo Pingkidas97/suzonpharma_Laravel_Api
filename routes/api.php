@@ -283,6 +283,9 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
 
 
         });
+        Route::prefix("sfc")->group(function(){
+            Route::get('getDistance/{l1?}/{l2?}',[SfcController::class,'getDistance'])->name("employee.sfc.distance");
+        });
          //PLAN ROUTES
          Route::prefix("plan")->group(function(){
             Route::get('/',[PlanController::class,'nextMonthPlan'])->name("employee.plan.nextMonthPlan");

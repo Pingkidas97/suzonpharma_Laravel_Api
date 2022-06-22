@@ -146,7 +146,7 @@ class Utility{
             }
             if($responseArray[$i]['field']=='3')
             {
-                $responseArray[$i]['url']=route("admin.sfc.distance");
+                $responseArray[$i]['url']=route("employee.sfc.distance");
             }
         }
 
