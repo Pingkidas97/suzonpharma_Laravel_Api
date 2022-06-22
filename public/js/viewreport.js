@@ -667,4 +667,5 @@ function findDistance()
 function showDistance(mainContent)
 {
     document.getElementById('km').value=mainContent.distance;
+    document.getElementById('distanceUrl').dataset.url=mainContent.url;
 }
