@@ -98,7 +98,7 @@ class SfcController extends Controller
             $distance = $distance->distance;
         }
         return response()->json([
-            'distance' => $distance,'type'=>'showDistance','url'=>route('employee.sfc.distance');
+            'distance' => $distance,'type'=>'showDistance','url'=>route('employee.sfc.distance')
         ]);
     }
     public function storesfc(Request $request, Sfc $sfc = null)
