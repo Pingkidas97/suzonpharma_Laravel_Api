@@ -624,3 +624,7 @@ fieldset > label
     right: 0;
     bottom: 0;
 }
+.listheading{
+    color: #f2f2f2;
+    padding: 0.1rem;
+}

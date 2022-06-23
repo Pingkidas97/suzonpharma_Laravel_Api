@@ -117,14 +117,14 @@ function dashboardContent(mainContent){
         left_section.appendChild(calenderTable);
         maindiv.appendChild(left_section);
         var right_section=createHtmlElement({tag:"section",className:"right_section"});
-            var birthdayheading=createHtmlElement({tag:"section",className:"listheading breadcrumbs"});
-                var span = createHtmlElement({tag:"span",innerText:"Upcoming Birthday",className:'sidebar_item'});
+            var birthdayheading=createHtmlElement({tag:"section",className:"breadcrumbs"});
+                var span = createHtmlElement({tag:"span",innerText:"Upcoming Birthday",className:'listheading'});
                 birthdayheading.appendChild(span);
             right_section.appendChild(birthdayheading);
 
 
-            var anniversaryheading=createHtmlElement({tag:"section",className:"listheading breadcrumbs"});
-                var span = createHtmlElement({tag:"span",innerText:"Upcoming Anniversary",className:'sidebar_item'});
+            var anniversaryheading=createHtmlElement({tag:"section",className:"breadcrumbs"});
+                var span = createHtmlElement({tag:"span",innerText:"Upcoming Anniversary",className:'listheading'});
                 anniversaryheading.appendChild(span);
             right_section.appendChild(anniversaryheading);
 
