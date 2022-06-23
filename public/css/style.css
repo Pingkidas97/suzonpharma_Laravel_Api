@@ -284,7 +284,7 @@ fieldset > label
 	background:#f2f2f2;
     /* background-image: url(../image/bg.jpg) ; */
 	min-width: 20vw;
-	padding: 50px;
+	padding: 10px;
 	overflow-y: auto;
 	overflow-y: scroll;
 	align-self: stretch;
@@ -627,4 +627,5 @@ fieldset > label
 .listheading{
     color: #f2f2f2;
     padding: 0.1rem;
+	font-size: .8em;
 }
