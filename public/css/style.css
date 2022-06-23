@@ -632,4 +632,5 @@ fieldset > label
 }
 .listheadingtag{
     color:  #1d2c59;
+    display: flex;
 }
