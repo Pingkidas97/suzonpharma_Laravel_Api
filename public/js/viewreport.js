@@ -531,13 +531,13 @@ function fieldDetailsContentReport(mainContent) {
 						break;
 					case "km":
 						for (let index = 0; index < element1.count; index++) {
-							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[index].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[index].location_id : '');
+							var value = (mainContent.reports != undefined) ? mainContent.reports.locplan[index].km : '';
 							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'km', name: 'km', innerText: 'Km Travellled' }));
 						}
 						break;
 					case "mode":
 						for (let index = 0; index < element1.count; index++) {
-							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[index].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[index].location_id : '');
+							var value = (mainContent.reports != undefined) ? mainContent.reports.locplan[index].mode : '';
 							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'mode', name: 'mode', innerText: 'Mode of Transportation' }));
 						}
 						break;
