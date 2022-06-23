@@ -127,7 +127,7 @@ function dashboardContent(mainContent){
                     let doctor = mainContent.doctor[i];
                     right_section.appendChild(createHtmlElement({tag:"span",innerText:doctor.visitable_name+' - '+doctor.dob,className:'listheading listheadinglist'}));
                 }
-                var span = createHtmlElement({tag:"span",innerText:"Cip(s) :",className:'listheadingtag listheadinglist'});
+                var span = createHtmlElement({tag:"span",innerText:"Cip(s) :",className:'listheadingtag listheading'});
                 right_section.appendChild(span);
                 for (const i in mainContent.cip) {
                     let cip = mainContent.cip[i];
