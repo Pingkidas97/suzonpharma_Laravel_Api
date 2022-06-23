@@ -146,7 +146,7 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
                 let location = mainContent.locations[i];
                 var fieldsetdiv = createHtmlElement({tag:"div"});
                     var checkbox=createHtmlElement({tag:"input",value:location['id'],name:"location_id["+i+"]",type:"checkbox",id:"location"+location['id']})
-                    if((mainContent.cip.locations!=undefined) && (checkLocationIsSelected(mainContent.cip.locations,location['id']))
+                    if((mainContent.cip!=undefined) && (checkLocationIsSelected(mainContent.cip.locations,location['id']))
                     // (mainContent.selectLocation.indexOf(location['id']) !== -1)
                     ){
                         checkbox.checked=true;
