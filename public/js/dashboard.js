@@ -119,7 +119,7 @@ function dashboardContent(mainContent){
         var right_section=createHtmlElement({tag:"section",className:"right_section"});
         // birthday start
             var birthdayheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
-                var span = createHtmlElement({tag:"span",innerText:"Upcoming Birthday"+mainContent.doctor.length,className:'listheading right_section_heading'});
+                var span = createHtmlElement({tag:"span",innerText:"Upcoming Birthday",className:'listheading right_section_heading'});
                 birthdayheading.appendChild(span);
             right_section.appendChild(birthdayheading);
                 if(mainContent.doctor.length>0){
