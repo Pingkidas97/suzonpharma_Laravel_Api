@@ -111,7 +111,7 @@ initialiseSelectField=(mainContent)=>{
                         }
 
                     }
-                    else  if(elementvisitables.class.indexOf("Visitable")>-1){
+                    else  if(elementvisitables.class.indexOf("Doctor")>-1 || elementvisitables.class.indexOf("Cip")>-1){
                         let checkbox = document.querySelector("input[name*='visitable_id'][value='"+element.location_id+"_"+elementvisitables.id+"']");
                         if(checkbox!=null)
                         {
