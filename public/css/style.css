@@ -633,6 +633,7 @@ fieldset > label
 	color: #1d2c59;
 	display: flex;
 	font-size: 0.9em;
+	margin-left: 10px;
 }
 .listheadinglist {
 	color: #1d2c59;
