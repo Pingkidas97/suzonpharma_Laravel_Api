@@ -634,7 +634,6 @@ fieldset > label
     display: flex;
 }
 .listheadinglist{
-
-    font-weight:none;
+    color:  #1d2c59;
     left: 10px;
 }
