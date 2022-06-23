@@ -556,7 +556,7 @@ class EmployeeApiController extends Controller
             "nextMnUrl" => route("employee.dashboard.showNextCalender", $carbon),
             "totalDay" => $totalDay,
             'plan' => $plan,
-            'dc'=>$user->getAllDoctors()
+            'dc'=>$user->getAllDoctors()->whereNotNull('dob')
         ]);
     }
 
