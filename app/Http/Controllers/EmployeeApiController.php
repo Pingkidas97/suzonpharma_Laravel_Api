@@ -572,7 +572,7 @@ class EmployeeApiController extends Controller
             "nextMnUrl" => route("employee.dashboard.showNextCalender", $carbon),
             "totalDay" => $totalDay,
             'plan' => $plan,
-            'doctor'=>$visitableDob->where('type','=','doctor'),
+            'doctor'=>$visitableDob->where('type','=','doctor')->toArray(),
             'cip'=>$visitableDob->where('type','=','cip'),
             'doctorAnn'=>$visitableAnni->where('type','=','doctor'),
             'cipAnn'=>$visitableAnni->where('type','=','cip')
