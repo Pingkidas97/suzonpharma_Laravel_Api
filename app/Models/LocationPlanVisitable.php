@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,8 +11,7 @@ class LocationPlanVisitable extends Model
 
     protected function setKeysForSaveQuery($query)
     {
-        $query
-            ->where("visitable_id", '=', $this->getAttribute("visitable_id"))
+        $query->where("visitable_id", '=', $this->getAttribute("visitable_id"))
             ->where("locationPlan_id", '=', $this->getAttribute("locationPlan_id"))
             ->where("visitable_type", "=", $this->getAttribute("visitable_type"));
 
@@ -24,14 +22,25 @@ class LocationPlanVisitable extends Model
     {
         return $this->belongsTo(LocationPlan::class, "locationPlan_id");
     }
+
     public function visitable()
     {
         return $this->morphTo();
     }
-    public function getRequiredData(){
+
+    public function getRequiredData()
+    {
         $visitable = new stdClass();
         $visitable->id = $this->visitable->id;
-        $visitable->class = get_class($this->visitable);
+        if (get_class($this->visitable) == Visitable::class) {
+            if ($this->visitable->doctor == null) {
+                $visitable->class = Cip::class;
+            } else {
+                $visitable->class = Doctor::class;
+            }
+        } else {
+            $visitable->class = get_class($this->visitable);
+        }
         return $visitable;
     }
 }
