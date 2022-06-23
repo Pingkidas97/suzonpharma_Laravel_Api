@@ -141,7 +141,7 @@ function dashboardContent(mainContent){
                     right_section.appendChild(createHtmlElement({tag:"span",innerText:cip.visitable_name+' - '+cip.dob,className:'listheading listheadinglist'}));
                 }
         //anniversary start
-            var anniversaryheading=createHtmlElement({tag:"section",className:"breadcrumbs"});
+            var anniversaryheading=createHtmlElement({tag:"section",className:"breadcrumbs",Style:'margin-top:50px;'});
                 var span = createHtmlElement({tag:"span",innerText:"Upcoming Anniversary",className:'listheading right_section_heading'});
                 anniversaryheading.appendChild(span);
                 right_section.appendChild(anniversaryheading);
