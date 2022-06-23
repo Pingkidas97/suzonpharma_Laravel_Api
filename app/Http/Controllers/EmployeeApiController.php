@@ -13,6 +13,7 @@ use App\Models\Visitable;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\ValidationException;
@@ -541,6 +542,14 @@ class EmployeeApiController extends Controller
         $firstday = $carbon->subDays($day - 1)->dayOfWeekIso;
         $totalDay = $carbon->daysInMonth;
         $plan = $user->plans;
+        $startDate=Carbon::now();
+        $endDate=Carbon::now()->addDays(7);
+        $visitableDob=DB::table('dashboard_informations')
+        ->select('visitable_name','type','dob')
+        ->whereBetween('dob_month',[$startDate->month,$endDate->month])
+        ->whereBetween('dob_day',[$startDate->day,$endDate->day])
+        ->where('user_id','=', $user->id)
+        ->get();
         // dd();
         // $docs = Doctor::join("visitables as v", "v.id", "=", "doctor.id")->join("locations as l", )
         // // $doc=$user->getAllDoctors()->whereNotNull('anniversary')/*->pluck('anniversary','name'/*'id',)*/->whereBetween(Carbon::createFromFormat('Y-m-d','anniversary')->setYear($year), [$carbon, $carbon->clone()->addDays(60)]);
@@ -556,7 +565,8 @@ class EmployeeApiController extends Controller
             "nextMnUrl" => route("employee.dashboard.showNextCalender", $carbon),
             "totalDay" => $totalDay,
             'plan' => $plan,
-            'dc'=>$user->getAllDoctors()->whereNotNull('dob')->pluck('dob')
+            'doctor'=>$visitableDob->where('type','=','doctor'),
+            'cip'=>$visitableDob->where('type','=','cip')
         ]);
     }
 
