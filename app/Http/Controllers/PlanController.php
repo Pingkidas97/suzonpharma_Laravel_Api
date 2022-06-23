@@ -2,7 +2,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Chemist;
-use App\Models\Employee;
 use App\Models\Fieldwork;
 use App\Models\Location;
 use App\Models\LocationPlan;
@@ -18,10 +17,7 @@ use App\Models\Work;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use phpDocumentor\Reflection\Types\Null_;
 use function PHPUnit\Framework\lessThanOrEqual;
 
 class PlanController extends Controller
