@@ -549,11 +549,18 @@ class EmployeeApiController extends Controller
         ->whereBetween('dob_month',[$startDate->month,$endDate->month])
         ->whereBetween('dob_day',[$startDate->day,$endDate->day])
         ->where('user_id','=', $user->id)
+        ->orderBy('dob_month')
+        ->orderBy('dob_day')
         ->get();
-        // dd();
-        // $docs = Doctor::join("visitables as v", "v.id", "=", "doctor.id")->join("locations as l", )
-        // // $doc=$user->getAllDoctors()->whereNotNull('anniversary')/*->pluck('anniversary','name'/*'id',)*/->whereBetween(Carbon::createFromFormat('Y-m-d','anniversary')->setYear($year), [$carbon, $carbon->clone()->addDays(60)]);
 
+        $visitableAnni=DB::table('dashboard_informations')
+        ->select('visitable_name','type','anniversary')
+        ->whereBetween('ann_month',[$startDate->month,$endDate->month])
+        ->whereBetween('ann_day',[$startDate->day,$endDate->day])
+        ->where('user_id','=', $user->id)
+        ->orderBy('ann_month')
+        ->orderBy('ann_day')
+        ->get();
         return response()->json([
             "type" => "dashboard",
             "carbon" => $carbon,
@@ -566,7 +573,9 @@ class EmployeeApiController extends Controller
             "totalDay" => $totalDay,
             'plan' => $plan,
             'doctor'=>$visitableDob->where('type','=','doctor'),
-            'cip'=>$visitableDob->where('type','=','cip')
+            'cip'=>$visitableDob->where('type','=','cip'),
+            'doctorAnn'=>$visitableAnni->where('type','=','doctor'),
+            'cipAnn'=>$visitableAnni->where('type','=','cip')
         ]);
     }
 

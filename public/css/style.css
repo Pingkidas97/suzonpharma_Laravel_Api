@@ -629,9 +629,10 @@ fieldset > label
 	font-size: 1.2em;
     font-weight:800;
 }
-.listheadingtag{
-    color:  #1d2c59;
-    display: flex;
+.listheadingtag {
+	color: #1d2c59;
+	display: flex;
+	font-size: 0.9em;
 }
 .listheadinglist {
 	color: #1d2c59;

@@ -117,6 +117,7 @@ function dashboardContent(mainContent){
         left_section.appendChild(calenderTable);
         maindiv.appendChild(left_section);
         var right_section=createHtmlElement({tag:"section",className:"right_section"});
+        // birthday start
             var birthdayheading=createHtmlElement({tag:"section",className:"breadcrumbs"});
                 var span = createHtmlElement({tag:"span",innerText:"Upcoming Birthday",className:'listheading right_section_heading'});
                 birthdayheading.appendChild(span);
@@ -133,12 +134,23 @@ function dashboardContent(mainContent){
                     let cip = mainContent.cip[i];
                     right_section.appendChild(createHtmlElement({tag:"span",innerText:cip.visitable_name+' - '+cip.dob,className:'listheading listheadinglist'}));
                 }
-
+        //anniversary start
             var anniversaryheading=createHtmlElement({tag:"section",className:"breadcrumbs"});
                 var span = createHtmlElement({tag:"span",innerText:"Upcoming Anniversary",className:'listheading right_section_heading'});
                 anniversaryheading.appendChild(span);
-            right_section.appendChild(anniversaryheading);
-
+                right_section.appendChild(anniversaryheading);
+                var span = createHtmlElement({tag:"span",innerText:"Doctor(s) :",className:'listheadingtag listheading',style:'padding:2px'});
+                right_section.appendChild(span);
+                for (const i in mainContent.doctorAnn) {
+                    let doctor = mainContent.doctorAnn[i];
+                    right_section.appendChild(createHtmlElement({tag:"span",innerText:doctor.visitable_name+' - '+doctor.dob,className:'listheading listheadinglist'}));
+                }
+                var span = createHtmlElement({tag:"span",innerText:"Cip(s) :",className:'listheadingtag listheading'});
+                right_section.appendChild(span);
+                for (const i in mainContent.cipAnn) {
+                    let cip = mainContent.cipAnn[i];
+                    right_section.appendChild(createHtmlElement({tag:"span",innerText:cip.visitable_name+' - '+cip.dob,className:'listheading listheadinglist'}));
+                }
 
         maindiv.appendChild(right_section);
 
