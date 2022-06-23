@@ -117,6 +117,11 @@ function dashboardContent(mainContent){
         left_section.appendChild(calenderTable);
         maindiv.appendChild(left_section);
         var right_section=createHtmlElement({tag:"section",className:"right_section"});
+            var birthdayheading=createHtmlElement({tag:"section",className:"listheading breadcrumbs",innerText:"Upcoming Birthday"});
+            right_section.appendChild(birthdayheading);
+
+            var anniversaryheading=createHtmlElement({tag:"section",className:"listheading breadcrumbs",innerText:"Upcoming Anniversary"});
+            right_section.appendChild(anniversaryheading);
 
         maindiv.appendChild(right_section);
 
