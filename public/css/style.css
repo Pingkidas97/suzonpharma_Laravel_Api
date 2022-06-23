@@ -640,3 +640,7 @@ fieldset > label
 	font-weight: 100;
 	font-size: 0.8em;
 }
+.right_section_heading
+{
+    margin: 10px;
+}

@@ -118,7 +118,7 @@ function dashboardContent(mainContent){
         maindiv.appendChild(left_section);
         var right_section=createHtmlElement({tag:"section",className:"right_section"});
             var birthdayheading=createHtmlElement({tag:"section",className:"breadcrumbs"});
-                var span = createHtmlElement({tag:"span",innerText:"Upcoming Birthday",className:'listheading'});
+                var span = createHtmlElement({tag:"span",innerText:"Upcoming Birthday",className:'listheading right_section_heading'});
                 birthdayheading.appendChild(span);
             right_section.appendChild(birthdayheading);
                 var span = createHtmlElement({tag:"span",innerText:"Doctor(s) :",className:'listheadingtag listheading',style:'padding:2px'});
@@ -135,7 +135,7 @@ function dashboardContent(mainContent){
                 }
 
             var anniversaryheading=createHtmlElement({tag:"section",className:"breadcrumbs"});
-                var span = createHtmlElement({tag:"span",innerText:"Upcoming Anniversary",className:'listheading'});
+                var span = createHtmlElement({tag:"span",innerText:"Upcoming Anniversary",className:'listheading right_section_heading'});
                 anniversaryheading.appendChild(span);
             right_section.appendChild(anniversaryheading);
 
