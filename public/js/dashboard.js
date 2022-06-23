@@ -121,7 +121,10 @@ function dashboardContent(mainContent){
                 var span = createHtmlElement({tag:"span",innerText:"Upcoming Birthday",className:'listheading'});
                 birthdayheading.appendChild(span);
             right_section.appendChild(birthdayheading);
-
+                var span = createHtmlElement({tag:"span",innerText:"Doctor(s) :",className:'listheadingtag listheading'});
+                right_section.appendChild(span);
+                var span = createHtmlElement({tag:"span",innerText:"Cip(s) :",className:'listheadingtag listheading'});
+                right_section.appendChild(span);
 
             var anniversaryheading=createHtmlElement({tag:"section",className:"breadcrumbs"});
                 var span = createHtmlElement({tag:"span",innerText:"Upcoming Anniversary",className:'listheading'});
