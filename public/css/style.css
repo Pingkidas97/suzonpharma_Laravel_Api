@@ -627,5 +627,6 @@ fieldset > label
 .listheading{
     color: #f2f2f2;
     padding: 0.1rem;
-	font-size: .8em;
+	font-size: 1em;
+    font-weight: bold;
 }
