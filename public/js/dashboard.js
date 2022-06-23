@@ -118,7 +118,7 @@ function dashboardContent(mainContent){
         maindiv.appendChild(left_section);
         var right_section=createHtmlElement({tag:"section",className:"right_section"});
         // birthday start
-            var birthdayheading=createHtmlElement({tag:"section",className:"breadcrumbs"});
+            var birthdayheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
                 var span = createHtmlElement({tag:"span",innerText:"Upcoming Birthday"+mainContent.doctor.length,className:'listheading right_section_heading'});
                 birthdayheading.appendChild(span);
             right_section.appendChild(birthdayheading);
@@ -141,8 +141,8 @@ function dashboardContent(mainContent){
                     right_section.appendChild(createHtmlElement({tag:"span",innerText:cip.visitable_name+' - '+cip.dob,className:'listheading listheadinglist'}));
                 }
         //anniversary start
-            var anniversaryheading=createHtmlElement({tag:"section",className:"breadcrumbs",Style:'margin-top:50px;'});
-                var span = createHtmlElement({tag:"span",innerText:"Upcoming Anniversary",className:'listheading right_section_heading'});
+            var anniversaryheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
+                var span = createHtmlElement({tag:"span",innerText:"Upcoming Anniversary",className:'listheading '});
                 anniversaryheading.appendChild(span);
                 right_section.appendChild(anniversaryheading);
                 if(mainContent.doctorAnn.length>0)
