@@ -549,8 +549,8 @@ class EmployeeApiController extends Controller
         ->whereBetween('dob_month',[$startDate->month,$endDate->month])
         ->whereBetween('dob_day',[$startDate->day,$endDate->day])
         ->where('user_id','=', $user->id)
-        ->orderBy('dob_month')
-        ->orderBy('dob_day')
+        // ->orderBy('dob_month')
+        // ->orderBy('dob_day')
         ->get();
 
         $visitableAnni=DB::table('dashboard_informations')
@@ -558,8 +558,8 @@ class EmployeeApiController extends Controller
         ->whereBetween('ann_month',[$startDate->month,$endDate->month])
         ->whereBetween('ann_day',[$startDate->day,$endDate->day])
         ->where('user_id','=', $user->id)
-        ->orderBy('ann_month')
-        ->orderBy('ann_day')
+        // ->orderBy('ann_month')
+        // ->orderBy('ann_day')
         ->get();
         return response()->json([
             "type" => "dashboard",

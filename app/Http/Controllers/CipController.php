@@ -260,8 +260,8 @@ class CipController extends Controller
                     $count ++;
                 }
             }
-            if ($count > 2) {
-                $count = 2;
+            if ($count > 1) {
+                $count = 1;
             } else {
                 $count = count($request->location_id);
             }
