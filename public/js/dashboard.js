@@ -183,15 +183,15 @@ function dashboardContent(mainContent){
                             right_section.appendChild(span);
                             for (const key in element.locplan) {
                                 if (Object.hasOwnProperty.call(element.locplan, key)) {
-                                    const element1 = element.locplan[key];
-                                    if(element1.transit!=undefined)
+                                    const element12 = element.locplan[key];
+                                    if(element12.transit!=undefined)
                                     {
-                                        var span = createHtmlElement({tag:"span",innerText:transit+" Location : "+element1.location_id,className:' listheading listheadinglist'});
+                                        var span = createHtmlElement({tag:"span",innerText:transit+" Location : "+element12.location_id,className:' listheading listheadinglist'});
                                         right_section.appendChild(span);
                                     }
                                     else
                                     {
-                                        var span = createHtmlElement({tag:"span",innerText:" Location : "+element1.location_id,className:' listheading listheadinglist'});
+                                        var span = createHtmlElement({tag:"span",innerText:" Location : "+element12.location_id,className:' listheading listheadinglist'});
                                         right_section.appendChild(span);
                                     }
 
