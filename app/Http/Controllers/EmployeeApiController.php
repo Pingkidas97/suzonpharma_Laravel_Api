@@ -10,6 +10,7 @@ use App\Models\Location;
 use App\Models\User;
 use App\Models\Utility;
 use App\Models\Visitable;
+use App\Models\Work;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -557,24 +558,16 @@ class EmployeeApiController extends Controller
         ->where('user_id','=', $user->id)
         ->orderBy('ann_daymonth')
         ->get();
-        $plan_id=DB::table('plans')
+        $plan_details=DB::table('plans')
         // ->select('id')
         ->where('plan_date',$startDate->toDateString())
         ->where('employee_id','=', $user->id)
         ->get();
-        // if(count($plan_id)>1){
-        //     $plan[0]=route("employee.plan.show",$plan_id[0]->id);
-        //     $plan[1]=route("employee.plan.show",$plan_id[1]->id);
-        // }
-        // $fieldworks = ReportFieldwork::where('work_id', '=', $plan->type_id)->get();
-        // return response()->json([
-        //     'plans' => $plan->getRequiredDataForReport("employee.report.store"),
-        //     'type' => 'reportDateForm',
-        //     "works" => Work::getAllWorks(),
-        //     "durations" => Utility::getDuration(),
-        //     "content" => Utility::getFieldWorkDetails($fieldworks, $user)
-        //     // , "disabled"=>$disabled
-        // ], 201);
+        if(count($plan_details)>1){
+            $plan[0]=$plan_details[0]->getRequiredData("employee.plan.store");
+            $plan[1]=$plan_details[1]->getRequiredData("employee.plan.store");
+        }
+
         return response()->json([
             "type" => "dashboard",
             "carbon" => $carbon,
@@ -590,7 +583,7 @@ class EmployeeApiController extends Controller
             'cip'=>$visitableDob->where('type','=','cip')->values()->toArray(),
             'doctorAnn'=>$visitableAnni->where('type','=','doctor')->values()->toArray(),
             'cipAnn'=>$visitableAnni->where('type','=','cip')->values()->toArray(),
-            'plan'=>$plan_id
+            'plan'=>$plan
         ]);
     }
 
