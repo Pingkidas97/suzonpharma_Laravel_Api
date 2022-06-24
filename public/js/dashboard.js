@@ -169,15 +169,34 @@ function dashboardContent(mainContent){
 
                 //start plan
                 if(mainContent.planDashboard.length>0){
+                    var planheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
+                    var span = createHtmlElement({tag:"span",innerText:"Today Plan",className:'listheading '});
+                    planheading.appendChild(span);
+                    right_section.appendChild(planheading);
                     for (const key in mainContent.planDashboard) {
                         if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
                             const element = mainContent.planDashboard[key];
-                            var planheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
-                            var span = createHtmlElement({tag:"span",innerText:"Today Plan",className:'listheading '});
-                            planheading.appendChild(span);
-                            right_section.appendChild(planheading);
+
                             var span = createHtmlElement({tag:"span",innerText:"Work Type : "+element.field,className:' listheading listheadinglist'});
                             right_section.appendChild(span);
+                            var span = createHtmlElement({tag:"span",innerText:"Duration : "+element.duration,className:' listheading listheadinglist'});
+                            right_section.appendChild(span);
+                            for (const key in element.locplan) {
+                                if (Object.hasOwnProperty.call(element.locplan, key)) {
+                                    const element1 = element.locplan[key];
+                                    if(element1.transit!=undefined)
+                                    {
+                                        var span = createHtmlElement({tag:"span",innerText:transit+" Location : "+element1.location_id,className:' listheading listheadinglist'});
+                                        right_section.appendChild(span);
+                                    }
+                                    else
+                                    {
+                                        var span = createHtmlElement({tag:"span",innerText:" Location : "+element1.location_id,className:' listheading listheadinglist'});
+                                        right_section.appendChild(span);
+                                    }
+
+                                }
+                            }
                         }
                     }
                 }

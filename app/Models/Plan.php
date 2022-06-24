@@ -45,8 +45,8 @@ class Plan extends Model
         $pl = new \stdClass();
         $pl->id = $this->id;
         $pl->date = $this->plan_date;
-        $pl->field = $this->work->name;
-        $pl->duration =strtoupper($this->duration .'Day')  ;
+        $pl->field = strtoupper($this->work->name);
+        $pl->duration =strtoupper($this->duration .' Day')  ;
         $pl->showdate=date("d-M-Y", strtotime($this->plan_date));
 
         $pl->url = route($editUrl,$this);
