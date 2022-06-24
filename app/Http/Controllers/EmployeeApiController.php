@@ -562,6 +562,7 @@ class EmployeeApiController extends Controller
         $plan_details=Plan::where('plan_date',$startDate->toDateString())
         ->where('employee_id','=', $user->id)
         ->get();
+        dd($plan_details);
         //  if(count($plan_details)>1){
         //     $plan[0]=$plan_details[0]->getRequiredData("employee.plan.store");
         //     $plan[1]=$plan_details[1]->getRequiredData("employee.plan.store");
