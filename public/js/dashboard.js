@@ -186,7 +186,7 @@ function dashboardContent(mainContent){
                                     const element12 = element.locplan[key];
                                     if(element12.transit!=undefined)
                                     {
-                                        var span = createHtmlElement({tag:"span",innerText:transit+" Location : "+element12.location_id,className:' listheading listheadinglist'});
+                                        var span = createHtmlElement({tag:"span",innerText:element12.transit+" Location : "+element12.location_id,className:' listheading listheadinglist'});
                                         right_section.appendChild(span);
                                     }
                                     else
