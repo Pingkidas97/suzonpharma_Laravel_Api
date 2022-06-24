@@ -546,19 +546,19 @@ class EmployeeApiController extends Controller
         $endDate=Carbon::now()->addDays(7);
         $visitableDob=DB::table('dashboard_informations')
         ->select('visitable_name','type','dob')
-        ->whereBetween('dob_month',[$startDate->month,$endDate->month])
-        ->whereBetween('dob_day',[$startDate->day,$endDate->day])
+        ->whereBetween('dob_daymonth',[$startDate->month+$startDate->day,$endDate->month+$endDate->day])
+        // ->whereBetween('dob_day',[$startDate->day,$endDate->day])
         ->where('user_id','=', $user->id)
-        // ->orderBy('dob_month')
+        ->orderBy('dob_daymonth')
         // ->orderBy('dob_day')
         ->get();
 
         $visitableAnni=DB::table('dashboard_informations')
         ->select('visitable_name','type','anniversary')
-        ->whereBetween('ann_month',[$startDate->month,$endDate->month])
-        ->whereBetween('ann_day',[$startDate->day,$endDate->day])
+        ->whereBetween('ann_daymonth',[$startDate->month+$startDate->day,$endDate->month+$endDate->day])
+        // ->whereBetween('ann_day',[$startDate->day,$endDate->day])
         ->where('user_id','=', $user->id)
-        // ->orderBy('ann_month')
+        ->orderBy('ann_daymonth')
         // ->orderBy('ann_day')
         ->get();
         return response()->json([
