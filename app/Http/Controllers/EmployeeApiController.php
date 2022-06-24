@@ -584,7 +584,7 @@ class EmployeeApiController extends Controller
             'cip'=>$visitableDob->where('type','=','cip')->values()->toArray(),
             'doctorAnn'=>$visitableAnni->where('type','=','doctor')->values()->toArray(),
             'cipAnn'=>$visitableAnni->where('type','=','cip')->values()->toArray(),
-            'plan'=>$plan
+            'plan'=>$plan_details
         ]);
     }
 
