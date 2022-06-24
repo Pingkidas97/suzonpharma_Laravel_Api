@@ -167,6 +167,21 @@ function dashboardContent(mainContent){
                     right_section.appendChild(createHtmlElement({tag:"span",innerText:cip.visitable_name+' - '+cip.anniversary,className:'listheading listheadinglist'}));
                 }
 
+                //start plan
+                if(mainContent.planDashboard.length>0){
+                    for (const key in mainContent.planDashboard) {
+                        if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
+                            const element = mainContent.planDashboard[key];
+                            var planheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
+                            var span = createHtmlElement({tag:"span",innerText:"Today Plan",className:'listheading '});
+                            planheading.appendChild(span);
+                            right_section.appendChild(anniversaryheading);
+                            var span = createHtmlElement({tag:"span",innerText:"Work Type : "+element.field,className:'listheadingtag listheading'});
+                            right_section.appendChild(span);
+                        }
+                    }
+                }
+
         maindiv.appendChild(right_section);
 
     document.querySelector("#mainSection").appendChild(maindiv);
