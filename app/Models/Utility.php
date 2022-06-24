@@ -188,4 +188,13 @@ class Utility{
         return true;
     }
 
+    public static function getRequiredDataPlanForDashboard(Collection $plans)
+    {
+        foreach($plans as $plan)
+        {
+            $plandata=$plan->getRequiredData("employee.plan.store");
+        }
+        return $plandata;
+    }
+
 }

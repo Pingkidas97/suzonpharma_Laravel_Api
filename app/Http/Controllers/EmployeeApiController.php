@@ -563,10 +563,11 @@ class EmployeeApiController extends Controller
         ->where('plan_date',$startDate->toDateString())
         ->where('employee_id','=', $user->id)
         ->get();
-        if(count($plan_details)>1){
-            $plan[0]=$plan_details[0]->getRequiredData("employee.plan.store");
-            $plan[1]=$plan_details[1]->getRequiredData("employee.plan.store");
-        }
+        $plan=Utility::getRequiredDataPlanForDashboard($plan_details);
+        // if(count($plan_details)>1){
+        //     $plan[0]=$plan_details[0]->getRequiredData("employee.plan.store");
+        //     $plan[1]=$plan_details[1]->getRequiredData("employee.plan.store");
+        // }
 
         return response()->json([
             "type" => "dashboard",
