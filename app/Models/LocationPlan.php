@@ -57,4 +57,18 @@ class LocationPlan extends Model
         }
         return $lp;
     }
+
+    public function getRequiredDataForDashboard(){
+        // dd($this->locationPlanVisitables);
+        $lp = new \stdClass();
+        $lp->location_id = $this->Location->name;
+        $lp->visitables = collect();
+        foreach($this->locationPlanVisitables as $visitable){
+            $lp->visitables = $lp->visitables->concat([$visitable->getRequiredDataForDashboard()]);
+        }
+        if($this->locationPlanTransits!=null){
+            $lp->transit = $this->locationPlanTransits->transitType;
+        }
+        return $lp;
+    }
 }

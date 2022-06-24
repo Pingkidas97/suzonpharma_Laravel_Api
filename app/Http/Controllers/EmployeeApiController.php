@@ -568,7 +568,7 @@ class EmployeeApiController extends Controller
         //     $plan[1]=$plan_details[1]->getRequiredData("employee.plan.store");
         // }
         foreach($plan_details as $planDetail){
-            $planDashboard[]=$planDetail->getRequiredData("employee.plan.store");
+            $planDashboard[]=$planDetail->getRequiredDataForDashboard("employee.plan.store");
         }
         return response()->json([
             "type" => "dashboard",
