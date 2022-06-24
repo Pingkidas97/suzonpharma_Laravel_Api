@@ -7,6 +7,7 @@ use App\Models\Doctor;
 use App\Models\Employee;
 use App\Models\Employeerole;
 use App\Models\Location;
+use App\Models\Plan;
 use App\Models\User;
 use App\Models\Utility;
 use App\Models\Visitable;
@@ -558,16 +559,16 @@ class EmployeeApiController extends Controller
         ->where('user_id','=', $user->id)
         ->orderBy('ann_daymonth')
         ->get();
-        $plan_details=DB::table('plans')
+        $plan_details=Plan::
         // ->select('id')
-        ->where('plan_date',$startDate->toDateString())
+        where('plan_date',$startDate->toDateString())
         ->where('employee_id','=', $user->id)
         ->get();
-        $plan=Utility::getRequiredDataPlanForDashboard($plan_details);
-        // if(count($plan_details)>1){
-        //     $plan[0]=$plan_details[0]->getRequiredData("employee.plan.store");
-        //     $plan[1]=$plan_details[1]->getRequiredData("employee.plan.store");
-        // }
+        // $plan=Utility::getRequiredDataPlanForDashboard($plan_details);
+        if(count($plan_details)>1){
+            $plan[0]=$plan_details[0]->getRequiredData("employee.plan.store");
+            $plan[1]=$plan_details[1]->getRequiredData("employee.plan.store");
+        }
 
         return response()->json([
             "type" => "dashboard",

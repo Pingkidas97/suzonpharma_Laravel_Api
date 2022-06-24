@@ -192,7 +192,7 @@ class Utility{
     {
         foreach($plans as $plan)
         {
-            $plandata=$plan->getRequiredData("employee.plan.store");
+            $plandata=$plan->getRequiredData("");
         }
         return $plandata;
     }
