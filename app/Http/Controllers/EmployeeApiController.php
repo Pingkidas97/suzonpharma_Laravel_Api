@@ -557,6 +557,15 @@ class EmployeeApiController extends Controller
         ->where('user_id','=', $user->id)
         ->orderBy('ann_daymonth')
         ->get();
+        $plan_id=DB::table('plans')
+        ->select('id')
+        ->where('plan_date',$startDate->toDateString())
+        ->where('employee_id','=', $user->id)
+        ->get();
+        if($plan_id.count()>1){
+            $plan[0]=route("employee.plan.show",$plan_id[0].id);
+            $plan[1]=route("employee.plan.show",$plan_id[1].id);
+        }
         return response()->json([
             "type" => "dashboard",
             "carbon" => $carbon,
@@ -572,11 +581,7 @@ class EmployeeApiController extends Controller
             'cip'=>$visitableDob->where('type','=','cip')->values()->toArray(),
             'doctorAnn'=>$visitableAnni->where('type','=','doctor')->values()->toArray(),
             'cipAnn'=>$visitableAnni->where('type','=','cip')->values()->toArray(),
-            'plan'=>DB::table('plans')
-            ->select('id')
-            ->where('plan_date',$startDate->toDateString())
-            ->where('employee_id','=', $user->id)
-            ->get()
+            'plan'=>$plan
         ]);
     }
 
