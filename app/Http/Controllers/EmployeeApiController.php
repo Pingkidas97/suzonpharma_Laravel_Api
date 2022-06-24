@@ -563,8 +563,8 @@ class EmployeeApiController extends Controller
         ->where('employee_id','=', $user->id)
         ->get();
         if(count($plan_id)>1){
-            $plan[0]=route("employee.plan.show",$plan_id[0].id);
-            $plan[1]=route("employee.plan.show",$plan_id[1].id);
+            $plan[0]=route("employee.plan.show",$plan_id[0]->id);
+            $plan[1]=route("employee.plan.show",$plan_id[1]->id);
         }
         return response()->json([
             "type" => "dashboard",
