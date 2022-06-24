@@ -252,19 +252,23 @@ class CipController extends Controller
     {
         $count = 0;
         // dump($request->location_id);
-        foreach ($request->location_id as $location) {
-            if ($location != null) {
-                $count ++;
+        if (!isset($request->location_id)) {
+            $count=1;
+        }else{
+            foreach ($request->location_id as $location) {
+                if ($location != null) {
+                    $count ++;
+                }
             }
-        }
-        if ($count > 2) {
-            $count = 2;
-        } else {
-            $count = count($request->location_id);
+            if ($count > 2) {
+                $count = 2;
+            } else {
+                $count = count($request->location_id);
+            }
         }
         return [
             'category_id' => 'required|integer|exists:visitable_categories,id',
-            'location_id' => 'required|array|max:' . $count,
+            'location_id' => 'required|array|max:' . $count.'min:1',
             "location_id.*" => "nullable|integer|exists:locations,id|integer"
         ];
     }
