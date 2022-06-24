@@ -558,14 +558,23 @@ class EmployeeApiController extends Controller
         ->orderBy('ann_daymonth')
         ->get();
         $plan_id=DB::table('plans')
-        ->select('id')
+        // ->select('id')
         ->where('plan_date',$startDate->toDateString())
         ->where('employee_id','=', $user->id)
         ->get();
-        if(count($plan_id)>1){
-            $plan[0]=route("employee.plan.show",$plan_id[0]->id);
-            $plan[1]=route("employee.plan.show",$plan_id[1]->id);
-        }
+        // if(count($plan_id)>1){
+        //     $plan[0]=route("employee.plan.show",$plan_id[0]->id);
+        //     $plan[1]=route("employee.plan.show",$plan_id[1]->id);
+        // }
+        // $fieldworks = ReportFieldwork::where('work_id', '=', $plan->type_id)->get();
+        // return response()->json([
+        //     'plans' => $plan->getRequiredDataForReport("employee.report.store"),
+        //     'type' => 'reportDateForm',
+        //     "works" => Work::getAllWorks(),
+        //     "durations" => Utility::getDuration(),
+        //     "content" => Utility::getFieldWorkDetails($fieldworks, $user)
+        //     // , "disabled"=>$disabled
+        // ], 201);
         return response()->json([
             "type" => "dashboard",
             "carbon" => $carbon,
@@ -581,7 +590,7 @@ class EmployeeApiController extends Controller
             'cip'=>$visitableDob->where('type','=','cip')->values()->toArray(),
             'doctorAnn'=>$visitableAnni->where('type','=','doctor')->values()->toArray(),
             'cipAnn'=>$visitableAnni->where('type','=','cip')->values()->toArray(),
-            'plan'=>$plan
+            'plan'=>$plan_id
         ]);
     }
 
