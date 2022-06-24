@@ -175,8 +175,8 @@ function dashboardContent(mainContent){
                             var planheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
                             var span = createHtmlElement({tag:"span",innerText:"Today Plan",className:'listheading '});
                             planheading.appendChild(span);
-                            right_section.appendChild(anniversaryheading);
-                            var span = createHtmlElement({tag:"span",innerText:"Work Type : "+element.field,className:'listheadingtag listheading'});
+                            right_section.appendChild(planheading);
+                            var span = createHtmlElement({tag:"span",innerText:"Work Type : "+element.field,className:' listheading listheadinglist'});
                             right_section.appendChild(span);
                         }
                     }
