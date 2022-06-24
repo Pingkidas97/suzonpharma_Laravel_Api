@@ -562,7 +562,7 @@ class EmployeeApiController extends Controller
         ->where('plan_date',$startDate->toDateString())
         ->where('employee_id','=', $user->id)
         ->get();
-        if($plan_id.count()>1){
+        if(count($plan_id)>1){
             $plan[0]=route("employee.plan.show",$plan_id[0].id);
             $plan[1]=route("employee.plan.show",$plan_id[1].id);
         }
