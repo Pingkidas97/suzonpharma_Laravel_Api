@@ -45,7 +45,7 @@ class Plan extends Model
         $pl = new \stdClass();
         $pl->id = $this->id;
         $pl->date = $this->plan_date;
-        $pl->field = $this->type_id;
+        $pl->field = $this->work->name;
         $pl->duration =$this->duration ;
         $pl->showdate=date("d-M-Y", strtotime($this->plan_date));
 
