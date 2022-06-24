@@ -543,7 +543,7 @@ class EmployeeApiController extends Controller
         $day = $carbon->day;
         $firstday = $carbon->subDays($day - 1)->dayOfWeekIso;
         $totalDay = $carbon->daysInMonth;
-        $plan = $user->plans;
+        // $plan = $user->plans;
         $startDate=Carbon::now();
         $endDate=Carbon::now()->addDays(7);
         $visitableDob=DB::table('dashboard_informations')
@@ -580,7 +580,7 @@ class EmployeeApiController extends Controller
             "preMnUrl" => route("employee.dashboard.showPreviousCalender", $carbon),
             "nextMnUrl" => route("employee.dashboard.showNextCalender", $carbon),
             "totalDay" => $totalDay,
-            'plan' => $plan,
+            // 'plan' => $plan,
             'doctor'=>$visitableDob->where('type','=','doctor')->values()->toArray(),
             'cip'=>$visitableDob->where('type','=','cip')->values()->toArray(),
             'doctorAnn'=>$visitableAnni->where('type','=','doctor')->values()->toArray(),
