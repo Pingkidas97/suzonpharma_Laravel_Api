@@ -43,4 +43,21 @@ class LocationPlanVisitable extends Model
         }
         return $visitable;
     }
+
+
+    public function getRequiredDataForDashboard()
+    {
+        $visitable = new stdClass();
+        $visitable->id = $this->visitable->name;
+        if (get_class($this->visitable) == Visitable::class) {
+            if ($this->visitable->doctor == null) {
+                $visitable->class = Cip::class;
+            } else {
+                $visitable->class = Doctor::class;
+            }
+        } else {
+            $visitable->class = get_class($this->visitable);
+        }
+        return $visitable;
+    }
 }
