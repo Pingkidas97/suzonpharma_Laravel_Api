@@ -547,19 +547,15 @@ class EmployeeApiController extends Controller
         $visitableDob=DB::table('dashboard_informations')
         ->select('visitable_name','type','dob')
         ->whereBetween('dob_daymonth',[$startDate->month.$startDate->day,$endDate->month.$endDate->day])
-        // ->whereBetween('dob_day',[$startDate->day,$endDate->day])
         ->where('user_id','=', $user->id)
         ->orderBy('dob_daymonth')
-        // ->orderBy('dob_day')
         ->get();
 
         $visitableAnni=DB::table('dashboard_informations')
         ->select('visitable_name','type','anniversary')
         ->whereBetween('ann_daymonth',[$startDate->month.$startDate->day,$endDate->month.$endDate->day])
-        // ->whereBetween('ann_day',[$startDate->day,$endDate->day])
         ->where('user_id','=', $user->id)
         ->orderBy('ann_daymonth')
-        // ->orderBy('ann_day')
         ->get();
         return response()->json([
             "type" => "dashboard",
@@ -572,11 +568,14 @@ class EmployeeApiController extends Controller
             "nextMnUrl" => route("employee.dashboard.showNextCalender", $carbon),
             "totalDay" => $totalDay,
             'plan' => $plan,
-            'doctor'=>$visitableDob->where('type','=','doctor'),
-            // ->values()->toArray(),
+            'doctor'=>$visitableDob->where('type','=','doctor')->values()->toArray(),
             'cip'=>$visitableDob->where('type','=','cip')->values()->toArray(),
             'doctorAnn'=>$visitableAnni->where('type','=','doctor')->values()->toArray(),
-            'cipAnn'=>$visitableAnni->where('type','=','cip')->values()->toArray()
+            'cipAnn'=>$visitableAnni->where('type','=','cip')->values()->toArray(),
+            'plan'=>DB::table('plans')
+            ->select('id')
+            ->where('employee_id','=', $user->id)
+            ->get()
         ]);
     }
 
