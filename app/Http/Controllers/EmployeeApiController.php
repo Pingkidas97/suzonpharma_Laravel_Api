@@ -574,6 +574,7 @@ class EmployeeApiController extends Controller
             'cipAnn'=>$visitableAnni->where('type','=','cip')->values()->toArray(),
             'plan'=>DB::table('plans')
             ->select('id')
+            ->where('plan_date',$startDate)
             ->where('employee_id','=', $user->id)
             ->get()
         ]);
