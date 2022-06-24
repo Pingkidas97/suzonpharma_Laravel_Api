@@ -568,7 +568,7 @@ class EmployeeApiController extends Controller
         //     $plan[1]=$plan_details[1]->getRequiredData("employee.plan.store");
         // }
         foreach($plan_details as $planDetail){
-            $plan[]=$planDetail->getRequiredData("employee.plan.store");
+            $planDashboard[]=$planDetail->getRequiredData("employee.plan.store");
         }
         return response()->json([
             "type" => "dashboard",
@@ -585,7 +585,7 @@ class EmployeeApiController extends Controller
             'cip'=>$visitableDob->where('type','=','cip')->values()->toArray(),
             'doctorAnn'=>$visitableAnni->where('type','=','doctor')->values()->toArray(),
             'cipAnn'=>$visitableAnni->where('type','=','cip')->values()->toArray(),
-            'plan'=>$plan
+            'planDashboard'=>$planDashboard
         ]);
     }
 
