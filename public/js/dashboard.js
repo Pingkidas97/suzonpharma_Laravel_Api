@@ -177,21 +177,30 @@ function dashboardContent(mainContent){
                         if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
                             const element = mainContent.planDashboard[key];
 
-                            var span = createHtmlElement({tag:"span",innerText:"Work Type : "+element.field,className:' listheading listheadinglist',style:'margin-top:8px;'});
+                            var span = createHtmlElement({tag:"span",innerText:"Work Type : ",className:'listheadingtag listheading'});
                             right_section.appendChild(span);
-                            var span = createHtmlElement({tag:"span",innerText:"Duration : "+element.duration,className:' listheading listheadinglist'});
+                            var span = createHtmlElement({tag:"span",innerText:element.field,className:' listheading listheadinglist',style:'margin-top:8px;'});
+                            right_section.appendChild(span);
+
+                            var span = createHtmlElement({tag:"span",innerText:"Duration : ",className:'listheadingtag listheading'});
+                            right_section.appendChild(span);
+                            var span = createHtmlElement({tag:"span",innerText:element.duration,className:' listheading listheadinglist'});
                             right_section.appendChild(span);
                             for (const key in element.locplan) {
                                 if (Object.hasOwnProperty.call(element.locplan, key)) {
                                     const element12 = element.locplan[key];
                                     if(element12.transit!=undefined)
                                     {
-                                        var span = createHtmlElement({tag:"span",innerText:element12.transit+" Location : "+element12.location_id,className:' listheading listheadinglist'});
+                                        var span = createHtmlElement({tag:"span",innerText:element12.transit+" Location : ",className:'listheadingtag listheading'});
+                                        right_section.appendChild(span);
+                                        var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
                                         right_section.appendChild(span);
                                     }
                                     else
                                     {
-                                        var span = createHtmlElement({tag:"span",innerText:" Location : "+element12.location_id,className:' listheading listheadinglist'});
+                                        var span = createHtmlElement({tag:"span",innerText:" Location : ",className:'listheadingtag listheading'});
+                                        right_section.appendChild(span);
+                                        var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
                                         right_section.appendChild(span);
                                         if(element12.visitables.length!=0){
                                             var doc=[];
@@ -214,7 +223,7 @@ function dashboardContent(mainContent){
                                                 }
                                             }
                                             if(chemist.length>1){
-                                                var span = createHtmlElement({tag:"span",innerText:"Cip(s) :",className:'listheadingtag listheading'});
+                                                var span = createHtmlElement({tag:"span",innerText:"Chemist(s) : ",className:'listheadingtag listheading'});
                                                 right_section.appendChild(span);
                                                 for (const key in chemist) {
                                                     if (Object.hasOwnProperty.call(chemist, key)) {
