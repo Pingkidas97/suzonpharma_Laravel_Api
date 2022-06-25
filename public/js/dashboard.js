@@ -117,131 +117,131 @@ function dashboardContent(mainContent){
         left_section.appendChild(calenderTable);
         maindiv.appendChild(left_section);
         var right_section=createHtmlElement({tag:"section",className:"right_section"});
-        // birthday start
-            var birthdayheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
-                var span = createHtmlElement({tag:"span",innerText:"Upcoming Birthday",className:'listheading right_section_heading'});
-                birthdayheading.appendChild(span);
-            right_section.appendChild(birthdayheading);
-                if(mainContent.doctor.length>0){
-                    var span = createHtmlElement({tag:"span",innerText:"Doctor(s) :",className:'listheadingtag listheading',style:'padding:2px'});
-                    right_section.appendChild(span);
-                }
+        // // birthday start
+        //     var birthdayheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
+        //         var span = createHtmlElement({tag:"span",innerText:"Upcoming Birthday",className:'listheading right_section_heading'});
+        //         birthdayheading.appendChild(span);
+        //     right_section.appendChild(birthdayheading);
+        //         if(mainContent.doctor.length>0){
+        //             var span = createHtmlElement({tag:"span",innerText:"Doctor(s) :",className:'listheadingtag listheading',style:'padding:2px'});
+        //             right_section.appendChild(span);
+        //         }
 
-                for (const i in mainContent.doctor) {
-                    let doctor = mainContent.doctor[i];
-                    right_section.appendChild(createHtmlElement({tag:"span",innerText:doctor.visitable_name+' - '+doctor.dob,className:'listheading listheadinglist'}));
-                }
-                if(mainContent.cip.length>0){
-                    var span = createHtmlElement({tag:"span",innerText:"Cip(s) :",className:'listheadingtag listheading'});
-                    right_section.appendChild(span);
-                }
+        //         for (const i in mainContent.doctor) {
+        //             let doctor = mainContent.doctor[i];
+        //             right_section.appendChild(createHtmlElement({tag:"span",innerText:doctor.visitable_name+' - '+doctor.dob,className:'listheading listheadinglist'}));
+        //         }
+        //         if(mainContent.cip.length>0){
+        //             var span = createHtmlElement({tag:"span",innerText:"Cip(s) :",className:'listheadingtag listheading'});
+        //             right_section.appendChild(span);
+        //         }
 
-                for (const i in mainContent.cip) {
-                    let cip = mainContent.cip[i];
-                    right_section.appendChild(createHtmlElement({tag:"span",innerText:cip.visitable_name+' - '+cip.dob,className:'listheading listheadinglist'}));
-                }
-        //anniversary start
-            var anniversaryheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
-                var span = createHtmlElement({tag:"span",innerText:"Upcoming Anniversary",className:'listheading '});
-                anniversaryheading.appendChild(span);
-                right_section.appendChild(anniversaryheading);
-                if(mainContent.doctorAnn.length>0)
-                {
-                    var span = createHtmlElement({tag:"span",innerText:"Doctor(s) :",className:'listheadingtag listheading',style:'padding:2px'});
-                    right_section.appendChild(span);
-                }
+        //         for (const i in mainContent.cip) {
+        //             let cip = mainContent.cip[i];
+        //             right_section.appendChild(createHtmlElement({tag:"span",innerText:cip.visitable_name+' - '+cip.dob,className:'listheading listheadinglist'}));
+        //         }
+        // //anniversary start
+        //     var anniversaryheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
+        //         var span = createHtmlElement({tag:"span",innerText:"Upcoming Anniversary",className:'listheading '});
+        //         anniversaryheading.appendChild(span);
+        //         right_section.appendChild(anniversaryheading);
+        //         if(mainContent.doctorAnn.length>0)
+        //         {
+        //             var span = createHtmlElement({tag:"span",innerText:"Doctor(s) :",className:'listheadingtag listheading',style:'padding:2px'});
+        //             right_section.appendChild(span);
+        //         }
 
-                for (const i in mainContent.doctorAnn) {
-                    let doctor = mainContent.doctorAnn[i];
-                    right_section.appendChild(createHtmlElement({tag:"span",innerText:doctor.visitable_name+' - '+doctor.anniversary,className:'listheading listheadinglist'}));
-                }
-                if(mainContent.cipAnn.length>0)
-                {
-                    var span = createHtmlElement({tag:"span",innerText:"Cip(s) :",className:'listheadingtag listheading'});
-                    right_section.appendChild(span);
-                }
-
-
-                for (const i in mainContent.cipAnn) {
-                    let cip = mainContent.cipAnn[i];
-                    right_section.appendChild(createHtmlElement({tag:"span",innerText:cip.visitable_name+' - '+cip.anniversary,className:'listheading listheadinglist'}));
-                }
-
-                //start plan
-                if(mainContent.planDashboard.length>0){
-                    var planheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
-                    var span = createHtmlElement({tag:"span",innerText:"Today Plan",className:'listheading '});
-                    planheading.appendChild(span);
-                    right_section.appendChild(planheading);
-                    for (const key in mainContent.planDashboard) {
-                        if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
-                            const element = mainContent.planDashboard[key];
-
-                            var span = createHtmlElement({tag:"span",innerText:"Work Type : ",className:'listheadingtag listheading',style:'margin-top:8px;'});
-                            right_section.appendChild(span);
-                            var span = createHtmlElement({tag:"span",innerText:element.field,className:' listheading listheadinglist'});
-                            right_section.appendChild(span);
-
-                            var span = createHtmlElement({tag:"span",innerText:"Duration : ",className:'listheadingtag listheading'});
-                            right_section.appendChild(span);
-                            var span = createHtmlElement({tag:"span",innerText:element.duration,className:' listheading listheadinglist'});
-                            right_section.appendChild(span);
-                            for (const key in element.locplan) {
-                                if (Object.hasOwnProperty.call(element.locplan, key)) {
-                                    const element12 = element.locplan[key];
-                                    if(element12.transit!=undefined)
-                                    {
-                                        var span = createHtmlElement({tag:"span",innerText:element12.transit+" Location : ",className:'listheadingtag listheading'});
-                                        right_section.appendChild(span);
-                                        var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
-                                        right_section.appendChild(span);
-                                    }
-                                    else
-                                    {
-                                        var span = createHtmlElement({tag:"span",innerText:" Location : ",className:'listheadingtag listheading'});
-                                        right_section.appendChild(span);
-                                        var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
-                                        right_section.appendChild(span);
-                                        if(element12.visitables.length!=0){
-                                            var doc=[];
-                                            var cip=[];
-                                            var chemist=[];
-                                            for (const key in element12.visitables) {
-                                                if (Object.hasOwnProperty.call(element12.visitables, key)) {
-                                                    const element13 = element12.visitables[key];
-                                                    var table=element13.class;
-                                                    if(table.indexOf('Chemist')!=-1){
-                                                            chemist=chemist.concat([element13.id]);
-                                                    }
-                                                    if(table.indexOf('Cip')!=-1){
-                                                        cip=element13.id;
-                                                    }
-                                                    if(table.indexOf('Doctor')!=-1){
-                                                        doc=element13.id;
-                                                    }
-
-                                                }
-                                            }
-                                            if(chemist.length>1){
-                                                var span = createHtmlElement({tag:"span",innerText:"Chemist(s) : ",className:'listheadingtag listheading'});
-                                                right_section.appendChild(span);
-                                                for (const key in chemist) {
-                                                    if (Object.hasOwnProperty.call(chemist, key)) {
-                                                        const element14 = chemist[key];
-                                                        right_section.appendChild(createHtmlElement({tag:"span",innerText:element14,className:'listheading listheadinglist'}));
+        //         for (const i in mainContent.doctorAnn) {
+        //             let doctor = mainContent.doctorAnn[i];
+        //             right_section.appendChild(createHtmlElement({tag:"span",innerText:doctor.visitable_name+' - '+doctor.anniversary,className:'listheading listheadinglist'}));
+        //         }
+        //         if(mainContent.cipAnn.length>0)
+        //         {
+        //             var span = createHtmlElement({tag:"span",innerText:"Cip(s) :",className:'listheadingtag listheading'});
+        //             right_section.appendChild(span);
+        //         }
 
 
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
+        //         for (const i in mainContent.cipAnn) {
+        //             let cip = mainContent.cipAnn[i];
+        //             right_section.appendChild(createHtmlElement({tag:"span",innerText:cip.visitable_name+' - '+cip.anniversary,className:'listheading listheadinglist'}));
+        //         }
 
-                                }
-                            }
-                        }
-                    }
-                }
+        //         //start plan
+        //         if(mainContent.planDashboard.length>0){
+        //             var planheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
+        //             var span = createHtmlElement({tag:"span",innerText:"Today Plan",className:'listheading '});
+        //             planheading.appendChild(span);
+        //             right_section.appendChild(planheading);
+        //             for (const key in mainContent.planDashboard) {
+        //                 if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
+        //                     const element = mainContent.planDashboard[key];
+
+        //                     var span = createHtmlElement({tag:"span",innerText:"Work Type : ",className:'listheadingtag listheading',style:'margin-top:8px;'});
+        //                     right_section.appendChild(span);
+        //                     var span = createHtmlElement({tag:"span",innerText:element.field,className:' listheading listheadinglist'});
+        //                     right_section.appendChild(span);
+
+        //                     var span = createHtmlElement({tag:"span",innerText:"Duration : ",className:'listheadingtag listheading'});
+        //                     right_section.appendChild(span);
+        //                     var span = createHtmlElement({tag:"span",innerText:element.duration,className:' listheading listheadinglist'});
+        //                     right_section.appendChild(span);
+        //                     for (const key in element.locplan) {
+        //                         if (Object.hasOwnProperty.call(element.locplan, key)) {
+        //                             const element12 = element.locplan[key];
+        //                             if(element12.transit!=undefined)
+        //                             {
+        //                                 var span = createHtmlElement({tag:"span",innerText:element12.transit+" Location : ",className:'listheadingtag listheading'});
+        //                                 right_section.appendChild(span);
+        //                                 var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
+        //                                 right_section.appendChild(span);
+        //                             }
+        //                             else
+        //                             {
+        //                                 var span = createHtmlElement({tag:"span",innerText:" Location : ",className:'listheadingtag listheading'});
+        //                                 right_section.appendChild(span);
+        //                                 var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
+        //                                 right_section.appendChild(span);
+        //                                 if(element12.visitables.length!=0){
+        //                                     var doc=[];
+        //                                     var cip=[];
+        //                                     var chemist=[];
+        //                                     for (const key in element12.visitables) {
+        //                                         if (Object.hasOwnProperty.call(element12.visitables, key)) {
+        //                                             const element13 = element12.visitables[key];
+        //                                             var table=element13.class;
+        //                                             if(table.indexOf('Chemist')!=-1){
+        //                                                     chemist=chemist.concat([element13.id]);
+        //                                             }
+        //                                             if(table.indexOf('Cip')!=-1){
+        //                                                 cip=element13.id;
+        //                                             }
+        //                                             if(table.indexOf('Doctor')!=-1){
+        //                                                 doc=element13.id;
+        //                                             }
+
+        //                                         }
+        //                                     }
+        //                                     if(chemist.length>1){
+        //                                         var span = createHtmlElement({tag:"span",innerText:"Chemist(s) : ",className:'listheadingtag listheading'});
+        //                                         right_section.appendChild(span);
+        //                                         for (const key in chemist) {
+        //                                             if (Object.hasOwnProperty.call(chemist, key)) {
+        //                                                 const element14 = chemist[key];
+        //                                                 right_section.appendChild(createHtmlElement({tag:"span",innerText:element14,className:'listheading listheadinglist'}));
+
+
+        //                                             }
+        //                                         }
+        //                                     }
+        //                                 }
+        //                             }
+
+        //                         }
+        //                     }
+        //                 }
+        //             }
+        //         }
                 //birthday
                 let outerUL =createHtmlElement({tag:"ul"});
                     let locationLi =createHtmlElement({tag:"li",className:"locationLi list"});
