@@ -273,8 +273,26 @@ function dashboardContent(mainContent){
                                 docLi.appendChild(visitabledocUL);
                             locationLi.appendChild(visitableUL);
                         }
-                    outerUL.appendChild(locationLi);
-                right_section.appendChild(outerUL);
+                        if(mainContent.cip.length>0)
+                        {
+                            let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi doctorli list"});
+                                var label=createHtmlElement({tag:"label",innerText:'Cip(s) : ',className:"visitabletypename"});
+                                docLi.appendChild(label);
+                                visitableUL.appendChild(docLi);
+                                let visitabledocUL =createHtmlElement({tag:"ul"});
+                                    for (const ii in mainContent.cip)
+                                    {
+                                        let cip=mainContent.cip[ii];
+                                        let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
+                                            var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:cip.visitable_name+' - '+cip.dob})
+                                            docLi.appendChild(label);
+                                        visitabledocUL.appendChild(docLi);
+                                    }
+                                docLi.appendChild(visitabledocUL);
+                            locationLi.appendChild(visitableUL);
+                        }
+                outerUL.appendChild(locationLi);
+            right_section.appendChild(outerUL);
 
 
 
