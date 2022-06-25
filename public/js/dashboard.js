@@ -177,9 +177,9 @@ function dashboardContent(mainContent){
                         if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
                             const element = mainContent.planDashboard[key];
 
-                            var span = createHtmlElement({tag:"span",innerText:"Work Type : ",className:'listheadingtag listheading'});
+                            var span = createHtmlElement({tag:"span",innerText:"Work Type : ",className:'listheadingtag listheading',style:'margin-top:8px;'});
                             right_section.appendChild(span);
-                            var span = createHtmlElement({tag:"span",innerText:element.field,className:' listheading listheadinglist',style:'margin-top:8px;'});
+                            var span = createHtmlElement({tag:"span",innerText:element.field,className:' listheading listheadinglist'});
                             right_section.appendChild(span);
 
                             var span = createHtmlElement({tag:"span",innerText:"Duration : ",className:'listheadingtag listheading'});
