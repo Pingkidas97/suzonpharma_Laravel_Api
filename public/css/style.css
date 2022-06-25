@@ -293,7 +293,7 @@ fieldset > label
 	margin: 1em;
 }
 .right_section label {
-	font-weight: bold;
+	/* font-weight: bold; */
 	margin-top: 10px;
 	display: block;
 }
