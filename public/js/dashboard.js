@@ -193,6 +193,39 @@ function dashboardContent(mainContent){
                                     {
                                         var span = createHtmlElement({tag:"span",innerText:" Location : "+element12.location_id,className:' listheading listheadinglist'});
                                         right_section.appendChild(span);
+                                        if(element12.visitables.length!=0){
+                                            var doc=[];
+                                            var cip=[];
+                                            var chemist=[];
+                                            for (const key in element12.visitables) {
+                                                if (Object.hasOwnProperty.call(element12.visitables, key)) {
+                                                    const element13 = element12.visitables[key];
+                                                    var table=element13.class;
+                                                    if(table.indexOf('Chemist')!=-1){
+                                                            chemist=element13.id;
+                                                    }
+                                                    if(table.indexOf('Cip')!=-1){
+                                                        cip=element13.id;
+                                                    }
+                                                    if(table.indexOf('Doc')!=-1){
+                                                        doc=element13.id;
+                                                    }
+
+                                                }
+                                            }
+                                            if(chemist.length>1){
+                                                var span = createHtmlElement({tag:"span",innerText:"Cip(s) :",className:'listheadingtag listheading'});
+                                                right_section.appendChild(span);
+                                                for (const key in chemist) {
+                                                    if (Object.hasOwnProperty.call(chemist, key)) {
+                                                        const element14 = chemist[key];
+                                                        right_section.appendChild(createHtmlElement({tag:"span",innerText:element14,className:'listheading listheadinglist'}));
+
+
+                                                    }
+                                                }
+                                            }
+                                        }
                                     }
 
                                 }
