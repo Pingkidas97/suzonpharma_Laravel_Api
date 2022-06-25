@@ -244,7 +244,7 @@ function dashboardContent(mainContent){
         //         }
                 //birthday
                 let outerUL =createHtmlElement({tag:"ul"});
-                    let locationLi =createHtmlElement({tag:"li",className:"locationLi list"});
+                    let locationLi =createHtmlElement({tag:"li",className:"locationLi list breadcrumbs right_section_heading"});
                         let gridDiv =createHtmlElement({tag:"div",className:"grid"});
                             var firstdiv=createHtmlElement({tag:"div",});
                                 var label=createHtmlElement({tag:"label",innerText:'Upcoming Birthday'});
@@ -266,7 +266,7 @@ function dashboardContent(mainContent){
                                     {
                                         let doc=mainContent.doctor[ii];
                                         let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
-                                            var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:doc.visitable_name+' - '+doc.dob})
+                                            var label=createHtmlElement({tag:"label",className:"VisibleName listheading listheadinglist",innerText:doc.visitable_name+' - '+doc.dob})
                                             docLi.appendChild(label);
                                         visitabledocUL.appendChild(docLi);
                                     }
