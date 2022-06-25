@@ -242,6 +242,19 @@ function dashboardContent(mainContent){
                         }
                     }
                 }
+                let outerUL =createHtmlElement({tag:"ul"});
+                    let locationLi =createHtmlElement({tag:"li",className:"locationLi list"});
+                        let gridDiv =createHtmlElement({tag:"div",className:"grid"});
+                            var firstdiv=createHtmlElement({tag:"div",});
+                                var label=createHtmlElement({tag:"label",innerText:'Upcoming Birthday'});
+                                firstdiv.appendChild(label);
+                            gridDiv.appendChild(firstdiv);
+                            var img=createHtmlElement({tag:"span",className:'downArrow'});
+                            gridDiv.appendChild(img);
+                        locationLi.appendChild(gridDiv);
+                    outerUL.appendChild(locationLi);
+                right_section.appendChild(outerUL);
+
 
         maindiv.appendChild(right_section);
 
