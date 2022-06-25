@@ -242,6 +242,7 @@ function dashboardContent(mainContent){
                         }
                     }
                 }
+                //birthday
                 let outerUL =createHtmlElement({tag:"ul"});
                     let locationLi =createHtmlElement({tag:"li",className:"locationLi list"});
                         let gridDiv =createHtmlElement({tag:"div",className:"grid"});
@@ -254,6 +255,26 @@ function dashboardContent(mainContent){
                         locationLi.appendChild(gridDiv);
                     outerUL.appendChild(locationLi);
                 right_section.appendChild(outerUL);
+
+                let visitableUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+                if(mainContent.doctor.length>0)
+                {
+                    let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi doctorli list"});
+                        var label=createHtmlElement({tag:"label",innerText:'Doctor(s) : ',className:"visitabletypename")});
+                        docLi.appendChild(label);
+                        visitableUL.appendChild(docLi);
+                        let visitabledocUL =createHtmlElement({tag:"ul"});
+                            for (const ii in mainContent.doctor)
+                            {
+                                let doc=mainContent.doctor[ii];
+                                let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
+                                    var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:doc.visitable_name+' - '+doc.dob})
+                                    docLi.appendChild(label);
+                                visitabledocUL.appendChild(docLi);
+                            }
+                        docLi.appendChild(visitabledocUL);
+                    locationLi.appendChild(visitableUL);
+                }
 
 
         maindiv.appendChild(right_section);
