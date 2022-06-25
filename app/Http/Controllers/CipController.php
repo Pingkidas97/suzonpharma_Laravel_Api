@@ -114,8 +114,11 @@ class CipController extends Controller
         $values = $request->validate($rules);
 
         if (get_class($user) == Employee::class) {
-            $values["location_id"] = $this->checkEmployeeLocation($values["location_id"], $user);
-            dd($values["location_id"]);
+            $returnValue= $this->checkEmployeeLocation($values["location_id"], $user);
+            if (! is_array($returnValue)) {
+                return $returnValue;
+            }
+            $values["location_id"] = $returnValue;
         } else {
             $returnValue = $this->checkAdminLocation($values["employee_location_id"], $values["employee_id"]);
             if (! is_array($returnValue)) {
