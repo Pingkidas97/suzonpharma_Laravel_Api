@@ -637,10 +637,10 @@ fieldset > label
 }
 .listheadinglist {
 	color: #1d2c59;
-	margin-left: 18px;
+	/* margin-left: 18px; */
 	display: flex;
 	font-weight: 100;
-	/* font-size: 0.8em; */
+	font-size: 1.5em;
     padding: 0;
 }
 .right_section_heading

@@ -250,7 +250,7 @@ function dashboardContent(mainContent){
                                 var label=createHtmlElement({tag:"label",innerText:'Upcoming Birthday'});
                                 firstdiv.appendChild(label);
                             gridDiv.appendChild(firstdiv);
-                            var img=createHtmlElement({tag:"span",className:'downArrow',style:'backgound-color:#f2f2f2'});
+                            var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
                             gridDiv.appendChild(img);
                         locationLi.appendChild(gridDiv);
 
@@ -265,7 +265,7 @@ function dashboardContent(mainContent){
                                     for (const ii in mainContent.doctor)
                                     {
                                         let doc=mainContent.doctor[ii];
-                                        let docLi =createHtmlElement({tag:"li",className:"listheadinglist list"});
+                                        let docLi =createHtmlElement({tag:"li",className:"listheadinglist"});
                                             var label=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:doc.visitable_name+' - '+doc.dob})
                                             docLi.appendChild(label);
                                         visitabledocUL.appendChild(docLi);
