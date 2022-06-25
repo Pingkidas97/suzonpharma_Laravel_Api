@@ -117,7 +117,11 @@ class DoctorController extends Controller
 
         // dd("after validation");
         if (get_class($user) == Employee::class) {
-            $values["location_id"] = $this->checkEmployeeLocation($values["location_id"], $user);
+            $returnValue = $this->checkEmployeeLocation($values["location_id"], $user);
+            if (! is_array($returnValue)) {
+                return $returnValue;
+            }
+            $values["location_id"] = $returnValue;
         } else {
             $returnValue = $this->checkAdminLocation($values["employee_location_id"], $values["employee_id"]);
             if (! is_array($returnValue)) {
