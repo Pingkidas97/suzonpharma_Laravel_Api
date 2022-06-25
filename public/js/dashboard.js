@@ -202,12 +202,12 @@ function dashboardContent(mainContent){
                                                     const element13 = element12.visitables[key];
                                                     var table=element13.class;
                                                     if(table.indexOf('Chemist')!=-1){
-                                                            chemist=element13.id;
+                                                            chemist=chemist.concat([element13.id]);
                                                     }
                                                     if(table.indexOf('Cip')!=-1){
                                                         cip=element13.id;
                                                     }
-                                                    if(table.indexOf('Doc')!=-1){
+                                                    if(table.indexOf('Doctor')!=-1){
                                                         doc=element13.id;
                                                     }
 
