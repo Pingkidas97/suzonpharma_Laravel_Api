@@ -260,7 +260,7 @@ function dashboardContent(mainContent){
                 if(mainContent.doctor.length>0)
                 {
                     let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi doctorli list"});
-                        var label=createHtmlElement({tag:"label",innerText:'Doctor(s) : ',className:"visitabletypename")});
+                        var label=createHtmlElement({tag:"label",innerText:'Doctor(s) : ',className:"visitabletypename"});
                         docLi.appendChild(label);
                         visitableUL.appendChild(docLi);
                         let visitabledocUL =createHtmlElement({tag:"ul"});
