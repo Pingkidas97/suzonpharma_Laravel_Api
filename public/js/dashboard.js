@@ -244,7 +244,7 @@ function dashboardContent(mainContent){
         //         }
                 //birthday
                 let outerUL =createHtmlElement({tag:"ul"});
-                    let locationLi =createHtmlElement({tag:"li",className:"locationLi list breadcrumbs right_section_heading"});
+                    let locationLi =createHtmlElement({tag:"li",className:"locationLi list breadcrumbs",style:'color:#f2f2f2'});
                         let gridDiv =createHtmlElement({tag:"div",className:"grid"});
                             var firstdiv=createHtmlElement({tag:"div",});
                                 var label=createHtmlElement({tag:"label",innerText:'Upcoming Birthday'});
