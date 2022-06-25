@@ -250,7 +250,7 @@ function dashboardContent(mainContent){
                                 var label=createHtmlElement({tag:"label",innerText:'Upcoming Birthday'});
                                 firstdiv.appendChild(label);
                             gridDiv.appendChild(firstdiv);
-                            var img=createHtmlElement({tag:"span",className:'downArrow'});
+                            var img=createHtmlElement({tag:"span",className:'downArrow',style:'backgound-color:#f2f2f2'});
                             gridDiv.appendChild(img);
                         locationLi.appendChild(gridDiv);
 
