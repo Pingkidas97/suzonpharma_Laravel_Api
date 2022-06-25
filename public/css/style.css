@@ -290,7 +290,7 @@ fieldset > label
 	align-self: stretch;
 }
 .right_section ul li {
-	margin-left: 1em;
+	margin: 1em;
 }
 .right_section label {
 	font-weight: bold;
