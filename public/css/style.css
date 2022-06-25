@@ -641,7 +641,7 @@ fieldset > label
 	display: flex;
 	font-weight: 100;
 	font-size: 0.9em;
-    padding: 0;
+    margin: 0;
 }
 .right_section_heading
 {

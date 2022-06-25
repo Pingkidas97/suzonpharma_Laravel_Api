@@ -257,7 +257,7 @@ function dashboardContent(mainContent){
                         let visitableUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
                         if(mainContent.doctor.length>0)
                         {
-                            let docLi =createHtmlElement({tag:"li",className:"headingLi list"});
+                            let docLi =createHtmlElement({tag:"li",className:"headingLi"});
                                 var label=createHtmlElement({tag:"label",innerText:'Doctor(s) : ',className:"visitabletypename"});
                                 docLi.appendChild(label);
                                 visitableUL.appendChild(docLi);
@@ -275,7 +275,7 @@ function dashboardContent(mainContent){
                         }
                         if(mainContent.cip.length>0)
                         {
-                            let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi headingLi list"});
+                            let docLi =createHtmlElement({tag:"li",className:"headingLi"});
                                 var label=createHtmlElement({tag:"label",innerText:'Cip(s) : ',className:"visitabletypename"});
                                 docLi.appendChild(label);
                                 visitableUL.appendChild(docLi);
@@ -283,7 +283,7 @@ function dashboardContent(mainContent){
                                     for (const ii in mainContent.cip)
                                     {
                                         let cip=mainContent.cip[ii];
-                                        let docLi =createHtmlElement({tag:"li",className:"VisibleNameLi list"});
+                                        let docLi =createHtmlElement({tag:"li",className:"listheadinglist"});
                                             var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:cip.visitable_name+' - '+cip.dob})
                                             docLi.appendChild(label);
                                         visitabledocUL.appendChild(docLi);
