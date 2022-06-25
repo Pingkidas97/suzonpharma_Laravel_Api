@@ -257,7 +257,7 @@ function dashboardContent(mainContent){
                         let visitableUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
                         if(mainContent.doctor.length>0)
                         {
-                            let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi doctorli list"});
+                            let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi headingLi list"});
                                 var label=createHtmlElement({tag:"label",innerText:'Doctor(s) : ',className:"visitabletypename"});
                                 docLi.appendChild(label);
                                 visitableUL.appendChild(docLi);
@@ -275,7 +275,7 @@ function dashboardContent(mainContent){
                         }
                         if(mainContent.cip.length>0)
                         {
-                            let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi doctorli list"});
+                            let docLi =createHtmlElement({tag:"li",className:"VisibleHeaderLi headingLi list"});
                                 var label=createHtmlElement({tag:"label",innerText:'Cip(s) : ',className:"visitabletypename"});
                                 docLi.appendChild(label);
                                 visitableUL.appendChild(docLi);
