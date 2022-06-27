@@ -343,12 +343,27 @@ right_section.appendChild(createHtmlElement({tag:"label",className:"VisibleName"
                                     else if(element.field="field work")
                                     {
                                         let LocationLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                                        var label=createHtmlElement({tag:"label",innerText:"Location : ",className:"VisibleName",style:'text-transform: capitalize;'});
+                                        var label=createHtmlElement({tag:"label",innerText:"Location : "+element12.location_id,className:"VisibleName",style:'text-transform: capitalize;'});
                                         LocationLi.appendChild(label);
                                         visitableULplan.appendChild(LocationLi);
 
-                                        var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
-                                        right_section.appendChild(span);
+
+                                        // let outerULplan =createHtmlElement({tag:"ul"});
+                                        // let planLi =createHtmlElement({tag:"li",className:"planLi list breadcrumbs",style:'color:#f2f2f2'});
+                                        // let gridDivplan =createHtmlElement({tag:"div",className:"grid"});
+                                        // var firstdiv=createHtmlElement({tag:"div",});
+                                        // var label=createHtmlElement({tag:"label",innerText:'Plan'});
+                                        // firstdiv.appendChild(label);
+                                        // gridDivplan.appendChild(firstdiv);
+                                        // var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
+                                        // gridDivplan.appendChild(img);
+                                        // planLi.appendChild(gridDiv);
+
+
+
+                                        // var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
+                                        // right_section.appendChild(span);
+
                                         if(element12.visitables.length!=0){
                                             var doc=[];
                                             var cip=[];
