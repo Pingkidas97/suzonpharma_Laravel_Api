@@ -361,16 +361,20 @@ function dashboardContent(mainContent){
                 planLi.appendChild(gridDiv);
 
                 initialiseHideShowDashboard(planLi);
-                var span = createHtmlElement({tag:"span",innerText:"Work Type : ",className:'listheadingtag listheading',style:'margin-top:8px;'});
-                planLi.appendChild(span);
-                var span = createHtmlElement({tag:"span",innerText:element.field,className:' listheading listheadinglist'});
-                planLi.appendChild(span);
+                for (const key in mainContent.planDashboard) {
+                    if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
+                        const element = mainContent.planDashboard[key];
+                        var span = createHtmlElement({tag:"span",innerText:"Work Type : ",className:'listheadingtag listheading',style:'margin-top:8px;'});
+                        planLi.appendChild(span);
+                        var span = createHtmlElement({tag:"span",innerText:element.field,className:' listheading listheadinglist'});
+                        planLi.appendChild(span);
 
-                var span = createHtmlElement({tag:"span",innerText:"Duration : ",className:'listheadingtag listheading'});
-                planLi.appendChild(span);
-                var span = createHtmlElement({tag:"span",innerText:element.duration,className:' listheading listheadinglist'});
-                planLi.appendChild(span);
-                outerULplan.appendChild(planLi);
+                        var span = createHtmlElement({tag:"span",innerText:"Duration : ",className:'listheadingtag listheading'});
+                        planLi.appendChild(span);
+                        var span = createHtmlElement({tag:"span",innerText:element.duration,className:' listheading listheadinglist'});
+                        planLi.appendChild(span);
+                        outerULplan.appendChild(planLi);
+                    }
             right_section.appendChild(outerULplan);
 
         maindiv.appendChild(right_section);
