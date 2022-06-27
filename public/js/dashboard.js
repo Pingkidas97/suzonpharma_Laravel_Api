@@ -349,58 +349,6 @@ function dashboardContent(mainContent){
 
 
             //plan
-            let outerULanni =createHtmlElement({tag:"ul"});
-            let annLi =createHtmlElement({tag:"li",className:"annLi list breadcrumbs",style:'color:#f2f2f2'});
-            let gridDivanni =createHtmlElement({tag:"div",className:"grid"});
-            var firstdiv=createHtmlElement({tag:"div",});
-            var label=createHtmlElement({tag:"label",innerText:'Upcoming Anniversary'});
-            firstdiv.appendChild(label);
-            gridDivanni.appendChild(firstdiv);
-            var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
-            gridDivanni.appendChild(img);
-            annLi.appendChild(gridDivanni);
-
-            initialiseHideShowDashboard(annLi);
-
-            let visitableULanni =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
-                if(mainContent.doctorAnn.length>0)
-                {
-                    let docLi =createHtmlElement({tag:"li",className:"headingLi"});
-                        var label=createHtmlElement({tag:"label",innerText:'Doctor(s) : ',className:"visitabletypename"});
-                        docLi.appendChild(label);
-                        visitableULanni.appendChild(docLi);
-                        let visitabledocUL =createHtmlElement({tag:"ul"});
-                            for (const ii in mainContent.doctorAnn)
-                            {
-                                let doc=mainContent.doctorAnn[ii];
-                                let docLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                                    var label=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:doc.visitable_name+' - '+doc.dob})
-                                    docLi.appendChild(label);
-                                visitabledocUL.appendChild(docLi);
-                            }
-                        docLi.appendChild(visitabledocUL);
-                        annLi.appendChild(visitableULanni);
-                }
-                if(mainContent.cipAnn.length>0)
-                {
-                    let docLi =createHtmlElement({tag:"li",className:"headingLi"});
-                        var label=createHtmlElement({tag:"label",innerText:'Cip(s) : ',className:"visitabletypename"});
-                        docLi.appendChild(label);
-                        visitableULanni.appendChild(docLi);
-                        let visitabledocUL =createHtmlElement({tag:"ul"});
-                            for (const ii in mainContent.cipAnn)
-                            {
-                                let cip=mainContent.cipAnn[ii];
-                                let docLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                                    var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:cip.visitable_name+' - '+cip.dob})
-                                    docLi.appendChild(label);
-                                visitabledocUL.appendChild(docLi);
-                            }
-                        docLi.appendChild(visitabledocUL);
-                        annLi.appendChild(visitableULanni);
-                }
-            outerULanni.appendChild(annLi);
-            right_section.appendChild(outerULanni);
 
             // let outerULplan =createHtmlElement({tag:"ul"});
             //     let planLi =createHtmlElement({tag:"li",className:"dobLi list breadcrumbs",style:'color:#f2f2f2'});
