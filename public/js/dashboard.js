@@ -329,6 +329,61 @@ right_section.appendChild(createHtmlElement({tag:"label",className:"VisibleName"
                             var label=createHtmlElement({tag:"label",innerText:"Duration : "+element.duration,className:"VisibleName",style:'text-transform: capitalize;'});
                             durationLi.appendChild(label);
                             visitableULplan.appendChild(durationLi);
+
+                            for (const key in element.locplan) {
+                                if (Object.hasOwnProperty.call(element.locplan, key)) {
+                                    const element12 = element.locplan[key];
+                                    if(element12.transit!=undefined)
+                                    {
+                                        var span = createHtmlElement({tag:"span",innerText:element12.transit+" Location : ",className:'listheadingtag listheading'});
+                                        right_section.appendChild(span);
+                                        var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
+                                        right_section.appendChild(span);
+                                    }
+                                    else if(element.field="field work")
+                                    {
+                                        var span = createHtmlElement({tag:"span",innerText:" Location : ",className:'listheadingtag listheading'});
+                                        right_section.appendChild(span);
+                                        var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
+                                        right_section.appendChild(span);
+                                        if(element12.visitables.length!=0){
+                                            var doc=[];
+                                            var cip=[];
+                                            var chemist=[];
+                                            for (const key in element12.visitables) {
+                                                if (Object.hasOwnProperty.call(element12.visitables, key)) {
+                                                    const element13 = element12.visitables[key];
+                                                    var table=element13.class;
+                                                    if(table.indexOf('Chemist')!=-1){
+                                                            chemist=chemist.concat([element13.id]);
+                                                    }
+                                                    if(table.indexOf('Cip')!=-1){
+                                                        cip=element13.id;
+                                                    }
+                                                    if(table.indexOf('Doctor')!=-1){
+                                                        doc=element13.id;
+                                                    }
+
+                                                }
+                                            }
+                                            if(chemist.length>1){
+                                                var span = createHtmlElement({tag:"span",innerText:"Chemist(s) : ",className:'listheadingtag listheading'});
+                                                right_section.appendChild(span);
+                                                for (const key in chemist) {
+                                                    if (Object.hasOwnProperty.call(chemist, key)) {
+                                                        const element14 = chemist[key];
+                                                        right_section.appendChild(createHtmlElement({tag:"span",innerText:element14,className:'listheading listheadinglist'}));
+
+
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                }
+                            }
+
                         planLi.appendChild(visitableULplan);
                     }
                 }
