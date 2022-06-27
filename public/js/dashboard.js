@@ -349,49 +349,49 @@ function dashboardContent(mainContent){
 
 
             //plan
-            let outerULplan =createHtmlElement({tag:"ul"});
-                let planLi =createHtmlElement({tag:"li",className:"dobLi list breadcrumbs",style:'color:#f2f2f2'});
-                let gridDivplan =createHtmlElement({tag:"div",className:"grid"});
-                var firstdiv=createHtmlElement({tag:"div",});
-                var label=createHtmlElement({tag:"label",innerText:'Plan'});
-                firstdiv.appendChild(label);
-                gridDivplan.appendChild(firstdiv);
-                var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
-                gridDivplan.appendChild(img);
-                planLi.appendChild(gridDiv);
+            // let outerULplan =createHtmlElement({tag:"ul"});
+            //     let planLi =createHtmlElement({tag:"li",className:"dobLi list breadcrumbs",style:'color:#f2f2f2'});
+            //     let gridDivplan =createHtmlElement({tag:"div",className:"grid"});
+            //     var firstdiv=createHtmlElement({tag:"div",});
+            //     var label=createHtmlElement({tag:"label",innerText:'Plan'});
+            //     firstdiv.appendChild(label);
+            //     gridDivplan.appendChild(firstdiv);
+            //     var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
+            //     gridDivplan.appendChild(img);
+            //     planLi.appendChild(gridDiv);
 
-                initialiseHideShowDashboard(planLi);
-                // for (const key in mainContent.planDashboard) {
-                //     if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
-                //         const element = mainContent.planDashboard[key];
-                //         let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+            //     initialiseHideShowDashboard(planLi);
+            //     // for (const key in mainContent.planDashboard) {
+            //     //     if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
+            //     //         const element = mainContent.planDashboard[key];
+            //     //         let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
 
-                //             let planLi =createHtmlElement({tag:"li",className:"headingLi"});
-                //                 var label=createHtmlElement({tag:"label",innerText:"Work Type : ",className:"visitabletypename"});
-                //                 planLi.appendChild(label);
-                //                 visitableULplan.appendChild(planLi);
+            //     //             let planLi =createHtmlElement({tag:"li",className:"headingLi"});
+            //     //                 var label=createHtmlElement({tag:"label",innerText:"Work Type : ",className:"visitabletypename"});
+            //     //                 planLi.appendChild(label);
+            //     //                 visitableULplan.appendChild(planLi);
 
-                //                 let visitabledataUL =createHtmlElement({tag:"ul"});
+            //     //                 let visitabledataUL =createHtmlElement({tag:"ul"});
 
-                //                     let plandataLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                //                         var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:element.field})
-                //                         plandataLi.appendChild(label);
-                //                     visitabledataUL.appendChild(plandataLi);
-                //                 visitableULplan.appendChild(visitabledataUL);
-                //         // annLi.appendChild(visitableULanni);
-
-
+            //     //                     let plandataLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+            //     //                         var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:element.field})
+            //     //                         plandataLi.appendChild(label);
+            //     //                     visitabledataUL.appendChild(plandataLi);
+            //     //                 visitableULplan.appendChild(visitabledataUL);
+            //     //         // annLi.appendChild(visitableULanni);
 
 
-                //         var span = createHtmlElement({tag:"span",innerText:"Duration : ",className:'listheadingtag listheading'});
-                //         planLi.appendChild(span);
-                //         var span = createHtmlElement({tag:"span",innerText:element.duration,className:' listheading listheadinglist'});
-                //         planLi.appendChild(span);
-                //         visitableULplan.appendChild(planLi);
-                //         outerULplan.appendChild(visitableULplan);
-                //     }
-                // }
-            right_section.appendChild(outerULplan);
+
+
+            //     //         var span = createHtmlElement({tag:"span",innerText:"Duration : ",className:'listheadingtag listheading'});
+            //     //         planLi.appendChild(span);
+            //     //         var span = createHtmlElement({tag:"span",innerText:element.duration,className:' listheading listheadinglist'});
+            //     //         planLi.appendChild(span);
+            //     //         visitableULplan.appendChild(planLi);
+            //     //         outerULplan.appendChild(visitableULplan);
+            //     //     }
+            //     // }
+            // right_section.appendChild(outerULplan);
 
         maindiv.appendChild(right_section);
 
