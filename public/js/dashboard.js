@@ -383,32 +383,13 @@ function showChangePasswordFormData(mainContent)
 }
 
 initialiseHideShowDashboard=(element)=>{
-    // document.querySelectorAll(".dobLi").forEach(element => {
     element.addEventListener('click',function(evt){
         button_area = evt.currentTarget;
         if(button_area.classList.contains('show')){
             button_area.classList.remove('show');
         }else{
-            document.querySelectorAll(".dobLi.show").forEach(ele=>{
-                ele.classList.remove("show");
-            });
-            button_area.classList.add('show');
+             button_area.classList.add('show');
         }
     });
-    // });
-
-    // document.querySelectorAll(".annLi").forEach(element => {
-    //     element.addEventListener('click',function(evt){
-    //         button_area = evt.currentTarget;
-    //         if(button_area.classList.contains('show')){
-    //             button_area.classList.remove('show');
-    //         }else{
-    //             document.querySelectorAll(".annLi.show").forEach(ele=>{
-    //                 ele.classList.remove("show");
-    //             });
-    //             button_area.classList.add('show');
-    //         }
-    //     });
-    // });
 }
 
