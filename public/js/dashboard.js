@@ -380,7 +380,7 @@ right_section.appendChild(createHtmlElement({tag:"label",className:"VisibleName"
                                         plandataLi.appendChild(label);
                                     visitabledataUL.appendChild(plandataLi);
                                 visitableULplan.appendChild(visitabledataUL);
-                        // annLi.appendChild(visitableULanni);
+                        planLi.appendChild(visitableULplan);
 
 
 
