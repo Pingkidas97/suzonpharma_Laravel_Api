@@ -369,19 +369,19 @@ right_section.appendChild(createHtmlElement({tag:"label",className:"VisibleName"
                         let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
 
                             let workLi =createHtmlElement({tag:"li",className:"headingLi"});
-                                var label=createHtmlElement({tag:"label",innerText:"Work Type : ",className:"visitabletypename"});
+                                var label=createHtmlElement({tag:"label",innerText:"Work Type : "+element.field,className:"visitabletypename"});
                                 workLi.appendChild(label);
                                 visitableULplan.appendChild(workLi);
 
                                 // planLi.appendChild(visitableULplan);
 
-                                let visitabledataUL =createHtmlElement({tag:"ul"});
+                                // let visitabledataUL =createHtmlElement({tag:"ul"});
 
-                                    let workdataLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                                        var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:element.field})
-                                        workdataLi.appendChild(label);
-                                    visitabledataUL.appendChild(workdataLi);
-                                visitableULplan.appendChild(visitabledataUL);
+                                //     let workdataLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+                                //         var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:element.field})
+                                //         workdataLi.appendChild(label);
+                                //     visitabledataUL.appendChild(workdataLi);
+                                // visitableULplan.appendChild(visitabledataUL);
                         planLi.appendChild(visitableULplan);
 
 
