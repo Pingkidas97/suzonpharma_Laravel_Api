@@ -375,6 +375,7 @@ function dashboardContent(mainContent){
                         planLi.appendChild(span);
                         outerULplan.appendChild(planLi);
                     }
+                }
             right_section.appendChild(outerULplan);
 
         maindiv.appendChild(right_section);
