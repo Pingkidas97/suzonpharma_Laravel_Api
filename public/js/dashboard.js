@@ -345,9 +345,33 @@ function dashboardContent(mainContent){
                         annLi.appendChild(visitableULanni);
                 }
             outerULanni.appendChild(annLi);
-    right_section.appendChild(outerULanni);
+            right_section.appendChild(outerULanni);
 
 
+            //plan
+            let outerULplan =createHtmlElement({tag:"ul"});
+                let planLi =createHtmlElement({tag:"li",className:"dobLi list breadcrumbs",style:'color:#f2f2f2'});
+                let gridDivplan =createHtmlElement({tag:"div",className:"grid"});
+                var firstdiv=createHtmlElement({tag:"div",});
+                var label=createHtmlElement({tag:"label",innerText:'Plan'});
+                firstdiv.appendChild(label);
+                gridDivplan.appendChild(firstdiv);
+                var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
+                gridDivplan.appendChild(img);
+                planLi.appendChild(gridDiv);
+
+                initialiseHideShowDashboard(planLi);
+                var span = createHtmlElement({tag:"span",innerText:"Work Type : ",className:'listheadingtag listheading',style:'margin-top:8px;'});
+                planLi.appendChild(span);
+                var span = createHtmlElement({tag:"span",innerText:element.field,className:' listheading listheadinglist'});
+                planLi.appendChild(span);
+
+                var span = createHtmlElement({tag:"span",innerText:"Duration : ",className:'listheadingtag listheading'});
+                planLi.appendChild(span);
+                var span = createHtmlElement({tag:"span",innerText:element.duration,className:' listheading listheadinglist'});
+                planLi.appendChild(span);
+                outerULplan.appendChild(planLi);
+            right_section.appendChild(outerULplan);
 
         maindiv.appendChild(right_section);
 
