@@ -321,7 +321,7 @@ right_section.appendChild(createHtmlElement({tag:"label",className:"VisibleName"
                         let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
 
                             let workLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var label=createHtmlElement({tag:"label",innerText:"Work Type : "+element.field,className:"VisibleName",style:'text-transform: capitalize;'});
+                            var label=createHtmlElement({tag:"label",innerText:"Work Type : "+ element.field,className:"VisibleName",style:'text-transform: capitalize;'});
                             workLi.appendChild(label);
                             visitableULplan.appendChild(workLi);
 
