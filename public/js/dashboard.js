@@ -368,17 +368,19 @@ right_section.appendChild(createHtmlElement({tag:"label",className:"VisibleName"
                         const element = mainContent.planDashboard[key];
                         let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
 
-                            let planLi =createHtmlElement({tag:"li",className:"headingLi"});
+                            let workLi =createHtmlElement({tag:"li",className:"headingLi"});
                                 var label=createHtmlElement({tag:"label",innerText:"Work Type : ",className:"visitabletypename"});
-                                planLi.appendChild(label);
-                                visitableULplan.appendChild(planLi);
+                                workLi.appendChild(label);
+                                visitableULplan.appendChild(workLi);
+
+                                // planLi.appendChild(visitableULplan);
 
                                 let visitabledataUL =createHtmlElement({tag:"ul"});
 
-                                    let plandataLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+                                    let workdataLi =createHtmlElement({tag:"li",className:"listheadinglist"});
                                         var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:element.field})
-                                        plandataLi.appendChild(label);
-                                    visitabledataUL.appendChild(plandataLi);
+                                        workdataLi.appendChild(label);
+                                    visitabledataUL.appendChild(workdataLi);
                                 visitableULplan.appendChild(visitabledataUL);
                         planLi.appendChild(visitableULplan);
 
