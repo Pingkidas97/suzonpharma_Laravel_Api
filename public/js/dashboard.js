@@ -364,6 +364,7 @@ function dashboardContent(mainContent){
                 for (const key in mainContent.planDashboard) {
                     if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
                         const element = mainContent.planDashboard[key];
+                        let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
                         var span = createHtmlElement({tag:"span",innerText:"Work Type : ",className:'listheadingtag listheading',style:'margin-top:8px;'});
                         planLi.appendChild(span);
                         var span = createHtmlElement({tag:"span",innerText:element.field,className:' listheading listheadinglist'});
@@ -373,7 +374,8 @@ function dashboardContent(mainContent){
                         planLi.appendChild(span);
                         var span = createHtmlElement({tag:"span",innerText:element.duration,className:' listheading listheadinglist'});
                         planLi.appendChild(span);
-                        outerULplan.appendChild(planLi);
+                        visitableULplan.appendChild(planLi);
+                        outerULplan.appendChild(visitableULplan);
                     }
                 }
             right_section.appendChild(outerULplan);
