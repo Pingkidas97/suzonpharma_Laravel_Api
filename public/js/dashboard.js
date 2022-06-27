@@ -387,12 +387,12 @@ right_section.appendChild(createHtmlElement({tag:"label",className:"VisibleName"
 
 
 
-                        var span = createHtmlElement({tag:"span",innerText:"Duration : ",className:'listheadingtag listheading'});
-                        planLi.appendChild(span);
-                        var span = createHtmlElement({tag:"span",innerText:element.duration,className:' listheading listheadinglist'});
-                        planLi.appendChild(span);
-                        visitableULplan.appendChild(planLi);
-                        outerULplan.appendChild(visitableULplan);
+                        // var span = createHtmlElement({tag:"span",innerText:"Duration : ",className:'listheadingtag listheading'});
+                        // planLi.appendChild(span);
+                        // var span = createHtmlElement({tag:"span",innerText:element.duration,className:' listheading listheadinglist'});
+                        // planLi.appendChild(span);
+                        // visitableULplan.appendChild(planLi);
+                        // outerULplan.appendChild(visitableULplan);
                     }
                 }
             outerULplan.appendChild(planLi);
