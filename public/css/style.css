@@ -567,7 +567,7 @@ fieldset > label
     list-style: none;
     text-align: left;
 }
-.locationLi, .dobLi {
+.locationLi, .dobLi,.annLi {
 	padding: 5px;
 	font-weight: bold;
 	border-bottom: 2px solid #1D2C59;
@@ -585,10 +585,10 @@ fieldset > label
     padding: 5px;
     font-weight: 200;
 }
-.locationLi.show , .dobLi.show> ul {
+.locationLi.show , .dobLi.show,.annLi.show> ul {
 	display: block;
 }
-.locationLi, .dobLi  > ul {
+.locationLi, .dobLi,.annLi  > ul {
 	display: none;
 }
 .searchdiv

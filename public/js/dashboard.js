@@ -296,7 +296,7 @@ function dashboardContent(mainContent){
 
             //anniversary
             let outerULanni =createHtmlElement({tag:"ul"});
-            let locationLianni =createHtmlElement({tag:"li",className:"locationLi list breadcrumbs",style:'color:#f2f2f2'});
+            let locationLianni =createHtmlElement({tag:"li",className:"annLi list breadcrumbs",style:'color:#f2f2f2'});
                 let gridDivanni =createHtmlElement({tag:"div",className:"grid"});
                     var firstdiv=createHtmlElement({tag:"div",});
                         var label=createHtmlElement({tag:"label",innerText:'Upcoming Anniversary'});
@@ -387,7 +387,7 @@ initialiseHideShowDashboard=()=>{
             if(button_area.classList.contains('show')){
                 button_area.classList.remove('show');
             }else{
-                document.querySelectorAll(".locationLi.show").forEach(ele=>{
+                document.querySelectorAll(".dobLi.show").forEach(ele=>{
                     ele.classList.remove("show");
                 });
                 button_area.classList.add('show');
@@ -395,64 +395,18 @@ initialiseHideShowDashboard=()=>{
         });
     });
 
-    document.querySelectorAll(".location").forEach(element => {
+    document.querySelectorAll(".annLi").forEach(element => {
         element.addEventListener('click',function(evt){
-            evt.stopPropagation();
-            let checkbox = evt.currentTarget;
-            let locationLi = checkbox.parentNode.parentNode.parentNode;
-            if (!locationLi.classList.contains('show')) {
-                document.querySelectorAll(".locationLi.show").forEach(ele=>{
+            button_area = evt.currentTarget;
+            if(button_area.classList.contains('show')){
+                button_area.classList.remove('show');
+            }else{
+                document.querySelectorAll(".annLi.show").forEach(ele=>{
                     ele.classList.remove("show");
                 });
-                locationLi.classList.add('show');
+                button_area.classList.add('show');
             }
         });
-    });
-    document.querySelectorAll(".location").forEach(element => {
-        element.addEventListener('change',function(evt){
-            evt.stopPropagation();
-            let input = evt.currentTarget;
-                input.parentNode.parentNode.parentNode.querySelectorAll("input").forEach(ele=>{
-                    ele.checked = input.checked;
-                    ele.indeterminate = false;
-                });
-        });
-    });
-
-
-    document.querySelectorAll(".visitabletypename").forEach(element => {
-        element.addEventListener('change',function(evt){
-            evt.stopPropagation();
-            let input = evt.currentTarget;
-                input.parentNode.querySelectorAll("input").forEach(ele=>{
-                    ele.checked = input.checked;
-                    ele.indeterminate = false;
-                });
-
-            let allChecked = false;
-            let allUnChecked = false;
-            input.parentNode.parentNode.querySelectorAll("input").forEach(ele=>{
-                    if(ele.checked){
-                        allChecked = true;
-                    }else{
-                        allUnChecked = true;
-                    }
-                });
-            let locationInput = input.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input");
-            if(allChecked && allUnChecked){
-                locationInput.checked = false;
-                locationInput.indeterminate = true;
-            }else if(!allChecked && allUnChecked){
-                locationInput.checked = false;
-                locationInput.indeterminate = false;
-            }else if(allChecked && !allUnChecked){
-                locationInput.checked = true;
-                locationInput.indeterminate = false;
-            }
-
-        });
-    });
-    document.querySelectorAll(".VisibleName").forEach(element => {
-        element.addEventListener('change',visitableClicked);
     });
 }
+
