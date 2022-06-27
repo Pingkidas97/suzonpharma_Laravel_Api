@@ -380,3 +380,83 @@ function showChangePasswordFormData(mainContent)
     div.appendChild(form);
     document.getElementsByTagName("body")[0].appendChild(div);
 }
+initialiseHideShowDashboard=()=>{
+    document.querySelectorAll(".locationLi").forEach(element => {
+        element.addEventListener('click',function(evt){
+            button_area = evt.currentTarget;
+            if(button_area.classList.contains('show')){
+                button_area.classList.remove('show');
+            }else{
+                document.querySelectorAll(".locationLi.show").forEach(ele=>{
+                    ele.classList.remove("show");
+                });
+                button_area.classList.add('show');
+            }
+        });
+    });
+    document.querySelectorAll(".visitable,.VisibleNameLi,.visitabletype").forEach(element => {
+        element.addEventListener('click',function(evt){
+            evt.stopPropagation();
+        });
+    });
+    document.querySelectorAll(".location").forEach(element => {
+        element.addEventListener('click',function(evt){
+            evt.stopPropagation();
+            let checkbox = evt.currentTarget;
+            let locationLi = checkbox.parentNode.parentNode.parentNode;
+            if (!locationLi.classList.contains('show')) {
+                document.querySelectorAll(".locationLi.show").forEach(ele=>{
+                    ele.classList.remove("show");
+                });
+                locationLi.classList.add('show');
+            }
+        });
+    });
+    document.querySelectorAll(".location").forEach(element => {
+        element.addEventListener('change',function(evt){
+            evt.stopPropagation();
+            let input = evt.currentTarget;
+                input.parentNode.parentNode.parentNode.querySelectorAll("input").forEach(ele=>{
+                    ele.checked = input.checked;
+                    ele.indeterminate = false;
+                });
+        });
+    });
+
+
+    document.querySelectorAll(".visitabletype,.visitabletypename").forEach(element => {
+        element.addEventListener('change',function(evt){
+            evt.stopPropagation();
+            let input = evt.currentTarget;
+                input.parentNode.querySelectorAll("input").forEach(ele=>{
+                    ele.checked = input.checked;
+                    ele.indeterminate = false;
+                });
+
+            let allChecked = false;
+            let allUnChecked = false;
+            input.parentNode.parentNode.querySelectorAll("input").forEach(ele=>{
+                    if(ele.checked){
+                        allChecked = true;
+                    }else{
+                        allUnChecked = true;
+                    }
+                });
+            let locationInput = input.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input");
+            if(allChecked && allUnChecked){
+                locationInput.checked = false;
+                locationInput.indeterminate = true;
+            }else if(!allChecked && allUnChecked){
+                locationInput.checked = false;
+                locationInput.indeterminate = false;
+            }else if(allChecked && !allUnChecked){
+                locationInput.checked = true;
+                locationInput.indeterminate = false;
+            }
+
+        });
+    });
+    document.querySelectorAll(".visitable,.VisibleName").forEach(element => {
+        element.addEventListener('change',visitableClicked);
+    });
+}
