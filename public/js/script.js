@@ -483,7 +483,7 @@ function displayMainSection(mainContent){
             break;
         case "dashboard":
             dashboardContent(mainContent);
-            initialiseHideShowDashboard();
+            // initialiseHideShowDashboard();
             initialiseCalender(mainContent);
             initializeCalenderevent(mainContent);
             selectSidebar(document.querySelector("#Dashboard"));
