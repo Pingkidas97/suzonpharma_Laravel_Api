@@ -244,7 +244,7 @@ function dashboardContent(mainContent){
         //         }
                 //birthday
                 let outerUL =createHtmlElement({tag:"ul"});
-                    let locationLi =createHtmlElement({tag:"li",className:"dobLi list breadcrumbs",style:'color:#f2f2f2'});
+                    let dobLi =createHtmlElement({tag:"li",className:"dobLi list breadcrumbs",style:'color:#f2f2f2'});
                         let gridDiv =createHtmlElement({tag:"div",className:"grid"});
                             var firstdiv=createHtmlElement({tag:"div",});
                                 var label=createHtmlElement({tag:"label",innerText:'Upcoming Birthday'});
@@ -252,7 +252,7 @@ function dashboardContent(mainContent){
                             gridDiv.appendChild(firstdiv);
                             var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
                             gridDiv.appendChild(img);
-                        locationLi.appendChild(gridDiv);
+                            dobLi.appendChild(gridDiv);
 
                         let visitableUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
                         if(mainContent.doctor.length>0)
@@ -271,7 +271,7 @@ function dashboardContent(mainContent){
                                         visitabledocUL.appendChild(docLi);
                                     }
                                 docLi.appendChild(visitabledocUL);
-                            locationLi.appendChild(visitableUL);
+                                dobLi.appendChild(visitableUL);
                         }
                         if(mainContent.cip.length>0)
                         {
@@ -289,14 +289,14 @@ function dashboardContent(mainContent){
                                         visitabledocUL.appendChild(docLi);
                                     }
                                 docLi.appendChild(visitabledocUL);
-                            locationLi.appendChild(visitableUL);
+                                dobLi.appendChild(visitableUL);
                         }
-                outerUL.appendChild(locationLi);
+                outerUL.appendChild(dobLi);
             right_section.appendChild(outerUL);
 
             //anniversary
             let outerULanni =createHtmlElement({tag:"ul"});
-            let locationLianni =createHtmlElement({tag:"li",className:"annLi list breadcrumbs",style:'color:#f2f2f2'});
+            let annLi =createHtmlElement({tag:"li",className:"annLi list breadcrumbs",style:'color:#f2f2f2'});
                 let gridDivanni =createHtmlElement({tag:"div",className:"grid"});
                     var firstdiv=createHtmlElement({tag:"div",});
                         var label=createHtmlElement({tag:"label",innerText:'Upcoming Anniversary'});
@@ -304,7 +304,7 @@ function dashboardContent(mainContent){
                     gridDivanni.appendChild(firstdiv);
                     var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
                     gridDivanni.appendChild(img);
-                locationLi.appendChild(gridDivanni);
+                    annLi.appendChild(gridDivanni);
 
                 let visitableULanni =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
                 if(mainContent.doctorAnn.length>0)
@@ -323,7 +323,7 @@ function dashboardContent(mainContent){
                                 visitabledocUL.appendChild(docLi);
                             }
                         docLi.appendChild(visitabledocUL);
-                    locationLi.appendChild(visitableULanni);
+                        annLi.appendChild(visitableULanni);
                 }
                 if(mainContent.cipAnn.length>0)
                 {
@@ -341,10 +341,10 @@ function dashboardContent(mainContent){
                                 visitabledocUL.appendChild(docLi);
                             }
                         docLi.appendChild(visitabledocUL);
-                    locationLi.appendChild(visitableULanni);
+                        annLi.appendChild(visitableULanni);
                 }
-        outerUL.appendChild(locationLi);
-    right_section.appendChild(outerUL);
+            outerULanni.appendChild(annLi);
+    right_section.appendChild(outerULanni);
 
 
 
