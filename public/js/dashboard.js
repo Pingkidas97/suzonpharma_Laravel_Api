@@ -342,8 +342,11 @@ right_section.appendChild(createHtmlElement({tag:"label",className:"VisibleName"
                                     }
                                     else if(element.field="field work")
                                     {
-                                        var span = createHtmlElement({tag:"span",innerText:" Location : ",className:'listheadingtag listheading'});
-                                        right_section.appendChild(span);
+                                        let LocationLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+                                        var label=createHtmlElement({tag:"label",innerText:"Location : ",className:"VisibleName",style:'text-transform: capitalize;'});
+                                        LocationLi.appendChild(label);
+                                        visitableULplan.appendChild(LocationLi);
+
                                         var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
                                         right_section.appendChild(span);
                                         if(element12.visitables.length!=0){
