@@ -369,15 +369,15 @@ function dashboardContent(mainContent){
                         let planLi =createHtmlElement({tag:"li",className:"headingLi"});
                             var label=createHtmlElement({tag:"label",innerText:"Work Type : ",className:"visitabletypename"});
                             planLi.appendChild(label);
-                            visitableULplan.appendChild(docLi);
+                            visitableULplan.appendChild(planLi);
 
                             let visitabledataUL =createHtmlElement({tag:"ul"});
 
                                 let plandataLi =createHtmlElement({tag:"li",className:"listheadinglist"});
                                     var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:element.field})
                                     plandataLi.appendChild(label);
-                                    visitabledataUL.appendChild(plandataLi);
-                                planLi.appendChild(visitableULplan);
+                                visitabledataUL.appendChild(plandataLi);
+                            visitableULplan.appendChild(visitabledataUL);
                         // annLi.appendChild(visitableULanni);
 
 
