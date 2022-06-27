@@ -393,6 +393,7 @@ right_section.appendChild(createHtmlElement({tag:"label",className:"VisibleName"
             //     //         outerULplan.appendChild(visitableULplan);
             //     //     }
             //     // }
+            outerULplan.appendChild(planLi);
             right_section.appendChild(outerULplan);
 
         maindiv.appendChild(right_section);
