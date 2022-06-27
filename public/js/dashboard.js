@@ -350,16 +350,17 @@ function dashboardContent(mainContent){
 
             //plan
 right_section.appendChild(createHtmlElement({tag:"label",className:"VisibleName",innerText:'554'}));
-            // let outerULplan =createHtmlElement({tag:"ul"});
-            //     let planLi =createHtmlElement({tag:"li",className:"dobLi list breadcrumbs",style:'color:#f2f2f2'});
-            //     let gridDivplan =createHtmlElement({tag:"div",className:"grid"});
-            //     var firstdiv=createHtmlElement({tag:"div",});
-            //     var label=createHtmlElement({tag:"label",innerText:'Plan'});
-            //     firstdiv.appendChild(label);
-            //     gridDivplan.appendChild(firstdiv);
-            //     var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
-            //     gridDivplan.appendChild(img);
-            //     planLi.appendChild(gridDiv);
+
+            let outerULplan =createHtmlElement({tag:"ul"});
+                let planLi =createHtmlElement({tag:"li",className:"planLi list breadcrumbs",style:'color:#f2f2f2'});
+                let gridDivplan =createHtmlElement({tag:"div",className:"grid"});
+                var firstdiv=createHtmlElement({tag:"div",});
+                var label=createHtmlElement({tag:"label",innerText:'Plan'});
+                firstdiv.appendChild(label);
+                gridDivplan.appendChild(firstdiv);
+                var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
+                gridDivplan.appendChild(img);
+                planLi.appendChild(gridDiv);
 
             //     initialiseHideShowDashboard(planLi);
             //     // for (const key in mainContent.planDashboard) {
@@ -392,7 +393,7 @@ right_section.appendChild(createHtmlElement({tag:"label",className:"VisibleName"
             //     //         outerULplan.appendChild(visitableULplan);
             //     //     }
             //     // }
-            // right_section.appendChild(outerULplan);
+            right_section.appendChild(outerULplan);
 
         maindiv.appendChild(right_section);
 
