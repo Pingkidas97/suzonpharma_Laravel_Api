@@ -117,55 +117,7 @@ function dashboardContent(mainContent){
         left_section.appendChild(calenderTable);
         maindiv.appendChild(left_section);
         var right_section=createHtmlElement({tag:"section",className:"right_section"});
-        // // birthday start
-        //     var birthdayheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
-        //         var span = createHtmlElement({tag:"span",innerText:"Upcoming Birthday",className:'listheading right_section_heading'});
-        //         birthdayheading.appendChild(span);
-        //     right_section.appendChild(birthdayheading);
-        //         if(mainContent.doctor.length>0){
-        //             var span = createHtmlElement({tag:"span",innerText:"Doctor(s) :",className:'listheadingtag listheading',style:'padding:2px'});
-        //             right_section.appendChild(span);
-        //         }
 
-        //         for (const i in mainContent.doctor) {
-        //             let doctor = mainContent.doctor[i];
-        //             right_section.appendChild(createHtmlElement({tag:"span",innerText:doctor.visitable_name+' - '+doctor.dob,className:'listheading listheadinglist'}));
-        //         }
-        //         if(mainContent.cip.length>0){
-        //             var span = createHtmlElement({tag:"span",innerText:"Cip(s) :",className:'listheadingtag listheading'});
-        //             right_section.appendChild(span);
-        //         }
-
-        //         for (const i in mainContent.cip) {
-        //             let cip = mainContent.cip[i];
-        //             right_section.appendChild(createHtmlElement({tag:"span",innerText:cip.visitable_name+' - '+cip.dob,className:'listheading listheadinglist'}));
-        //         }
-        // //anniversary start
-        //     var anniversaryheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
-        //         var span = createHtmlElement({tag:"span",innerText:"Upcoming Anniversary",className:'listheading '});
-        //         anniversaryheading.appendChild(span);
-        //         right_section.appendChild(anniversaryheading);
-        //         if(mainContent.doctorAnn.length>0)
-        //         {
-        //             var span = createHtmlElement({tag:"span",innerText:"Doctor(s) :",className:'listheadingtag listheading',style:'padding:2px'});
-        //             right_section.appendChild(span);
-        //         }
-
-        //         for (const i in mainContent.doctorAnn) {
-        //             let doctor = mainContent.doctorAnn[i];
-        //             right_section.appendChild(createHtmlElement({tag:"span",innerText:doctor.visitable_name+' - '+doctor.anniversary,className:'listheading listheadinglist'}));
-        //         }
-        //         if(mainContent.cipAnn.length>0)
-        //         {
-        //             var span = createHtmlElement({tag:"span",innerText:"Cip(s) :",className:'listheadingtag listheading'});
-        //             right_section.appendChild(span);
-        //         }
-
-
-        //         for (const i in mainContent.cipAnn) {
-        //             let cip = mainContent.cipAnn[i];
-        //             right_section.appendChild(createHtmlElement({tag:"span",innerText:cip.visitable_name+' - '+cip.anniversary,className:'listheading listheadinglist'}));
-        //         }
 
         //         //start plan
         //         if(mainContent.planDashboard.length>0){
@@ -369,35 +321,15 @@ right_section.appendChild(createHtmlElement({tag:"label",className:"VisibleName"
                         let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
 
                             let workLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var label=createHtmlElement({tag:"label",innerText:"Work Type : "+element.field,className:"VisibleName"});
+                            var label=createHtmlElement({tag:"label",innerText:capitalizeFirstLetter("Work Type : "+element.field),className:"VisibleName"});
                             workLi.appendChild(label);
                             visitableULplan.appendChild(workLi);
 
                             let durationLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var label=createHtmlElement({tag:"label",innerText:"Duration : "+element.duration,className:"VisibleName"});
+                            var label=createHtmlElement({tag:"label",innerText:capitalizeFirstLetter("Duration : "+element.duration),className:"VisibleName"});
                             durationLi.appendChild(label);
                             visitableULplan.appendChild(durationLi);
-
-                                // planLi.appendChild(visitableULplan);
-
-                                // let visitabledataUL =createHtmlElement({tag:"ul"});
-
-                                //     let workdataLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                                //         var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:element.field})
-                                //         workdataLi.appendChild(label);
-                                //     visitabledataUL.appendChild(workdataLi);
-                                // visitableULplan.appendChild(visitabledataUL);
                         planLi.appendChild(visitableULplan);
-
-
-
-
-                        // var span = createHtmlElement({tag:"span",innerText:"Duration : ",className:'listheadingtag listheading'});
-                        // planLi.appendChild(span);
-                        // var span = createHtmlElement({tag:"span",innerText:element.duration,className:' listheading listheadinglist'});
-                        // planLi.appendChild(span);
-                        // visitableULplan.appendChild(planLi);
-                        // outerULplan.appendChild(visitableULplan);
                     }
                 }
             outerULplan.appendChild(planLi);
