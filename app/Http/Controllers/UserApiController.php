@@ -32,7 +32,7 @@ class UserApiController extends Controller
             $page=$request->page;
             $search=strtolower ($request->search);
             if($page == null)$page = 1;
-            $count = 6;
+            $count = 10;
             $users=User::all();
             if($search!=null){
                 $users = $users->filter(function($emp, $i)use($search){

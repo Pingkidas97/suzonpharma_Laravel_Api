@@ -17,7 +17,7 @@ class DeesignationApiController extends Controller
             $page=$request->page;
             $search= strtolower($request->search);
             if($page == null)$page = 1;
-            $count = 6;
+            $count = 10;
             $deesignations=Deesignation::all();
             if($search!=null){
                 $deesignations = $deesignations->filter(function($emp, $i)use($search){

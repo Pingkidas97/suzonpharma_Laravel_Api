@@ -15,7 +15,7 @@ class EmployeeRoleApiController extends Controller
             $page=$request->page;
             $search=strtolower($request->search) ;
             if($page == null)$page = 1;
-            $count = 6;
+            $count = 10;
             $employeeroles=Employeerole::all();
             if($search!=null){
                 $employeeroles = $employeeroles->filter(function($emp, $i)use($search){

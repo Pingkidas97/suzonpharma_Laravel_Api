@@ -165,7 +165,7 @@ class CipController extends Controller
     {
         if ($page == null)
             $page = 1;
-        $count = 6;
+        $count = 10;
         $cips = null;
         if (get_class($user) == User::class) {
             $cips = Visitable::all()->whereNotNull('cip');

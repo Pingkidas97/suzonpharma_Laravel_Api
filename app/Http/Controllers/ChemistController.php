@@ -20,7 +20,7 @@ class ChemistController extends Controller
             $page=$request->page;
             $search=strtolower ($request->search);
             if($page == null)$page = 1;
-            $count = 6;
+            $count = 10;
             if(get_class($user) == User::class)
             {
                 $chemists=Chemist::all();

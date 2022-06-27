@@ -17,7 +17,7 @@ class HolidayController extends Controller
             $page=$request->page;
             $search=strtolower ($request->search);
             if($page == null)$page = 1;
-            $count = 6;
+            $count = 10;
             $holidays=Holiday::all();
             if($search!=null){
                 $holidays = $holidays->filter(function($per, $i)use($search){

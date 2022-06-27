@@ -20,7 +20,7 @@ class PermissionController extends Controller
             $page=$request->page;
             $search=strtolower ($request->search);
             if($page == null)$page = 1;
-            $count = 6;
+            $count = 10;
             $permissions=Permission::all();
             if($search!=null){
                 $permissions = $permissions->filter(function($per, $i)use($search){

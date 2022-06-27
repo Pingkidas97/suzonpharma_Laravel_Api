@@ -488,6 +488,7 @@ fieldset > label
 	flex-direction: column;
 	align-items: stretch;
     justify-content: flex-start;
+    overflow: scroll;
 }
 .breadcrumbs {
 	background: #051851;

@@ -19,7 +19,7 @@ class WorkController extends Controller
             $page=$request->page;
             $search= strtolower($request->search);
             if($page == null)$page = 1;
-            $count = 6;
+            $count = 10;
             $works=Work::all();
             if($search!=null){
                 $works = $works->filter(function($emp, $i)use($search){

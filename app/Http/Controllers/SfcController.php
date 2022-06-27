@@ -16,7 +16,7 @@ class SfcController extends Controller
             $search = strtolower($request->search);
             if ($page == null)
                 $page = 1;
-            $count = 6;
+            $count = 10;
             $sfcs = Sfc::all();
             if ($search != null) {
                 $sfcs = $sfcs->filter(function ($emp, $i) use ($search) {
