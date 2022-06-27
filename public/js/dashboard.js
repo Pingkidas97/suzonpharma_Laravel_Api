@@ -244,7 +244,7 @@ function dashboardContent(mainContent){
         //         }
                 //birthday
                 let outerUL =createHtmlElement({tag:"ul"});
-                    let locationLi =createHtmlElement({tag:"li",className:"locationLi list breadcrumbs",style:'color:#f2f2f2'});
+                    let locationLi =createHtmlElement({tag:"li",className:"dobLi list breadcrumbs",style:'color:#f2f2f2'});
                         let gridDiv =createHtmlElement({tag:"div",className:"grid"});
                             var firstdiv=createHtmlElement({tag:"div",});
                                 var label=createHtmlElement({tag:"label",innerText:'Upcoming Birthday'});
@@ -381,7 +381,7 @@ function showChangePasswordFormData(mainContent)
     document.getElementsByTagName("body")[0].appendChild(div);
 }
 initialiseHideShowDashboard=()=>{
-    document.querySelectorAll(".locationLi").forEach(element => {
+    document.querySelectorAll(".dobLi").forEach(element => {
         element.addEventListener('click',function(evt){
             button_area = evt.currentTarget;
             if(button_area.classList.contains('show')){
@@ -394,11 +394,7 @@ initialiseHideShowDashboard=()=>{
             }
         });
     });
-    document.querySelectorAll(".visitable,.VisibleNameLi,.visitabletype").forEach(element => {
-        element.addEventListener('click',function(evt){
-            evt.stopPropagation();
-        });
-    });
+
     document.querySelectorAll(".location").forEach(element => {
         element.addEventListener('click',function(evt){
             evt.stopPropagation();
@@ -424,7 +420,7 @@ initialiseHideShowDashboard=()=>{
     });
 
 
-    document.querySelectorAll(".visitabletype,.visitabletypename").forEach(element => {
+    document.querySelectorAll(".visitabletypename").forEach(element => {
         element.addEventListener('change',function(evt){
             evt.stopPropagation();
             let input = evt.currentTarget;
@@ -456,7 +452,7 @@ initialiseHideShowDashboard=()=>{
 
         });
     });
-    document.querySelectorAll(".visitable,.VisibleName").forEach(element => {
+    document.querySelectorAll(".VisibleName").forEach(element => {
         element.addEventListener('change',visitableClicked);
     });
 }
