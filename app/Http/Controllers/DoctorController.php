@@ -167,7 +167,7 @@ class DoctorController extends Controller
     {
         if ($page == null)
             $page = 1;
-        $count = 6;
+        $count = 10;
         $doctors = null;
         if (get_class($user) == User::class) {
             $doctors = Visitable::all()->whereNotNull('doctor');
