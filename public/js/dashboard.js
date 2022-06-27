@@ -301,6 +301,7 @@ function dashboardContent(mainContent){
 
 
             //plan
+right_section.appendChild(createHtmlElement({tag:"label",className:"VisibleName",innerText:''}));
 
             let outerULplan =createHtmlElement({tag:"ul"});
                 let planLi =createHtmlElement({tag:"li",className:"planLi list breadcrumbs",style:'color:#f2f2f2'});
