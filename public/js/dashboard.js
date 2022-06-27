@@ -321,12 +321,12 @@ right_section.appendChild(createHtmlElement({tag:"label",className:"VisibleName"
                         let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
 
                             let workLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var label=createHtmlElement({tag:"label",innerText:capitalizeFirstLetter("Work Type : "+element.field),className:"VisibleName"});
+                            var label=createHtmlElement({tag:"label",innerText:"Work Type : "+element.field,className:"VisibleName",style:'text-transform: capitalize;'});
                             workLi.appendChild(label);
                             visitableULplan.appendChild(workLi);
 
                             let durationLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var label=createHtmlElement({tag:"label",innerText:capitalizeFirstLetter("Duration : "+element.duration),className:"VisibleName"});
+                            var label=createHtmlElement({tag:"label",innerText:"Duration : "+element.duration,className:"VisibleName",style:'text-transform: capitalize;'});
                             durationLi.appendChild(label);
                             visitableULplan.appendChild(durationLi);
                         planLi.appendChild(visitableULplan);
