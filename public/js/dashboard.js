@@ -365,10 +365,23 @@ function dashboardContent(mainContent){
                     if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
                         const element = mainContent.planDashboard[key];
                         let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
-                        var span = createHtmlElement({tag:"span",innerText:"Work Type : ",className:'listheadingtag listheading',style:'margin-top:8px;'});
-                        planLi.appendChild(span);
-                        var span = createHtmlElement({tag:"span",innerText:element.field,className:' listheading listheadinglist'});
-                        planLi.appendChild(span);
+
+                        let planLi =createHtmlElement({tag:"li",className:"headingLi"});
+                            var label=createHtmlElement({tag:"label",innerText:"Work Type : ",className:"visitabletypename"});
+                            planLi.appendChild(label);
+                            visitableULplan.appendChild(docLi);
+
+                            let visitabledataUL =createHtmlElement({tag:"ul"});
+
+                                let plandataLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+                                    var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:element.field})
+                                    plandataLi.appendChild(label);
+                                    visitabledataUL.appendChild(plandataLi);
+                                planLi.appendChild(visitableULplan);
+                        // annLi.appendChild(visitableULanni);
+
+
+
 
                         var span = createHtmlElement({tag:"span",innerText:"Duration : ",className:'listheadingtag listheading'});
                         planLi.appendChild(span);
