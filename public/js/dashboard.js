@@ -296,6 +296,18 @@ function dashboardContent(mainContent){
                         docLi.appendChild(visitabledocUL);
                         annLi.appendChild(visitableULanni);
                 }
+                if(mainContent.cipAnn.length==0 && mainContent.doctorAnn.length==0)
+                {
+
+                    let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+                        let workLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+                        var label=createHtmlElement({tag:"label",innerText:"No Plan For Today",className:"VisibleName",style:'text-transform: capitalize;margin: 2em auto;'});
+
+                        workLi.appendChild(label);
+                        visitableULplan.appendChild(workLi);
+                        annLi.appendChild(visitableULplan);
+                }
+
             outerULanni.appendChild(annLi);
             right_section.appendChild(outerULanni);
 
