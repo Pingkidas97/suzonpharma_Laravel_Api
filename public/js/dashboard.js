@@ -206,7 +206,7 @@ function dashboardContent(mainContent){
                 gridDiv.appendChild(img);
                 dobLi.appendChild(gridDiv);
 
-                initialiseHideShowDashboard(dobLi);
+                initialiseHideShowDashboard(gridDiv);
 
                 let visitableUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
                 if(mainContent.doctor.length>0){
@@ -257,7 +257,7 @@ function dashboardContent(mainContent){
             gridDivanni.appendChild(img);
             annLi.appendChild(gridDivanni);
 
-            initialiseHideShowDashboard(annLi);
+            initialiseHideShowDashboard(gridDivanni);
 
             let visitableULanni =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
                 if(mainContent.doctorAnn.length>0)
@@ -324,7 +324,7 @@ function dashboardContent(mainContent){
                 	gridDivplan.appendChild(img);
                 planLi.appendChild(gridDivplan);
 
-                initialiseHideShowDashboard(planLi);
+                initialiseHideShowDashboard(gridDivplan);
                 if(mainContent.planDashboard.length>0){
                     for (const key in mainContent.planDashboard) {
                         if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
