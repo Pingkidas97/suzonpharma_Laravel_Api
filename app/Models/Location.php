@@ -162,6 +162,7 @@ class Location extends Model
             $vis->id = $visitable->id;
             $vis->name = $visitable->name;
             $vis->phone = $visitable->phone;
+            $vis->value=$this->id.'_'.$visitable->id;
             if ($visitable->doctor != null) {
                 $vis->speciality = $visitable->doctor->speciality;
                 $loc->doc = $loc->doc->concat([
@@ -180,6 +181,7 @@ class Location extends Model
             $che->id = $chemist->id;
             $che->name = $chemist->name;
             $che->phone = $chemist->phone;
+            $che->value=$this->id.'_'.$chemist->id;
             $che->contact_person = $chemist->contact_person;
             $loc->chemist = $loc->chemist->concat([
                 $che

@@ -544,6 +544,7 @@ class EmployeeApiController extends Controller
         $firstday = $carbon->subDays($day - 1)->dayOfWeekIso;
         $totalDay = $carbon->daysInMonth;
         // $plan = $user->plans;
+        $showDate=date_format(Carbon::now(),"d-M,Y");
         $startDate=Carbon::now();
         $endDate=Carbon::now()->addDays(7);
         $visitableDob=DB::table('dashboard_informations')
@@ -562,11 +563,7 @@ class EmployeeApiController extends Controller
         $plan_details=Plan::where('plan_date',$startDate->toDateString())
         ->where('employee_id','=', $user->id)
         ->get();
-        // dd($plan_details);
-        //  if(count($plan_details)>1){
-        //     $plan[0]=$plan_details[0]->getRequiredData("employee.plan.store");
-        //     $plan[1]=$plan_details[1]->getRequiredData("employee.plan.store");
-        // }
+        $planDashboard=[];
         foreach($plan_details as $planDetail){
             $planDashboard[]=$planDetail->getRequiredDataForDashboard("employee.plan.store");
         }
@@ -585,7 +582,8 @@ class EmployeeApiController extends Controller
             'cip'=>$visitableDob->where('type','=','cip')->values()->toArray(),
             'doctorAnn'=>$visitableAnni->where('type','=','doctor')->values()->toArray(),
             'cipAnn'=>$visitableAnni->where('type','=','cip')->values()->toArray(),
-            'planDashboard'=>$planDashboard
+            'planDashboard'=>$planDashboard,
+            'date'=>$showDate
         ]);
     }
 
