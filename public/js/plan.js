@@ -404,8 +404,8 @@ let createMultiLocations = element => {
 	let visitableCounter = 0;
 	let chemistCounter = 0;
 	for (const i in element) {
+		let locationData = element[i];
 		if (locationData.doc.length > 0 || locationData.cip.length > 0 || locationData.chemist.length > 0) {
-			let locationData = element[i];
 			let locationLi = createHtmlElement({ tag: "li", className: "locationLi list" });
 			let gridDiv = createHtmlElement({ tag: "div", className: "grid" });
 			let firstdiv = createHtmlElement({ tag: "div", });
