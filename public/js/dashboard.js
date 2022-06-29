@@ -218,7 +218,7 @@ function dashboardContent(mainContent){
                     for (const ii in mainContent.doctor){
                         let doc=mainContent.doctor[ii];
                         let docLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                        var label=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:doc.visitable_name+' - '+doc.dob })
+                        var label=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:doc.visitable_name+' - '+new Date(doc.dob).toLocaleDateString('en-IN',{month:'short',day:'2-digit',year:'numeric'}) })
                         docLi.appendChild(label);
                         visitabledocUL.appendChild(docLi);
                     }
@@ -235,7 +235,7 @@ function dashboardContent(mainContent){
                         {
                             let cip=mainContent.cip[ii];
                             let docLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                                var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:cip.visitable_name+' - '+new Date(cip.dob).toLocaleDateString('en-IN',{month:'short',day:'2-digit',year:'numeric'})});
+                                var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:cip.visitable_name+' - '+ new Date(cip.dob).toLocaleDateString('en-IN',{month:'short',day:'2-digit',year:'numeric'})});
                                 docLi.appendChild(label);
                             visitabledocUL.appendChild(docLi);
                         }
@@ -271,7 +271,7 @@ function dashboardContent(mainContent){
                             {
                                 let doc=mainContent.doctorAnn[ii];
                                 let docLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                                    var label=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:doc.visitable_name+' - '+doc.anniversary})
+                                    var label=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:doc.visitable_name+' - '+ new Date(doc.anniversary).toLocaleDateString('en-IN',{month:'short',day:'2-digit',year:'numeric'})})
                                     docLi.appendChild(label);
                                 visitabledocUL.appendChild(docLi);
                             }
@@ -289,7 +289,7 @@ function dashboardContent(mainContent){
                             {
                                 let cip=mainContent.cipAnn[ii];
                                 let docLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                                    var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:cip.visitable_name+' - '+ cip.anniversary});
+                                    var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:cip.visitable_name+' - '+ new Date(cip.anniversary).toLocaleDateString('en-IN',{month:'short',day:'2-digit',year:'numeric'})});
                                     docLi.appendChild(label);
                                 visitabledocUL.appendChild(docLi);
                             }
