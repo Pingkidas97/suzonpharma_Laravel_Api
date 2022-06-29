@@ -431,7 +431,7 @@ let createMultiLocations = element => {
 				for (const ii in locationData.doc) {
 					let doc = locationData.doc[ii];
 					let docLi = createHtmlElement({ tag: "li", className: "VisibleNameLi list" });
-					let checkbox = createHtmlElement({ tag: "input", value: locationData['id'] + '_' + doc['id'], name: "visitable_id[" + visitableCounter + "]", type: "checkbox", id: "doc" + doc['id'], className: "visitable" });
+					let checkbox = createHtmlElement({ tag: "input", value: doc['value'], name: "visitable_id[" + visitableCounter + "]", type: "checkbox", id: "doc" + doc['id'], className: "visitable" });
 					docLi.appendChild(checkbox);
 					let label = createHtmlElement({ tag: "label", className: "VisibleName", for: "doc" + doc['id'], innerText: doc['name'] + ' ( ' + doc.speciality + ' Specialities ) - ' + doc.phone })
 					docLi.appendChild(label);
@@ -453,7 +453,7 @@ let createMultiLocations = element => {
 				for (const iii in locationData.cip) {
 					let cip = locationData.cip[iii];
 					let cipLi = createHtmlElement({ tag: "li", className: "VisibleNameLi list" });
-					let checkbox = createHtmlElement({ tag: "input", value: locationData['id'] + '_' + cip['id'], name: "visitable_id[" + visitableCounter + "]", type: "checkbox", id: "cip" + cip['id'], className: "visitable" });
+					let checkbox = createHtmlElement({ tag: "input", value: cip['value'], name: "visitable_id[" + visitableCounter + "]", type: "checkbox", id: "cip" + cip['id'], className: "visitable" });
 					cipLi.appendChild(checkbox);
 					let label = createHtmlElement({ tag: "label", className: "VisibleName", for: "cip" + cip['id'], innerText: cip['name'] + ' ( ' + cip.associated_hospital + ' Hospital ) - ' + cip.phone })
 					cipLi.appendChild(label);
@@ -475,7 +475,7 @@ let createMultiLocations = element => {
 				for (const iii in locationData.chemist) {
 					let chemist = locationData.chemist[iii];
 					let chemistLi = createHtmlElement({ tag: "li", className: "VisibleNameLi list" });
-					let checkbox = createHtmlElement({ tag: "input", value: locationData['id'] + '_' + chemist['id'], name: "chemist_id[" + chemistCounter + "]", type: "checkbox", id: "chemist" + chemist['id'], className: "visitable" });
+					let checkbox = createHtmlElement({ tag: "input", value: chemist['value'], name: "chemist_id[" + chemistCounter + "]", type: "checkbox", id: "chemist" + chemist['id'], className: "visitable" });
 					chemistLi.appendChild(checkbox);
 					let label = createHtmlElement({ tag: "label", className: "VisibleName", for: "chemist" + chemist['id'], innerText: chemist['name'] + ' ( ' + chemist.contact_person + ' ) - ' + chemist.phone })
 					chemistLi.appendChild(label);
