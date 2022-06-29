@@ -353,6 +353,7 @@ function dashboardContent(mainContent){
                                         }
                                         else if(element12.visitables.length!=0 && element.field=='field work')
                                         {
+                                            alert('v');
                                             let LocationLi =createHtmlElement({tag:"li",className:"listheadinglist"});
                                             var label=createHtmlElement({tag:"label",innerText:"Location : ",className:"VisibleName",style:'text-transform: capitalize;'});
                                             LocationLi.appendChild(label);
