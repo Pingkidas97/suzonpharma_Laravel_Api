@@ -235,7 +235,7 @@ function dashboardContent(mainContent){
                         {
                             let cip=mainContent.cip[ii];
                             let docLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                                var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:cip.visitable_name+' - '+cip.dob});
+                                var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:cip.visitable_name+' - '+cip.dob.toLocaleDateString('en-IN',{month:'short',day:'2-digit',year:'numeric'})});
                                 docLi.appendChild(label);
                             visitabledocUL.appendChild(docLi);
                         }
