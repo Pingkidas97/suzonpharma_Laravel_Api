@@ -135,27 +135,27 @@ class PlanController extends Controller
                 if ($arr == null) {
                     continue;
                 }
-                foreach ($arr as $id) {
-                    $idArray = explode("_", $id);
-                    $location_id = $idArray[0];
-                    $chemist_id = $idArray[1];
-                    if (Location::find($location_id) == Null) {
-                        return response()->json([
-                            'message' => "The given data was invalid.",
-                            "errors" => [
-                                "location_id" => "Supplied Location Id is invalid"
-                            ]
-                        ], 422);
-                    }
-                    if (Chemist::find($chemist_id) == Null) {
-                        return response()->json([
-                            'message' => "The given data was invalid.",
-                            "errors" => [
-                                "location_id" => "Supplied Chemist is invalid"
-                            ]
-                        ], 422);
-                    }
+                // foreach ($arr as $id) {
+                $idArray = explode("_", $arr);
+                $location_id = $idArray[0];
+                $chemist_id = $idArray[1];
+                if (Location::find($location_id) == Null) {
+                    return response()->json([
+                        'message' => "The given data was invalid.",
+                        "errors" => [
+                            "location_id" => "Supplied Location Id is invalid"
+                        ]
+                    ], 422);
                 }
+                if (Chemist::find($chemist_id) == Null) {
+                    return response()->json([
+                        'message' => "The given data was invalid.",
+                        "errors" => [
+                            "location_id" => "Supplied Chemist is invalid"
+                        ]
+                    ], 422);
+                }
+                // }
             }
         }
 
