@@ -351,7 +351,7 @@ function dashboardContent(mainContent){
                                             fromLocationLi.appendChild(label);
                                             visitableULplan.appendChild(fromLocationLi);
                                         }
-                                        else if(element12.visitables.length>0)
+                                        else if(element12.visitables.length!=0 && element.field=='field work')
                                         {
                                             let LocationLi =createHtmlElement({tag:"li",className:"listheadinglist"});
                                             var label=createHtmlElement({tag:"label",innerText:"Location : ",className:"VisibleName",style:'text-transform: capitalize;'});
@@ -453,10 +453,10 @@ function dashboardContent(mainContent){
                                                         cipLi .appendChild(visitableUL);
                                                         outerULplanLocationDataUl .appendChild(cipLi );
                                                         planLocationLi.appendChild(outerULplanLocationDataUl );
-                                            }
+                                                }
                                             }
                                             outerULplanLocation .appendChild(planLocationLi);
-                                                visitableULplan.appendChild(outerULplanLocation );
+                                            visitableULplan.appendChild(outerULplanLocation );
                                         }
                                         else{
 
@@ -464,8 +464,7 @@ function dashboardContent(mainContent){
                                             var label=createHtmlElement({tag:"label",innerText:" Location : "+ element12.location_id , className : "VisibleName" ,style:'text-transform: capitalize;'});
                                             fromLocationLi.appendChild(label);
                                             visitableULplan.appendChild(fromLocationLi);
-                                        }
-                                        }
+                                            }
 
                                     }
                                 }
