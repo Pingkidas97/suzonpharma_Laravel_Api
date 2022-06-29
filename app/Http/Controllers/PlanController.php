@@ -52,7 +52,8 @@ class PlanController extends Controller
             "works" => Work::getPlanWorks(),
             "durations" => Utility::getDuration(),
             "content" => Utility::getFieldWorkDetails($fieldworks, $user),
-            "disabled" => $disabled,"permissions"=>$permissions
+            "disabled" => $disabled,
+            "permissions" => $permissions
         ], 201);
     }
 
@@ -106,27 +107,27 @@ class PlanController extends Controller
                 if ($arr == null) {
                     continue;
                 }
-                foreach ($arr as $id) {
-                    $idArray = explode("_", $id);
-                    $location_id = $idArray[0];
-                    $visitable_id = $idArray[1];
-                    if (Location::find($location_id) == Null) {
-                        return response()->json([
-                            'message' => "The given data was invalid.",
-                            "errors" => [
-                                "location_id" => "Supplied Location Id is invalid"
-                            ]
-                        ], 422);
-                    }
-                    if (Visitable::find($visitable_id) == Null) {
-                        return response()->json([
-                            'message' => "The given data was invalid.",
-                            "errors" => [
-                                "location_id" => "Supplied Doctor/Cip is invalid"
-                            ]
-                        ], 422);
-                    }
+                // foreach ($arr as $id) {
+                $idArray = explode("_", $arr);
+                $location_id = $idArray[0];
+                $visitable_id = $idArray[1];
+                if (Location::find($location_id) == Null) {
+                    return response()->json([
+                        'message' => "The given data was invalid.",
+                        "errors" => [
+                            "location_id" => "Supplied Location Id is invalid"
+                        ]
+                    ], 422);
                 }
+                if (Visitable::find($visitable_id) == Null) {
+                    return response()->json([
+                        'message' => "The given data was invalid.",
+                        "errors" => [
+                            "location_id" => "Supplied Doctor/Cip is invalid"
+                        ]
+                    ], 422);
+                }
+                // }
             }
         }
         if ($countchemist_id != 0) {
@@ -134,27 +135,27 @@ class PlanController extends Controller
                 if ($arr == null) {
                     continue;
                 }
-                foreach ($arr as $id) {
-                    $idArray = explode("_", $id);
-                    $location_id = $idArray[0];
-                    $chemist_id = $idArray[1];
-                    if (Location::find($location_id) == Null) {
-                        return response()->json([
-                            'message' => "The given data was invalid.",
-                            "errors" => [
-                                "location_id" => "Supplied Location Id is invalid"
-                            ]
-                        ], 422);
-                    }
-                    if (Chemist::find($chemist_id) == Null) {
-                        return response()->json([
-                            'message' => "The given data was invalid.",
-                            "errors" => [
-                                "location_id" => "Supplied Chemist is invalid"
-                            ]
-                        ], 422);
-                    }
+                // foreach ($arr as $id) {
+                $idArray = explode("_", $arr);
+                $location_id = $idArray[0];
+                $chemist_id = $idArray[1];
+                if (Location::find($location_id) == Null) {
+                    return response()->json([
+                        'message' => "The given data was invalid.",
+                        "errors" => [
+                            "location_id" => "Supplied Location Id is invalid"
+                        ]
+                    ], 422);
                 }
+                if (Chemist::find($chemist_id) == Null) {
+                    return response()->json([
+                        'message' => "The given data was invalid.",
+                        "errors" => [
+                            "location_id" => "Supplied Chemist is invalid"
+                        ]
+                    ], 422);
+                }
+                // }
             }
         }
 
@@ -169,10 +170,10 @@ class PlanController extends Controller
                 if ($visitable_id == null) {
                     continue;
                 }
-                foreach ($visitable_id as $vId) {
-                    $ids = explode("_", $vId);
-                    $visiableIds[$ids[0]][] = $ids[1];
-                }
+                // foreach ($visitable_id as $vId) {
+                $ids = explode("_", $visitable_id);
+                $visiableIds[$ids[0]][] = $ids[1];
+                // }
             }
         }
         $chemistIds = array();
@@ -181,10 +182,10 @@ class PlanController extends Controller
                 if ($chemist_id == null) {
                     continue;
                 }
-                foreach ($chemist_id as $cId) {
-                    $ids = explode("_", $cId);
-                    $chemistIds[$ids[0]][] = $ids[1];
-                }
+                // foreach ($chemist_id as $cId) {
+                $ids = explode("_", $chemist_id);
+                $chemistIds[$ids[0]][] = $ids[1];
+                // }
             }
         }
         $locationIds = collect($visiableIds)->keys()
