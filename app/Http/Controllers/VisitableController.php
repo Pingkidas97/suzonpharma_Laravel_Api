@@ -121,4 +121,13 @@ class VisitableController extends Controller
         $responseArray["locations"] = $locs;
         return response()->json($responseArray, 200);
     }
+
+   public function showAllCategories()
+   {
+    $responseArray["categories"] = VisitableCategory::all([
+        "id",
+        "name"
+    ]);
+    return response()->json($responseArray, 200);
+   }
 }

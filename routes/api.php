@@ -209,6 +209,8 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
             Route::post('/changePassword',[EmployeeApiController::class,'changePasswordEmployee'])->name("employee.employee.changePassword");
 
         });
+
+        Route::get('showAllCategories',[VisitableController::class,'showAllCategories'])->name("employee.showAllCategories");
         // EMPLOYEE LOGOUT
         Route::post('logout',[EmployeeApiController::class,'logout'])->name("employee.logout");
         Route::get("dashboard", [EmployeeApiController::class,'dashboard'])->name("employee.dashboard");
