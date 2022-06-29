@@ -170,10 +170,10 @@ class PlanController extends Controller
                 if ($visitable_id == null) {
                     continue;
                 }
-                foreach ($visitable_id as $vId) {
-                    $ids = explode("_", $vId);
-                    $visiableIds[$ids[0]][] = $ids[1];
-                }
+                // foreach ($visitable_id as $vId) {
+                $ids = explode("_", $visitable_id);
+                $visiableIds[$ids[0]][] = $ids[1];
+                // }
             }
         }
         $chemistIds = array();
@@ -182,10 +182,10 @@ class PlanController extends Controller
                 if ($chemist_id == null) {
                     continue;
                 }
-                foreach ($chemist_id as $cId) {
-                    $ids = explode("_", $cId);
-                    $chemistIds[$ids[0]][] = $ids[1];
-                }
+                // foreach ($chemist_id as $cId) {
+                $ids = explode("_", $chemist_id);
+                $chemistIds[$ids[0]][] = $ids[1];
+                // }
             }
         }
         $locationIds = collect($visiableIds)->keys()
