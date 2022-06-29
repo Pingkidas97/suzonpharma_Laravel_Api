@@ -370,8 +370,7 @@ function dashboardContent(mainContent){
                                                     gridDivplanLocation.appendChild(img);
                                                 planLocationLi.appendChild(gridDivplanLocation );
 
-                                                // initialiseHideShowDashboardPlanLocation();
-                                                initialiseHideShowDashboard(gridDivplanLocation);
+                                                initialiseHideShowDashboardPlanLocation(gridDivplanLocation);
                                                 let outerULplanLocationDataUl =createHtmlElement({tag:"ul"});
 
 
@@ -524,10 +523,10 @@ initialiseHideShowDashboard=(element)=>{
         }
     });
 }
-initialiseHideShowDashboardPlanLocation=()=>{
-document.querySelectorAll(".locationLi").forEach(element => {
+initialiseHideShowDashboardPlanLocation=(element)=>{
+// document.querySelectorAll(".locationLi").forEach(element => {
         element.addEventListener('click',function(evt){
-            button_area = evt.currentTarget;
+            button_area = evt.currentTarget.parentNode;
             if(button_area.classList.contains('show')){
                 button_area.classList.remove('show');
             }else{
@@ -537,5 +536,4 @@ document.querySelectorAll(".locationLi").forEach(element => {
                 button_area.classList.add('show');
             }
         });
-    });
 }
