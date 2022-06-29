@@ -206,7 +206,7 @@ function dashboardContent(mainContent){
                 gridDiv.appendChild(img);
                 dobLi.appendChild(gridDiv);
 
-                initialiseHideShowDashboard(dobLi);
+                initialiseHideShowDashboard(gridDiv);
 
                 let visitableUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
                 if(mainContent.doctor.length>0){
@@ -257,7 +257,7 @@ function dashboardContent(mainContent){
             gridDivanni.appendChild(img);
             annLi.appendChild(gridDivanni);
 
-            initialiseHideShowDashboard(annLi);
+            initialiseHideShowDashboard(gridDivanni);
 
             let visitableULanni =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
                 if(mainContent.doctorAnn.length>0)
@@ -296,12 +296,23 @@ function dashboardContent(mainContent){
                         docLi.appendChild(visitabledocUL);
                         annLi.appendChild(visitableULanni);
                 }
+                if(mainContent.cipAnn.length==0 && mainContent.doctorAnn.length==0)
+                {
+
+                    let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+                        let workLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+                        var label=createHtmlElement({tag:"label",innerText:"No Anniversray For This Week",className:"VisibleName",style:'text-transform: capitalize;margin: 2em auto;'});
+
+                        workLi.appendChild(label);
+                        visitableULplan.appendChild(workLi);
+                        annLi.appendChild(visitableULplan);
+                }
+
             outerULanni.appendChild(annLi);
             right_section.appendChild(outerULanni);
 
 
             //plan
-
             let outerULplan =createHtmlElement({tag:"ul"});
                 let planLi =createHtmlElement({tag:"li",className:"planLi list breadcrumbs",style:'color:#f2f2f2'});
                 	let gridDivplan =createHtmlElement({tag:"div",className:"grid"});
@@ -313,146 +324,160 @@ function dashboardContent(mainContent){
                 	gridDivplan.appendChild(img);
                 planLi.appendChild(gridDivplan);
 
-                initialiseHideShowDashboard(planLi);
-                for (const key in mainContent.planDashboard) {
-                    if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
-                        const element = mainContent.planDashboard[key];
-                        let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+                initialiseHideShowDashboard(gridDivplan);
+                if(mainContent.planDashboard.length>0){
+                    for (const key in mainContent.planDashboard) {
+                        if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
+                            const element = mainContent.planDashboard[key];
+                            let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
 
-                            let workLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var label=createHtmlElement({tag:"label",innerText:"Work Type : "+ element.field,className:"VisibleName",style:'text-transform: capitalize;'});
-                            workLi.appendChild(label);
-                            visitableULplan.appendChild(workLi);
+                                let workLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+                                var label=createHtmlElement({tag:"label",innerText:"Work Type : "+ element.field,className:"VisibleName",style:'text-transform: capitalize;'});
+                                workLi.appendChild(label);
+                                visitableULplan.appendChild(workLi);
 
-                            let durationLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var label=createHtmlElement({tag:"label",innerText:"Duration : "+element.duration,className:"VisibleName",style:'text-transform: capitalize;'});
-                            durationLi.appendChild(label);
-                            visitableULplan.appendChild(durationLi);
+                                let durationLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+                                var label=createHtmlElement({tag:"label",innerText:"Duration : "+element.duration,className:"VisibleName",style:'text-transform: capitalize;'});
+                                durationLi.appendChild(label);
+                                visitableULplan.appendChild(durationLi);
 
-                            for (const key in element.locplan) {
-                                if (Object.hasOwnProperty.call(element.locplan, key)) {
-                                    const element12 = element.locplan[key];
-                                    if(element12.transit!=undefined)
-                                    {                                    
-                                    	let fromLocationLi=createHtmlElement({tag:"li",className:"listheadinglist"});
-		                        var label=createHtmlElement({tag:"label",innerText:element12.transit+" Location : "+ element12.location_id , className : "VisibleName" ,style:'text-transform: capitalize;'});
-		                            fromLocationLi.appendChild(label);
-		                            visitableULplan.appendChild(fromLocationLi);                                        
-                                    }
-                                    else if(element.field="field work")
-                                    {
-                                        let LocationLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                                        var label=createHtmlElement({tag:"label",innerText:"Location : ",className:"VisibleName",style:'text-transform: capitalize;'});
-                                        LocationLi.appendChild(label);
-                                        visitableULplan.appendChild(LocationLi);
-
-
-                                         let outerULplanLocation =createHtmlElement({tag:"ul",style:'padding-bottom:3px;'});
-                                         	let planLocationLi =createHtmlElement({tag:"li",className:"locationLi list"});
-                                         		let gridDivplanLocation =createHtmlElement({tag:"div",className:"grid"});
-                                         			var firstdiv=createHtmlElement({tag:"div",});
-                                         				var label=createHtmlElement({tag:"label",innerText:element12.location_id, className : "listheadingtag" ,style:'text-transform: capitalize;'});
-                                         			firstdiv.appendChild(label);
-                                         		gridDivplanLocation.appendChild(firstdiv);
-                                         			var img=createHtmlElement({tag:"span",className:'downArrow'});
-                                         		gridDivplanLocation.appendChild(img);
-                                         	planLocationLi.appendChild(gridDivplanLocation );
-                                         	
-                                         	initialiseHideShowDashboardPlanLocation();
-                                         	let outerULplanLocationDataUl =createHtmlElement({tag:"ul"});
-                                        	
-
-
-                                         //var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
-                                         //right_section.appendChild(span);
-
-                                        if(element12.visitables.length!=0){
-                                            var docs=[];
-                                            var cips=[];
-                                            var chemists=[];
-                                            for (const key in element12.visitables) {
-                                                if (Object.hasOwnProperty.call(element12.visitables, key)) {
-                                                    const element13 = element12.visitables[key];
-                                                    var table=element13.class;
-                                                    if(table.indexOf('Chemist')!=-1){
-                                                            chemists.push(element13.id);
-                                                    }
-                                                    if(table.indexOf('Cip')!=-1){
-                                                        cips.push(element13.id);
-                                                    }
-                                                    if(table.indexOf('Doctor')!=-1){
-                                                        docs.push(element13.id);
-                                                    }
-
-                                                }
-                                            }
-                                            
-                                            if(cips.length>0)
-                                            {
-                                            const cip = Object.assign({}, cips);
-                                                let cipLi =createHtmlElement({tag:"li",className:"headingLi"});
-			                        var label=createHtmlElement({tag:"label",innerText:'Cip(s) : ',className:"listheadingtag"});
-			                        cipLi .appendChild(label);
-			                        outerULplanLocationDataUl .appendChild(cipLi );
-			                        let visitableUL =createHtmlElement({tag:"ul"});
-			                            for (const ii in cip)
-			                            {
-			                                let nameLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-			                                    var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:cip[ii]});
-			                                    nameLi .appendChild(label);
-			                                visitableUL.appendChild(nameLi );
-			                            }
-			                        cipLi .appendChild(visitableUL);
-			                        outerULplanLocationDataUl .appendChild(cipLi );
-			                        planLocationLi.appendChild(outerULplanLocationDataUl );
-					    }	
-					    if(docs.length>0){
-                                            const doc= Object.assign({}, docs);
-                                                let cipLi =createHtmlElement({tag:"li",className:"headingLi"});
-			                        var label=createHtmlElement({tag:"label",innerText:'Doctor(s) : ',className:"listheadingtag"});
-			                        cipLi .appendChild(label);
-			                        outerULplanLocationDataUl .appendChild(cipLi );
-			                        let visitableUL =createHtmlElement({tag:"ul"});
-			                            for (const ii in doc)
-			                            {
-			                                let nameLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-			                                    var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:doc[ii]});
-			                                    nameLi .appendChild(label);
-			                                visitableUL.appendChild(nameLi );
-			                            }
-			                        cipLi .appendChild(visitableUL);
-			                        outerULplanLocationDataUl .appendChild(cipLi );
-			                        planLocationLi.appendChild(outerULplanLocationDataUl );
-					    }	
-					    if(chemists.length>0){
-                                            const chemist= Object.assign({}, chemists);
-                                                let cipLi =createHtmlElement({tag:"li",className:"headingLi"});
-			                        var label=createHtmlElement({tag:"label",innerText:'Chemist(s) : ',className:"listheadingtag"});
-			                        cipLi .appendChild(label);
-			                        outerULplanLocationDataUl .appendChild(cipLi );
-			                        let visitableUL =createHtmlElement({tag:"ul"});
-			                            for (const ii in chemist)
-			                            {
-			                                let nameLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-			                                    var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:chemist[ii]});
-			                                    nameLi .appendChild(label);
-			                                visitableUL.appendChild(nameLi );
-			                            }
-			                        cipLi .appendChild(visitableUL);
-			                        outerULplanLocationDataUl .appendChild(cipLi );
-			                        planLocationLi.appendChild(outerULplanLocationDataUl );
-					    }	
+                                for (const key in element.locplan) {
+                                    if (Object.hasOwnProperty.call(element.locplan, key)) {
+                                        const element12 = element.locplan[key];
+                                        if(element12.transit!=undefined)
+                                        {
+                                            let fromLocationLi=createHtmlElement({tag:"li",className:"listheadinglist"});
+                                    var label=createHtmlElement({tag:"label",innerText:element12.transit+" Location : "+ element12.location_id , className : "VisibleName" ,style:'text-transform: capitalize;'});
+                                        fromLocationLi.appendChild(label);
+                                        visitableULplan.appendChild(fromLocationLi);
                                         }
-                                        outerULplanLocation .appendChild(planLocationLi);
-					visitableULplan.appendChild(outerULplanLocation );
+                                        else if(element.field="field work")
+                                        {
+                                            let LocationLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+                                            var label=createHtmlElement({tag:"label",innerText:"Location : ",className:"VisibleName",style:'text-transform: capitalize;'});
+                                            LocationLi.appendChild(label);
+                                            visitableULplan.appendChild(LocationLi);
+
+
+                                            let outerULplanLocation =createHtmlElement({tag:"ul",style:'padding-bottom:3px;'});
+                                                let planLocationLi =createHtmlElement({tag:"li",className:"locationLi list"});
+                                                    let gridDivplanLocation =createHtmlElement({tag:"div",className:"grid"});
+                                                        var firstdiv=createHtmlElement({tag:"div",});
+                                                            var label=createHtmlElement({tag:"label",innerText:element12.location_id, className : "listheadingtag" ,style:'text-transform: capitalize;'});
+                                                        firstdiv.appendChild(label);
+                                                    gridDivplanLocation.appendChild(firstdiv);
+                                                        var img=createHtmlElement({tag:"span",className:'downArrow'});
+                                                    gridDivplanLocation.appendChild(img);
+                                                planLocationLi.appendChild(gridDivplanLocation );
+
+                                                // initialiseHideShowDashboardPlanLocation();
+                                                initialiseHideShowDashboard(gridDivplanLocation);
+                                                let outerULplanLocationDataUl =createHtmlElement({tag:"ul"});
+
+
+
+                                            //var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
+                                            //right_section.appendChild(span);
+
+                                            if(element12.visitables.length!=0){
+                                                var docs=[];
+                                                var cips=[];
+                                                var chemists=[];
+                                                for (const key in element12.visitables) {
+                                                    if (Object.hasOwnProperty.call(element12.visitables, key)) {
+                                                        const element13 = element12.visitables[key];
+                                                        var table=element13.class;
+                                                        if(table.indexOf('Chemist')!=-1){
+                                                                chemists.push(element13.id);
+                                                        }
+                                                        if(table.indexOf('Cip')!=-1){
+                                                            cips.push(element13.id);
+                                                        }
+                                                        if(table.indexOf('Doctor')!=-1){
+                                                            docs.push(element13.id);
+                                                        }
+
+                                                    }
+                                                }
+
+                                                if(cips.length>0)
+                                                {
+                                                const cip = Object.assign({}, cips);
+                                                    let cipLi =createHtmlElement({tag:"li",className:"headingLi"});
+                                                    var label=createHtmlElement({tag:"label",innerText:'Cip(s) : ',className:"listheadingtag"});
+                                                    cipLi .appendChild(label);
+                                                    outerULplanLocationDataUl .appendChild(cipLi );
+                                                    let visitableUL =createHtmlElement({tag:"ul"});
+                                                        for (const ii in cip)
+                                                        {
+                                                            let nameLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+                                                                var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:cip[ii]});
+                                                                nameLi .appendChild(label);
+                                                            visitableUL.appendChild(nameLi );
+                                                        }
+                                                    cipLi .appendChild(visitableUL);
+                                                    outerULplanLocationDataUl .appendChild(cipLi );
+                                                    planLocationLi.appendChild(outerULplanLocationDataUl );
+                                                }
+                                                if(docs.length>0){
+                                                const doc= Object.assign({}, docs);
+                                                    let cipLi =createHtmlElement({tag:"li",className:"headingLi"});
+                                                    var label=createHtmlElement({tag:"label",innerText:'Doctor(s) : ',className:"listheadingtag"});
+                                                    cipLi .appendChild(label);
+                                                    outerULplanLocationDataUl .appendChild(cipLi );
+                                                    let visitableUL =createHtmlElement({tag:"ul"});
+                                                        for (const ii in doc)
+                                                        {
+                                                            let nameLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+                                                                var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:doc[ii]});
+                                                                nameLi .appendChild(label);
+                                                            visitableUL.appendChild(nameLi );
+                                                        }
+                                                    cipLi .appendChild(visitableUL);
+                                                    outerULplanLocationDataUl .appendChild(cipLi );
+                                                    planLocationLi.appendChild(outerULplanLocationDataUl );
+                                                }
+                                                if(chemists.length>0){
+                                                const chemist= Object.assign({}, chemists);
+                                                    let cipLi =createHtmlElement({tag:"li",className:"headingLi"});
+                                                        var label=createHtmlElement({tag:"label",innerText:'Chemist(s) : ',className:"listheadingtag"});
+                                                        cipLi .appendChild(label);
+                                                        outerULplanLocationDataUl .appendChild(cipLi );
+                                                        let visitableUL =createHtmlElement({tag:"ul"});
+                                                            for (const ii in chemist)
+                                                            {
+                                                                let nameLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+                                                                    var label=createHtmlElement({tag:"label",className:"VisibleName",innerText:chemist[ii]});
+                                                                    nameLi .appendChild(label);
+                                                                visitableUL.appendChild(nameLi );
+                                                            }
+                                                        cipLi .appendChild(visitableUL);
+                                                        outerULplanLocationDataUl .appendChild(cipLi );
+                                                        planLocationLi.appendChild(outerULplanLocationDataUl );
+                                            }
+                                            }
+                                            outerULplanLocation .appendChild(planLocationLi);
+                        visitableULplan.appendChild(outerULplanLocation );
+                                        }
+
                                     }
-
                                 }
-                            }
 
-                        planLi.appendChild(visitableULplan);
+                            planLi.appendChild(visitableULplan);
+                        }
                     }
                 }
+                else{
+
+                    let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+                        let workLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+                        var label=createHtmlElement({tag:"label",innerText:"No Plan For Today",className:"VisibleName",style:'text-transform: capitalize;margin: 2em auto;'});
+
+                        workLi.appendChild(label);
+                        visitableULplan.appendChild(workLi);
+                        planLi.appendChild(visitableULplan);
+                }
+
             outerULplan.appendChild(planLi);
             right_section.appendChild(outerULplan);
 
@@ -491,7 +516,7 @@ function showChangePasswordFormData(mainContent)
 
 initialiseHideShowDashboard=(element)=>{
     element.addEventListener('click',function(evt){
-        button_area = evt.currentTarget;
+        button_area = evt.currentTarget.parentNode;
         if(button_area.classList.contains('show')){
             button_area.classList.remove('show');
         }else{
