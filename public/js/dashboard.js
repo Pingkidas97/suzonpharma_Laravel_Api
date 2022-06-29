@@ -515,7 +515,7 @@ function showChangePasswordFormData(mainContent)
 
 initialiseHideShowDashboard=(element)=>{
     element.addEventListener('click',function(evt){
-        button_area = evt.currentTarget;
+        button_area = evt.currentTarget.parentNode;
         if(button_area.classList.contains('show')){
             button_area.classList.remove('show');
         }else{
