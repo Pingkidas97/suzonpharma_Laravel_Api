@@ -149,7 +149,7 @@ a:hover #LogoutIcon {
     grid-column: 2 / 3;
 }
 
-.locationLi.show > .grid >.downArrow {
+.locationLi.show > .grid >.downArrow ,.dobLi.show > .grid >.downArrow,.planLi.show > .grid >.downArrow,.annLi.show > .grid >.downArrow{
 	background: url(../image/upArrow.svg) no-repeat;
 }
 
