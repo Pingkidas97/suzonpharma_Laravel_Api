@@ -351,9 +351,9 @@ function dashboardContent(mainContent){
                                             fromLocationLi.appendChild(label);
                                             visitableULplan.appendChild(fromLocationLi);
                                         }
-                                        else if(element12.visitables.length!=0 && element.field=='field work')
+                                        else if(element12.visitables.length!=0 )
                                         {
-                                            alert('v');
+
                                             let LocationLi =createHtmlElement({tag:"li",className:"listheadinglist"});
                                             var label=createHtmlElement({tag:"label",innerText:"Location : ",className:"VisibleName",style:'text-transform: capitalize;'});
                                             LocationLi.appendChild(label);
@@ -379,7 +379,7 @@ function dashboardContent(mainContent){
                                             //var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
                                             //right_section.appendChild(span);
 
-                                            if(element12.visitables.length!=0){
+                                            // if(element12.visitables.length!=0){
                                                 var docs=[];
                                                 var cips=[];
                                                 var chemists=[];
@@ -455,7 +455,7 @@ function dashboardContent(mainContent){
                                                         outerULplanLocationDataUl .appendChild(cipLi );
                                                         planLocationLi.appendChild(outerULplanLocationDataUl );
                                                 }
-                                            }
+                                            // }
                                             outerULplanLocation .appendChild(planLocationLi);
                                             visitableULplan.appendChild(outerULplanLocation );
                                         }
