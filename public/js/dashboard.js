@@ -370,7 +370,8 @@ function dashboardContent(mainContent){
                                                     gridDivplanLocation.appendChild(img);
                                                 planLocationLi.appendChild(gridDivplanLocation );
 
-                                                initialiseHideShowDashboardPlanLocation();
+                                                // initialiseHideShowDashboardPlanLocation();
+                                                initialiseHideShowDashboard(gridDivplanLocation);
                                                 let outerULplanLocationDataUl =createHtmlElement({tag:"ul"});
 
 
