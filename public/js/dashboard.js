@@ -457,7 +457,7 @@ function dashboardContent(mainContent){
                 else{
 
                     let visitableULplan =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
-                        let workLi =createHtmlElement({tag:"li",className:"listheadinglist",style='padding:10px,text-align:center;'});
+                        let workLi =createHtmlElement({tag:"li",className:"listheadinglist",style:'padding:10px,text-align:center;'});
                         var label=createHtmlElement({tag:"label",innerText:"No Plan For Today",className:"VisibleName",style:'text-transform: capitalize;'});
 
                         workLi.appendChild(label);
