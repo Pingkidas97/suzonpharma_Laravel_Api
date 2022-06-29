@@ -347,11 +347,11 @@ function dashboardContent(mainContent){
                                         if(element12.transit!=undefined)
                                         {
                                             let fromLocationLi=createHtmlElement({tag:"li",className:"listheadinglist"});
-                                    var label=createHtmlElement({tag:"label",innerText:element12.transit+" Location : "+ element12.location_id , className : "VisibleName" ,style:'text-transform: capitalize;'});
-                                        fromLocationLi.appendChild(label);
-                                        visitableULplan.appendChild(fromLocationLi);
+                                            var label=createHtmlElement({tag:"label",innerText:element12.transit+" Location : "+ element12.location_id , className : "VisibleName" ,style:'text-transform: capitalize;'});
+                                            fromLocationLi.appendChild(label);
+                                            visitableULplan.appendChild(fromLocationLi);
                                         }
-                                        else if(element.field="field work")
+                                        else if(element12.visitables.length!=0)
                                         {
                                             let LocationLi =createHtmlElement({tag:"li",className:"listheadinglist"});
                                             var label=createHtmlElement({tag:"label",innerText:"Location : ",className:"VisibleName",style:'text-transform: capitalize;'});
@@ -457,6 +457,13 @@ function dashboardContent(mainContent){
                                             }
                                             outerULplanLocation .appendChild(planLocationLi);
                         visitableULplan.appendChild(outerULplanLocation );
+                                        }else{
+
+                                            let fromLocationLi=createHtmlElement({tag:"li",className:"listheadinglist"});
+                                            var label=createHtmlElement({tag:"label",innerText:" Location : "+ element12.location_id , className : "VisibleName" ,style:'text-transform: capitalize;'});
+                                            fromLocationLi.appendChild(label);
+                                            visitableULplan.appendChild(fromLocationLi);
+                                        }
                                         }
 
                                     }
