@@ -586,7 +586,7 @@ class EmployeeApiController extends Controller
             'date'=>$showDate,
             'sd'=>$startDate,
             "url" => route("employee.dashboard"),
-            'monthnumber'=>$monthnumber
+            'monthnumber'=>str_pad($monthnumber, 2, '0', STR_PAD_LEFT)
         ]);
     }
 
