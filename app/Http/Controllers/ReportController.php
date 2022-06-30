@@ -110,6 +110,7 @@ class ReportController extends Controller
             $employees = $user->getAllEmployees();
             $employeeArray["selected"] = $selectedEmployee ?? $user->id;
         }
+        dd($employees);
         foreach ($employees as $employee) {
             $employeeArray[$employee->id] = $employee->name."(" . $employee->headQuarter->name . ")";
         }
