@@ -543,16 +543,15 @@ class EmployeeApiController extends Controller
         $day = $carbon->day;
         $firstday = $carbon->subDays($day - 1)->dayOfWeekIso;
         $totalDay = $carbon->daysInMonth;
-        $startDate='';
+        $startDate=Carbon::now();
         $showDate='';
         if($date==null)
         {
             $showDate=date_format(Carbon::now(),"d-M,Y");
-            $startDate=Carbon::now();
+
         }
         else{
-            $showDate=$date;
-            $startDate=$date;
+            $showDate=Carbon::createFromFormat("Y-m-d",$date)->format("d-M, Y");
         }
 
         $endDate=Carbon::now()->addDays(7);
@@ -569,7 +568,7 @@ class EmployeeApiController extends Controller
         ->where('user_id','=', $user->id)
         ->orderBy('ann_daymonth')
         ->get();
-        $plan_details=Plan::where('plan_date',$startDate->toDateString())
+        $plan_details=Plan::where('plan_date',$date->toDateString())
         ->where('employee_id','=', $user->id)
         ->get();
         $planDashboard=[];
