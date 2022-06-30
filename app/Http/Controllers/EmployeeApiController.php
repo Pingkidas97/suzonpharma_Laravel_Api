@@ -583,7 +583,8 @@ class EmployeeApiController extends Controller
             'doctorAnn'=>$visitableAnni->where('type','=','doctor')->values()->toArray(),
             'cipAnn'=>$visitableAnni->where('type','=','cip')->values()->toArray(),
             'planDashboard'=>$planDashboard,
-            'date'=>$showDate
+            'date'=>$showDate,
+            'sd'=>$startDate
         ]);
     }
 
@@ -597,9 +598,13 @@ class EmployeeApiController extends Controller
         return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->addMonth());
     }
 
-    public function dashboard()
+    public function dashboard(Request $request,$date=null)
     {
-        $carbon = new Carbon();
+        if($date==null)
+        {
+            $carbon = new Carbon();
+        }
+
 
         return $this->getcalenderDetails($carbon);
     }
