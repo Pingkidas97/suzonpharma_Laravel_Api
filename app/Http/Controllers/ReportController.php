@@ -111,10 +111,8 @@ class ReportController extends Controller
             $employeeArray["selected"] = $selectedEmployee ?? $user->id;
         }
         foreach ($employees as $employee) {
-        dump($employee);
-            $employeeArray[$employee->id] = $employee->name."(" . $employee->headQuarter->name . ")";
+            $employeeArray[$employee->id] = $employee->name."(" . $employee->headQuarter->first()->name . ")";
         }
-        dd("end");
         $employeesArray["employees"] = $employeeArray;
         // return response()->json(["employees"=>$employeeArray]);
         return $employeesArray;
