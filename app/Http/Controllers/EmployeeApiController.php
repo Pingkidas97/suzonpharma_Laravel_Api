@@ -606,7 +606,9 @@ class EmployeeApiController extends Controller
         {
             $carbon = new Carbon();
         }
-
+        else{
+            $date=$carbon;
+        }
 
         return $this->getcalenderDetails($carbon);
     }
