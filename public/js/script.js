@@ -688,7 +688,7 @@ cretePagination = response =>{
     let paginationSection = createHtmlElement({tag:"section",id:"Pagination"});
     let a = createHtmlElement({tag:"a",className:"pagination_button"});
     a.innerText = "First";
-    if(response.pagination.firstPage != undefined){
+    if(response.pagination!=undefined && response.pagination.firstPage != undefined){
         a.dataset.url = response.pagination.firstPage.url;
         a.addEventListener("click", paginationClicked)
         a.classList.add("clickable");
