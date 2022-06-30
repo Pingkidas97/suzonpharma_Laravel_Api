@@ -213,7 +213,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
         Route::get('showAllCategories',[VisitableController::class,'showAllCategories'])->name("employee.showAllCategories");
         // EMPLOYEE LOGOUT
         Route::post('logout',[EmployeeApiController::class,'logout'])->name("employee.logout");
-        Route::get("dashboard/{date}", [EmployeeApiController::class,'dashboard'])->name("employee.dashboard");
+        Route::get("dashboard/{date?}", [EmployeeApiController::class,'dashboard'])->name("employee.dashboard");
 
         Route::get('dashboardpreCalender/{monthYear}',[EmployeeApiController::class,'showPreviousCalender'])->name("employee.dashboard.showPreviousCalender");
 
