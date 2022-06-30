@@ -537,7 +537,7 @@ class EmployeeApiController extends Controller
     private function getcalenderDetails($carbon)
     {
         $user = Auth::user();
-        $year = $carbon->year;
+        $monthnumber = $carbon->month;
         $month = $carbon->englishMonth;
         $year = $carbon->year;
         $day = $carbon->day;
@@ -584,7 +584,9 @@ class EmployeeApiController extends Controller
             'cipAnn'=>$visitableAnni->where('type','=','cip')->values()->toArray(),
             'planDashboard'=>$planDashboard,
             'date'=>$showDate,
-            'sd'=>$startDate
+            'sd'=>$startDate,
+            "url" => route("employee.dashboard"),
+            'monthnumber'=>$monthnumber
         ]);
     }
 

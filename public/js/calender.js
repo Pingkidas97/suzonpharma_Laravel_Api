@@ -177,7 +177,10 @@ function initialiseCalender(mainContent)
                 td.classList.add('currentday');
             }
 
-
+            if(mainContent.type=='dashboard'){
+                td.dataset.url=mainContent.url+'/'+mainContent.year+'-'+ ;
+                td.classList.add("editPlan");
+            }
             td.innerText=showDate;
             tr.appendChild(td);
             if (showDate!='' && showDate<=totalNoDay) {
