@@ -178,7 +178,13 @@ function initialiseCalender(mainContent)
             }
 
             if(mainContent.type=='dashboard'){
-                td.dataset.url=mainContent.url+'/'+mainContent.year+'-'+mainContent.monthnumber+'-'+ showDate;
+                if(showDate<10){
+                    day='0'+showDate;
+                }
+                else{
+                    day=showDate;
+                }
+                td.dataset.url=mainContent.url+'/'+mainContent.year+'-'+mainContent.monthnumber+'-'+ day;
                 td.classList.add("editPlan");
                 editForm();
             }
