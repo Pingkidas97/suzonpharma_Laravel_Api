@@ -180,6 +180,7 @@ function initialiseCalender(mainContent)
             if(mainContent.type=='dashboard'){
                 td.dataset.url=mainContent.url+'/'+mainContent.year+'-'+mainContent.monthnumber+'-'+ showDate;
                 td.classList.add("editPlan");
+                editForm();
             }
             td.innerText=showDate;
             tr.appendChild(td);
