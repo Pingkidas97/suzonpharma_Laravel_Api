@@ -178,7 +178,7 @@ function initialiseCalender(mainContent)
             }
 
             if(mainContent.type=='dashboard'){
-                td.dataset.url=mainContent.url+'/'+mainContent.year+'-'+ ;
+                td.dataset.url=mainContent.url+'/'+mainContent.year+'-'+mainContent.monthnumber+'-'+ showDate;
                 td.classList.add("editPlan");
             }
             td.innerText=showDate;
