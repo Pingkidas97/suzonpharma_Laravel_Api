@@ -696,7 +696,7 @@ cretePagination = response =>{
     paginationSection.appendChild(a);
     a = createHtmlElement({tag:"a",className:"pagination_button"});
     a.innerText = "Previous";
-    if(response.pagination.previousPage !== undefined){
+    if(response.pagination!=undefined && response.pagination.previousPage !== undefined){
         a.dataset.url = response.pagination.previousPage.url;
         a.addEventListener("click", paginationClicked)
         a.classList.add("clickable");
