@@ -685,10 +685,13 @@ initialiseMenubar =()=>{
 }
 
 cretePagination = response =>{
+    if(response.pagination==undefined){
+        return createHtmlElement({tag:"span"});
+    }
     let paginationSection = createHtmlElement({tag:"section",id:"Pagination"});
     let a = createHtmlElement({tag:"a",className:"pagination_button"});
     a.innerText = "First";
-    if(response.pagination!=undefined && response.pagination.firstPage != undefined){
+    if(response.pagination.firstPage != undefined){
         a.dataset.url = response.pagination.firstPage.url;
         a.addEventListener("click", paginationClicked)
         a.classList.add("clickable");
@@ -696,7 +699,7 @@ cretePagination = response =>{
     paginationSection.appendChild(a);
     a = createHtmlElement({tag:"a",className:"pagination_button"});
     a.innerText = "Previous";
-    if(response.pagination!=undefined && response.pagination.previousPage !== undefined){
+    if( response.pagination.previousPage !== undefined){
         a.dataset.url = response.pagination.previousPage.url;
         a.addEventListener("click", paginationClicked)
         a.classList.add("clickable");
