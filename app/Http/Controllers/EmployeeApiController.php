@@ -570,7 +570,7 @@ class EmployeeApiController extends Controller
         ->orderBy('ann_daymonth')
         ->get();
 
-        $plan_details=Plan::where('plan_date',$plan_date->toDateString())
+        $plan_details=Plan::where('plan_date',$plan_date())
         ->where('employee_id','=', $user->id)
         ->get();
         $planDashboard=[];
