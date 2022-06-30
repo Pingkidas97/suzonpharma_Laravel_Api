@@ -543,15 +543,18 @@ class EmployeeApiController extends Controller
         $day = $carbon->day;
         $firstday = $carbon->subDays($day - 1)->dayOfWeekIso;
         $totalDay = $carbon->daysInMonth;
+        $startDate='';
         $showDate='';
         if($date==null)
         {
             $showDate=date_format(Carbon::now(),"d-M,Y");
+            $startDate=Carbon::now();
         }
         else{
             $showDate=$date;
+            $startDate=$date;
         }
-        $startDate=Carbon::now();
+
         $endDate=Carbon::now()->addDays(7);
         $visitableDob=DB::table('dashboard_informations')
         ->select('visitable_name','type','dob')
