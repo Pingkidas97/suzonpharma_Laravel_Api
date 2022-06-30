@@ -1,5 +1,5 @@
 function showReportTable(mainContent) {
-	console.log(mainContent);
+	// console.log(mainContent);
 
 	var header = createHtmlElement({ tag: "header", className: 'mainHeader' });
 	var div = createHtmlElement({ tag: "div", className: 'breadcrumbs' });
