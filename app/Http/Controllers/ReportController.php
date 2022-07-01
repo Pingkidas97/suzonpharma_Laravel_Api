@@ -106,13 +106,20 @@ class ReportController extends Controller
         if (get_class($user) == User::class) {
             $employees = Employee::all();
             $employeeArray["selected"] = $selectedEmployee;
+            $url = "admin.report.show";
         } else {
             $employees = $user->getAllEmployees();
             $employeeArray["selected"] = $selectedEmployee ?? $user->id;
+            $url = "employee.report.show";
         }
+        // $emps = collect();
         foreach ($employees as $employee) {
-            $employeeArray[$employee->id] = $employee->name."(" . $employee->headQuarter->first()->name . ")";
+            $employeeArray[$employee->id] = $employee->getRequiredDataForViewReport($url);
+            // $emps = $emps->concat([
+            //     $emp->getRequiredData($editUrl, $statusUrl, $lastno)
+            // ]);
         }
+        // $employeeArray[$employee->id]
         $employeesArray["employees"] = $employeeArray;
         // return response()->json(["employees"=>$employeeArray]);
         return $employeesArray;
