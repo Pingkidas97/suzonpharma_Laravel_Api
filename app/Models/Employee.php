@@ -260,7 +260,7 @@ class Employee extends Model
             ->subDay()
             ->format("Y-m-d");
         $plans = $this->plans->whereBetween("plan_date", [
-            $startDate,
+            $startDate->format("Y-m-d"),
             $endDate
         ]);
         $retPlan = collect();
