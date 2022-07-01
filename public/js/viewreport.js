@@ -159,7 +159,7 @@ function showReportTable(mainContent) {
 	}
 	if (tbody.children.length == 0) {
 		var td = createHtmlElement({ tag: "td", className: 'nullTd', innerText: "No Data Found" });
-		td.setAttribute("colspan", 5);
+		td.setAttribute("colspan", 6);
 		var tr = createHtmlElement({ tag: "tr" });
 		tr.appendChild(td);
 		tbody.appendChild(tr);
