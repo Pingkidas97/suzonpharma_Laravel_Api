@@ -127,7 +127,7 @@ function showReportTable(mainContent) {
             if(report.status==null)
             {
                 var div = createHtmlElement({ tag: "div" });
-                var approve = createHtmlElement({ tag: "span",innerText:'Approve',style:'color:green' });
+                var approve = createHtmlElement({ tag: "span",innerText:'Approve',style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);' });
                 div.appendChild(approve);
                 var reject = createHtmlElement({ tag: "span",innerText:'Reject',style:'color:red' });
                 div.appendChild(reject);
