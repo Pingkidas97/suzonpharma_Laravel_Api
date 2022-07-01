@@ -102,7 +102,7 @@ function showReportTable(mainContent) {
 	document.querySelector("#mainSection").appendChild(div);
 	var table = createHtmlElement({
 		tag: "table",
-		id: "ReportTable",
+		id: "ViewReportTable",
 		className: 'table',
 	});
 	var thead = createHtmlElement({ tag: "thead" });
