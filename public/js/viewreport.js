@@ -106,7 +106,7 @@ function showReportTable(mainContent) {
 		className: 'table',
 	});
 	var thead = createHtmlElement({ tag: "thead" });
-	var tr = createTableHeader(['#', 'Work Type', 'Duration', 'Remarks','status'])
+	var tr = createTableHeader(['#', 'Work Type', 'Duration', 'Remarks','status','view'])
 	thead.appendChild(tr);
 	table.appendChild(thead);
 	var tbody = createHtmlElement({ tag: "tbody" });
@@ -147,7 +147,12 @@ function showReportTable(mainContent) {
                 var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;width: 1em;height: 1em;display: inline-block;'});
                 div.appendChild(reject);
             }
-			var tr = createTableBody([report.srNo, report.field, report.duration + ' Day', report.remarks,div]);
+            // Suz@#$2022~
+            //start action
+            var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
+            img.dataset.url=report.showUrl;
+            //end action
+			var tr = createTableBody([report.srNo, report.field, report.duration + ' Day', report.remarks,div,img]);
 
 			tbody.appendChild(tr);
 		}

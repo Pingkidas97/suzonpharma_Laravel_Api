@@ -195,12 +195,14 @@ class ReportController extends Controller
             $lastno ++;
             if (get_class(Auth::user()) == User::class) {
                 $status = "admin.report.status";
+                $show="admin.report.showMonthReport"
             } else {
                 $status = "employee.report.status";
+                $show="employee.report.showMonthReport"
             }
 
             $rep = $rep->concat([
-                $report->getRequiredData($lastno,$status)
+                $report->getRequiredData($lastno,$status,$show)
             ]);
         }
         // dd($rep, $reports);

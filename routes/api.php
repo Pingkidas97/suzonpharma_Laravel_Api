@@ -164,6 +164,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
         Route::prefix("report")->group(function(){
             Route::get('/',[ReportController::class,'showReport'])->name("admin.report.show");
             Route::get('employee/{employee}/{date}',[ReportController::class,'showDateReport'])->name("admin.report.showDateReport");
+            Route::get('showReport/{report}',[ReportController::class,'showMonthReport'])->name("admin.report.showMonthReport");
             Route::get('/{report}/status/{value?}',[ReportController::class,'statusReport'])->name("admin.report.status");
         });
 
