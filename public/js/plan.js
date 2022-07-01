@@ -165,7 +165,7 @@ initialiseHideShow = () => {
 			let checkbox = evt.currentTarget;
 			let locationLi = checkbox.parentNode.parentNode.parentNode;
 			if (!locationLi.classList.contains('show')) {
-				document.querySelectorAll(".locationLi.show").forEach(ele  => {
+				document.querySelectorAll(".locationLi.show").forEach(ele => {
 					ele.classList.remove("show");
 				});
 				locationLi.classList.add('show');
@@ -185,7 +185,7 @@ initialiseHideShow = () => {
 
 
 	document.querySelectorAll(".visitabletype,.visitabletypename").forEach(element => {
-		element.addEventListener('change',  (evt)=> {
+		element.addEventListener('change', (evt) => {
 			evt.stopPropagation();
 			let input = evt.currentTarget;
 			input.parentNode.querySelectorAll("input").forEach(ele => {
@@ -203,7 +203,7 @@ initialiseHideShow = () => {
 				}
 			});
 			let locationInput = input.parentNode.parentNode.parentNode.firstChild.firstChild.querySelector("input");
-			if(allChecked && allUnChecked) {
+			if (allChecked && allUnChecked) {
 				locationInput.checked = false;
 				locationInput.indeterminate = true;
 			} else if (!allChecked && allUnChecked) {
@@ -265,7 +265,7 @@ function planContent(mainContent) {
 
 }
 function showPlanFormData(mainContent) {
-	let form = createHtmlElement({  tag: "form", id: "planForm", className: 'formDiv grid', style: 'text-align:center;' });
+	let form = createHtmlElement({ tag: "form", id: "planForm", className: 'formDiv grid', style: 'text-align:center;' });
 	form.appendChild(createHtmlElement({ tag: "label", innerText: 'Date : ' + ((mainContent.plans != undefined) ? mainContent.plans.showdate : mainContent.showdate), style: 'grid-column: 1 / 3;' }));
 	form.appendChild(createHtmlElement({ tag: "input", value: ((mainContent.plans != undefined) ? mainContent.plans.date : mainContent.date), id: "plan_date", name: "plan_date", type: "hidden" }));
 	form.appendChild(createHtmlElement({ tag: "input", disabled: '', name: "checked", type: "hidden" }));
@@ -275,7 +275,7 @@ function showPlanFormData(mainContent) {
 
 	var div = createHtmlElement({ tag: "div", id: 'PopUpForm' });
 
-	var header = createHtmlElement({  tag: "header", id: "FormHeader", className: "grid" });
+	var header = createHtmlElement({ tag: "header", id: "FormHeader", className: "grid" });
 	var img = createHtmlElement({ tag: "img", src: 'image/close.svg', id: 'PopUpClose' });
 	var header1 = createHtmlElement({ tag: "h3", innerText: ((mainContent.plans == undefined) ? "Add New Details" : 'Edit  Details') });
 	header.appendChild(header1);
@@ -400,7 +400,6 @@ function locationDoctorData(mainContent) {
 }
 
 let createMultiLocations = element => {
-	//	                        for (let index = 0; index < element1.count; index++) {
 	let outerUL = createHtmlElement({ tag: "ul" });
 	let visitableCounter = 0;
 	let chemistCounter = 0;
@@ -437,7 +436,7 @@ let createMultiLocations = element => {
 					let label = createHtmlElement({ tag: "label", className: "VisibleName", for: "doc" + doc['id'], innerText: doc['name'] + ' ( ' + doc.speciality + ' Specialities ) - ' + doc.phone })
 					docLi.appendChild(label);
 					visitabledocUL.appendChild(docLi);
-					visitableCounter ++;
+					visitableCounter++;
 				}
 				docLi.appendChild(visitabledocUL);
 				locationLi.appendChild(visitableUL);
@@ -459,7 +458,7 @@ let createMultiLocations = element => {
 					let label = createHtmlElement({ tag: "label", className: "VisibleName", for: "cip" + cip['id'], innerText: cip['name'] + ' ( ' + cip.associated_hospital + ' Hospital ) - ' + cip.phone })
 					cipLi.appendChild(label);
 					visitablecipUL.appendChild(cipLi);
-					visitableCounter ++;
+					visitableCounter++;
 				}
 				cipLi.appendChild(visitablecipUL);
 				locationLi.appendChild(visitableUL);
@@ -481,7 +480,7 @@ let createMultiLocations = element => {
 					let label = createHtmlElement({ tag: "label", className: "VisibleName", for: "chemist" + chemist['id'], innerText: chemist['name'] + ' ( ' + chemist.contact_person + ' ) - ' + chemist.phone })
 					chemistLi.appendChild(label);
 					visitablecipUL.appendChild(chemistLi);
-					chemistCounter ++;
+					chemistCounter++;
 				}
 				chemistLi.appendChild(visitablecipUL);
 				locationLi.appendChild(visitableUL);
@@ -489,5 +488,4 @@ let createMultiLocations = element => {
 		}
 	}
 	return outerUL;
-	//     }
 };
