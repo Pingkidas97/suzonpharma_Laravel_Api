@@ -26,10 +26,11 @@ function showReportTable(mainContent) {
 	let employee = mainContent.employees.employees;
 	for (const key in employee) {
 		if (key != "selected") {
-			let optionData = { tag: "option", value: key, innerText: employee[key] };
+			let optionData = { tag: "option", value: key, innerText: employee[key].name };
 			if (employee.selected != null && key == employee.selected.id) {
 				optionData.selected = "selected";
 			}
+            optionData.dataset.url=employee[key].url;
 			var option = createHtmlElement(optionData);
 			employeeSelect.appendChild(option);
 		}
