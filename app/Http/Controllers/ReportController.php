@@ -193,8 +193,14 @@ class ReportController extends Controller
         $lastno = ($page - 1) * $count;
         foreach ($reports as $report) {
             $lastno ++;
+            if (get_class(Auth::user()) == User::class) {
+                $status = "admin.report.status";
+            } else {
+                $status = "employee.report.status";
+            }
+
             $rep = $rep->concat([
-                $report->getRequiredData($lastno)
+                $report->getRequiredData($lastno,$status)
             ]);
         }
         // dd($rep, $reports);
@@ -214,7 +220,13 @@ class ReportController extends Controller
         ];
         // return ["reports"=>($reports->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($reports->count() == 0)?0:intval($page)];
     }
+    public function statusReport(Report $report,$value)
+    {
+        $report->status=$value;
+        $report->save();
+       return response()->json(['message'=>'Status Update Succesfully'],201);
 
+    }
     public function showDateReport(Employee $employee, $date)
     {
         $user = Auth::user();
