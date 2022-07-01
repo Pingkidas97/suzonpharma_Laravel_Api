@@ -30,8 +30,8 @@ function showReportTable(mainContent) {
 			if (employee.selected != null && key == employee.selected.id) {
 				optionData.selected = "selected";
 			}
-            optionData.dataset.url=employee[key].url;
 			var option = createHtmlElement(optionData);
+            option.dataset.url=employee[key].url;
 			employeeSelect.appendChild(option);
 		}
 	}
