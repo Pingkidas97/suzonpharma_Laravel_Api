@@ -127,9 +127,11 @@ function showReportTable(mainContent) {
             if(report.status==null)
             {
                 var div = createHtmlElement({ tag: "div" });
-                var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);width: 1em;height: 1em;display: inline-block;' });
+                var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);width: 1em;height: 1em;display: inline-block;', className:'editimg' });
+                approve.dataset.url=report.statusUrl+'/1';
                 div.appendChild(approve);
-                var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;width: 1em;height: 1em;display: inline-block;' });
+                var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;width: 1em;height: 1em;display: inline-block;' , className:'editimg'});
+                reject.dataset.url=report.statusUrl+'/0';
                 div.appendChild(reject);
 
             }
