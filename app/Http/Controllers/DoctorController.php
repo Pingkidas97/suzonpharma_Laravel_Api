@@ -349,7 +349,7 @@ class DoctorController extends Controller
                 "category_id" => $categoryId
             ]);
         }
-        $visitable->location()->detach($id);
+        $visitable->location()->detach($user->locations->all());
         foreach ($locationIds as $id) {
             $visitable->location()->attach($id);
         }
