@@ -164,7 +164,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
         Route::prefix("report")->group(function(){
             Route::get('/',[ReportController::class,'showReport'])->name("admin.report.show");
             Route::get('employee/{employee}/{date}',[ReportController::class,'showDateReport'])->name("admin.report.showDateReport");
-            Route::get('/{report}/status/{value}',[ReportController::class,'statusReport'])->name("admin.report.status");
+            Route::get('/{report}/status/{value?}',[ReportController::class,'statusReport'])->name("admin.report.status");
         });
 
         //PLAN ROUTES
@@ -264,7 +264,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
 
             //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
             Route::post('/store/{report?}',[ReportController::class,'storeReport'])->name("employee.report.store");
-            Route::get('/{report}/status/{value}',[ReportController::class,'statusReport'])->name("employee.report.status");
+            Route::get('/{report}/status/{value?}',[ReportController::class,'statusReport'])->name("employee.report.status");
 
         });
         Route::prefix("chemist")->group(function(){
