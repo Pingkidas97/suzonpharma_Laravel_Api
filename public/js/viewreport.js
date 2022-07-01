@@ -127,9 +127,9 @@ function showReportTable(mainContent) {
             if(report.status==null)
             {
                 var div = createHtmlElement({ tag: "div" });
-                var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);' });
+                var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);width: 1em;height: 1em;display: inline-block;' });
                 div.appendChild(approve);
-                var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;' });
+                var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;width: 1em;height: 1em;display: inline-block;' });
                 div.appendChild(reject);
 
             }
