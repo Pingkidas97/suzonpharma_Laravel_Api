@@ -343,6 +343,7 @@ function displayMainSection(mainContent){
         case 'reportList':
             showReportTable(mainContent);
             selectSidebar(document.querySelector("#ViewReport"));
+            editForm();
             break;
         case 'employeeroleList':
             showEmployeeroleTable(mainContent);
