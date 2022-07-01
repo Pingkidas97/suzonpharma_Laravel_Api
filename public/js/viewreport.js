@@ -106,7 +106,7 @@ function showReportTable(mainContent) {
 		className: 'table',
 	});
 	var thead = createHtmlElement({ tag: "thead" });
-	var tr = createTableHeader(['#', 'Work Type', 'Duration', 'Remarks'])
+	var tr = createTableHeader(['#', 'Work Type', 'Duration', 'Remarks','status'])
 	thead.appendChild(tr);
 	table.appendChild(thead);
 	var tbody = createHtmlElement({ tag: "tbody" });
