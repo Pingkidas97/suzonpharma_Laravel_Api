@@ -263,9 +263,9 @@ class DoctorController extends Controller
     {
         $count = 0;
         // dump($request->location_id);
-        if (!isset($request->location_id)) {
-            $count=2;
-        }else{
+        if (! isset($request->location_id)) {
+            $count = 2;
+        } else {
             foreach ($request->location_id as $location) {
                 if ($location != null) {
                     $count ++;
@@ -280,7 +280,7 @@ class DoctorController extends Controller
 
         return [
             'category_id' => 'required|integer|exists:visitable_categories,id',
-            'location_id' => 'required|array|max:' . $count.'|min:1',
+            'location_id' => 'required|array|max:' . $count . '|min:1',
             "location_id.*" => "nullable|integer|exists:locations,id|integer"
         ];
     }
@@ -325,6 +325,12 @@ class DoctorController extends Controller
 
     private function attachAdminEmployees(Visitable $visitable, array $employeeIds, array $categoryIds, array $locationIds)
     {
+        foreach ($visitable->employees->pluck("id")->diff($employeeIds) as $employeeId) {
+            $employee = Employee::find($employeeId);
+            $visitable->location()->detach($employee->locations->pluck("id")
+                ->all());
+            $visitable->employees()->detach($employee);
+        }
         foreach ($employeeIds as $i => $employeeId) {
             $this->attachEmployee($visitable, Employee::find($employeeId), $categoryIds[$i], $locationIds[$i]);
         }
@@ -343,9 +349,7 @@ class DoctorController extends Controller
                 "category_id" => $categoryId
             ]);
         }
-        foreach ($user->locations as $id) {
-            $visitable->location()->detach($id);
-        }
+        $visitable->location()->detach($id);
         foreach ($locationIds as $id) {
             $visitable->location()->attach($id);
         }
