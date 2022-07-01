@@ -72,7 +72,8 @@ class Report extends Model
         $rep->id = $this->id;
         $rep->duration = $this->duration /*$this->visitable->name*/;
         $rep->field = $this->work->name /*$this->reportcallnotes->callnotes*/;
-        $rep->remarks =  $this->remarks /*$this->medicines->pluck('name')*/;
+        $rep->remarks =  $this->remarks;
+        $rep->status =  $this->status/*$this->medicines->pluck('name')*/;
         $rep->srNo=$srNo;
         return $rep;
     }

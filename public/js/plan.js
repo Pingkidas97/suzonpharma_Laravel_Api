@@ -325,18 +325,18 @@ function fieldDetailsContent(mainContent) {
 							var innerText = "Location";
 							var value = ((mainContent.plans == undefined) ? '' : mainContent.plans.locplan[0].location_id);
 							if (element1.field == "3") {
-								div.className = 'grid';
+                                div.className = 'grid';
 								if (index == 1) {
 									id = "location_idTo";
 									name = "location_idTo";
 									innerText = "To Location";
-									var value = ((mainContent.plans == undefined) ? '' : mainContent.plans.locplan[1].location_id);
+									var value = ((mainContent.plans !== undefined) ?((mainContent.plans.locplan[1].transit == "to")?mainContent.plans.locplan[1].location_id:mainContent.plans.locplan[0].location_id): '');
 								}
 								else if (index == 0) {
 									id = "location_idFrom";
 									name = "location_idFrom";
 									innerText = "From Location";
-									var value = ((mainContent.plans == undefined) ? '' : mainContent.plans.locplan[0].location_id);
+									var value = ((mainContent.plans !== undefined) ?((mainContent.plans.locplan[1].transit == "to")?mainContent.plans.locplan[0].location_id:mainContent.plans.locplan[1].location_id): '');
 								}
 							}
 							div.appendChild(createFieldSet({ tag: "select", value: value, id: id, name: name, innerText: innerText, list: element1.allPlanLocation, }));

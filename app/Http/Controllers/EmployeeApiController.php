@@ -534,18 +534,27 @@ class EmployeeApiController extends Controller
         ]);
     }
 
-    private function getcalenderDetails($carbon)
+    private function getcalenderDetails($carbon,$date)
     {
         $user = Auth::user();
-        $year = $carbon->year;
+        $monthnumber = $carbon->month;
         $month = $carbon->englishMonth;
         $year = $carbon->year;
         $day = $carbon->day;
         $firstday = $carbon->subDays($day - 1)->dayOfWeekIso;
         $totalDay = $carbon->daysInMonth;
-        // $plan = $user->plans;
-        $showDate=date_format(Carbon::now(),"d-M,Y");
         $startDate=Carbon::now();
+        $showDate='';
+        if($date==null)
+        {
+            $showDate=date_format(Carbon::now(),"d-M,Y");
+            $plan_date=$startDate->toDateString();
+        }
+        else{
+            $showDate=Carbon::createFromFormat("Y-m-d",$date)->format("d-M, Y");
+            $plan_date=$date;
+        }
+
         $endDate=Carbon::now()->addDays(7);
         $visitableDob=DB::table('dashboard_informations')
         ->select('visitable_name','type','dob')
@@ -560,7 +569,8 @@ class EmployeeApiController extends Controller
         ->where('user_id','=', $user->id)
         ->orderBy('ann_daymonth')
         ->get();
-        $plan_details=Plan::where('plan_date',$startDate->toDateString())
+
+        $plan_details=Plan::where('plan_date',$plan_date)
         ->where('employee_id','=', $user->id)
         ->get();
         $planDashboard=[];
@@ -583,25 +593,27 @@ class EmployeeApiController extends Controller
             'doctorAnn'=>$visitableAnni->where('type','=','doctor')->values()->toArray(),
             'cipAnn'=>$visitableAnni->where('type','=','cip')->values()->toArray(),
             'planDashboard'=>$planDashboard,
-            'date'=>$showDate
+            'date'=>$showDate,
+            'sd'=>$startDate,
+            "url" => route("employee.dashboard"),
+            'monthnumber'=>str_pad($monthnumber, 2, '0', STR_PAD_LEFT)
         ]);
     }
 
     public function showPreviousCalender($monthYear)
     {
-        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->subMonth());
+        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->subMonth(),null);
     }
 
     public function showNextCalender($monthYear)
     {
-        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->addMonth());
+        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->addMonth(),null);
     }
 
-    public function dashboard()
+    public function dashboard(Request $request,$date=null)
     {
-        $carbon = new Carbon();
-
-        return $this->getcalenderDetails($carbon);
+       $carbon = new Carbon();
+        return $this->getcalenderDetails($carbon,$date);
     }
 
     public function logout()

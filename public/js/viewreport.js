@@ -1,5 +1,5 @@
 function showReportTable(mainContent) {
-	console.log(mainContent);
+	// console.log(mainContent);
 
 	var header = createHtmlElement({ tag: "header", className: 'mainHeader' });
 	var div = createHtmlElement({ tag: "div", className: 'breadcrumbs' });
@@ -26,11 +26,12 @@ function showReportTable(mainContent) {
 	let employee = mainContent.employees.employees;
 	for (const key in employee) {
 		if (key != "selected") {
-			let optionData = { tag: "option", value: key, innerText: employee[key] };
+			let optionData = { tag: "option", value: key, innerText: employee[key].name };
 			if (employee.selected != null && key == employee.selected.id) {
 				optionData.selected = "selected";
 			}
 			var option = createHtmlElement(optionData);
+            option.dataset.url=employee[key].url;
 			employeeSelect.appendChild(option);
 		}
 	}
@@ -101,11 +102,11 @@ function showReportTable(mainContent) {
 	document.querySelector("#mainSection").appendChild(div);
 	var table = createHtmlElement({
 		tag: "table",
-		id: "ReportTable",
+		id: "ViewReportTable",
 		className: 'table',
 	});
 	var thead = createHtmlElement({ tag: "thead" });
-	var tr = createTableHeader(['#', 'Work Type', 'Duration', 'Remarks'])
+	var tr = createTableHeader(['#', 'Work Type', 'Duration', 'Remarks','status'])
 	thead.appendChild(tr);
 	table.appendChild(thead);
 	var tbody = createHtmlElement({ tag: "tbody" });

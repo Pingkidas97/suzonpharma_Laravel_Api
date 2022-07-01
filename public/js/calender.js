@@ -177,7 +177,17 @@ function initialiseCalender(mainContent)
                 td.classList.add('currentday');
             }
 
-
+            if(mainContent.type=='dashboard'){
+                if(showDate<10){
+                    day='0'+showDate;
+                }
+                else{
+                    day=showDate;
+                }
+                td.dataset.url=mainContent.url+'/'+mainContent.year+'-'+mainContent.monthnumber+'-'+ day;
+                td.classList.add("editPlan");
+                editForm();
+            }
             td.innerText=showDate;
             tr.appendChild(td);
             if (showDate!='' && showDate<=totalNoDay) {

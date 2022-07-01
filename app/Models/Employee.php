@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
 use Laravel\Sanctum\HasApiTokens;
+use stdClass;
 
 class Employee extends Model
 {
@@ -407,5 +408,12 @@ class Employee extends Model
             $employee->url = route("admin.employee.location", $employee);
         }
         return $employees;
+    }
+
+    public function getRequiredDataForViewReport(string $url){
+        $emp = new \stdClass();
+        $emp->name = $this->name;
+        $emp->url = route($url, ["employee"=>$this]);
+        return $emp;
     }
 }
