@@ -936,8 +936,9 @@ class ReportController extends Controller
             }
         }
         if (get_class(Auth::user()) == User::class) {
-            $user=$report->
+            $user=$report->employee_id;
         }
+
         $fieldworks = ReportFieldwork::where('work_id', '=', $report->type_id)->get();
         return response()->json([
             'reports' => $report->getRequiredDataCAlenderReport("employee.report.store"),
