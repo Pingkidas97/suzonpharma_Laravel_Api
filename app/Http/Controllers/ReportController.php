@@ -936,7 +936,7 @@ class ReportController extends Controller
             }
         }
         if (get_class(Auth::user()) == User::class) {
-            $user=$report->employee_id;
+            $user=$report->employee;
         }
 
         $fieldworks = ReportFieldwork::where('work_id', '=', $report->type_id)->get();
