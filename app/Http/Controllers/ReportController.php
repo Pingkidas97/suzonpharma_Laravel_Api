@@ -923,7 +923,7 @@ class ReportController extends Controller
 
     public function showMonthReport(Report $report = null)
     {
-        $user = Auth::user();
+        // $user = Auth::user();
         // return $report->report_date;
         $permissions = Permission::where("valid", ">=", Carbon::now())->where("endDate", ">=", $report->report_date)
             ->where("sectionName", "=", '2')
@@ -935,12 +935,14 @@ class ReportController extends Controller
                 $disabled = true;
             }
         }
-        if (get_class(Auth::user()) == User::class) {
             $user=$report->employee;
+        if ($user == Auth::user()) {
+            $view='emp';
+        }elseif ( $user()->getAllManagers()->contains(Auth::user())) {
             $view='admin';
         }
         else{
-            $view='emp';
+            return response()->json(['msg'=>"You are not allowed to see this report"],403);
         }
 
         $fieldworks = ReportFieldwork::where('work_id', '=', $report->type_id)->get();

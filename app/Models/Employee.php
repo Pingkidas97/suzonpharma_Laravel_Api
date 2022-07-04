@@ -123,6 +123,20 @@ class Employee extends Model
         }
         return $doctors;
     }
+    private function getManagers():Collection{
+        if($this->manager==null){
+            return collect();
+        }
+        return $this->manager->getManagers()->concat($this->manager);
+    }
+
+    public function getAllManagers(): Collection
+    {
+        $manegers = User::all();
+        $manegers =$manegers->concat($this->getManagers());
+        return $manegers;
+    }
+
 
     public function getAllLocations(): Collection
     {
