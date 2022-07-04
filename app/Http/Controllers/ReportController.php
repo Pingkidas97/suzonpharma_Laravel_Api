@@ -942,9 +942,9 @@ class ReportController extends Controller
         }elseif ( $user->getAllManagers()->contains(Auth::user())) {
             $view='admin';
             if (get_class(Auth::user()) == User::class) {
-                $status = "admin.report.status";
+                $status =route("admin.report.status",$report) ;
             } else {
-                $status = "employee.report.status";
+                $status =route("employee.report.status", $report) ;
             }
         }
         else{
