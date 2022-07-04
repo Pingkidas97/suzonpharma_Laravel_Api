@@ -490,7 +490,7 @@ class PlanController extends Controller
             ->where("sectionName", "=", '1')
             ->where("startDate", "<=", $endDate->format("Y-m-d"))
             ->get();
-        dd($permissions,$firstDate,$endDate,$currentDate);
+        // dd($permissions,$firstDate,$endDate,$currentDate);
         if (Utility::checkDisallowedDate($firstDate)) {
             $returnValue = [];
             while ($firstDate->lessThanOrEqualTo($endDate)) {
