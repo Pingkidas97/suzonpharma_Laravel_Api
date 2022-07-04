@@ -175,7 +175,7 @@ function showReportTable(mainContent) {
 
 function showIndividualReport(mainContent) {
 	var form = createHtmlElement({ tag: "form", id: "reportForm", className: 'formDiv grid', style: 'text-align:center;' });
-	form.appendChild(createHtmlElement({ tag: "label", innerText: 'Date : ' + ((mainContent.plans != undefined) ? mainContent.plans.showdate : (mainContent.reports != undefined) ? mainContent.reports.showdate : mainContent.showdate), style: 'grid-column: 1 / 3;' }));
+	form.appendChild(createHtmlElement({ tag: "label", innerText: 'Date : ' + ((mainContent.plans != undefined) ? mainContent.plans.showdate : (mainContent.reports != undefined) ? mainContent.reports.showdate : mainContent.showdate), style: 'grid-column: 1 / 3;', disabled: (mainContent.view=='admin')? 'true' :'false' }));
 	form.appendChild(createHtmlElement({ tag: "input", value: ((mainContent.plans != undefined) ? mainContent.plans.date : (mainContent.reports != undefined) ? mainContent.reports.date : mainContent.date), id: "report_date", name: "report_date", type: "hidden" }));
 	form.appendChild(createHtmlElement({ tag: "input", disabled: '', name: "checked", type: "hidden" }));
 	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.field : (mainContent.reports != undefined) ? mainContent.reports.field : ''), id: "type", name: "type_id", innerText: "Work Type", list: mainContent.works }));

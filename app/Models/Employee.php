@@ -368,7 +368,6 @@ class Employee extends Model
         $emps->designation = $this->designation->name;
         $emps->role = $this->role->name;
         $emps->editUrl = route($editUrl, $this);
-        $emps->statusUrl = route($statusUrl, $this);
         $emps->srNo = $srNo;
         return $emps;
     }
