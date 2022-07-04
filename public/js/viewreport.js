@@ -532,7 +532,7 @@ function fieldDetailsContentReport(mainContent) {
 						break;
 					case "adminHQ":
 						for (let index = 0; index < element1.count; index++) {
-							div.appendChild(createFieldSet({ tag: "select", value: '', id: "location_id", name: "location_id", innerText: "Location", list: [element1.adminHQ] }));
+							div.appendChild(createFieldSet({ tag: "select", value: '', id: "location_id", name: "location_id", innerText: "Location", list: [element1.adminHQ], disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 
 						break;
@@ -565,7 +565,7 @@ function fieldDetailsContentReport(mainContent) {
 
                             hiddenele.dataset.url=url
                             div.appendChild(hiddenele);
-                            select=createFieldSet({ tag: "select", className: "distancefind", value: value, id: id, name: name, innerText: innerText, list: element1.allPlanLocation});
+                            select=createFieldSet({ tag: "select", className: "distancefind", value: value, id: id, name: name, innerText: innerText, disabled: (mainContent.view=='admin')? 'true' :'false', list: element1.allPlanLocation});
 
 							div.appendChild(select);
 						}
