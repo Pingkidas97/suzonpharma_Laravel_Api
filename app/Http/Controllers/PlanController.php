@@ -476,7 +476,7 @@ class PlanController extends Controller
             "preMnUrl" => route("employee.plan.showPreviousCalender", $date),
             "nextMnUrl" => route("employee.plan.showNextCalender", $date),
             "adminHQ" => $user->getHq(),
-            "disabled" => $this->getPermissions($carbon->firstOfMonth())
+            "disabled" => $this->getPermissions($date->firstOfMonth())
         ]);
     }
 
