@@ -518,7 +518,7 @@ function displayMainSection(mainContent){
             {
                 if(mainContent.plans.field==10)
                 {
-                    // initialiseSelectField(mainContent);
+                    initialiseSelectField(mainContent);
                 }
             }
 
