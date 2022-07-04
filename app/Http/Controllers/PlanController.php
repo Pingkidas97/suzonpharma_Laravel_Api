@@ -41,7 +41,7 @@ class PlanController extends Controller
             ->where("sectionName", "=", '1')
             ->where("startDate", "<=", $plan->plan_date)
             ->get();
-            dd($permissions);
+            dd($permissions,$plan->plan_date);
 $planDate=Carbon::createFromFormat("Y-m-d", $plan->plan_date);
         $disabled = false;
         $disabled = (Utility::checkDisallowedDate($planDate) && Utility::isDisabled($planDate, $permissions));
