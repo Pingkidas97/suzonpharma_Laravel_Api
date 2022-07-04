@@ -504,26 +504,6 @@ function displayMainSection(mainContent){
             editForm();
             selectSidebar(document.querySelector("#Plan"));
             break;
-        case "showIndividualReport":
-            showIndividualReport(mainContent);
-            closePopUpForm();
-            if(!mainContent.disabled)    {
-                storePopUpForm();
-            }
-            fieldDetailsContentReport(mainContent);
-            initialiseHideShow();
-            changeWorkTableContent();
-            if(mainContent.plans!=undefined)
-            {
-                if(mainContent.plans.field==10)
-                {
-                    // initialiseSelectField(mainContent);
-                }
-            }
-
-            initializeWorkTypeChange();
-            selectSidebar(document.querySelector("#Report"));
-            break;
 
         case "reportDateForm":
             showReportFormData(mainContent);
