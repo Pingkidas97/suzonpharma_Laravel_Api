@@ -935,11 +935,17 @@ class ReportController extends Controller
                 $disabled = true;
             }
         }
+        $status='';
             $user=$report->employee;
         if ($user == Auth::user()) {
             $view='emp';
         }elseif ( $user->getAllManagers()->contains(Auth::user())) {
             $view='admin';
+            if (get_class(Auth::user()) == User::class) {
+                $status = "admin.report.status";
+            } else {
+                $status = "employee.report.status";
+            }
         }
         else{
             return response()->json(['msg'=>"You are not allowed to see this report"],403);
@@ -948,7 +954,7 @@ class ReportController extends Controller
         $fieldworks = ReportFieldwork::where('work_id', '=', $report->type_id)->get();
         return response()->json([
             'reports' => $report->getRequiredDataCAlenderReport("employee.report.store"),
-            'type' => 'reportDateForm', 'view'=>$view,
+            'type' => 'reportDateForm', 'view'=>$view,'statusUrl'=>$status,
             "works" => Work::getAllWorks(),
             "durations" => Utility::getDuration(),
             "content" => Utility::getFieldWorkDetails($fieldworks, $user),
