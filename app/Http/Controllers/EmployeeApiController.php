@@ -453,6 +453,7 @@ class EmployeeApiController extends Controller
 
         return response()->json([
             'employee' => $employee->getEmpDetails(),
+            "employeeHQ" => $employee->getHeadQuarter(),
             "roles" => Employeerole::all(),
             "type" => "myProfile",
             "type2" => "team",
