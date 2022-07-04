@@ -14,7 +14,7 @@ class Alterchemist extends Migration
     public function up()
     {
         Schema::table('chemists', function (Blueprint $table) {
-            $table->string('email')->unique()->nullable()->change();
+            $table->string('email')->nullable()->change();
         });
     }
 
