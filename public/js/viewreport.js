@@ -267,15 +267,15 @@ function showReportFormData(mainContent) {
 
             if(mainContent.reports.status==null)
             {
-                var div = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;display: flex;" });
+                var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;display: flex;" });
                     var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: 'Approve', });
                     input.dataset.url=mainContent.statusUrl+'/1';
-                    div.appendChild(input);
+                    divInner.appendChild(input);
 
                     var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: 'Reject', });
                     input.dataset.url=mainContent.statusUrl+'/0';
-                    div.appendChild(input);
-                form.appendChild(div);
+                    divInner.appendChild(input);
+                form.appendChild(divInner);
                 // var div = createHtmlElement({ tag: "div" });
                 // var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);width: 1em;height: 1em;display: inline-block;', className:'editimg' });
                 // approve.dataset.url=report.statusUrl+'/1';
