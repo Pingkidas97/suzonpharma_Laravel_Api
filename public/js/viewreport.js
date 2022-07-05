@@ -265,7 +265,7 @@ function showReportFormData(mainContent) {
         {
 
 
-            if(report.status==null)
+            if(reports.status==null)
             {
                 var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: Approve, });
                 input.dataset.url=report.statusUrl+'/1';
@@ -280,13 +280,13 @@ function showReportFormData(mainContent) {
                 // div.appendChild(reject);
 
             }
-            if(report.status==1)
+            if(reports.status==1)
             {
                 var div = createHtmlElement({ tag: "div" });
                 var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);width: 1em;height: 1em;display: inline-block;'});
                 // div.appendChild(approve);
             }
-            if(report.status==0)
+            if(reports.status==0)
             {
                 var div = createHtmlElement({ tag: "div" });
                 var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;width: 1em;height: 1em;display: inline-block;'});
