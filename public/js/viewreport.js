@@ -261,11 +261,51 @@ function showReportFormData(mainContent) {
 	}
 	form.appendChild(fieldDetails);
 	if (!mainContent.disabled) {
-		var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: ((mainContent.reports == undefined) ? "Save" : 'Update'), });
-		input.dataset.url = ((mainContent.plans != undefined) ? mainContent.plans.url : (mainContent.reports != undefined) ? mainContent.reports.url : mainContent.url);
-		// ((mainContent.plans==undefined)?mainContent.url:mainContent.plans.url);
-		input.dataset.csrf = mainContent.csrf;
-		form.appendChild(input);
+        if(mainContent.view=='admin')
+        {
+
+
+            if(report.status==null)
+            {
+                var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: Approve, });
+                input.dataset.url=report.statusUrl+'/1';
+                form.appendChild(input);
+
+                var div = createHtmlElement({ tag: "div" });
+                var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);width: 1em;height: 1em;display: inline-block;', className:'editimg' });
+                approve.dataset.url=report.statusUrl+'/1';
+                div.appendChild(approve);
+                var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;width: 1em;height: 1em;display: inline-block;' , className:'editimg'});
+                reject.dataset.url=report.statusUrl+'/0';
+                // div.appendChild(reject);
+
+            }
+            if(report.status==1)
+            {
+                var div = createHtmlElement({ tag: "div" });
+                var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);width: 1em;height: 1em;display: inline-block;'});
+                // div.appendChild(approve);
+            }
+            if(report.status==0)
+            {
+                var div = createHtmlElement({ tag: "div" });
+                var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;width: 1em;height: 1em;display: inline-block;'});
+                // div.appendChild(reject);
+            }
+
+
+
+
+
+        }else{
+            var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: ((mainContent.reports == undefined) ? "Save" : 'Update'), });
+            input.dataset.url = ((mainContent.plans != undefined) ? mainContent.plans.url : (mainContent.reports != undefined) ? mainContent.reports.url : mainContent.url);
+            // ((mainContent.plans==undefined)?mainContent.url:mainContent.plans.url);
+            input.dataset.csrf = mainContent.csrf;
+            form.appendChild(input);
+        }
+
+
 	}
 
 
