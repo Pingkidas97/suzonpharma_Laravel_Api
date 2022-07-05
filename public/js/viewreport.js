@@ -267,11 +267,11 @@ function showReportFormData(mainContent) {
 
             if(mainContent.reports.status==null)
             {
-                var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: Approve, });
+                var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: 'Approve', });
                 input.dataset.url=report.statusUrl+'/1';
                 form.appendChild(input);
 
-                var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: Reject, });
+                var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: 'Reject', });
                 input.dataset.url=report.statusUrl+'/0';
                 form.appendChild(input);
 
