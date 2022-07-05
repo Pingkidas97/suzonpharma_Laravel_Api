@@ -295,6 +295,7 @@ function showReportFormData(mainContent) {
             {
                 var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: 'Reject', });
                     input.dataset.url=mainContent.statusUrl+'/0';
+                    input.dataset.csrf = mainContent.csrf;
                     form.appendChild(input);
             }
 

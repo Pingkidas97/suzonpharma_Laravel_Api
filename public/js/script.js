@@ -554,6 +554,7 @@ function displayMainSection(mainContent){
             break;
         case "admin_dashboard":
             admindashboard(mainContent);
+            selectSidebar(document.querySelector("#AdminDashboard"));
             break;
         case "login":
             loginContainer(mainContent);
