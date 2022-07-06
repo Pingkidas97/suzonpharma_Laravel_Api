@@ -83,7 +83,7 @@ function showSfcFormData(mainContent)
 
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.sfc==undefined)?"":mainContent.sfc.distance),id:"distance",name:"distance",type:"text",innerText:"Distance"}));
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.role==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.role==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.role==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.role.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);

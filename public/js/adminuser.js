@@ -107,7 +107,7 @@ function logoutPopup(mainContent)
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.user==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.user==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.user==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.user.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
@@ -135,7 +135,7 @@ function showUserFormData(mainContent)
 
     form.appendChild(createFieldSet({tag:"select",value:((mainContent.user==undefined)?"":mainContent.user.role_id),id:"role_id",name:"role_id",innerText:"user Role",list:mainContent.roles}));
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.user==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.user==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.user==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.user.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);

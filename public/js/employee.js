@@ -111,7 +111,7 @@ function logoutPopup(mainContent)
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.employee==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.employee.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
@@ -192,7 +192,7 @@ function showEmployeeFormData(mainContent)
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.employee==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.employee.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
@@ -257,7 +257,7 @@ function showMyProfile(mainContent)
 
 
     if(mainContent.type2==undefined){
-        var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:'Update'});
+        var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:'Update'});
         input.dataset.url=mainContent.updateUrl;
         input.dataset.csrf = mainContent.csrf;
         form.appendChild(input);

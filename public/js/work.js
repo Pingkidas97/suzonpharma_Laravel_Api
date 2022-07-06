@@ -80,7 +80,7 @@ function showWorkFormData(mainContent)
     var form = createHtmlElement({tag:"form",id:"workForm",className:'formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.work==undefined)?"":mainContent.work.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.work==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.work==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.work==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.work.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);

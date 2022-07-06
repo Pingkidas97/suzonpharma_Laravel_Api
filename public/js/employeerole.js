@@ -80,7 +80,7 @@ function showEmployeeroleFormData(mainContent)
     var form = createHtmlElement({tag:"form",id:"employeeroleForm",className:'formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.employeerole==undefined)?"":mainContent.employeerole.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.employeerole==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.employeerole==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.employeerole==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.employeerole.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);

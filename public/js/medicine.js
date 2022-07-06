@@ -80,7 +80,7 @@ var form = createHtmlElement({tag:"form",id:"MedicineForm",className:'formDiv'})
 
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.medicines==undefined)?"":mainContent.medicines.name),id:"date",name:"name",type:"name",innerText:"Medicine Name"}));
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.medicines==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.medicines==undefined)?"Save":'Update'),});
      input.dataset.url=mainContent.storeUrl;
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);

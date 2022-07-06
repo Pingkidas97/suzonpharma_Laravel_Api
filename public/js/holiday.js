@@ -81,7 +81,7 @@ var form = createHtmlElement({tag:"form",id:"HolidayForm",className:'grid formDi
      form.appendChild(createFieldSet({tag:"input",value:((mainContent.holiday==undefined)?"":mainContent.holiday.description),id:"description",name:"description",type:"text",innerText:"description"}));
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.holiday==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.holiday==undefined)?"Save":'Update'),});
      input.dataset.url=mainContent.storeUrl;
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);

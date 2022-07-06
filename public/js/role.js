@@ -80,7 +80,7 @@ function showRoleFormData(mainContent)
     var form = createHtmlElement({tag:"form",id:"roleForm",className:'formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.role==undefined)?"":mainContent.role.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.role==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.role==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.role==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.role.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);

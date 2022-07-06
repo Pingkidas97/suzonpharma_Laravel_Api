@@ -198,7 +198,7 @@ var form = createHtmlElement({tag:"form",id:"cipForm",className:'grid formDiv'})
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.cip==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.cip==undefined)?"Save":'Update'),});
     // input.dataset.url=((mainContent.cip==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.cip.id);
     input.dataset.url=((mainContent.cip==undefined)?mainContent.url:mainContent.storeUrl);
     input.dataset.csrf = mainContent.csrf;
@@ -249,7 +249,7 @@ function locationPopupForm(mainContent){
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.cip==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.cip==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.cip==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.cip.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);

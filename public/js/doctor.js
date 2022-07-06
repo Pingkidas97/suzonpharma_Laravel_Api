@@ -212,7 +212,7 @@ function showDoctorFormData(mainContent)
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.doctor==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.doctor==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.doctor==undefined)?mainContent.url:mainContent.storeUrl);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
@@ -263,7 +263,7 @@ function locationPopupForm(mainContent){
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.doctor==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.doctor==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.doctor==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.doctor.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);

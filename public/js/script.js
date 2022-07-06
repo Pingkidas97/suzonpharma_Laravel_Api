@@ -255,7 +255,7 @@ function callForStoreForm(element)
 }
 function storePopUpForm()
 {
-    document.querySelector("#PopUpButton").addEventListener('click',function(evt){
+    document.querySelector(".PopUpButton").addEventListener('click',function(evt){
         // let url = evt.currentTarget.dataset.url;
         callForStoreForm(evt.currentTarget);
     });
