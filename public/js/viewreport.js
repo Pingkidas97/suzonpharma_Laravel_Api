@@ -270,25 +270,21 @@ function showReportFormData(mainContent) {
                 var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;display: flex;" });
                     var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: 'Approve', });
                     input.dataset.url=mainContent.statusUrl+'/1';
+                    input.dataset.csrf = mainContent.csrf;
                     divInner.appendChild(input);
 
                     var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: 'Reject', });
                     input.dataset.url=mainContent.statusUrl+'/0';
+                    input.dataset.csrf = mainContent.csrf;
                     divInner.appendChild(input);
                 form.appendChild(divInner);
-                // var div = createHtmlElement({ tag: "div" });
-                // var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);width: 1em;height: 1em;display: inline-block;', className:'editimg' });
-                // approve.dataset.url=report.statusUrl+'/1';
-                // div.appendChild(approve);
-                // var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;width: 1em;height: 1em;display: inline-block;' , className:'editimg'});
-                // reject.dataset.url=report.statusUrl+'/0';
-                // div.appendChild(reject);
 
             }
             if(mainContent.reports.status==1)
             {
                 var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: 'Approve', });
                     input.dataset.url=mainContent.statusUrl+'/1';
+                    input.dataset.csrf = mainContent.csrf;
                     form.appendChild(input);
             }
             if(mainContent.reports.status==0)
@@ -298,10 +294,6 @@ function showReportFormData(mainContent) {
                     input.dataset.csrf = mainContent.csrf;
                     form.appendChild(input);
             }
-
-
-
-
 
         }else{
             var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: ((mainContent.reports == undefined) ? "Save" : 'Update'), });
