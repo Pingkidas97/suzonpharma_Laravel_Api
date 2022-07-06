@@ -286,7 +286,7 @@ function showReportFormData(mainContent) {
                 //     input.dataset.url=mainContent.statusUrl+'/1';
                 //     input.dataset.csrf = mainContent.csrf;
                 //     form.appendChild(input);
-                var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;display: flex;" });
+                var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
                     divInner.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false'}));
                 form.appendChild(divInner);
             }
@@ -297,7 +297,7 @@ function showReportFormData(mainContent) {
                 //     input.dataset.csrf = mainContent.csrf;
                 //     form.appendChild(input);
 
-                var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;display: flex;" });
+                var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
                     divInner.appendChild(createFieldSet({ tag: "input", value: 'Rejected', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false'}));
                 form.appendChild(divInner);
 
