@@ -255,9 +255,11 @@ function callForStoreForm(element)
 }
 function storePopUpForm()
 {
-    document.querySelector(".PopUpButton").addEventListener('click',function(evt){
-        // let url = evt.currentTarget.dataset.url;
-        callForStoreForm(evt.currentTarget);
+    document.querySelectorAll(".PopUpButton").forEach((ele, i,arr)=>{
+        ele.addEventListener('click',(evt)=>{
+            // let url = evt.currentTarget.dataset.url;
+            callForStoreForm(evt.currentTarget);
+        });
     });
 }
 function displayMainSection(mainContent){
