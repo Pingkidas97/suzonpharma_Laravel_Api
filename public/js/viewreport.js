@@ -287,7 +287,7 @@ function showReportFormData(mainContent) {
                 //     input.dataset.csrf = mainContent.csrf;
                 //     form.appendChild(input);
 
-                    form.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
+                    form.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false',className:'grid' }));
             }
             if(mainContent.reports.status==0)
             {
