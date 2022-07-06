@@ -136,7 +136,7 @@ function createHtmlElement(data)
    htmlTag.style=(data.style!= undefined) ? data.style : '';
    htmlTag.name=(data.name!= undefined) ? data.name : '';
    htmlTag.readOnly=(data.readOnly!= undefined) ? data.readOnly : '';
-   if(data.disabled != undefined && data.disabled){
+   if(data.disabled != undefined && data.disabled == "true"){
        htmlTag.disabled='disabled';
    }
    htmlTag.placeholder=(data.placeholder!= undefined) ? data.placeholder : '';
