@@ -287,7 +287,7 @@ function showReportFormData(mainContent) {
                 //     input.dataset.csrf = mainContent.csrf;
                 //     form.appendChild(input);
                 div.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
-                    form.appendChild(value);
+                    form.appendChild(div);
             }
             if(mainContent.reports.status==0)
             {
@@ -298,7 +298,7 @@ function showReportFormData(mainContent) {
 
 
                         div.appendChild(createFieldSet({ tag: "input", value: 'Rejected', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
-                    form.appendChild(value);
+                    form.appendChild(div);
             }
 
         }else{
