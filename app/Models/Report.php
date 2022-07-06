@@ -87,6 +87,7 @@ class Report extends Model
         $pl->duration =Utility::getDurationId($this->duration) ;
         $pl->showdate=date("d-M-Y", strtotime($this->report_date));
         $pl->remarks = $this->remarks;
+        $pl->status =  $this->status;
         $pl->url = route($editUrl,$this->id);
         $pl->locplan = collect();
         if( $this->type_id==1)

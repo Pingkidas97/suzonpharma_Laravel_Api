@@ -123,6 +123,20 @@ class Employee extends Model
         }
         return $doctors;
     }
+    private function getManagers():Collection{
+        if($this->manager==null){
+            return collect();
+        }
+        return $this->manager->getManagers()->concat($this->manager);
+    }
+
+    public function getAllManagers(): Collection
+    {
+        $manegers = User::all();
+        $manegers =$manegers->concat($this->getManagers());
+        return $manegers;
+    }
+
 
     public function getAllLocations(): Collection
     {
@@ -354,7 +368,6 @@ class Employee extends Model
         $emps->designation = $this->designation->name;
         $emps->role = $this->role->name;
         $emps->editUrl = route($editUrl, $this);
-        $emps->statusUrl = route($statusUrl, $this);
         $emps->srNo = $srNo;
         return $emps;
     }

@@ -41,9 +41,10 @@ class PlanController extends Controller
             ->where("sectionName", "=", '1')
             ->where("startDate", "<=", $plan->plan_date)
             ->get();
-
+$planDate=Carbon::createFromFormat("Y-m-d", $plan->plan_date);
         $disabled = false;
-        $disabled = (Utility::checkDisallowedDate(Carbon::createFromFormat("Y-m-d", $plan->plan_date)) && Utility::isDisabled(Carbon::createFromFormat("Y-m-d", $plan->plan_date), $permissions));
+            // dd($permissions,$plan->plan_date,Utility::checkDisallowedDate($planDate));
+        $disabled = (Utility::checkDisallowedDate($planDate) && Utility::isDisabled($planDate, $permissions));
 
         $fieldworks = Fieldwork::where('work_id', '=', $plan->type_id)->get();
         return response()->json([
@@ -476,7 +477,7 @@ class PlanController extends Controller
             "preMnUrl" => route("employee.plan.showPreviousCalender", $date),
             "nextMnUrl" => route("employee.plan.showNextCalender", $date),
             "adminHQ" => $user->getHq(),
-            "disabled" => $this->getPermissions($carbon->firstOfMonth())
+            "disabled" => $this->getPermissions($date->firstOfMonth())
         ]);
     }
 
@@ -485,10 +486,12 @@ class PlanController extends Controller
         $endDate = $firstDate->clone();
         $endDate->addMonth()->subDay();
         $currentDate = Carbon::now();
-        $permissions = Permission::where("valid", ">=", $currentDate->format("Y-m-d"))->where("endDate", ">=", $firstDate->format("Y-m-d"))
+        $permissions = Permission::where("valid", ">=", $currentDate->format("Y-m-d"))
+            ->where("endDate", ">=", $firstDate->format("Y-m-d"))
             ->where("sectionName", "=", '1')
-            ->where("startDate", "<=", $endDate)
+            ->where("startDate", "<=", $endDate->format("Y-m-d"))
             ->get();
+        // dd($permissions,$firstDate,$endDate,$currentDate);
         if (Utility::checkDisallowedDate($firstDate)) {
             $returnValue = [];
             while ($firstDate->lessThanOrEqualTo($endDate)) {
