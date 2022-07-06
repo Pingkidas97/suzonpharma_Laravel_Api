@@ -240,7 +240,7 @@ function showReportFormData(mainContent) {
 	var form = createHtmlElement({ tag: "form", id: "reportForm", className: 'formDiv grid', style: 'text-align:center;' });
 	form.appendChild(createHtmlElement({ tag: "label", innerText: 'Date : ' + ((mainContent.plans != undefined) ? mainContent.plans.showdate : (mainContent.reports != undefined) ? mainContent.reports.showdate : mainContent.showdate), style: 'grid-column: 1 / 3;' }));
 	form.appendChild(createHtmlElement({ tag: "input", value: ((mainContent.plans != undefined) ? mainContent.plans.date : (mainContent.reports != undefined) ? mainContent.reports.date : mainContent.date), id: "report_date", name: "report_date", type: "hidden" }));
-	form.appendChild(createHtmlElement({ tag: "input", disabled: '', name: "checked", type: "hidden" }));
+	form.appendChild(createHtmlElement({ tag: "input", disabled: '', name: "checked", type: "hidden" , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.field : (mainContent.reports != undefined) ? mainContent.reports.field : ''), id: "type", name: "type_id", innerText: "Work Type", list: mainContent.works, disabled: (mainContent.view=='admin')? 'true' :'false' }));
 	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.duration : (mainContent.reports != undefined) ? mainContent.reports.duration : ''), id: "duration", name: "duration", innerText: "Duration", list: mainContent.durations , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 
@@ -577,50 +577,50 @@ function fieldDetailsContentReport(mainContent) {
 					case "remarks":
 						for (let index = 0; index < element1.count; index++) {
 							var value = ((mainContent.reports != undefined) ? mainContent.reports.remarks : '');
-							div.appendChild(createFieldSet({ tag: "textarea", value: value, id: 'remarks', name: 'remarks', innerText: 'Remarks' }));
+							div.appendChild(createFieldSet({ tag: "textarea", value: value, id: 'remarks', name: 'remarks', innerText: 'Remarks' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
 					case "purpose":
 						for (let index = 0; index < element1.count; index++) {
 							var value = ((mainContent.reports != undefined) ? mainContent.reports.purpouse.purpouse : '');
-							div.appendChild(createFieldSet({ tag: "textarea", value: value, id: 'purpose', name: 'purpose', innerText: 'Purpose' }));
+							div.appendChild(createFieldSet({ tag: "textarea", value: value, id: 'purpose', name: 'purpose', innerText: 'Purpose'  , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						break;
 					case "noOf":
 						for (let index = 0; index < element1.count; index++) {
 							var value = ((mainContent.reports != undefined) ? mainContent.reports.cme.visit_count : '');
-							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'noOf', name: 'noOf', innerText: 'Total no. Of Dr / CIP visited' }));
+							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'noOf', name: 'noOf', innerText: 'Total no. Of Dr / CIP visited' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
 					case "cost":
 						for (let index = 0; index < element1.count; index++) {
 							var value = ((mainContent.reports != undefined) ? mainContent.reports.cme.cost : '');
-							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'cost', name: 'cost', innerText: 'Cost ( Tentative )' }));
+							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'cost', name: 'cost', innerText: 'Cost ( Tentative )' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
 					case "km":
 						for (let index = 0; index < element1.count; index++) {
 							var value = (mainContent.reports != undefined) ? mainContent.reports.locplan[index].km : '';
-							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'km', name: 'km', innerText: 'Km Travellled' }));
+							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'km', name: 'km', innerText: 'Km Travellled'  , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						break;
 					case "mode":
 						for (let index = 0; index < element1.count; index++) {
 							var value = (mainContent.reports != undefined) ? mainContent.reports.locplan[index].mode : '';
-							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'mode', name: 'mode', innerText: 'Mode of Transportation' }));
+							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'mode', name: 'mode', innerText: 'Mode of Transportation' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
 					case "allDoctorLocation":
 						for (let index = 0; index < element1.count; index++) {
 							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[index].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[index].location_id : '');
-							div.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans == undefined) ? element1.location : mainContent.plans.locplan[0].location_id), id: "location_id", name: "location_id", innerText: "Location", list: element1.allDoctorLocation }));
+							div.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans == undefined) ? element1.location : mainContent.plans.locplan[0].location_id), id: "location_id", name: "location_id", innerText: "Location", list: element1.allDoctorLocation , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						casefield = "allDoctorLocation";
 						break;
 					case "allDoctor":
 						for (let index = 0; index < element1.count; index++) {
 							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[index].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[index].location_id : '');
-							div.appendChild(createFieldSet({ tag: "select", value: '', id: "visitable_id", name: "visitable_id", innerText: "Doctor", list: element1.allDoctor }));
+							div.appendChild(createFieldSet({ tag: "select", value: '', id: "visitable_id", name: "visitable_id", innerText: "Doctor", list: element1.allDoctor , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
 					default:
