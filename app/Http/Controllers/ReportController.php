@@ -955,6 +955,7 @@ class ReportController extends Controller
         return response()->json([
             'reports' => $report->getRequiredDataCAlenderReport("employee.report.store"),
             'type' => 'reportDateForm', 'view'=>$view,'statusUrl'=>$status,
+            "csrf" => csrf_token(),
             "works" => Work::getAllWorks(),
             "durations" => Utility::getDuration(),
             "content" => Utility::getFieldWorkDetails($fieldworks, $user),
