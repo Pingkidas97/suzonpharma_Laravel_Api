@@ -272,7 +272,7 @@ function showMyProfile(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.employee==undefined)?"Add New Details":'My Profile  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.type2=='')?mainContent.employee.name+" Details":'My Profile  Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
@@ -343,7 +343,11 @@ function showEmployeeTeamTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' > Employee',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Employee Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header'});
+    h1.innerText='Employee Details';
+    if(mainContent.type2='team'){
+        h1.innerText='Team Details';
+    }
     header.appendChild(div);
     header.appendChild(h1);
 
