@@ -736,7 +736,7 @@ class ReportController extends Controller
             "preMnUrl" => route("employee.report.showPreviousCalender", $date),
             "nextMnUrl" => route("employee.report.showNextCalender", $date),
             // "adminHQ"=>$user->getHq(),
-            "disabled" =>$this->getPermissions($carbon->firstOfMonth());
+            "disabled" =>$this->getPermissions($carbon->firstOfMonth())
         ]);
     }
 
