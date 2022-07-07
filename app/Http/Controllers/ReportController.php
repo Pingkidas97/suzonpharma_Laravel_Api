@@ -261,7 +261,7 @@ class ReportController extends Controller
         $values = $request->validate($rules);
         $this->checkForSubmitPermissionReport($values);
         $this->checkForDoubleReport($values, $report);
-        // $report = $this->storeReportModel($values, $report);
+        $report = $this->storeReportModel($values, $report);
         if (($values['type_id'] != 3) && ($values['type_id'] != 10) && ($values['type_id'] != 8) && ($values['type_id'] != 9)) {
             $locationReports = $report->locationReports;
             if ($locationReports->count() == 0) {
