@@ -572,25 +572,7 @@ class ReportController extends Controller
                 ]
             ], 422);
         }
-        // $keys = $visits->keys()->toArray();
-        // $visitableIds = collect($values["visitable_id"])->only($keys);
-        // $chemistIds = collect($values["chemist_id"])->only($keys);
-        // $visitableRemarks = collect($values["remark_visitables"])->only($keys);
-        // $medicines = collect($values["medicine_id"])->only($keys);
-        // $locations = array();
-        // $visitables = array();
-        // $chemists = array();
-        // dd($visitableIds);
-        // foreach ($visitableIds as $key => $visitableId){
-        //     $arr = explode("_", $visitableId);
-        //     $locations[$key] = Location::find($arr[0]);
-        //     $visitables[$key] = Visitable::find($arr[1]);
-        // }
-        // foreach ($chemistIds as $key => $chemistId){
-        //     $arr = explode("_", $chemistId);
-        //     $locations[$key] = Location::find($arr[0]);
-        //     $chemists[$key] = Chemist::find($arr[1]);
-        // }
+
         $report = $this->StoreCommonReportData($request, $report, $rules);
 
         $msg = 'Great! Report Successfully Stored ';
@@ -598,106 +580,7 @@ class ReportController extends Controller
         'message' => $msg
         ], 201);
 
-        // dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
 
-//         $noChange = true;
-//         if ($report == null) {
-//             $report = new Report();
-//         }
-//         $report->report_date = $values["report_date"];
-//         $report->duration = Utility::getDurationName($values["duration"]);
-//         $report->remarks = $values["remarks"];
-//         $report->work()->associate(Work::find($values["type_id"]));
-//         $report->employee()->associate(Auth::user());
-//         if ($report->isDirty()) {
-//             $noChange = false;
-//             $report->save();
-//         }
-
-        foreach ($visits as $i => $val) {}
-        // $countchemist_id = isset($valuesvisitable_id["chemist_id"]) ? collect($valuesvisitable_id["chemist_id"])->filter(function ($value, $key) {
-        // return $value !== null;
-        // })->count() : 0;
-        // $countvisitable_id = isset($valuesvisitable_id["visitable_id"]) ? collect($valuesvisitable_id["visitable_id"])->filter(function ($value, $key) {
-        // return $value !== null;
-        // })->count() : 0;
-        // dd($countchemist_id, $countvisitable_id);
-        // if ($countchemist_id == 0 && $countvisitable_id == 0) {
-        // }
-        // if ($countvisitable_id != 0) {
-        // foreach ($valuesvisitable_id["visitable_id"] as $id) {
-        // $idArray = explode("_", $id);
-        // $location_id = $idArray[0];
-        // $visitable_id = $idArray[1];
-        // if (Location::find($location_id) == Null) {
-        // return response()->json([
-        // 'message' => "The given data was invalid.",
-        // "errors" => [
-        // "location_id" => "Supplied Location Id is invalid"
-        // ]
-        // ], 422);
-        // }
-        // if (Visitable::find($visitable_id) == Null) {
-        // return response()->json([
-        // 'message' => "The given data was invalid.",
-        // "errors" => [
-        // "location_id" => "Supplied Doctor/Cip is invalid"
-        // ]
-        // ], 422);
-        // }
-        // }
-        // }
-        // if ($countchemist_id != 0) {
-        // foreach ($valuesvisitable_id["chemist_id"] as $id) {
-        // $idArray = explode("_", $id);
-        // $location_id = $idArray[0];
-        // $chemist_id = $idArray[1];
-        // if (Location::find($location_id) == Null) {
-        // return response()->json([
-        // 'message' => "The given data was invalid.",
-        // "errors" => [
-        // "location_id" => "Supplied Location Id is invalid"
-        // ]
-        // ], 422);
-        // }
-        // if (Chemist::find($chemist_id) == Null) {
-        // return response()->json([
-        // 'message' => "The given data was invalid.",
-        // "errors" => [
-        // "location_id" => "Supplied Chemist is invalid"
-        // ]
-        // ], 422);
-        // }
-        // }
-        // }
-        // $user = Auth::user();
-
-        // if (! $user->getAllPlanDoctorLocation()
-        // ->pluck('id')
-        // ->contains($valuesvisitable_id['location_id'])) {
-        // return response()->json([
-        // 'message' => "The given data was invalid.",
-        // "errors" => [
-        // "location_id" => "You Cannot Camp / Campaign In This Location"
-        // ]
-        // ], 422);
-        // }
-        // if (! Location::find($valuesvisitable_id['location_id'])->getLocationDoctors()
-        // ->pluck('id')
-        // ->contains($valuesvisitable_id['visitable_id'])) {
-        // return response()->json([
-        // 'message' => "The given data was invalid.",
-        // "errors" => [
-        // "visitable_id" => "You Cannot Camp / Campaign For This Doctor In This Location"
-        // ]
-        // ], 422);
-        // }
-        // $report = $this->StoreCommonReportData($request, $report, $rules);
-
-        // $msg = 'Great! Report Successfully Stored ';
-        // return response()->json([
-        // 'message' => $msg
-        // ], 201);
     }
 
     private function storeLocationReportVisitable(LocationReport $locationPlan, Model $visitable, string $remarks)
@@ -812,77 +695,7 @@ class ReportController extends Controller
                 # code...
                 break;
         }
-        // $rules=[
-        // 'visitable_id'=> 'required|exists:visitables,id|integer',
-        // 'report_date'=>'date',
-        // 'callnotes'=>'nullable',
-        // 'lat'=>'nullable',
-        // 'long'=>'nullable',
-        // "medicine"=>"nullable|array",
-        // "medicine.*"=>"nullable|exists:medicines,id",
-        // ];
 
-        // $values = $request->validate($rules);
-        // $user = Auth::user();
-
-        // if(get_class($user) == Employee::class)
-        // {
-        // // if(isset($values["visitable_id"])){
-        // // $visitables = $user->getAllVisitables();
-        // // dd($visitables);
-        // // if(!$user->getAllVisitables()->pluck('id')->contains($values["visitable_id"])){
-        // // return response()->json([
-        // // 'message'=>"The given data was invalid.",
-        // // "errors"=>[
-        // // "Employee"=>"You cannot allocate this doctor/cip report",
-        // // ],],422);
-        // // }
-        // // }
-
-        // $reportCollection=Report::where('report_date','=',$values["report_date"])
-        // ->where('visitable_id','=',$values["visitable_id"])
-        // ->where('employee_id','=',$user->id)
-        // ->get()->count();
-        // if($reportCollection>0){
-        // return response()->json([
-        // 'message'=>"The given data was invalid.",
-        // "errors"=>[
-        // "Report"=>"Your Report exists ",
-        // ],],422);
-        // }
-
-        // $report=new Report;
-
-        // $report->employee()->associate(Auth::user());
-        // $report->visitable_id = $values["visitable_id"];
-        // $report->report_date = $values["report_date"];
-
-        // $report->save();
-        // if(isset($values["callnotes"])){
-        // $reportcallnotes = new Reportcallnotes;
-        // $reportcallnotes->id=$report->id;
-        // $reportcallnotes->callnotes=$values["callnotes"];
-        // $reportcallnotes->save();
-        // }
-
-        // if(isset($values["lat"]) && isset($values["long"])){
-        // $locationReports = new locationReports;
-        // $locationReports->id=$report->id;
-        // $locationReports->lat=$values["lat"];
-        // $locationReports->long=$values["long"];
-        // $locationReports->save();
-        // }
-
-        // if(isset($values["medicine"]) && count($values["medicine"]) > 0){
-        // foreach($values["medicine"] as $medicine){
-        // $report->medicines()->attach($medicine);
-        // }
-        // }
-
-        // $msg='Great! Report Successfully Store ';
-        // return response()->json(['message'=>$msg,],201);
-
-        // }
     }
 
     private function getcalenderDetails($carbon)
