@@ -190,23 +190,25 @@ class EmployeeApiController extends Controller
         // ];
         // $values = $request->validate($rules, $employeemsg);
 
-        if ($employee == null || $employee->email != $request->email) {
-            if ($employee == null) {
-                $employee = new employee();
-            }
-            $details['pwd'] = Utility::generatePassword();
-            $details['email'] = $request->email;
-            Mail::to($request->email)->send(new employeeMail($details));
-            $employee->password = Hash::make($details['pwd']);
-            // $employee->password=Hash::make('1234');
-            if (Mail::failures()) {
-                dd(Mail::failures());
-                return response()->Fail('Sorry! Please try again latter');
-            }
-        }
 
         // $user = Auth::user();
         if (get_class($user) == User::class) {
+
+            if ($employee == null || $employee->email != $request->email) {
+                if ($employee == null) {
+                    $employee = new employee();
+                }
+                $details['pwd'] = Utility::generatePassword();
+                $details['email'] = $request->email;
+                Mail::to($request->email)->send(new employeeMail($details));
+                $employee->password = Hash::make($details['pwd']);
+                // $employee->password=Hash::make('1234');
+                if (Mail::failures()) {
+                    dd(Mail::failures());
+                    return response()->Fail('Sorry! Please try again latter');
+                }
+            }
+
             $employee->name = $values["name"];
             $employee->doj = $values["doj"];
             $employee->email = $values["email"];
