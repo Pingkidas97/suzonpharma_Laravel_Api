@@ -272,7 +272,7 @@ function showMyProfile(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.type2=='')?mainContent.employee.name+" Details":'My Profile  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.type2=='team')?mainContent.employee.name+" Details":'My Profile  Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
