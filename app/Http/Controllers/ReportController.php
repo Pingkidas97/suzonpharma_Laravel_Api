@@ -712,7 +712,7 @@ class ReportController extends Controller
         $holiday = $user->getHolidayPlan("employee.plan.show", $carbon);
         if($carbon== Carbon::now())
         {
-
+            $disabled='true';
         }else{
             $this->getPermissions($carbon->firstOfMonth());
         }
@@ -736,7 +736,7 @@ class ReportController extends Controller
             "preMnUrl" => route("employee.report.showPreviousCalender", $date),
             "nextMnUrl" => route("employee.report.showNextCalender", $date),
             // "adminHQ"=>$user->getHq(),
-            "disabled" =>
+            "disabled" =>$disabled
         ]);
     }
 
