@@ -223,33 +223,34 @@ class EmployeeApiController extends Controller
         }
 
         $employee->save();
-
-        $headQuarter = $employee->headQuarter->first();
-        if ($headQuarter == null || $headQuarter->id != $values["headQuarter"]) {
-            if ($headQuarter != null) {
-                $employee->locations()->detach($headQuarter);
-            }
-            $employee->locations()->attach($values["headQuarter"], [
-                "location_type" => 3
-            ]);
-        }
-        if (isset($values["location_id"])) {
-            foreach ($employee->locations as $location) {
-                if ($location->pivot->location_type !== 3 && ! in_array($location->id, $values["location_id"])) {
-                    $employee->locations()->detach($location);
+        if (get_class($user) == User::class) {
+            $headQuarter = $employee->headQuarter->first();
+            if ($headQuarter == null || $headQuarter->id != $values["headQuarter"]) {
+                if ($headQuarter != null) {
+                    $employee->locations()->detach($headQuarter);
                 }
+                $employee->locations()->attach($values["headQuarter"], [
+                    "location_type" => 3
+                ]);
             }
+            if (isset($values["location_id"])) {
+                foreach ($employee->locations as $location) {
+                    if ($location->pivot->location_type !== 3 && ! in_array($location->id, $values["location_id"])) {
+                        $employee->locations()->detach($location);
+                    }
+                }
 
-            foreach ($values["location_id"] as $i => $location_id) {
-                $exLocation = $employee->locations->where("id", "=", $location_id)->first();
-                if ($exLocation == null) {
-                    $employee->locations()->attach($location_id, [
-                        "location_type" => $values["location_type"][$i]
-                    ]);
-                } elseif ($exLocation->pivot->location_type != $values["location_type"][$i]) {
-                    $employee->locations()->updateExistingPivot($location_id, [
-                        "location_type" => $values["location_type"][$i]
-                    ]);
+                foreach ($values["location_id"] as $i => $location_id) {
+                    $exLocation = $employee->locations->where("id", "=", $location_id)->first();
+                    if ($exLocation == null) {
+                        $employee->locations()->attach($location_id, [
+                            "location_type" => $values["location_type"][$i]
+                        ]);
+                    } elseif ($exLocation->pivot->location_type != $values["location_type"][$i]) {
+                        $employee->locations()->updateExistingPivot($location_id, [
+                            "location_type" => $values["location_type"][$i]
+                        ]);
+                    }
                 }
             }
         }

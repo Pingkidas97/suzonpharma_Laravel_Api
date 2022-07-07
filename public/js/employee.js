@@ -406,6 +406,10 @@ function createrow(mainContent, location)
             if(location != null && element.id == location.id){
                 option.selected = true;
             }
+            if(mainContent.type=='myProfile')
+            {
+                option.disabled='true';
+            }
             selectLocation.appendChild(option);
 
         }
@@ -423,6 +427,10 @@ function createrow(mainContent, location)
             var option =createHtmlElement(optionData);
             if(location != null && location.location_type == element.name){
                 option.selected = true;
+            }
+            if(mainContent.type=='myProfile')
+            {
+                option.disabled='true';
             }
             selectLocationType.appendChild(option);
 
