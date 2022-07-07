@@ -353,7 +353,7 @@ function showEmployeeTeamTable(mainContent){
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button"});
-    if(mainContent.type2=='team'){
+    if(mainContent.type2==''){
         input.type='button';
         input.id='TableAddButton';
         input.innerText='+ Add Employee';
