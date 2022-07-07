@@ -793,20 +793,21 @@ class ReportController extends Controller
             ->where("sectionName", "=", '2')
             ->where("startDate", "<=", $endDate)
             ->get();
-        if (Utility::checkDisallowedDate($firstDate)) {
             $returnValue = [];
             while ($firstDate->lessThanOrEqualTo($endDate)) {
-                if (Utility::isDisabled($firstDate, $permissions)) {
-                    $returnValue[] = $firstDate->day;
+                if (Utility::checkDisallowedDateReport($firstDate)) {
+                    if (Utility::isDisabled($firstDate, $permissions)) {
+                        $returnValue[] = $firstDate->day;
+                    }
                 }
                 $firstDate->addDay();
             }
             // dd($returnValue);
             return $returnValue;
-        } else {
+        /*}  else {
             // dd($firstDate,$endDate,$currentDate);
             return [];
-        }
+        } */
     }
 
     public function showPreviousCalender($monthYear)
