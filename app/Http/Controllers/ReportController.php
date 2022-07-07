@@ -937,7 +937,7 @@ class ReportController extends Controller
         }
         $status='';
             $user=$report->employee;
-            dd($user,Auth::user());
+            dd($user,Auth::user(),$user == Auth::user());
         if ($user == Auth::user()) {
             $view='emp';
         }elseif ( $user->getAllManagers()->contains(Auth::user())) {
