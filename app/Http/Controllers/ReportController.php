@@ -710,7 +710,7 @@ class ReportController extends Controller
         $plan = $user->getMonthPlan("employee.plan.showPlanReport", $carbon);
         $report = $user->getMonthReport("employee.report.showMonthReport", $carbon);
         $holiday = $user->getHolidayPlan("employee.plan.show", $carbon);
-        if($report->report_date== Carbon::now())
+        if($report->report_date== Carbon::now()->format('Y-m-d'))
         {
             $disabled='false';
         }else{
