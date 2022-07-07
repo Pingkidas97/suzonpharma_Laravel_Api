@@ -49,6 +49,7 @@ class VisitableController extends Controller
             ], 422);
         }
         // $visitable->status = ($visitable->status == '1') ? '0' : '1';
+        dd($visitable->employees->where('employee_id',$user->id));
         $categoryId=$visitable->employees->where('employee_id',$user->id)->first()->pivot->category_id;
         $status=($visitable->employees->where('employee_id',$user->id)->first()->pivot->status=='1')?'0':'1';
 
