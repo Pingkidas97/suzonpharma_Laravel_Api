@@ -346,7 +346,7 @@ function showEmployeeTeamTable(mainContent){
     var h1 = createHtmlElement({tag:"h1",className:'main_table_header'});
     h1.innerText='Employee Details';
     if(mainContent.type2='team'){
-        h1.innerText='Team Details';
+        h1.innerText='Team List';
     }
     header.appendChild(div);
     header.appendChild(h1);
