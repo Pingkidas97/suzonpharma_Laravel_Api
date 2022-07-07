@@ -39,7 +39,7 @@ function showHolidayTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' > Holiday',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Holiday Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Holiday List'});
     header.appendChild(div);
     header.appendChild(h1);
 

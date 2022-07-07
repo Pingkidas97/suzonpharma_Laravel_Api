@@ -38,7 +38,7 @@ function showSfcTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' > SFC',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'SFC Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'SFC List'});
     header.appendChild(div);
     header.appendChild(h1);
 
@@ -94,7 +94,7 @@ function showSfcFormData(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.role==undefined)?"Add New Details":'Edit  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.role==undefined)?"Add New S F C Details":'Edit S F C Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);

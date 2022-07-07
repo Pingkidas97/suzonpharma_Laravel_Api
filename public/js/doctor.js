@@ -78,7 +78,7 @@ function showDoctorTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' > Doctor',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Doctor Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Doctor List'});
     header.appendChild(div);
     header.appendChild(h1);
 
@@ -223,7 +223,7 @@ function showDoctorFormData(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.doctor==undefined)?"Add New Details":'Edit  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.doctor==undefined)?"Add New Doctor Details":'Edit Doctor Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
@@ -274,7 +274,7 @@ function locationPopupForm(mainContent){
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.doctor==undefined)?"Add New Details":'Edit  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.doctor==undefined)?"Add New Doctor Details":'Edit Doctor Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);

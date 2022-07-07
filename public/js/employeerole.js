@@ -39,7 +39,7 @@ function showEmployeeroleTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' > Role',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Role Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Role List'});
     header.appendChild(div);
     header.appendChild(h1);
 
@@ -91,7 +91,7 @@ function showEmployeeroleFormData(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.employeerole==undefined)?"Add New Details":'Edit  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.employeerole==undefined)?"Add New Employee Role Details":'Edit Employee Role Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);

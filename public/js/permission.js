@@ -54,7 +54,7 @@ function showPermissionTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' > Permission',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Permission Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Permission List'});
     header.appendChild(div);
     header.appendChild(h1);
 

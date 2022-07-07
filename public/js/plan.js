@@ -277,7 +277,7 @@ function showPlanFormData(mainContent) {
 
 	var header = createHtmlElement({ tag: "header", id: "FormHeader", className: "grid" });
 	var img = createHtmlElement({ tag: "img", src: 'image/close.svg', id: 'PopUpClose' });
-	var header1 = createHtmlElement({ tag: "h3", innerText: ((mainContent.plans == undefined) ? "Add New Details" : 'Edit  Details') });
+	var header1 = createHtmlElement({ tag: "h3", innerText: ((mainContent.plans == undefined) ? "Add New Plan Details" : 'Edit Plan Details') });
 	header.appendChild(header1);
 	header.appendChild(img);
 	div.appendChild(header);

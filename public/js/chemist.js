@@ -61,7 +61,7 @@ function showChemistTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' > chemist',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'chemist Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'chemist List'});
     header.appendChild(div);
     header.appendChild(h1);
 

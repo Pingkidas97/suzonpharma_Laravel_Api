@@ -39,7 +39,7 @@ function showMedicineTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' > Medicine',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Medicine Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Medicine List'});
     header.appendChild(div);
     header.appendChild(h1);
 

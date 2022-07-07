@@ -39,7 +39,7 @@ function showDeesignationTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' > Deesignation',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Designation Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Designation List'});
     header.appendChild(div);
     header.appendChild(h1);
 
@@ -92,7 +92,7 @@ function showDesignationFormData(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.deesignation==undefined)?"Add New Details":'Edit  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.deesignation==undefined)?"Add New Designation Details":'Edit Designation Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
