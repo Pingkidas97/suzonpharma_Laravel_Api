@@ -373,6 +373,10 @@ function showEmployeeTeamTable(mainContent){
             storePopUpForm();
         });
     }
+    else
+    {
+        input.style='display:none';
+    }
 
     div.appendChild(input);
     var searchdiv = createHtmlElement({tag:"div",className:'searchdiv'});
