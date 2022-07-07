@@ -437,7 +437,10 @@ class EmployeeApiController extends Controller
             }
 
             $location_type = Deesignation::all()->pluck('location_type')->first();
-
+            $type2='';
+            if (get_class($user) == Employee::class) {
+                $type2='team';
+            }
             return response()->json([
                 "employees" => $emps,
                 "pagination" => Utility::getPagination($page, $lastPage, $parameters, $editUrl),
@@ -450,7 +453,8 @@ class EmployeeApiController extends Controller
                 "designations" => $dee,
                 "managers" => $emp,
                 "search" => $request->search,
-                "csrf" => csrf_token()
+                "csrf" => csrf_token(),
+                "type2"=>$type2
             ], 201);
         }
 

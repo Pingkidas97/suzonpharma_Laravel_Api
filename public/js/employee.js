@@ -352,22 +352,28 @@ function showEmployeeTeamTable(mainContent){
     document.getElementById("mainSection").innerHTML='';
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
-    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Employee'});
-    input.dataset.url=mainContent.storeUrl;
-    input.dataset.locations = JSON.stringify(mainContent.locations) ;
-    input.dataset.designations = JSON.stringify(mainContent.designations) ;
-    input.dataset.managers = JSON.stringify(mainContent.managers) ;
-    input.dataset.csrf=mainContent.csrf;
-    input.addEventListener("click", (evt)=>{
-        showEmployeeFormData({
-            locations:JSON.parse(evt.currentTarget.dataset.locations),
-            designations:JSON.parse(evt.currentTarget.dataset.designations),
-            managers:JSON.parse(evt.currentTarget.dataset.managers),
-            url:evt.currentTarget.dataset.url,
-            csrf:evt.currentTarget.dataset.csrf});
-        closePopUpForm();
-        storePopUpForm();
-    });
+    var input =createHtmlElement({tag:"button"});
+    if(mainContent.type2=='team'){
+        input.type='button';
+        input.id='TableAddButton';
+        input.innerText='+ Add Employee';
+        input.dataset.url=mainContent.storeUrl;
+        input.dataset.locations = JSON.stringify(mainContent.locations) ;
+        input.dataset.designations = JSON.stringify(mainContent.designations) ;
+        input.dataset.managers = JSON.stringify(mainContent.managers) ;
+        input.dataset.csrf=mainContent.csrf;
+        input.addEventListener("click", (evt)=>{
+            showEmployeeFormData({
+                locations:JSON.parse(evt.currentTarget.dataset.locations),
+                designations:JSON.parse(evt.currentTarget.dataset.designations),
+                managers:JSON.parse(evt.currentTarget.dataset.managers),
+                url:evt.currentTarget.dataset.url,
+                csrf:evt.currentTarget.dataset.csrf});
+            closePopUpForm();
+            storePopUpForm();
+        });
+    }
+
     div.appendChild(input);
     var searchdiv = createHtmlElement({tag:"div",className:'searchdiv'});
         var searchBox = createHtmlElement({tag:"input",id:'tableSearchBox',type:'text',placeholder:'Search Text ...',value:mainContent.search});
