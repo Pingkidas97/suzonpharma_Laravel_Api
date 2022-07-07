@@ -242,8 +242,8 @@ function showMyProfile(mainContent)
         var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
         for (const i in  mainContent.employeeStoreLocation) {
             let employeeStoreLocation =  mainContent.employeeStoreLocation[i];
-            let selectLocation = createHtmlElement({tag:"input",value:employeeStoreLocation.name,disabled:true});
-            let selectLocationType = createHtmlElement({tag:"input",value:employeeStoreLocation.location_type,disabled:true});
+            let selectLocation = createHtmlElement({tag:"input",value:employeeStoreLocation.name,disabled:'true'});
+            let selectLocationType = createHtmlElement({tag:"input",value:employeeStoreLocation.location_type,disabled:'true'});
             var tr=createTableBody([selectLocation,selectLocationType]) ;
 
             tbody.appendChild(tr);
@@ -406,10 +406,7 @@ function createrow(mainContent, location)
             if(location != null && element.id == location.id){
                 option.selected = true;
             }
-            if(mainContent.type=='myProfile')
-            {
-                option.disabled='true';
-            }
+
             selectLocation.appendChild(option);
 
         }
@@ -428,10 +425,7 @@ function createrow(mainContent, location)
             if(location != null && location.location_type == element.name){
                 option.selected = true;
             }
-            if(mainContent.type=='myProfile')
-            {
-                option.disabled='true';
-            }
+
             selectLocationType.appendChild(option);
 
         }
