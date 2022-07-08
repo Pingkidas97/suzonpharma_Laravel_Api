@@ -562,14 +562,14 @@ function showPlanTable(mainContent) {
 	var fieldset = createHtmlElement({ tag: "fieldset", className: "tableSelectHeading grid" });
 	var h3 = createHtmlElement({ tag: "h4", innerText: "Day : " });
 	fieldset.appendChild(h3)
-	var daySelect = createHtmlElement({ tag: "select", name: "selected_date", value: ((mainContent.reportDates == undefined) ? "" : mainContent.reportDates.selected), className: "tableSelectBox" });
-	if (mainContent.reportDates != undefined) {
-		let day = mainContent.reportDates.dates;
+	var daySelect = createHtmlElement({ tag: "select", name: "selected_date", value: ((mainContent.planDates == undefined) ? "" : mainContent.planDates.selected), className: "tableSelectBox" });
+	if (mainContent.planDates != undefined) {
+		let day = mainContent.planDates.dates;
 		var flag = 0;
 		for (const key in day) {
 			if (Object.hasOwnProperty.call(day, key)) {
 				let optionData = { tag: "option", value: day[key], innerText: day[key] };
-				if (day[key] == mainContent.reportDates.selected) {
+				if (day[key] == mainContent.planDates.selected) {
 					optionData.selected = true;
 					flag = 1;
 				}
@@ -578,7 +578,7 @@ function showPlanTable(mainContent) {
 			}
 		}
 		if (flag == 0) {
-			let optionData = { tag: "option", value: mainContent.reportDates.selected, innerText: mainContent.reportDates.selected };
+			let optionData = { tag: "option", value: mainContent.planDates.selected, innerText: mainContent.planDates.selected };
 			optionData.selected = true;
 			optionData.disabled = true;
 			var option = createHtmlElement(optionData);
