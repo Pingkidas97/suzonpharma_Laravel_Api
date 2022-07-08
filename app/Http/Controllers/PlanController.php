@@ -66,7 +66,7 @@ class PlanController extends Controller
                 "locations" => $user->getAllLocations(),
                 "type" => "report",
                 "dashboardUrl" => route("employee.dashboard"),
-                "url" => route("employee.report.show")
+                "url" => route("employee.plan.show")
             ], 200);
         }
         throw new AuthorizationException("You are not authorised to view this report");
