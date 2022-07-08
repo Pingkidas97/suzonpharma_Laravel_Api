@@ -391,7 +391,7 @@ function fieldDetailsContentReport(mainContent) {
 					case "multilocation":
 						let multilocation = mainContent.plans.locplan;
 						for (let index = 0; index < element1.count; index++) {
-							let outerUL = createHtmlElement({ tag: "ul", className: "scrollbar" });
+							let outerUL = createHtmlElement({ tag: "ul", className: "scrollbar", id:"FieldWorkList" });
 							for (const i in element) {
 								let locationData = element[i];
 								let locationLi = createHtmlElement({ tag: "li", className: "locationLi list", style: "background-color:#e6e0e0;" });
