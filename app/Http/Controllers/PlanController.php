@@ -41,7 +41,7 @@ class PlanController extends Controller
             $responseArray["planDates"] = $this->getPlanDates($selectedEmployee, $responseArray["planMonthYears"]["selected"], $request->selected_date);
         }
         if (isset($selectedEmployee)) {
-            $responseArray["reports"] = $this->getPlans($selectedEmployee, $responseArray["planMonthYears"]["selected"], $responseArray["planDates"]["selected"], $request->page);
+            $responseArray["plans"] = $this->getPlans($selectedEmployee, $responseArray["planMonthYears"]["selected"], $responseArray["planDates"]["selected"], $request->page);
         }
 
         $responseArray["type"] = "planList";
@@ -62,7 +62,7 @@ class PlanController extends Controller
 
             return response()->json([
                 "csrf" => csrf_token(),
-                'plan' => $employee->reports->pluck('plan_date'),
+                'plan' => $employee->plans->pluck('plan_date'),
                 "locations" => $user->getAllLocations(),
                 "type" => "plan",
                 "dashboardUrl" => route("employee.dashboard"),
@@ -191,10 +191,10 @@ class PlanController extends Controller
         }
 
         return [
-            "reports" => $rep,
+            "plans" => $rep,
             "pagination" => Utility::getPagination($page, $lastPage, $parameters, $routeName)
         ];
-        // return ["reports"=>($reports->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($reports->count() == 0)?0:intval($page)];
+        // return ["plans"=>($plans->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($plans->count() == 0)?0:intval($page)];
     }
 
 

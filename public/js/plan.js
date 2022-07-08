@@ -603,9 +603,9 @@ function showPlanTable(mainContent) {
 	table.appendChild(thead);
 	var tbody = createHtmlElement({ tag: "tbody" });
 
-	if (mainContent.reports != undefined) {
-		for (const i in mainContent.reports.reports) {
-			let plan = mainContent.reports.reports[i];
+	if (mainContent.plans != undefined) {
+		for (const i in mainContent.plans.plans) {
+			let plan = mainContent.plans.plans[i];
 			// let medicine='';
 			// for (const j in plan.medicines)
 			// {
@@ -658,7 +658,7 @@ function showPlanTable(mainContent) {
 	}
 	table.appendChild(tbody);
 	document.querySelector("#mainSection").appendChild(table);
-	document.querySelector("#mainSection").appendChild(cretePagination((mainContent.reports == undefined) ? "0" : mainContent.reports));
+	document.querySelector("#mainSection").appendChild(cretePagination((mainContent.plans == undefined) ? "0" : mainContent.plans));
 
 
 
