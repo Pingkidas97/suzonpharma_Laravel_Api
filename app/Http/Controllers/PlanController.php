@@ -246,7 +246,7 @@ class PlanController extends Controller
 
         $fieldworks = ReportFieldwork::where('work_id', '=', $plan->type_id)->get();
         return response()->json([
-            'plans' => $plan->getRequiredDataForReport("employee.plan.store"),
+            'plans' => $plan->getRequiredDataForReport("employee.report.store"),
             'type' => 'reportDateForm',
             "works" => Work::getAllWorks(),
             "durations" => Utility::getDuration(),
