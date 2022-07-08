@@ -66,7 +66,7 @@ class PlanController extends Controller
                 "locations" => $user->getAllLocations(),
                 "type" => "report",
                 "dashboardUrl" => route("employee.dashboard"),
-                "url" => route("employee.plan.show")
+                "url" => route("employee.plan.showAllPlan")
             ], 200);
         }
         throw new AuthorizationException("You are not authorised to view this report");
@@ -84,7 +84,7 @@ class PlanController extends Controller
         } else {
             $employees = $user->getAllEmployees();
             $employeeArray["selected"] = $selectedEmployee ?? $user->id;
-            $url = "employee.plan.show";
+            $url = "employee.plan.showAllPlan";
         }
         // $emps = collect();
         foreach ($employees as $employee) {
@@ -169,10 +169,10 @@ class PlanController extends Controller
             $lastno ++;
             if (get_class(Auth::user()) == User::class) {
                 // $status = "admin.report.status";
-                $show="admin.report.showMonthReport";
+                $show="admin.plan.showMonthPlan";
             } else {
                 // $status = "employee.report.status";
-                $show="employee.report.showMonthReport";
+                $show="employee.plan.showMonthPlan";
             }
 
             $rep = $rep->concat([
