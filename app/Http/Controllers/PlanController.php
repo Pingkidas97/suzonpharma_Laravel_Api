@@ -46,10 +46,10 @@ class PlanController extends Controller
 
         $responseArray["type"] = "planList";
         if (get_class($user) == User::class) {
-            $responseArray["url"] = route("admin.report.show");
+            $responseArray["url"] = route("admin.plan.show");
             $responseArray["dashboardUrl"] = route("admin.dashboard");
         } else {
-            $responseArray["url"] = route("employee.report.show");
+            $responseArray["url"] = route("employee.plan.show");
             $responseArray["dashboardUrl"] = route("employee.dashboard");
         }
         // $responseArray["url"] =route("employee.report.show",["employee"=>$selectedEmployee, "month_year"=>$responseArray["reportMonthYears"]["selected"], "selected_date"=> $responseArray["reportDates"]["selected"]]);
