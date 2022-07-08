@@ -296,7 +296,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
             Route::get('/',[PlanController::class,'nextMonthPlan'])->name("employee.plan.nextMonthPlan");
 
             Route::get('/showAllPlan/',[PlanController::class,'showAllPlan'])->name("employee.plan.showAllPlan");
-            Route::get('showPlan/{plan}',[PlanController::class,'showPlan'])->name("employee.plan.showMonthPlan");
+            // Route::get('showPlan/{plan}',[PlanController::class,'showPlan'])->name("employee.plan.showMonthPlan");
 
 
             Route::get('/{plan}',[PlanController::class,'showPlan'])->name("employee.plan.show");

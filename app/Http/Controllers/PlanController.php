@@ -172,7 +172,7 @@ class PlanController extends Controller
                 $show="admin.plan.showMonthPlan";
             } else {
                 // $status = "employee.plan.status";
-                $show="employee.plan.showMonthPlan";
+                $show="employee.plan.show";
             }
 
             $rep = $rep->concat([
