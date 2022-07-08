@@ -169,10 +169,10 @@ class PlanController extends Controller
             $lastno ++;
             if (get_class(Auth::user()) == User::class) {
                 // $status = "admin.plan.status";
-                $show="admin.plan.showMonthPlan";
+                $show="admin.plan.show";
             } else {
                 // $status = "employee.plan.status";
-                $show="employee.plan.showMonthPlan";
+                $show="employee.plan.show";
             }
 
             $rep = $rep->concat([
