@@ -127,7 +127,7 @@ class PlanController extends Controller
         if ($selectedMonth == null) {
             $selectedMonth = Carbon::now()->format("M-Y");
         }
-        $dates = $employee->reports->pluck("plan_date")->filter(function ($val, $i) use ($selectedMonth) {
+        $dates = $employee->plans->pluck("plan_date")->filter(function ($val, $i) use ($selectedMonth) {
             return date("M-Y", strtotime($val)) == $selectedMonth;
         });
         if ($dates->count() == 0) {
@@ -155,17 +155,17 @@ class PlanController extends Controller
             $page = 1;
         $count = 7;
         $date = date('Y-m-d', strtotime($selectedDate . '-' . $selectedMonth));
-        $reports = $employee->reports/*->load(["visitable"])*/->where("plan_date", $date);
+        $plans = $employee->plans/*->load(["visitable"])*/->where("plan_date", $date);
 
-        $lastPage = ($reports->count() % $count == 0 && $reports->count() > 0) ? intdiv($reports->count(), $count) : intdiv($reports->count(), $count) + 1;
+        $lastPage = ($plans->count() % $count == 0 && $plans->count() > 0) ? intdiv($plans->count(), $count) : intdiv($plans->count(), $count) + 1;
 
-        $reports = $reports->values()
+        $plans = $plans->values()
             ->skip(($page - 1) * $count)
             ->take($count)
             ->all();
         $rep = collect();
         $lastno = ($page - 1) * $count;
-        foreach ($reports as $report) {
+        foreach ($plans as $report) {
             $lastno ++;
             if (get_class(Auth::user()) == User::class) {
                 $status = "admin.report.status";
@@ -179,7 +179,7 @@ class PlanController extends Controller
                 $report->getRequiredData($lastno,$status,$show)
             ]);
         }
-        // dd($rep, $reports);
+        // dd($rep, $plans);
         $parameters = array();
         if (! empty($search)) {
             $parameters["search"] = $search;
