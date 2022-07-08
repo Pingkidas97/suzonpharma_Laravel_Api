@@ -605,35 +605,35 @@ function showPlanTable(mainContent) {
 
 	if (mainContent.reports != undefined) {
 		for (const i in mainContent.reports.reports) {
-			let report = mainContent.reports.reports[i];
+			let plan = mainContent.reports.reports[i];
 			// let medicine='';
-			// for (const j in report.medicines)
+			// for (const j in plan.medicines)
 			// {
-			//     medicine=medicine+report.medicines[j];
+			//     medicine=medicine+plan.medicines[j];
 
-			//     if(j!=report.medicines.length-1)
+			//     if(j!=plan.medicines.length-1)
 			//     {
 			//         medicine=medicine+',';
 			//     }
 			// }
-            if(report.status==null)
+            if(plan.status==null)
             {
                 var div = createHtmlElement({ tag: "div" });
                 var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);width: 1em;height: 1em;display: inline-block;', className:'editimg' });
-                approve.dataset.url=report.statusUrl+'/1';
+                approve.dataset.url=plan.statusUrl+'/1';
                 div.appendChild(approve);
                 var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;width: 1em;height: 1em;display: inline-block;' , className:'editimg'});
-                reject.dataset.url=report.statusUrl+'/0';
+                reject.dataset.url=plan.statusUrl+'/0';
                 div.appendChild(reject);
 
             }
-            if(report.status==1)
+            if(plan.status==1)
             {
                 var div = createHtmlElement({ tag: "div" });
                 var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);width: 1em;height: 1em;display: inline-block;'});
                 div.appendChild(approve);
             }
-            if(report.status==0)
+            if(plan.status==0)
             {
                 var div = createHtmlElement({ tag: "div" });
                 var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;width: 1em;height: 1em;display: inline-block;'});
@@ -642,9 +642,9 @@ function showPlanTable(mainContent) {
             // Suz@#$2022~
             //start action
             var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
-            img.dataset.url=report.showUrl;
+            img.dataset.url=plan.showUrl;
             //end action
-			var tr = createTableBody([report.srNo, report.field, report.duration + ' Day',div,img]);
+			var tr = createTableBody([plan.srNo, plan.field, plan.duration + ' Day',div,img]);
 
 			tbody.appendChild(tr);
 		}

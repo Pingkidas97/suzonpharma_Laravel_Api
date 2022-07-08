@@ -52,7 +52,7 @@ class PlanController extends Controller
             $responseArray["url"] = route("employee.plan.showAllPlan");
             $responseArray["dashboardUrl"] = route("employee.dashboard");
         }
-        // $responseArray["url"] =route("employee.report.show",["employee"=>$selectedEmployee, "month_year"=>$responseArray["planMonthYears"]["selected"], "selected_date"=> $responseArray["planDates"]["selected"]]);
+        // $responseArray["url"] =route("employee.plan.show",["employee"=>$selectedEmployee, "month_year"=>$responseArray["planMonthYears"]["selected"], "selected_date"=> $responseArray["planDates"]["selected"]]);
 
         return response()->json($responseArray, 200);
 
@@ -62,14 +62,14 @@ class PlanController extends Controller
 
             return response()->json([
                 "csrf" => csrf_token(),
-                'report' => $employee->reports->pluck('plan_date'),
+                'plan' => $employee->reports->pluck('plan_date'),
                 "locations" => $user->getAllLocations(),
-                "type" => "report",
+                "type" => "plan",
                 "dashboardUrl" => route("employee.dashboard"),
                 "url" => route("employee.plan.showAllPlan")
             ], 200);
         }
-        throw new AuthorizationException("You are not authorised to view this report");
+        throw new AuthorizationException("You are not authorised to view this plan");
 
 
     }
@@ -168,10 +168,10 @@ class PlanController extends Controller
         foreach ($plans as $plan) {
             $lastno ++;
             if (get_class(Auth::user()) == User::class) {
-                // $status = "admin.report.status";
+                // $status = "admin.plan.status";
                 $show="admin.plan.showMonthPlan";
             } else {
-                // $status = "employee.report.status";
+                // $status = "employee.plan.status";
                 $show="employee.plan.showMonthPlan";
             }
 
@@ -185,9 +185,9 @@ class PlanController extends Controller
             $parameters["search"] = $search;
         }
         if (get_class(Auth::user()) == User::class) {
-            $routeName = "admin.report.show";
+            $routeName = "admin.plan.show";
         } else {
-            $routeName = "employee.report.show";
+            $routeName = "employee.plan.show";
         }
 
         return [
@@ -246,7 +246,7 @@ class PlanController extends Controller
 
         $fieldworks = ReportFieldwork::where('work_id', '=', $plan->type_id)->get();
         return response()->json([
-            'plans' => $plan->getRequiredDataForReport("employee.report.store"),
+            'plans' => $plan->getRequiredDataForReport("employee.plan.store"),
             'type' => 'reportDateForm',
             "works" => Work::getAllWorks(),
             "durations" => Utility::getDuration(),
