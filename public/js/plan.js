@@ -498,9 +498,9 @@ function showPlanTable(mainContent) {
 	var span = createHtmlElement({ tag: "span", innerText: 'Dashboard', className: 'sidebar_item' });
 	span.dataset.url = mainContent.dashboardUrl;
 	div.appendChild(span);
-	var span = createHtmlElement({ tag: "span", innerText: ' > Report', });
+	var span = createHtmlElement({ tag: "span", innerText: ' > View Plan', });
 	div.appendChild(span);
-	var h1 = createHtmlElement({ tag: "h1", className: 'main_table_header', innerText: 'Report List' });
+	var h1 = createHtmlElement({ tag: "h1", className: 'main_table_header', innerText: 'Plan List' });
 	header.appendChild(div);
 	header.appendChild(h1);
 
