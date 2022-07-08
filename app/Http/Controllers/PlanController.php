@@ -88,7 +88,7 @@ class PlanController extends Controller
         }
         // $emps = collect();
         foreach ($employees as $employee) {
-            $employeeArray[$employee->id] = $employee->getRequiredDataForViewReport($url);
+            $employeeArray[$employee->id] = $employee->getRequiredDataForViewPlan($url);
             // $emps = $emps->concat([
             //     $emp->getRequiredData($editUrl, $statusUrl, $lastno)
             // ]);
