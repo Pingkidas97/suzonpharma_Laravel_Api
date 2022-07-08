@@ -168,15 +168,15 @@ class PlanController extends Controller
         foreach ($plans as $report) {
             $lastno ++;
             if (get_class(Auth::user()) == User::class) {
-                $status = "admin.report.status";
+                // $status = "admin.report.status";
                 $show="admin.report.showMonthReport";
             } else {
-                $status = "employee.report.status";
+                // $status = "employee.report.status";
                 $show="employee.report.showMonthReport";
             }
 
             $rep = $rep->concat([
-                $report->getRequiredData($lastno,$status,$show)
+                $report->getRequiredData($lastno,/*$status,*/$show)
             ]);
         }
         // dd($rep, $plans);
