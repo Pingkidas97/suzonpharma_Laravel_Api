@@ -2,6 +2,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Chemist;
+use App\Models\Employee;
 use App\Models\Fieldwork;
 use App\Models\Location;
 use App\Models\LocationPlan;
@@ -22,6 +23,180 @@ use function PHPUnit\Framework\lessThanOrEqual;
 
 class PlanController extends Controller
 {
+    public function showAllPlan(Request $request)
+    {
+        $user = Auth::user();
+        $selectedEmployee = null;
+        if (isset($request->employee)) {
+            $selectedEmployee = Employee::find($request->employee);
+        } elseif (get_class(Auth::user()) == Employee::class) {
+            $selectedEmployee = Auth::user();
+        }
+
+        $responseArray['employees'] = $this->getEmployees(/*$selectedEmployee??*/Auth::user(), $selectedEmployee);
+        if (isset($selectedEmployee)) {
+            $responseArray["reportMonthYears"] = $this->getReportMonthYears($selectedEmployee, empty($request->month_year) ? null : $request->month_year);
+        }
+        if (isset($selectedEmployee)) {
+            $responseArray["reportDates"] = $this->getPlanDates($selectedEmployee, $responseArray["reportMonthYears"]["selected"], $request->selected_date);
+        }
+        if (isset($selectedEmployee)) {
+            $responseArray["reports"] = $this->getPlans($selectedEmployee, $responseArray["reportMonthYears"]["selected"], $responseArray["reportDates"]["selected"], $request->page);
+        }
+
+        $responseArray["type"] = "reportList";
+        if (get_class($user) == User::class) {
+            $responseArray["url"] = route("admin.report.show");
+            $responseArray["dashboardUrl"] = route("admin.dashboard");
+        } else {
+            $responseArray["url"] = route("employee.report.show");
+            $responseArray["dashboardUrl"] = route("employee.dashboard");
+        }
+        // $responseArray["url"] =route("employee.report.show",["employee"=>$selectedEmployee, "month_year"=>$responseArray["reportMonthYears"]["selected"], "selected_date"=> $responseArray["reportDates"]["selected"]]);
+
+        return response()->json($responseArray, 200);
+
+        if (get_class($user) == User::class || $user->getAllEmployees()
+            ->pluck('id')
+            ->contains($employee->id)) {
+
+            return response()->json([
+                "csrf" => csrf_token(),
+                'report' => $employee->reports->pluck('plan_date'),
+                "locations" => $user->getAllLocations(),
+                "type" => "report",
+                "dashboardUrl" => route("employee.dashboard"),
+                "url" => route("employee.report.show")
+            ], 200);
+        }
+        throw new AuthorizationException("You are not authorised to view this report");
+
+
+    }
+
+    private function getEmployees($user, $selectedEmployee)
+    {
+        $employeesArray = [];
+        if (get_class($user) == User::class) {
+            $employees = Employee::all();
+            $employeeArray["selected"] = $selectedEmployee;
+            $url = "admin.report.show";
+        } else {
+            $employees = $user->getAllEmployees();
+            $employeeArray["selected"] = $selectedEmployee ?? $user->id;
+            $url = "employee.report.show";
+        }
+        // $emps = collect();
+        foreach ($employees as $employee) {
+            $employeeArray[$employee->id] = $employee->getRequiredDataForViewReport($url);
+            // $emps = $emps->concat([
+            //     $emp->getRequiredData($editUrl, $statusUrl, $lastno)
+            // ]);
+        }
+        // $employeeArray[$employee->id]
+        $employeesArray["employees"] = $employeeArray;
+        // return response()->json(["employees"=>$employeeArray]);
+        return $employeesArray;
+    }
+
+    private function getReportMonthYears(Employee $user, $selectedDate = null)
+    {
+        $dates = $user->plans->pluck('plan_date');
+        if ($dates->count() == 0) {
+            $dates = collect([
+                Carbon::now()->format('Y-m-d')
+            ]);
+        }
+        $date = $dates->max();
+        $dates = $dates->sort()
+            ->transform(function ($val, $i) {
+            return date("M-Y", strtotime($val));
+        })
+            ->unique();
+        $plan_dates["dates"] = $dates->values()->all();
+        if ($selectedDate == null || ! $dates->contains($selectedDate)) {
+            $selectedDate = date("M-Y", strtotime($date));
+        }
+        $plan_dates["selected"] = $selectedDate;
+
+        return $plan_dates;
+    }
+
+    private function getPlanDates(Employee $employee, $selectedMonth, $selectedDate)
+    {
+        if ($selectedMonth == null) {
+            $selectedMonth = Carbon::now()->format("M-Y");
+        }
+        $dates = $employee->reports->pluck("plan_date")->filter(function ($val, $i) use ($selectedMonth) {
+            return date("M-Y", strtotime($val)) == $selectedMonth;
+        });
+        if ($dates->count() == 0) {
+            $dates = collect([
+                Carbon::now()->format("Y-m-d")
+            ]);
+        }
+        $date = $dates->max();
+        $dates = $dates->sort()
+            ->transform(function ($val, $i) {
+            return date("d", strtotime($val));
+        })
+            ->unique();
+        if ($selectedDate == null || ! $dates->contains($selectedDate)) {
+            $selectedDate = date("d", strtotime($date));
+        }
+        $plan_dates["selected"] = $selectedDate ?? date("d", strtotime($dates->max()));
+        $plan_dates["dates"] = $dates->values()->all();
+        return $plan_dates;
+    }
+
+    private function getPlans(Employee $employee, $selectedMonth, $selectedDate, $page)
+    {
+        if ($page == null)
+            $page = 1;
+        $count = 7;
+        $date = date('Y-m-d', strtotime($selectedDate . '-' . $selectedMonth));
+        $reports = $employee->reports/*->load(["visitable"])*/->where("plan_date", $date);
+
+        $lastPage = ($reports->count() % $count == 0 && $reports->count() > 0) ? intdiv($reports->count(), $count) : intdiv($reports->count(), $count) + 1;
+
+        $reports = $reports->values()
+            ->skip(($page - 1) * $count)
+            ->take($count)
+            ->all();
+        $rep = collect();
+        $lastno = ($page - 1) * $count;
+        foreach ($reports as $report) {
+            $lastno ++;
+            if (get_class(Auth::user()) == User::class) {
+                $status = "admin.report.status";
+                $show="admin.report.showMonthReport";
+            } else {
+                $status = "employee.report.status";
+                $show="employee.report.showMonthReport";
+            }
+
+            $rep = $rep->concat([
+                $report->getRequiredData($lastno,$status,$show)
+            ]);
+        }
+        // dd($rep, $reports);
+        $parameters = array();
+        if (! empty($search)) {
+            $parameters["search"] = $search;
+        }
+        if (get_class(Auth::user()) == User::class) {
+            $routeName = "admin.report.show";
+        } else {
+            $routeName = "employee.report.show";
+        }
+
+        return [
+            "reports" => $rep,
+            "pagination" => Utility::getPagination($page, $lastPage, $parameters, $routeName)
+        ];
+        // return ["reports"=>($reports->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($reports->count() == 0)?0:intval($page)];
+    }
+
 
     public function showPlan(Plan $plan = null)
     {
