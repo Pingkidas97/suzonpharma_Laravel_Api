@@ -350,13 +350,13 @@ class DoctorController extends Controller
             ]);
         }
 //         $visitable->location()->detach($user->locations->all());
-        foreach ($visitable->location->pluck("id")){
+//         foreach ($visitable->location->pluck("id")){
             
-        }
+//         }
             
-        foreach ($locationIds as $id) {
-            if($)
-            $visitable->location()->attach($id);
-        }
+//         foreach ($locationIds as $id) {
+//             if($)
+//             $visitable->location()->attach($id);
+//         }
     }
 }

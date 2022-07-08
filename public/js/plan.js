@@ -109,7 +109,7 @@ initialiseSelectField = (mainContent) => {
 						}
 
 					}else if (elementvisitables.class.indexOf("Doctor") > -1 || elementvisitables.class.indexOf("Cip") > -1) {
-						let checkbox = document.querySelector("input[name*='visitable_id'][value='" + element.location_id + "_" + elementvisitables.id + "']");
+						let checkbox = document.querySelector("#FieldWorkList input[value='" + element.location_id + "_" + elementvisitables.id + "']");
 						if (checkbox != null) {
 							checkbox.checked = true;
 							visitableChangeFunction(checkbox);
