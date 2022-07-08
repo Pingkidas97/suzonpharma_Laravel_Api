@@ -598,7 +598,7 @@ function showPlanTable(mainContent) {
 		className: 'table',
 	});
 	var thead = createHtmlElement({ tag: "thead" });
-	var tr = createTableHeader(['#', 'Work Type', 'Duration', 'Remarks','status','view'])
+	var tr = createTableHeader(['#', 'Work Type', 'Duration','status','view'])
 	thead.appendChild(tr);
 	table.appendChild(thead);
 	var tbody = createHtmlElement({ tag: "tbody" });
@@ -644,7 +644,7 @@ function showPlanTable(mainContent) {
             var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
             img.dataset.url=report.showUrl;
             //end action
-			var tr = createTableBody([report.srNo, report.field, report.duration + ' Day', report.remarks,div,img]);
+			var tr = createTableBody([report.srNo, report.field, report.duration + ' Day',div,img]);
 
 			tbody.appendChild(tr);
 		}

@@ -46,7 +46,7 @@ class Plan extends Model
         $pl->id = $this->id;
         $pl->duration = $this->duration /*$this->visitable->name*/;
         $pl->field = $this->work->name /*$this->reportcallnotes->callnotes*/;
-        $pl->remarks =  $this->remarks;
+        // $pl->remarks =  $this->remarks;
         $pl->status =  $this->status/*$this->medicines->pluck('name')*/;
         // $pl->statusUrl = route($statusUrl,$this->id);
         $pl->showUrl = route($showUrl,$this->id);
