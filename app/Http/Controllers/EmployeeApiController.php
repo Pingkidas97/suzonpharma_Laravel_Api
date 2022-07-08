@@ -190,23 +190,25 @@ class EmployeeApiController extends Controller
         // ];
         // $values = $request->validate($rules, $employeemsg);
 
-        if ($employee == null || $employee->email != $request->email) {
-            if ($employee == null) {
-                $employee = new employee();
-            }
-            $details['pwd'] = Utility::generatePassword();
-            $details['email'] = $request->email;
-            Mail::to($request->email)->send(new employeeMail($details));
-            $employee->password = Hash::make($details['pwd']);
-            // $employee->password=Hash::make('1234');
-            if (Mail::failures()) {
-                dd(Mail::failures());
-                return response()->Fail('Sorry! Please try again latter');
-            }
-        }
 
         // $user = Auth::user();
         if (get_class($user) == User::class) {
+
+            if ($employee == null || $employee->email != $request->email) {
+                if ($employee == null) {
+                    $employee = new employee();
+                }
+                $details['pwd'] = Utility::generatePassword();
+                $details['email'] = $request->email;
+                Mail::to($request->email)->send(new employeeMail($details));
+                $employee->password = Hash::make($details['pwd']);
+                // $employee->password=Hash::make('1234');
+                if (Mail::failures()) {
+                    dd(Mail::failures());
+                    return response()->Fail('Sorry! Please try again latter');
+                }
+            }
+
             $employee->name = $values["name"];
             $employee->doj = $values["doj"];
             $employee->email = $values["email"];
@@ -223,33 +225,34 @@ class EmployeeApiController extends Controller
         }
 
         $employee->save();
-
-        $headQuarter = $employee->headQuarter->first();
-        if ($headQuarter == null || $headQuarter->id != $values["headQuarter"]) {
-            if ($headQuarter != null) {
-                $employee->locations()->detach($headQuarter);
-            }
-            $employee->locations()->attach($values["headQuarter"], [
-                "location_type" => 3
-            ]);
-        }
-        if (isset($values["location_id"])) {
-            foreach ($employee->locations as $location) {
-                if ($location->pivot->location_type !== 3 && ! in_array($location->id, $values["location_id"])) {
-                    $employee->locations()->detach($location);
+        if (get_class($user) == User::class) {
+            $headQuarter = $employee->headQuarter->first();
+            if ($headQuarter == null || $headQuarter->id != $values["headQuarter"]) {
+                if ($headQuarter != null) {
+                    $employee->locations()->detach($headQuarter);
                 }
+                $employee->locations()->attach($values["headQuarter"], [
+                    "location_type" => 3
+                ]);
             }
+            if (isset($values["location_id"])) {
+                foreach ($employee->locations as $location) {
+                    if ($location->pivot->location_type !== 3 && ! in_array($location->id, $values["location_id"])) {
+                        $employee->locations()->detach($location);
+                    }
+                }
 
-            foreach ($values["location_id"] as $i => $location_id) {
-                $exLocation = $employee->locations->where("id", "=", $location_id)->first();
-                if ($exLocation == null) {
-                    $employee->locations()->attach($location_id, [
-                        "location_type" => $values["location_type"][$i]
-                    ]);
-                } elseif ($exLocation->pivot->location_type != $values["location_type"][$i]) {
-                    $employee->locations()->updateExistingPivot($location_id, [
-                        "location_type" => $values["location_type"][$i]
-                    ]);
+                foreach ($values["location_id"] as $i => $location_id) {
+                    $exLocation = $employee->locations->where("id", "=", $location_id)->first();
+                    if ($exLocation == null) {
+                        $employee->locations()->attach($location_id, [
+                            "location_type" => $values["location_type"][$i]
+                        ]);
+                    } elseif ($exLocation->pivot->location_type != $values["location_type"][$i]) {
+                        $employee->locations()->updateExistingPivot($location_id, [
+                            "location_type" => $values["location_type"][$i]
+                        ]);
+                    }
                 }
             }
         }
@@ -434,7 +437,10 @@ class EmployeeApiController extends Controller
             }
 
             $location_type = Deesignation::all()->pluck('location_type')->first();
-
+            $type2='';
+            if (get_class($user) == Employee::class) {
+                $type2='team';
+            }
             return response()->json([
                 "employees" => $emps,
                 "pagination" => Utility::getPagination($page, $lastPage, $parameters, $editUrl),
@@ -447,7 +453,8 @@ class EmployeeApiController extends Controller
                 "designations" => $dee,
                 "managers" => $emp,
                 "search" => $request->search,
-                "csrf" => csrf_token()
+                "csrf" => csrf_token(),
+                "type2"=>$type2
             ], 201);
         }
 

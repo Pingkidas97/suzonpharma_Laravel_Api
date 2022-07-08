@@ -39,7 +39,7 @@ function showWorkTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' >Work Type',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Work Type Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Work Type List'});
     header.appendChild(div);
     header.appendChild(h1);
 
@@ -80,7 +80,7 @@ function showWorkFormData(mainContent)
     var form = createHtmlElement({tag:"form",id:"workForm",className:'formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.work==undefined)?"":mainContent.work.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.work==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.work==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.work==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.work.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
@@ -91,7 +91,7 @@ function showWorkFormData(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.work==undefined)?"Add New Details":'Edit  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.work==undefined)?"Add New Work Type Details":'Edit Work Type Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);

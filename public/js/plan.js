@@ -276,7 +276,7 @@ function showPlanFormData(mainContent) {
 
 	var header = createHtmlElement({ tag: "header", id: "FormHeader", className: "grid" });
 	var img = createHtmlElement({ tag: "img", src: 'image/close.svg', id: 'PopUpClose' });
-	var header1 = createHtmlElement({ tag: "h3", innerText: ((mainContent.plans == undefined) ? "Add New Details" : 'Edit  Details') });
+	var header1 = createHtmlElement({ tag: "h3", innerText: ((mainContent.plans == undefined) ? "Add New Plan Details" : 'Edit Plan Details') });
 	header.appendChild(header1);
 	header.appendChild(img);
 	div.appendChild(header);
@@ -288,7 +288,7 @@ function showPlanFormData(mainContent) {
 	}
 	form.appendChild(fieldDetails);
 	if (!mainContent.disabled) {
-		var input = createHtmlElement({ tag: "button", type: 'button', id: 'PopUpButton', innerText: ((mainContent.plans == undefined) ? "Save" : 'Update'), });
+		var input = createHtmlElement({ tag: "button", type: 'button', className: 'PopUpButton', innerText: ((mainContent.plans == undefined) ? "Save" : 'Update'), });
 		input.dataset.url = ((mainContent.plans == undefined) ? mainContent.url : mainContent.plans.url);
 		input.dataset.csrf = mainContent.csrf;
 		form.appendChild(input);
@@ -488,3 +488,178 @@ let createMultiLocations = element => {
 	}
 	return outerUL;
 };
+
+function showPlanTable(mainContent) {
+	// console.log(mainContent);
+
+	var header = createHtmlElement({ tag: "header", className: 'mainHeader' });
+	var div = createHtmlElement({ tag: "div", className: 'breadcrumbs' });
+	var span = createHtmlElement({ tag: "span", innerText: 'Dashboard', className: 'sidebar_item' });
+	span.dataset.url = mainContent.dashboardUrl;
+	div.appendChild(span);
+	var span = createHtmlElement({ tag: "span", innerText: ' > View Plan', });
+	div.appendChild(span);
+	var h1 = createHtmlElement({ tag: "h1", className: 'main_table_header', innerText: 'Plan List' });
+	header.appendChild(div);
+	header.appendChild(h1);
+
+	var main = document.getElementById("mainSection");
+	main.className = 'mainfortable';
+	document.getElementById("mainSection").innerHTML = '';
+	document.querySelector("#mainSection").appendChild(header);
+
+	var div = createHtmlElement({ tag: "div", className: 'tableSearchArea gridreport' });
+	report_data_url = mainContent.url;
+	var fieldset = createHtmlElement({ tag: "fieldset", className: "tableSelectHeading grid" });
+	var h3 = createHtmlElement({ tag: "h4", innerText: "Employee : " });
+	fieldset.appendChild(h3)
+	var employeeSelect = createHtmlElement({ tag: "select", name: "employee", value: mainContent.employees.selected, className: "tableSelectBox" });
+	let employee = mainContent.employees.employees;
+	for (const key in employee) {
+		if (key != "selected") {
+			let optionData = { tag: "option", value: key, innerText: employee[key].name };
+			if (employee.selected != null && key == employee.selected.id) {
+				optionData.selected = "selected";
+			}
+			var option = createHtmlElement(optionData);
+            option.dataset.url=employee[key].url;
+			employeeSelect.appendChild(option);
+		}
+	}
+	employeeSelect.dataset.url = mainContent.url;
+	fieldset.appendChild(employeeSelect);
+	div.appendChild(fieldset);
+
+
+	var fieldset = createHtmlElement({ tag: "fieldset", className: "tableSelectHeading grid" });
+	var h3 = createHtmlElement({ tag: "h4", innerText: "Month-Year : " });
+	fieldset.appendChild(h3)
+	var monthYearSelect = createHtmlElement({ tag: "select", name: "month_year", value: ((mainContent.planMonthYears == undefined) ? "" : mainContent.planMonthYears.selected), className: "tableSelectBox" });
+	if (mainContent.planMonthYears != undefined) {
+		let monthYear = mainContent.planMonthYears.dates;
+		for (const key in monthYear) {
+			if (Object.hasOwnProperty.call(monthYear, key)) {
+				let optionData = { tag: "option", value: monthYear[key], innerText: monthYear[key] };
+				if (monthYear[key] == mainContent.planMonthYears.selected) {
+					optionData.selected = "selected";
+				}
+				var option = createHtmlElement(optionData);
+				monthYearSelect.appendChild(option);
+				monthYearSelect.dataset.url = mainContent.url;
+			}
+		}
+	}
+	else {
+		monthYearSelect.appendChild(createHtmlElement({ tag: "option", innerText: 'Choose Employee First' }));
+	}
+
+
+	fieldset.appendChild(monthYearSelect);
+	div.appendChild(fieldset);
+
+
+	var fieldset = createHtmlElement({ tag: "fieldset", className: "tableSelectHeading grid" });
+	var h3 = createHtmlElement({ tag: "h4", innerText: "Day : " });
+	fieldset.appendChild(h3)
+	var daySelect = createHtmlElement({ tag: "select", name: "selected_date", value: ((mainContent.planDates == undefined) ? "" : mainContent.planDates.selected), className: "tableSelectBox" });
+	if (mainContent.planDates != undefined) {
+		let day = mainContent.planDates.dates;
+		var flag = 0;
+		for (const key in day) {
+			if (Object.hasOwnProperty.call(day, key)) {
+				let optionData = { tag: "option", value: day[key], innerText: day[key] };
+				if (day[key] == mainContent.planDates.selected) {
+					optionData.selected = true;
+					flag = 1;
+				}
+				var option = createHtmlElement(optionData);
+				daySelect.appendChild(option);
+			}
+		}
+		if (flag == 0) {
+			let optionData = { tag: "option", value: mainContent.planDates.selected, innerText: mainContent.planDates.selected };
+			optionData.selected = true;
+			optionData.disabled = true;
+			var option = createHtmlElement(optionData);
+			daySelect.appendChild(option);
+		}
+		daySelect.dataset.url = mainContent.url;
+	}
+	else {
+		daySelect.appendChild(createHtmlElement({ tag: "option", innerText: 'Choose Employee First' }));
+	}
+	fieldset.appendChild(daySelect);
+	div.appendChild(fieldset);
+	document.querySelector("#mainSection").appendChild(div);
+	var table = createHtmlElement({
+		tag: "table",
+		id: "ViewReportTable",
+		className: 'table',
+	});
+	var thead = createHtmlElement({ tag: "thead" });
+	var tr = createTableHeader(['#', 'Work Type', 'Duration','status','view'])
+	thead.appendChild(tr);
+	table.appendChild(thead);
+	var tbody = createHtmlElement({ tag: "tbody" });
+
+	if (mainContent.plans != undefined) {
+		for (const i in mainContent.plans.plans) {
+			let plan = mainContent.plans.plans[i];
+			// let medicine='';
+			// for (const j in plan.medicines)
+			// {
+			//     medicine=medicine+plan.medicines[j];
+
+			//     if(j!=plan.medicines.length-1)
+			//     {
+			//         medicine=medicine+',';
+			//     }
+			// }
+            if(plan.status==null)
+            {
+                var div = createHtmlElement({ tag: "div" });
+                var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);width: 1em;height: 1em;display: inline-block;', className:'editimg' });
+                approve.dataset.url=plan.statusUrl+'/1';
+                div.appendChild(approve);
+                var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;width: 1em;height: 1em;display: inline-block;' , className:'editimg'});
+                reject.dataset.url=plan.statusUrl+'/0';
+                div.appendChild(reject);
+
+            }
+            if(plan.status==1)
+            {
+                var div = createHtmlElement({ tag: "div" });
+                var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);width: 1em;height: 1em;display: inline-block;'});
+                div.appendChild(approve);
+            }
+            if(plan.status==0)
+            {
+                var div = createHtmlElement({ tag: "div" });
+                var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;width: 1em;height: 1em;display: inline-block;'});
+                div.appendChild(reject);
+            }
+            // Suz@#$2022~
+            //start action
+            var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
+            img.dataset.url=plan.showUrl;
+            //end action
+			var tr = createTableBody([plan.srNo, plan.field, plan.duration + ' Day',div,img]);
+
+			tbody.appendChild(tr);
+		}
+	}
+	if (tbody.children.length == 0) {
+		var td = createHtmlElement({ tag: "td", className: 'nullTd', innerText: "No Data Found" });
+		td.setAttribute("colspan", 6);
+		var tr = createHtmlElement({ tag: "tr" });
+		tr.appendChild(td);
+		tbody.appendChild(tr);
+	}
+	table.appendChild(tbody);
+	document.querySelector("#mainSection").appendChild(table);
+	document.querySelector("#mainSection").appendChild(cretePagination((mainContent.plans == undefined) ? "0" : mainContent.plans));
+
+
+
+
+}

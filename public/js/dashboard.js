@@ -513,7 +513,7 @@ function showChangePasswordFormData(mainContent)
     form.appendChild(createFieldSet({tag:"input",value:'',id:"new_password",name:"new_password",type:"password",innerText:"New Password"}));
     form.appendChild(createFieldSet({tag:"input",value:'',id:"confirm_password",name:"confirm_password",type:"password",innerText:"Confirm Password"}));
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:'Update',});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:'Update',});
     input.dataset.url=mainContent.url;
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);

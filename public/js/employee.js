@@ -58,7 +58,7 @@ function showEmployeeTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' > Employee',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Employee Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Employee List'});
     header.appendChild(div);
     header.appendChild(h1);
 
@@ -111,7 +111,7 @@ function logoutPopup(mainContent)
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.employee==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.employee.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
@@ -122,7 +122,7 @@ function logoutPopup(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.employee==undefined)?"Add New Details":'Edit  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.employee==undefined)?"Add New Employee Details":'Edit Employee Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
@@ -138,7 +138,7 @@ function showEmployeeFormData(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.employee==undefined)?"Add New Details":'Edit  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.employee==undefined)?"Add New Employee Details":'Edit Employee Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
@@ -192,7 +192,7 @@ function showEmployeeFormData(mainContent)
 
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.employee==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.employee==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.employee.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
@@ -215,8 +215,8 @@ function showMyProfile(mainContent)
     var form = createHtmlElement({tag:"form",id:"employeeMyProfileForm",className:'grid formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.name,id:"Name",name:"name",type:"text",innerText:"Name",disabled:"true"}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.email,id:"Email",name:"email",type:"email",innerText:"Email Id",disabled:"true"}));
-    if(mainContent.type2=="team"){disabled=true;}
-    if(mainContent.type2==undefined){disabled=false;}
+    if(mainContent.type2=="team"){disabled='true';}
+    if(mainContent.type2==undefined){disabled='false';}
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.phone,id:"Phone",name:"phone",type:"tel",innerText:"Phone Number",disabled:disabled}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.doj,id:"Doj",name:"doj",type:"date",innerText:"Date Of Join",disabled:"true"}));
     if(mainContent.employee.dol!=undefined)
@@ -224,11 +224,11 @@ function showMyProfile(mainContent)
         form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.dol,id:"Anniversary",name:"dol",type:"date",innerText:"Date Of Leave",disabled:"true"}));
     }
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employeeHQ.name ,id:"Location",name:"location_id",type:"text",innerText:"HeadQueater",disabled:"true"}));
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.designation,id:"Designation",name:"designation_id",type:"text",innerText:"Designation",disabled:true}));
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.role,id:"Employee Role",name:"role_id",type:"text",innerText:"Employee Role",disabled:true}));
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.designation,id:"Designation",name:"designation_id",type:"text",innerText:"Designation",disabled:'true'}));
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.role,id:"Employee Role",name:"role_id",type:"text",innerText:"Employee Role",disabled:'true'}));
     if(mainContent.employee.manager_id!=undefined)
     {
-        form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.manager,id:"Manager",name:"manager_id",type:"text",innerText:"Manager",disabled:true}));
+        form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.manager,id:"Manager",name:"manager_id",type:"text",innerText:"Manager",disabled:'true'}));
     }
     if(mainContent.employeeStoreLocation.length!=0)
     {
@@ -242,8 +242,8 @@ function showMyProfile(mainContent)
         var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
         for (const i in  mainContent.employeeStoreLocation) {
             let employeeStoreLocation =  mainContent.employeeStoreLocation[i];
-            let selectLocation = createHtmlElement({tag:"input",value:employeeStoreLocation.name,disabled:true});
-            let selectLocationType = createHtmlElement({tag:"input",value:employeeStoreLocation.location_type,disabled:true});
+            let selectLocation = createHtmlElement({tag:"input",value:employeeStoreLocation.name,disabled:'true'});
+            let selectLocationType = createHtmlElement({tag:"input",value:employeeStoreLocation.location_type,disabled:'true'});
             var tr=createTableBody([selectLocation,selectLocationType]) ;
 
             tbody.appendChild(tr);
@@ -257,7 +257,7 @@ function showMyProfile(mainContent)
 
 
     if(mainContent.type2==undefined){
-        var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:'Update'});
+        var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:'Update'});
         input.dataset.url=mainContent.updateUrl;
         input.dataset.csrf = mainContent.csrf;
         form.appendChild(input);
@@ -272,7 +272,7 @@ function showMyProfile(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.employee==undefined)?"Add New Details":'My Profile  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.type2=='team')?mainContent.employee.name+"'s Details":'My Profile  Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
@@ -343,7 +343,11 @@ function showEmployeeTeamTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' > Employee',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Employee Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header'});
+    h1.innerText='Employee List';
+    if(mainContent.type2='team'){
+        h1.innerText='Team List';
+    }
     header.appendChild(div);
     header.appendChild(h1);
 
@@ -352,22 +356,32 @@ function showEmployeeTeamTable(mainContent){
     document.getElementById("mainSection").innerHTML='';
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
-    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Employee'});
-    input.dataset.url=mainContent.storeUrl;
-    input.dataset.locations = JSON.stringify(mainContent.locations) ;
-    input.dataset.designations = JSON.stringify(mainContent.designations) ;
-    input.dataset.managers = JSON.stringify(mainContent.managers) ;
-    input.dataset.csrf=mainContent.csrf;
-    input.addEventListener("click", (evt)=>{
-        showEmployeeFormData({
-            locations:JSON.parse(evt.currentTarget.dataset.locations),
-            designations:JSON.parse(evt.currentTarget.dataset.designations),
-            managers:JSON.parse(evt.currentTarget.dataset.managers),
-            url:evt.currentTarget.dataset.url,
-            csrf:evt.currentTarget.dataset.csrf});
-        closePopUpForm();
-        storePopUpForm();
-    });
+    var input =createHtmlElement({tag:"button"});
+    if(mainContent.type2==''){
+        input.type='button';
+        input.id='TableAddButton';
+        input.innerText='+ Add Employee';
+        input.dataset.url=mainContent.storeUrl;
+        input.dataset.locations = JSON.stringify(mainContent.locations) ;
+        input.dataset.designations = JSON.stringify(mainContent.designations) ;
+        input.dataset.managers = JSON.stringify(mainContent.managers) ;
+        input.dataset.csrf=mainContent.csrf;
+        input.addEventListener("click", (evt)=>{
+            showEmployeeFormData({
+                locations:JSON.parse(evt.currentTarget.dataset.locations),
+                designations:JSON.parse(evt.currentTarget.dataset.designations),
+                managers:JSON.parse(evt.currentTarget.dataset.managers),
+                url:evt.currentTarget.dataset.url,
+                csrf:evt.currentTarget.dataset.csrf});
+            closePopUpForm();
+            storePopUpForm();
+        });
+    }
+    else
+    {
+        input.style='display:none';
+    }
+
     div.appendChild(input);
     var searchdiv = createHtmlElement({tag:"div",className:'searchdiv'});
         var searchBox = createHtmlElement({tag:"input",id:'tableSearchBox',type:'text',placeholder:'Search Text ...',value:mainContent.search});
@@ -406,6 +420,7 @@ function createrow(mainContent, location)
             if(location != null && element.id == location.id){
                 option.selected = true;
             }
+
             selectLocation.appendChild(option);
 
         }
@@ -424,6 +439,7 @@ function createrow(mainContent, location)
             if(location != null && location.location_type == element.name){
                 option.selected = true;
             }
+
             selectLocationType.appendChild(option);
 
         }

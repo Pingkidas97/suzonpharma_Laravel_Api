@@ -429,4 +429,10 @@ class Employee extends Model
         $emp->url = route($url, ["employee"=>$this]);
         return $emp;
     }
+    public function getRequiredDataForViewPlan(string $url){
+        $emp = new \stdClass();
+        $emp->name = $this->name;
+        $emp->url = route($url, ["employee"=>$this]);
+        return $emp;
+    }
 }

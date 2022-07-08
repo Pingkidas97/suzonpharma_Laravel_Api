@@ -54,7 +54,7 @@ function showPermissionTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' > Permission',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Permission Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Permission List'});
     header.appendChild(div);
     header.appendChild(h1);
 
@@ -103,7 +103,7 @@ var form = createHtmlElement({tag:"form",id:"PermissionForm",className:'grid for
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.Permission==undefined)?"":mainContent.Permission.valid),id:"valid",name:"valid",type:"date",innerText:"Valid Date"}));
 
 
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.Permission==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.Permission==undefined)?"Save":'Update'),});
     // input.dataset.url=((mainContent.Permission==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.Permission.id);
     input.dataset.url=mainContent.storeUrl;
     input.dataset.csrf = mainContent.csrf;

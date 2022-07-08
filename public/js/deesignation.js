@@ -39,7 +39,7 @@ function showDeesignationTable(mainContent){
     div.appendChild(span);
     var span = createHtmlElement({tag:"span",innerText:' > Deesignation',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Designation Details'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Designation List'});
     header.appendChild(div);
     header.appendChild(h1);
 
@@ -81,7 +81,7 @@ function showDesignationFormData(mainContent)
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.deesignation==undefined)?"":mainContent.deesignation.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.deesignation==undefined)?"":mainContent.deesignation.valuation),id:"Valuation",name:"valuation",type:"text",innerText:"Valuation"}));
     // form.appendChild(createFieldSet({tag:"select",value:((mainContent.deesignation==undefined)?"":mainContent.deesignation.location_type),id:"Type",name:"location_type",innerText:"Location Type",list:mainContent.Locatuiontype}));
-    var input =createHtmlElement({tag:"button",type:'button',id:'PopUpButton',innerText:((mainContent.deesignation==undefined)?"Save":'Update'),});
+    var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.deesignation==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.deesignation==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.deesignation.id);
     input.dataset.csrf = mainContent.csrf;
     form.appendChild(input);
@@ -92,7 +92,7 @@ function showDesignationFormData(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.deesignation==undefined)?"Add New Details":'Edit  Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.deesignation==undefined)?"Add New Designation Details":'Edit Designation Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);

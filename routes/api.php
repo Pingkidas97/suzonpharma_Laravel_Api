@@ -165,13 +165,14 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
             Route::get('/',[ReportController::class,'showReport'])->name("admin.report.show");
             Route::get('employee/{employee}/{date}',[ReportController::class,'showDateReport'])->name("admin.report.showDateReport");
             Route::get('showReport/{report}',[ReportController::class,'showMonthReport'])->name("admin.report.showMonthReport");
-            Route::get('/{report}/status/{value?}',[ReportController::class,'statusReport'])->name("admin.report.status");
+            Route::post('/{report}/status/{value?}',[ReportController::class,'statusReport'])->name("admin.report.status");
         });
 
         //PLAN ROUTES
         Route::prefix("plan")->group(function(){
-            Route::get('/{employee?}',[PlanController::class,'showPlan'])->name("admin.plan.show");
-
+            // Route::get('/{employee?}',[PlanController::class,'showPlan'])->name("admin.plan.show");
+            Route::get('/',[PlanController::class,'showAllPlan'])->name("admin.plan.show");
+            Route::get('showPlan/{plan}',[PlanController::class,'showPlan'])->name("admin.plan.showMonthPlan");
         });
 
         Route::prefix("chemist")->group(function(){
@@ -293,6 +294,10 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
          //PLAN ROUTES
          Route::prefix("plan")->group(function(){
             Route::get('/',[PlanController::class,'nextMonthPlan'])->name("employee.plan.nextMonthPlan");
+
+            Route::get('/showAllPlan/',[PlanController::class,'showAllPlan'])->name("employee.plan.showAllPlan");
+            // Route::get('showPlan/{plan}',[PlanController::class,'showPlan'])->name("employee.plan.showMonthPlan");
+
 
             Route::get('/{plan}',[PlanController::class,'showPlan'])->name("employee.plan.show");
             Route::get('showPlanReport/{plan}',[PlanController::class,'showPlanReport'])->name("employee.plan.showPlanReport");

@@ -40,7 +40,24 @@ class VisitableController extends Controller
                 }
             }
         }
-        $visitable->status = ($visitable->status == '1') ? '0' : '1';
+        else {
+            return response()->json([
+                'message' => "The given data was invalid.",
+                "errors" => [
+                    "Cip" => "You cannot change status of this cip "
+                ]
+            ], 422);
+        }
+        // $visitable->status = ($visitable->status == '1') ? '0' : '1';
+        // dd($visitable->employees->where('id',$user->id));
+        $categoryId=$visitable->employees->where('id',$user->id)->first()->pivot->category_id;
+        $status=($visitable->employees->where('id',$user->id)->first()->pivot->status=='1')?'0':'1';
+
+        $user->visitables()->updateExistingPivot($visitable, [
+            "status" => $status,
+            "category_id" => $categoryId
+        ]);
+
         $visitable->save();
         return response()->json([
             'message' => 'Status Update Succesfully'
