@@ -80,11 +80,11 @@ class PlanController extends Controller
         if (get_class($user) == User::class) {
             $employees = Employee::all();
             $employeeArray["selected"] = $selectedEmployee;
-            $url = "admin.report.show";
+            $url = "admin.plan.show";
         } else {
             $employees = $user->getAllEmployees();
             $employeeArray["selected"] = $selectedEmployee ?? $user->id;
-            $url = "employee.report.show";
+            $url = "employee.plan.show";
         }
         // $emps = collect();
         foreach ($employees as $employee) {
