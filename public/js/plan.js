@@ -535,13 +535,13 @@ function showPlanTable(mainContent) {
 	var fieldset = createHtmlElement({ tag: "fieldset", className: "tableSelectHeading grid" });
 	var h3 = createHtmlElement({ tag: "h4", innerText: "Month-Year : " });
 	fieldset.appendChild(h3)
-	var monthYearSelect = createHtmlElement({ tag: "select", name: "month_year", value: ((mainContent.reportMonthYears == undefined) ? "" : mainContent.reportMonthYears.selected), className: "tableSelectBox" });
-	if (mainContent.reportMonthYears != undefined) {
-		let monthYear = mainContent.reportMonthYears.dates;
+	var monthYearSelect = createHtmlElement({ tag: "select", name: "month_year", value: ((mainContent.planMonthYears == undefined) ? "" : mainContent.planMonthYears.selected), className: "tableSelectBox" });
+	if (mainContent.planMonthYears != undefined) {
+		let monthYear = mainContent.planMonthYears.dates;
 		for (const key in monthYear) {
 			if (Object.hasOwnProperty.call(monthYear, key)) {
 				let optionData = { tag: "option", value: monthYear[key], innerText: monthYear[key] };
-				if (monthYear[key] == mainContent.reportMonthYears.selected) {
+				if (monthYear[key] == mainContent.planMonthYears.selected) {
 					optionData.selected = "selected";
 				}
 				var option = createHtmlElement(optionData);
