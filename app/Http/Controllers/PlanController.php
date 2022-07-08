@@ -49,7 +49,7 @@ class PlanController extends Controller
             $responseArray["url"] = route("admin.plan.show");
             $responseArray["dashboardUrl"] = route("admin.dashboard");
         } else {
-            $responseArray["url"] = route("employee.plan.show");
+            $responseArray["url"] = route("employee.plan.showAllPlan");
             $responseArray["dashboardUrl"] = route("employee.dashboard");
         }
         // $responseArray["url"] =route("employee.report.show",["employee"=>$selectedEmployee, "month_year"=>$responseArray["reportMonthYears"]["selected"], "selected_date"=> $responseArray["reportDates"]["selected"]]);
