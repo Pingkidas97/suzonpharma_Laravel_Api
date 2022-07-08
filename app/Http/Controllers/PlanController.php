@@ -35,13 +35,13 @@ class PlanController extends Controller
 
         $responseArray['employees'] = $this->getEmployees(/*$selectedEmployee??*/Auth::user(), $selectedEmployee);
         if (isset($selectedEmployee)) {
-            $responseArray["reportMonthYears"] = $this->getReportMonthYears($selectedEmployee, empty($request->month_year) ? null : $request->month_year);
+            $responseArray["planMonthYears"] = $this->getReportMonthYears($selectedEmployee, empty($request->month_year) ? null : $request->month_year);
         }
         if (isset($selectedEmployee)) {
-            $responseArray["reportDates"] = $this->getPlanDates($selectedEmployee, $responseArray["reportMonthYears"]["selected"], $request->selected_date);
+            $responseArray["planDates"] = $this->getPlanDates($selectedEmployee, $responseArray["planMonthYears"]["selected"], $request->selected_date);
         }
         if (isset($selectedEmployee)) {
-            $responseArray["reports"] = $this->getPlans($selectedEmployee, $responseArray["reportMonthYears"]["selected"], $responseArray["reportDates"]["selected"], $request->page);
+            $responseArray["reports"] = $this->getPlans($selectedEmployee, $responseArray["planMonthYears"]["selected"], $responseArray["planDates"]["selected"], $request->page);
         }
 
         $responseArray["type"] = "planList";
@@ -52,7 +52,7 @@ class PlanController extends Controller
             $responseArray["url"] = route("employee.plan.showAllPlan");
             $responseArray["dashboardUrl"] = route("employee.dashboard");
         }
-        // $responseArray["url"] =route("employee.report.show",["employee"=>$selectedEmployee, "month_year"=>$responseArray["reportMonthYears"]["selected"], "selected_date"=> $responseArray["reportDates"]["selected"]]);
+        // $responseArray["url"] =route("employee.report.show",["employee"=>$selectedEmployee, "month_year"=>$responseArray["planMonthYears"]["selected"], "selected_date"=> $responseArray["planDates"]["selected"]]);
 
         return response()->json($responseArray, 200);
 
@@ -165,7 +165,7 @@ class PlanController extends Controller
             ->all();
         $rep = collect();
         $lastno = ($page - 1) * $count;
-        foreach ($plans as $report) {
+        foreach ($plans as $plan) {
             $lastno ++;
             if (get_class(Auth::user()) == User::class) {
                 // $status = "admin.report.status";
@@ -176,7 +176,7 @@ class PlanController extends Controller
             }
 
             $rep = $rep->concat([
-                $report->getRequiredData($lastno,/*$status,*/$show)
+                $plan->getRequiredData($lastno,/*$status,*/$show)
             ]);
         }
         // dd($rep, $plans);
