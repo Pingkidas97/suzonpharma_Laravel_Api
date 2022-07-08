@@ -351,7 +351,7 @@ function displayMainSection(mainContent){
             break;
         case 'planList':
             showPlanTable(mainContent);
-            selectSidebar(document.querySelector("#ViewReport"));
+            selectSidebar(document.querySelector("#ViewPlan"));
             editForm();
             break;
 
