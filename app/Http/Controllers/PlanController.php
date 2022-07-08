@@ -176,7 +176,7 @@ class PlanController extends Controller
             }
 
             $rep = $rep->concat([
-                $plan->getRequiredData($lastno,/*$status,*/$show)
+                $plan->getRequiredDataForAllPlan($lastno,/*$status,*/$show)
             ]);
         }
         // dd($rep, $plans);

@@ -41,6 +41,18 @@ class Plan extends Model
         }
         return $pl;
     }
+    public function getRequiredDataForAllPlan(string $srNo/*,string $statusUrl,*/,string $showUrl):\stdClass{
+        $pl = new \stdClass();
+        $pl->id = $this->id;
+        $pl->duration = $this->duration /*$this->visitable->name*/;
+        $pl->field = $this->work->name /*$this->reportcallnotes->callnotes*/;
+        $pl->remarks =  $this->remarks;
+        $pl->status =  $this->status/*$this->medicines->pluck('name')*/;
+        // $pl->statusUrl = route($statusUrl,$this->id);
+        $pl->showUrl = route($showUrl,$this->id);
+        $pl->srNo=$srNo;
+        return $pl;
+    }
     public function getRequiredDataForDashboard(string $editUrl):\stdClass{
         $pl = new \stdClass();
         $pl->id = $this->id;
