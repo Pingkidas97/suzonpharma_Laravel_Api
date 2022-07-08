@@ -170,7 +170,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
 
         //PLAN ROUTES
         Route::prefix("plan")->group(function(){
-            Route::get('/{employee?}',[PlanController::class,'showPlan'])->name("admin.plan.show");
+            // Route::get('/{employee?}',[PlanController::class,'showPlan'])->name("admin.plan.show");
             Route::get('/',[PlanController::class,'showAllPlan'])->name("admin.plan.show");
         });
 

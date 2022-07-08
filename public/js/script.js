@@ -349,6 +349,12 @@ function displayMainSection(mainContent){
             selectSidebar(document.querySelector("#ViewReport"));
             editForm();
             break;
+        case 'planList':
+            showPlanTable(mainContent);
+            selectSidebar(document.querySelector("#ViewReport"));
+            editForm();
+            break;
+
         case 'employeeroleList':
             showEmployeeroleTable(mainContent);
             addEventTotoggle_button();

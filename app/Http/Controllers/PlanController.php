@@ -44,7 +44,7 @@ class PlanController extends Controller
             $responseArray["reports"] = $this->getPlans($selectedEmployee, $responseArray["reportMonthYears"]["selected"], $responseArray["reportDates"]["selected"], $request->page);
         }
 
-        $responseArray["type"] = "reportList";
+        $responseArray["type"] = "planList";
         if (get_class($user) == User::class) {
             $responseArray["url"] = route("admin.report.show");
             $responseArray["dashboardUrl"] = route("admin.dashboard");
