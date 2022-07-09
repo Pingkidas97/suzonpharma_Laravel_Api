@@ -37,7 +37,10 @@ class LocationApiController extends Controller
 
         if (get_class($user) == User::class || $user->getAlllocations()->pluck('id')->contains($location->id))
         {
-            return response()->json(["csrf"=>csrf_token(),'location'=>$location,"url"=>route("admin.location.show"),'Locatuiontype'=>Utility::getLocationTypeArray(),"type"=>"location","search"=>$request->search,'parents'=>$this->parentLocations($location->type)],200);
+            return response()->json(["csrf"=>csrf_token(),'location'=>$location,"url"=>route("admin.location.show"),'Locatuiontype'=>Utility::getLocationTypeArray(),
+            "type"=>"location","search"=>$request->search,
+            // 'parents'=>$this->parentLocations($location->type)
+        ],200);
         }
         throw new AuthorizationException("You are not authorised to view this location");
 
@@ -142,7 +145,7 @@ class LocationApiController extends Controller
 
         return ["locations"=>$locs,"pagination"=>Utility::getPagination($page, $lastPage, $parmeters, $routeName)];
     }
-    
+
     public function getEmployeeLocation(Employee $employee){
         return response()->json(["locations"=>$employee->getAllRequiredLocationData(),"type"=>"eachEmployeeLocationList"],200);
     }
