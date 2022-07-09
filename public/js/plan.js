@@ -618,12 +618,8 @@ function showPlanTable(mainContent) {
             if(plan.status==null)
             {
                 var div = createHtmlElement({ tag: "div" });
-                var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);width: 1em;height: 1em;display: inline-block;', className:'editimg' });
-                approve.dataset.url=plan.statusUrl+'/1';
-                div.appendChild(approve);
-                var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;width: 1em;height: 1em;display: inline-block;' , className:'editimg'});
-                reject.dataset.url=plan.statusUrl+'/0';
-                div.appendChild(reject);
+                var pending = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/pending.svg);width: 1em;height: 1em;display: inline-block;'});
+                div.appendChild(pending);
 
             }
             if(plan.status==1)
