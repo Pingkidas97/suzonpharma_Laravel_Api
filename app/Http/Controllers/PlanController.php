@@ -201,17 +201,17 @@ class PlanController extends Controller
 
     public function showPlan(Plan $plan = null)
     {
-        $user = Auth::user();
-        if (get_class($user) == User::class) {
+        // $user = Auth::user();
+        // if (get_class($user) == User::class) {
 
-            // if($employee==null)
-            // {
-            // return response()->json(['employees'=>Employee::all()],201);
-            // }
-            return response()->json([
-                'plans' => $user->plans
-            ], 201);
-        }
+        //     // if($employee==null)
+        //     // {
+        //     // return response()->json(['employees'=>Employee::all()],201);
+        //     // }
+        //     return response()->json([
+        //         'plans' => $user->plans
+        //     ], 201);
+        // }
 
         $permissions = Permission::where("valid", ">=", Carbon::now())->where("endDate", ">=", $plan->plan_date)
             ->where("sectionName", "=", '1')
@@ -221,6 +221,26 @@ class PlanController extends Controller
         $disabled = false;
         $disabled = (Utility::checkDisallowedDate($planDate) && Utility::isDisabled($planDate, $permissions));
 
+        $status = '';
+        $user = $plan->employee;
+
+        if ($user->is(Auth::user())) {
+            $view = 'emp';
+        } elseif ($user->getAllManagers()->contains(Auth::user())) {
+            $view = 'admin';
+            if (get_class(Auth::user()) == User::class) {
+                $status = route("admin.plan.status", $plan);
+            } else {
+                $status = route("employee.plan.status", $plan);
+            }
+        } else {
+            return response()->json([
+                'msg' => "You are not allowed to see this plan"
+            ], 403);
+        }
+
+
+
         $fieldworks = Fieldwork::where('work_id', '=', $plan->type_id)->get();
         return response()->json([
             'plans' => $plan->getRequiredData("employee.plan.store"),
@@ -229,6 +249,9 @@ class PlanController extends Controller
             "durations" => Utility::getDuration(),
             "content" => Utility::getFieldWorkDetails($fieldworks, $user),
             "disabled" => $disabled,
+            'view' => $view,
+            'statusUrl' => $status,
+            "csrf" => csrf_token(),
             "permissions" => $permissions
         ], 201);
     }
