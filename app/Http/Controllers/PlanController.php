@@ -199,7 +199,7 @@ class PlanController extends Controller
     }
 
 
-    public function showPlan(Plan $plan = null)
+    public function showPlan(Plan $plan)
     {
         // $user = Auth::user();
         // if (get_class($user) == User::class) {
@@ -562,7 +562,9 @@ class PlanController extends Controller
     private function checkForDoublePlan(array $values, Plan $plan)
     {
         if ($values["duration"] == 1) {
-            $plans = Plan::where("plan_date", $values["plan_date"])->where("id", "<>", $plan->id)->get();
+            $plans = Plan::where("plan_date", $values["plan_date"])->where("id", "<>", $plan->id)
+            ->where("employee_id","=",Auth::user()->id)
+            ->get();
             foreach ($plans as $plan) {
                 $plan->delete();
             }
@@ -572,6 +574,7 @@ class PlanController extends Controller
     private function checkForSubmitPermissionPlan(array $values)
     {
         $today = Carbon::today();
+        //TODO
     }
 
     private function storeLocationPlanTransit(LocationPlanTransit $LocationPlanTransit, LocationPlan $locationPlan, string $transitType)
