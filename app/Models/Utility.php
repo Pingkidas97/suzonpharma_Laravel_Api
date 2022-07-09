@@ -170,11 +170,12 @@ class Utility{
         $currentDate = Carbon::now();
         return !($currentDate->day < 25 && $firstDate->greaterThanOrEqualTo($currentDate->clone()->addMonth()->firstOfMonth()))/* ||$firstDate->lessThanOrEqualTo($currentDate) */;
     }
-    public static function checkDisallowedDateReport(Carbon $report_Date):bool{
+    public static function checkDisallowedDateReport(Carbon $reportDate):bool{
         $currentDate = Carbon::now();
         // return ($currentDate->day > 25 && $firstDate.lessThanOrEqualTo($currentDate->clone()->addMonth()->firstOfMonth()))||$firstDate->lessThanOrEqualTo($currentDate);
         // dd($currentDate->format('Y-m-d'));
-        return!($currentDate->equalTo($report_Date));
+        
+        return!($currentDate->format("Y-m-d") == $reportDate->format("Y-m-d"));
     }
 
     public static function isDisabled(Carbon $date, Collection $permissions):bool{
