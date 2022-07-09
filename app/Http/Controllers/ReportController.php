@@ -794,6 +794,7 @@ class ReportController extends Controller
             ->where("startDate", "<=", $endDate)
             ->get();
         $returnValue = [];
+        dd($firstDate->format("Y-m-d"), $endDate->format("Y-m-d"));
         while ($firstDate->lessThanOrEqualTo($endDate)) {
             if (Utility::checkDisallowedDateReport($firstDate)) {
                 if (Utility::isDisabled($firstDate, $permissions)) {
