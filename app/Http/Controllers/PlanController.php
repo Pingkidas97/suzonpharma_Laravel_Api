@@ -255,7 +255,14 @@ class PlanController extends Controller
             "permissions" => $permissions
         ], 201);
     }
-
+    public function statusPlan(Plan $plan, $value)
+    {
+        $plan->status = $value;
+        $plan->save();
+        return response()->json([
+            'message' => 'Status Update Succesfully'
+        ], 201);
+    }
     public function showPlanReport(Plan $plan = null)
     {
         $user = Auth::user();
