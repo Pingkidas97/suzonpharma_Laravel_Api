@@ -37,7 +37,7 @@ class LocationApiController extends Controller
 
         if (get_class($user) == User::class || $user->getAlllocations()->pluck('id')->contains($location->id))
         {
-            return response()->json(["csrf"=>csrf_token(),'location'=>$location,"url"=>route("admin.location.show"),'Locatuiontype'=>Utility::getLocationTypeArray(),
+            return response()->json(["csrf"=>csrf_token(),'location'=>$location,"url"=>route("admin.location.store"),'Locatuiontype'=>Utility::getLocationTypeArray(),
             "type"=>"location","search"=>$request->search,
             // 'parents'=>$this->parentLocations($location->type)
         ],200);
