@@ -116,7 +116,7 @@ class ReportController extends Controller
         foreach ($employees as $employee) {
             $employeeArray[$employee->id] = $employee->getRequiredDataForViewReport($url);
             // $emps = $emps->concat([
-            //     $emp->getRequiredData($editUrl, $statusUrl, $lastno)
+            // $emp->getRequiredData($editUrl, $statusUrl, $lastno)
             // ]);
         }
         // $employeeArray[$employee->id]
@@ -195,14 +195,14 @@ class ReportController extends Controller
             $lastno ++;
             if (get_class(Auth::user()) == User::class) {
                 $status = "admin.report.status";
-                $show="admin.report.showMonthReport";
+                $show = "admin.report.showMonthReport";
             } else {
                 $status = "employee.report.status";
-                $show="employee.report.showMonthReport";
+                $show = "employee.report.showMonthReport";
             }
 
             $rep = $rep->concat([
-                $report->getRequiredData($lastno,$status,$show)
+                $report->getRequiredData($lastno, $status, $show)
             ]);
         }
         // dd($rep, $reports);
@@ -222,13 +222,16 @@ class ReportController extends Controller
         ];
         // return ["reports"=>($reports->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($reports->count() == 0)?0:intval($page)];
     }
-    public function statusReport(Report $report,$value)
-    {
-        $report->status=$value;
-        $report->save();
-       return response()->json(['message'=>'Status Update Succesfully'],201);
 
+    public function statusReport(Report $report, $value)
+    {
+        $report->status = $value;
+        $report->save();
+        return response()->json([
+            'message' => 'Status Update Succesfully'
+        ], 201);
     }
+
     public function showDateReport(Employee $employee, $date)
     {
         $user = Auth::user();
@@ -312,16 +315,16 @@ class ReportController extends Controller
                     }
                 }
             }
-        }else if ($values['type_id'] == 10){
+        } else if ($values['type_id'] == 10) {
             $visits = collect($values["visit_id"])->filter(function ($val, $key) {
                 return intval($val) > 1;
             });
             $keys = $visits->keys()->toArray();
-            $visitableIds = collect($values["visitable_id"])->only($keys)->filter(function ($val,$key){
-                return $val!=null;
+            $visitableIds = collect($values["visitable_id"])->only($keys)->filter(function ($val, $key) {
+                return $val != null;
             });
-            $chemistIds = collect($values["chemist_id"])->only($keys)->filter(function ($val,$key){
-                return $val!=null;
+            $chemistIds = collect($values["chemist_id"])->only($keys)->filter(function ($val, $key) {
+                return $val != null;
             });
             $visitableRemarks = collect($values["remark_visitables"])->only($keys);
             $medicines = collect($values["medicine_id"])->only($keys);
@@ -329,70 +332,69 @@ class ReportController extends Controller
             $visitables = array();
             $chemists = array();
 
-            foreach ($visitableIds as $key => $visitableId){
+            foreach ($visitableIds as $key => $visitableId) {
                 $arr = explode("_", $visitableId);
                 // $locations[$key] = Location::find($arr[0]);
                 // $visitables[$key] = Visitable::find($arr[1]);
 
                 // $visitables[$arr[0]][] = $arr[1];
                 $locations[$key] = $arr[0];
-                $visitables[$key] =$arr[1];
+                $visitables[$key] = $arr[1];
             }
-            foreach ($chemistIds as $key => $chemistId){
+            foreach ($chemistIds as $key => $chemistId) {
                 $arr = explode("_", $chemistId);
                 // $locations[$key] = Location::find($arr[0]);
                 // $chemists[$key] = Chemist::find($arr[1]);
                 // $chemists[$arr[0]][] = $arr[1];
 
-                $locations[$key] =$arr[0];
+                $locations[$key] = $arr[0];
                 $chemists[$key] = $arr[1];
             }
 
             $uniqueLocations = collect($locations)/*->keys()->concat(collect($chemists)->keys())*/->unique();
             // dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
             // $locationReports = $report->locationReports;
-            $count = ($uniqueLocations->count() > $report->locationReports->count())?($uniqueLocations->count()):($report->locationReports->count());
-            for (; $count >=0 ; $count--) {
-                if(empty($uniqueLocations[$count]) && isset($report->locationReports[$count])){
+            $count = ($uniqueLocations->count() > $report->locationReports->count()) ? ($uniqueLocations->count()) : ($report->locationReports->count());
+            for (; $count >= 0; $count --) {
+                if (empty($uniqueLocations[$count]) && isset($report->locationReports[$count])) {
                     $report->locationReports[$count]->delete();
-                }else if(empty($report->locationReports[$count])&& isset($uniqueLocations[$count])){
-                    $keys = collect($locations)->filter(function($val, $k){return $val == $uniqueLocations[$count];})->keys();
+                } else if (empty($report->locationReports[$count]) && isset($uniqueLocations[$count])) {
+                    $keys = collect($locations)->filter(function ($val, $k) {
+                        return $val == $uniqueLocations[$count];
+                    })->keys();
                     $this->storeLocationReportVisitable();
                 }
             }
             // if ($count== 0) {
-            //     $locationReport = new LocationReport();
-            //     $this->storeLocationReport($locationReport, $report, $arr[0]);
+            // $locationReport = new LocationReport();
+            // $this->storeLocationReport($locationReport, $report, $arr[0]);
             // } else {
 
-            //     foreach ($locationReports as $i => $locationReport) {
-            //         if ($i != 0) {
-            //             $locationReport->delete();
-            //         } else {
-            //             $locationReport->deleteTransits();
-            //             $locationReport->deleteVisitables();
-            //             $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
-            //         }
-            //     }
+            // foreach ($locationReports as $i => $locationReport) {
+            // if ($i != 0) {
+            // $locationReport->delete();
+            // } else {
+            // $locationReport->deleteTransits();
+            // $locationReport->deleteVisitables();
+            // $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
             // }
-
-
+            // }
+            // }
 
             // $count = ($locationIds->count() > $plan->locationPlans->count())?($locationIds->count()-1):($plan->locationPlans->count()-1);
             // // dd($locationIds, $chemistIds, $visiableIds, $count,$plan->locationPlans->count());
             // for(;$count>=0;$count--){
-            //     if(empty($locationIds[$count]) && isset($plan->locationPlans[$count])){
-            //         $plan->locationPlans[$count]->delete();
-            //     }else if(empty($plan->locationPlans[$count]) && isset($locationIds[$count])){
-            //         $this->storeLocationPlanWithVisitables(new LocationPlan(), $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
-            //     }else{
-            //         $locationPlan = $plan->locationPlans[$count];
-            //         $locationPlan->deleteTransits();
-            //         $locationPlan->deleteVisitables();
-            //         $this->storeLocationPlanWithVisitables($locationPlan, $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
-            //     }
+            // if(empty($locationIds[$count]) && isset($plan->locationPlans[$count])){
+            // $plan->locationPlans[$count]->delete();
+            // }else if(empty($plan->locationPlans[$count]) && isset($locationIds[$count])){
+            // $this->storeLocationPlanWithVisitables(new LocationPlan(), $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
+            // }else{
+            // $locationPlan = $plan->locationPlans[$count];
+            // $locationPlan->deleteTransits();
+            // $locationPlan->deleteVisitables();
+            // $this->storeLocationPlanWithVisitables($locationPlan, $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
             // }
-
+            // }
         }
         return $report;
     }
@@ -550,13 +552,13 @@ class ReportController extends Controller
             'chemist_id' => "nullable|array",
             "visit_id" => "array",
             "visit_id.*" => 'integer|in:1,2',
-//             "duration" => "required|integer|in:1,2",
+            // "duration" => "required|integer|in:1,2",
             "medicine_id" => "nullable|array",
             "medicine_id.*" => "nullable|array",
             "medicine_id.*.*" => "nullable|integer|exists:" . Medicine::class . ",id",
-//             "remarks" => "nullable|string",
-//             "report_date" => "required|date",
-//             "type_id" => "required|integer|in:10",
+            // "remarks" => "nullable|string",
+            // "report_date" => "required|date",
+            // "type_id" => "required|integer|in:10",
             "remark_visitables" => "array",
             "remark_visitables.*" => "nullable|string"
         ];
@@ -577,10 +579,8 @@ class ReportController extends Controller
 
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
-        'message' => $msg
+            'message' => $msg
         ], 201);
-
-
     }
 
     private function storeLocationReportVisitable(LocationReport $locationPlan, Model $visitable, string $remarks)
@@ -595,7 +595,6 @@ class ReportController extends Controller
     // private function storeLocationReportVisitable(LocationReport $locRep, Model $visitable, string $remark, Collection $medicines){
 
     // }
-
     private function storeLocationReportTransit(LocationReportTransit $LocationPlanTransit, LocationReport $locationPlan, string $transitType)
     {
         $LocationPlanTransit->LocationPlan()->associate($locationPlan);
@@ -695,13 +694,12 @@ class ReportController extends Controller
                 # code...
                 break;
         }
-
     }
 
     private function getcalenderDetails($carbon)
     {
         $user = Auth::user();
-        $date=$carbon->clone();
+        $date = $carbon->clone();
         $year = $carbon->year;
         $month = $carbon->englishMonth;
         $day = $carbon->firstOfMonth()->day;
@@ -712,9 +710,9 @@ class ReportController extends Controller
         $holiday = $user->getHolidayPlan("employee.plan.show", $carbon);
         // if($carbon== Carbon::now())
         // {
-        //     $disabled='true';
+        // $disabled='true';
         // }else{
-        //     $disabled=$this->getPermissions($carbon->firstOfMonth());
+        // $disabled=$this->getPermissions($carbon->firstOfMonth());
         // }
         return response()->json([
             "type" => "reportCalender",
@@ -736,7 +734,7 @@ class ReportController extends Controller
             "preMnUrl" => route("employee.report.showPreviousCalender", $date),
             "nextMnUrl" => route("employee.report.showNextCalender", $date),
             // "adminHQ"=>$user->getHq(),
-            "disabled" =>$this->getPermissions($carbon->firstOfMonth())
+            "disabled" => $this->getPermissions($carbon->firstOfMonth())
         ]);
     }
 
@@ -754,28 +752,30 @@ class ReportController extends Controller
                 $disabled = true;
             }
         }
-        $status='';
-            $user=$report->employee;
+        $status = '';
+        $user = $report->employee;
 
-       if($user->is(Auth::user()))
-        {
-            $view='emp';
-        }elseif ( $user->getAllManagers()->contains(Auth::user())) {
-            $view='admin';
+        if ($user->is(Auth::user())) {
+            $view = 'emp';
+        } elseif ($user->getAllManagers()->contains(Auth::user())) {
+            $view = 'admin';
             if (get_class(Auth::user()) == User::class) {
-                $status =route("admin.report.status",$report) ;
+                $status = route("admin.report.status", $report);
             } else {
-                $status =route("employee.report.status", $report) ;
+                $status = route("employee.report.status", $report);
             }
-        }
-        else{
-            return response()->json(['msg'=>"You are not allowed to see this report"],403);
+        } else {
+            return response()->json([
+                'msg' => "You are not allowed to see this report"
+            ], 403);
         }
 
         $fieldworks = ReportFieldwork::where('work_id', '=', $report->type_id)->get();
         return response()->json([
             'reports' => $report->getRequiredDataCAlenderReport("employee.report.store"),
-            'type' => 'reportDateForm', 'view'=>$view,'statusUrl'=>$status,
+            'type' => 'reportDateForm',
+            'view' => $view,
+            'statusUrl' => $status,
             "csrf" => csrf_token(),
             "works" => Work::getAllWorks(),
             "durations" => Utility::getDuration(),
@@ -793,21 +793,23 @@ class ReportController extends Controller
             ->where("sectionName", "=", '2')
             ->where("startDate", "<=", $endDate)
             ->get();
-            $returnValue = [];
-            while ($firstDate->lessThanOrEqualTo($endDate)) {
-                if (Utility::checkDisallowedDateReport($firstDate)) {
-                    if (Utility::isDisabled($firstDate, $permissions)) {
-                        $returnValue[] = $firstDate->day;
-                    }
+        $returnValue = [];
+        while ($firstDate->lessThanOrEqualTo($endDate)) {
+            if (Utility::checkDisallowedDateReport($firstDate)) {
+                if (Utility::isDisabled($firstDate, $permissions)) {
+                    $returnValue[] = $firstDate->day;
                 }
-                $firstDate->addDay();
             }
-            // dd($returnValue);
-            return $returnValue;
-        /*}  else {
-            // dd($firstDate,$endDate,$currentDate);
-            return [];
-        } */
+            $firstDate->addDay();
+        }
+        // dd($returnValue);
+        return $returnValue;
+        /*
+         * } else {
+         * // dd($firstDate,$endDate,$currentDate);
+         * return [];
+         * }
+         */
     }
 
     public function showPreviousCalender($monthYear)

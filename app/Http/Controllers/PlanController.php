@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use function PHPUnit\Framework\lessThanOrEqual;
+use Illuminate\Auth\Access\AuthorizationException;
 
 class PlanController extends Controller
 {
