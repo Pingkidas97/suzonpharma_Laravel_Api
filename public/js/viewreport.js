@@ -119,7 +119,7 @@ function showReportTable(mainContent) {
             {
                 var div = createHtmlElement({ tag: "div" });
 
-                div.innerText('-');
+                div.innerText='-';
 
             }
             if(report.status==1)
