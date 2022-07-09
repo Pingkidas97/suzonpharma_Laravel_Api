@@ -199,7 +199,7 @@ class PlanController extends Controller
     }
 
 
-    public function showPlan(Plan $plan = null)
+    public function showPlan(Plan $plan)
     {
         // $user = Auth::user();
         // if (get_class($user) == User::class) {
@@ -216,6 +216,7 @@ class PlanController extends Controller
         $permissions = Permission::where("valid", ">=", Carbon::now())->where("endDate", ">=", $plan->plan_date)
             ->where("sectionName", "=", '1')
             ->where("startDate", "<=", $plan->plan_date)
+            ->where("employee_id","=",$plan->employee_id)
             ->get();
         $planDate=Carbon::createFromFormat("Y-m-d", $plan->plan_date);
         $disabled = false;
@@ -561,7 +562,9 @@ class PlanController extends Controller
     private function checkForDoublePlan(array $values, Plan $plan)
     {
         if ($values["duration"] == 1) {
-            $plans = Plan::where("plan_date", $values["plan_date"])->where("id", "<>", $plan->id)->get();
+            $plans = Plan::where("plan_date", $values["plan_date"])->where("id", "<>", $plan->id)
+            ->where("employee_id","=",Auth::user()->id)
+            ->get();
             foreach ($plans as $plan) {
                 $plan->delete();
             }
@@ -571,6 +574,7 @@ class PlanController extends Controller
     private function checkForSubmitPermissionPlan(array $values)
     {
         $today = Carbon::today();
+        //TODO
     }
 
     private function storeLocationPlanTransit(LocationPlanTransit $LocationPlanTransit, LocationPlan $locationPlan, string $transitType)
@@ -695,6 +699,7 @@ class PlanController extends Controller
             ->where("endDate", ">=", $firstDate->format("Y-m-d"))
             ->where("sectionName", "=", '1')
             ->where("startDate", "<=", $endDate->format("Y-m-d"))
+            ->where("employee_id","=",Auth::user()->id)
             ->get();
         // dd($permissions,$firstDate,$endDate,$currentDate);
         if (Utility::checkDisallowedDate($firstDate)) {
