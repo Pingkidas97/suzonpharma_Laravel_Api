@@ -266,10 +266,10 @@ function planContent(mainContent) {
 function showPlanFormData(mainContent) {
 	let form = createHtmlElement({ tag: "form", id: "planForm", className: 'formDiv grid', style: 'text-align:center;' });
 	form.appendChild(createHtmlElement({ tag: "label", innerText: 'Date : ' + ((mainContent.plans != undefined) ? mainContent.plans.showdate : mainContent.showdate), style: 'grid-column: 1 / 3;' }));
-	form.appendChild(createHtmlElement({ tag: "input", value: ((mainContent.plans != undefined) ? mainContent.plans.date : mainContent.date), id: "plan_date", name: "plan_date", type: "hidden" }));
-	form.appendChild(createHtmlElement({ tag: "input", disabled: '', name: "checked", type: "hidden" }));
-	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.field : ''), id: "type", name: "type_id", innerText: "Work Type", list: mainContent.works }));
-	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.duration : ''), id: "duration", name: "duration", innerText: "Duration", list: mainContent.durations }));
+	form.appendChild(createHtmlElement({ tag: "input", value: ((mainContent.plans != undefined) ? mainContent.plans.date : mainContent.date), id: "plan_date", name: "plan_date", type: "hidden", disabled: (mainContent.view=='admin')? 'true' :'false' }));
+	form.appendChild(createHtmlElement({ tag: "input", disabled: '', name: "checked", type: "hidden", disabled: (mainContent.view=='admin')? 'true' :'false' }));
+	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.field : ''), id: "type", name: "type_id", innerText: "Work Type", list: mainContent.works , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.duration : ''), id: "duration", name: "duration", innerText: "Duration", list: mainContent.durations , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 
 
 	var div = createHtmlElement({ tag: "div", id: 'PopUpForm' });
@@ -288,12 +288,66 @@ function showPlanFormData(mainContent) {
 	}
 	form.appendChild(fieldDetails);
 	if (!mainContent.disabled) {
-		var input = createHtmlElement({ tag: "button", type: 'button', className: 'PopUpButton', innerText: ((mainContent.plans == undefined) ? "Save" : 'Update'), });
-		input.dataset.url = ((mainContent.plans == undefined) ? mainContent.url : mainContent.plans.url);
-		input.dataset.csrf = mainContent.csrf;
-		form.appendChild(input);
-	}
 
+
+
+
+        if(mainContent.view=='admin')
+        {
+
+
+            if(mainContent.plans.status==null)
+            {
+                var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;display: flex;" });
+                    var input = createHtmlElement({ tag: "button", type: 'button', className: 'PopUpButton', innerText: 'Approve', });
+                    input.dataset.url=mainContent.statusUrl+'/1';
+                    input.dataset.csrf = mainContent.csrf;
+                    divInner.appendChild(input);
+
+                    var input = createHtmlElement({ tag: "button", type: 'button', className: 'PopUpButton', innerText: 'Reject', });
+                    input.dataset.url=mainContent.statusUrl+'/0';
+                    input.dataset.csrf = mainContent.csrf;
+                    divInner.appendChild(input);
+                form.appendChild(divInner);
+
+            }
+            if(mainContent.plans.status==1)
+            {
+                // var input = createHtmlElement({ tag: "button", type: 'button', className: 'PopUpButton', innerText: 'Approve', });
+                //     input.dataset.url=mainContent.statusUrl+'/1';
+                //     input.dataset.csrf = mainContent.csrf;
+                //     form.appendChild(input);
+                var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
+                    divInner.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+                form.appendChild(divInner);
+            }
+            if(mainContent.plans.status==0)
+            {
+                // var input = createHtmlElement({ tag: "button", type: 'button', className: 'PopUpButton', innerText: 'Reject', });
+                //     input.dataset.url=mainContent.statusUrl+'/0';
+                //     input.dataset.csrf = mainContent.csrf;
+                //     form.appendChild(input);
+
+                var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
+                    divInner.appendChild(createFieldSet({ tag: "input", value: 'Rejected', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+                form.appendChild(divInner);
+
+                    // form.appendChild(createFieldSet({ tag: "input", value: 'Rejected', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false',style:"grid-column: 1 / 3;" }));
+            }
+
+        }else{
+            var input = createHtmlElement({ tag: "button", type: 'button', className: 'PopUpButton', innerText: ((mainContent.plans == undefined) ? "Save" : 'Update'), });
+            input.dataset.url = ((mainContent.plans != undefined) ? mainContent.plans.url : (mainContent.plans != undefined) ? mainContent.reports.url : mainContent.url);
+            // ((mainContent.plans==undefined)?mainContent.url:mainContent.plans.url);
+            input.dataset.csrf = mainContent.csrf;
+            form.appendChild(input);
+        }
+
+	}
+    // var input = createHtmlElement({ tag: "button", type: 'button', className: 'PopUpButton', innerText: ((mainContent.plans == undefined) ? "Save" : 'Update'), });
+    // input.dataset.url = ((mainContent.plans == undefined) ? mainContent.url : mainContent.plans.url);
+    // input.dataset.csrf = mainContent.csrf;
+    // form.appendChild(input);
 
 	div.appendChild(form);
 	document.getElementsByTagName("body")[0].appendChild(div);
