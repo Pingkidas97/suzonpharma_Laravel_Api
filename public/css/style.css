@@ -174,7 +174,7 @@ fieldset > label
 	padding: 0 10px;
 	width: 18vw;
     white-space:nowrap;
-    cursor: pointer;
+    /* cursor: pointer; */
 }
 .sidebar a{
     text-decoration: none;
@@ -652,4 +652,7 @@ fieldset > label
 .headingLi
 {
 	color: #1d2c59;
+}
+.sidebar_item,.sidebar_item_sub_changepassword {
+	cursor: pointer;
 }
