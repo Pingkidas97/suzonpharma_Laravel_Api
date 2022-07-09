@@ -119,81 +119,7 @@ function dashboardContent(mainContent){
         var right_section=createHtmlElement({tag:"section",className:"right_section"});
 
 
-        //         //start plan
-        //         if(mainContent.planDashboard.length>0){
-        //             var planheading=createHtmlElement({tag:"section",className:"breadcrumbs right_section_heading"});
-        //             var span = createHtmlElement({tag:"span",innerText:"Today Plan",className:'listheading '});
-        //             planheading.appendChild(span);
-        //             right_section.appendChild(planheading);
-        //             for (const key in mainContent.planDashboard) {
-        //                 if (Object.hasOwnProperty.call(mainContent.planDashboard, key)) {
-        //                     const element = mainContent.planDashboard[key];
 
-        //                     var span = createHtmlElement({tag:"span",innerText:"Work Type : ",className:'listheadingtag listheading',style:'margin-top:8px;'});
-        //                     right_section.appendChild(span);
-        //                     var span = createHtmlElement({tag:"span",innerText:element.field,className:' listheading listheadinglist'});
-        //                     right_section.appendChild(span);
-
-        //                     var span = createHtmlElement({tag:"span",innerText:"Duration : ",className:'listheadingtag listheading'});
-        //                     right_section.appendChild(span);
-        //                     var span = createHtmlElement({tag:"span",innerText:element.duration,className:' listheading listheadinglist'});
-        //                     right_section.appendChild(span);
-        //                     for (const key in element.locplan) {
-        //                         if (Object.hasOwnProperty.call(element.locplan, key)) {
-        //                             const element12 = element.locplan[key];
-        //                             if(element12.transit!=undefined)
-        //                             {
-        //                                 var span = createHtmlElement({tag:"span",innerText:element12.transit+" Location : ",className:'listheadingtag listheading'});
-        //                                 right_section.appendChild(span);
-        //                                 var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
-        //                                 right_section.appendChild(span);
-        //                             }
-        //                             else
-        //                             {
-        //                                 var span = createHtmlElement({tag:"span",innerText:" Location : ",className:'listheadingtag listheading'});
-        //                                 right_section.appendChild(span);
-        //                                 var span = createHtmlElement({tag:"span",innerText:element12.location_id,className:' listheading listheadinglist'});
-        //                                 right_section.appendChild(span);
-        //                                 if(element12.visitables.length!=0){
-        //                                     var doc=[];
-        //                                     var cip=[];
-        //                                     var chemist=[];
-        //                                     for (const key in element12.visitables) {
-        //                                         if (Object.hasOwnProperty.call(element12.visitables, key)) {
-        //                                             const element13 = element12.visitables[key];
-        //                                             var table=element13.class;
-        //                                             if(table.indexOf('Chemist')!=-1){
-        //                                                     chemist=chemist.concat([element13.id]);
-        //                                             }
-        //                                             if(table.indexOf('Cip')!=-1){
-        //                                                 cip=element13.id;
-        //                                             }
-        //                                             if(table.indexOf('Doctor')!=-1){
-        //                                                 doc=element13.id;
-        //                                             }
-
-        //                                         }
-        //                                     }
-        //                                     if(chemist.length>1){
-        //                                         var span = createHtmlElement({tag:"span",innerText:"Chemist(s) : ",className:'listheadingtag listheading'});
-        //                                         right_section.appendChild(span);
-        //                                         for (const key in chemist) {
-        //                                             if (Object.hasOwnProperty.call(chemist, key)) {
-        //                                                 const element14 = chemist[key];
-        //                                                 right_section.appendChild(createHtmlElement({tag:"span",innerText:element14,className:'listheading listheadinglist'}));
-
-
-        //                                             }
-        //                                         }
-        //                                     }
-        //                                 }
-        //                             }
-
-        //                         }
-        //                     }
-        //                 }
-        //             }
-        //         }
                 //birthday
                 let outerUL =createHtmlElement({tag:"ul"});
                 let dobLi =createHtmlElement({tag:"li",className:"dobLi list breadcrumbs",style:'color:#f2f2f2'});
@@ -352,7 +278,7 @@ function dashboardContent(mainContent){
                                 var label=createHtmlElement({tag:"label",innerText:"Duration : "+element.duration,className:"VisibleName",style:'text-transform: capitalize;'});
                                 durationLi.appendChild(label);
                                 visitableULplan.appendChild(durationLi);
-
+                                var showLocation=0;
                                 for (const key in element.locplan) {
                                     if (Object.hasOwnProperty.call(element.locplan, key)) {
                                         const element12 = element.locplan[key];
@@ -365,11 +291,14 @@ function dashboardContent(mainContent){
                                         }
                                         else if(element12.visitables.length!=0 )
                                         {
+                                            if(showLocation==0){
+                                                showLocation++;
+                                                let LocationLi =createHtmlElement({tag:"li",className:"listheadinglist"});
+                                                var label=createHtmlElement({tag:"label",innerText:"Location : ",className:"VisibleName",style:'text-transform: capitalize;'});
+                                                LocationLi.appendChild(label);
+                                                visitableULplan.appendChild(LocationLi);
+                                            }
 
-                                            let LocationLi =createHtmlElement({tag:"li",className:"listheadinglist"});
-                                            var label=createHtmlElement({tag:"label",innerText:"Location : ",className:"VisibleName",style:'text-transform: capitalize;'});
-                                            LocationLi.appendChild(label);
-                                            visitableULplan.appendChild(LocationLi);
 
 
                                             let outerULplanLocation =createHtmlElement({tag:"ul",style:'padding-bottom:3px;'});
