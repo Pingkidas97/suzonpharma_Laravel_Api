@@ -653,6 +653,6 @@ fieldset > label
 {
 	color: #1d2c59;
 }
-.sidebar_item,.sidebar_item_sub_changepassword {
+.sidebar_item,.sidebar_item_sub {
 	cursor: pointer;
 }
