@@ -462,7 +462,7 @@ class ReportController extends Controller
             "location_id" => "required|integer|exists:locations,id|integer"
         ];
         $returnValue = $this->StoreCommonReportData($request, $report, $rules);
-        $this->storeSingleLocation($returnValue->report, $returnValue->values);
+        $this->storeSingleLocation($returnValue->report, $returnValue->values["location_id"]);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
             'message' => $msg
