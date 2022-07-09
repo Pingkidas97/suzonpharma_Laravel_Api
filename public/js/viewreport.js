@@ -118,8 +118,8 @@ function showReportTable(mainContent) {
             if(report.status==null)
             {
                 var div = createHtmlElement({ tag: "div" });
-
-                div.innerText='-';
+                var pending = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/pending.svg);width: 1em;height: 1em;display: inline-block;'});
+                div.appendChild(pending);
 
             }
             if(report.status==1)
