@@ -364,7 +364,7 @@ function fieldDetailsContent(mainContent) {
 				const element = element1[key];
 				switch (key) {
 					case "multilocation":
-						div.appendChild(createMultiLocations(element));
+						div.appendChild(createMultiLocations(element,mainContent.view));
 						break;
 					case "adminHQ":
 						for (let index = 0; index < element1.count; index++) {
@@ -452,7 +452,7 @@ function locationDoctorData(mainContent) {
 	}
 }
 
-let createMultiLocations = element => {
+let createMultiLocations = (element,view) => {
 	let outerUL = createHtmlElement({ tag: "ul", id:"FieldWorkList" });
 	let visitableCounter = 0;
 	let chemistCounter = 0;
@@ -462,7 +462,7 @@ let createMultiLocations = element => {
 			let locationLi = createHtmlElement({ tag: "li", className: "locationLi list" });
 			let gridDiv = createHtmlElement({ tag: "div", className: "grid" });
 			let firstdiv = createHtmlElement({ tag: "div", });
-			let checkbox = createHtmlElement({ tag: "input", type: "checkbox", id: "location" + locationData['id'], className: "location" , disabled: (mainContent.view=='admin')? 'true' :'false'});
+			let checkbox = createHtmlElement({ tag: "input", type: "checkbox", id: "location" + locationData['id'], className: "location" , disabled: (view=='admin')? 'true' :'false'});
 			firstdiv.appendChild(checkbox);
 			let label = createHtmlElement({ tag: "label", for: "location" + locationData['id'], innerText: locationData['name'] });
 			firstdiv.appendChild(label);
@@ -475,7 +475,7 @@ let createMultiLocations = element => {
 
 			if (locationData.doc.length > 0) {
 				let docLi = createHtmlElement({ tag: "li", className: "VisibleHeaderLi doctorli list" });
-				let checkbox = createHtmlElement({ tag: "input", type: "checkbox", disabled: (mainContent.view=='admin')? 'true' :'false', className: "visitabletype", id: 'doctor' + locationData['id'] });
+				let checkbox = createHtmlElement({ tag: "input", type: "checkbox", disabled: (view=='admin')? 'true' :'false', className: "visitabletype", id: 'doctor' + locationData['id'] });
 				docLi.appendChild(checkbox);
 				let label = createHtmlElement({ tag: "label", innerText: 'Doctor', className: "visitabletypename", for: ('doctor' + locationData['id']) });
 				docLi.appendChild(label);
@@ -484,7 +484,7 @@ let createMultiLocations = element => {
 				for (const ii in locationData.doc) {
 					let doc = locationData.doc[ii];
 					let docLi = createHtmlElement({ tag: "li", className: "VisibleNameLi list" });
-					let checkbox = createHtmlElement({ tag: "input", value: doc['value'], name: "visitable_id[" + visitableCounter + "]", type: "checkbox", id: "doc" + doc['id'], className: "visitable" , disabled: (mainContent.view=='admin')? 'true' :'false'});
+					let checkbox = createHtmlElement({ tag: "input", value: doc['value'], name: "visitable_id[" + visitableCounter + "]", type: "checkbox", id: "doc" + doc['id'], className: "visitable" , disabled: (view=='admin')? 'true' :'false'});
 					docLi.appendChild(checkbox);
 					let label = createHtmlElement({ tag: "label", className: "VisibleName", for: "doc" + doc['id'], innerText: doc['name'] + ' ( ' + doc.speciality + ' Specialities ) - ' + doc.phone })
 					docLi.appendChild(label);
@@ -497,7 +497,7 @@ let createMultiLocations = element => {
 			if (locationData.cip.length > 0) {
 				// let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
 				let cipLi = createHtmlElement({ tag: "li", className: "VisibleHeaderLi cipLi list" });
-				let checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", disabled: (mainContent.view=='admin')? 'true' :'false', id: 'cipheading' + locationData['id'] });
+				let checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", disabled: (view=='admin')? 'true' :'false', id: 'cipheading' + locationData['id'] });
 				cipLi.appendChild(checkbox);
 				let label = createHtmlElement({ tag: "label", innerText: 'Cip', className: "visitabletypename", for: 'cipheading' + locationData['id'] });
 				cipLi.appendChild(label);
@@ -506,7 +506,7 @@ let createMultiLocations = element => {
 				for (const iii in locationData.cip) {
 					let cip = locationData.cip[iii];
 					let cipLi = createHtmlElement({ tag: "li", className: "VisibleNameLi list" });
-					let checkbox = createHtmlElement({ tag: "input", value: cip['value'], name: "visitable_id[" + visitableCounter + "]", type: "checkbox", disabled: (mainContent.view=='admin')? 'true' :'false', id: "cip" + cip['id'], className: "visitable" });
+					let checkbox = createHtmlElement({ tag: "input", value: cip['value'], name: "visitable_id[" + visitableCounter + "]", type: "checkbox", disabled: (view=='admin')? 'true' :'false', id: "cip" + cip['id'], className: "visitable" });
 					cipLi.appendChild(checkbox);
 					let label = createHtmlElement({ tag: "label", className: "VisibleName", for: "cip" + cip['id'], innerText: cip['name'] + ' ( ' + cip.associated_hospital + ' Hospital ) - ' + cip.phone })
 					cipLi.appendChild(label);
@@ -519,7 +519,7 @@ let createMultiLocations = element => {
 			if (locationData.chemist.length > 0) {
 				// let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
 				let chemistLi = createHtmlElement({ tag: "li", className: "VisibleHeaderLi cipLi list" });
-				let checkbox = createHtmlElement({ tag: "input", type: "checkbox", disabled: (mainContent.view=='admin')? 'true' :'false', className: "visitabletype", id: 'cipheading' + locationData['id'] });
+				let checkbox = createHtmlElement({ tag: "input", type: "checkbox", disabled: (view=='admin')? 'true' :'false', className: "visitabletype", id: 'cipheading' + locationData['id'] });
 				chemistLi.appendChild(checkbox);
 				let label = createHtmlElement({ tag: "label", innerText: 'Chemist', className: "visitabletypename", for: 'cipheading' + locationData['id'] });
 				chemistLi.appendChild(label);
@@ -528,7 +528,7 @@ let createMultiLocations = element => {
 				for (const iii in locationData.chemist) {
 					let chemist = locationData.chemist[iii];
 					let chemistLi = createHtmlElement({ tag: "li", className: "VisibleNameLi list" });
-					let checkbox = createHtmlElement({ tag: "input", value: chemist['value'], name: "chemist_id[" + chemistCounter + "]", type: "checkbox", disabled: (mainContent.view=='admin')? 'true' :'false', id: "chemist" + chemist['id'], className: "visitable" });
+					let checkbox = createHtmlElement({ tag: "input", value: chemist['value'], name: "chemist_id[" + chemistCounter + "]", type: "checkbox", disabled: (view=='admin')? 'true' :'false', id: "chemist" + chemist['id'], className: "visitable" });
 					chemistLi.appendChild(checkbox);
 					let label = createHtmlElement({ tag: "label", className: "VisibleName", for: "chemist" + chemist['id'], innerText: chemist['name'] + ' ( ' + chemist.contact_person + ' ) - ' + chemist.phone })
 					chemistLi.appendChild(label);
