@@ -216,6 +216,7 @@ class PlanController extends Controller
         $permissions = Permission::where("valid", ">=", Carbon::now())->where("endDate", ">=", $plan->plan_date)
             ->where("sectionName", "=", '1')
             ->where("startDate", "<=", $plan->plan_date)
+            ->where("employee_id","=",$plan->employee_id)
             ->get();
         $planDate=Carbon::createFromFormat("Y-m-d", $plan->plan_date);
         $disabled = false;
@@ -695,6 +696,7 @@ class PlanController extends Controller
             ->where("endDate", ">=", $firstDate->format("Y-m-d"))
             ->where("sectionName", "=", '1')
             ->where("startDate", "<=", $endDate->format("Y-m-d"))
+            ->where("employee_id","=",Auth::user()->id)
             ->get();
         // dd($permissions,$firstDate,$endDate,$currentDate);
         if (Utility::checkDisallowedDate($firstDate)) {
