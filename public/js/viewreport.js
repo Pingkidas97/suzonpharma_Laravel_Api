@@ -114,25 +114,12 @@ function showReportTable(mainContent) {
 	if (mainContent.reports != undefined) {
 		for (const i in mainContent.reports.reports) {
 			let report = mainContent.reports.reports[i];
-			// let medicine='';
-			// for (const j in report.medicines)
-			// {
-			//     medicine=medicine+report.medicines[j];
 
-			//     if(j!=report.medicines.length-1)
-			//     {
-			//         medicine=medicine+',';
-			//     }
-			// }
             if(report.status==null)
             {
                 var div = createHtmlElement({ tag: "div" });
-                var approve = createHtmlElement({ tag: "span",style:'color: #097005;background: no-repeat center url(../image/check-solid.svg);width: 1em;height: 1em;display: inline-block;', className:'editimg' });
-                approve.dataset.url=report.statusUrl+'/1';
-                div.appendChild(approve);
-                var reject = createHtmlElement({ tag: "span",style:'background: no-repeat center url(../image/xmark-solid.svg);color: red;width: 1em;height: 1em;display: inline-block;' , className:'editimg'});
-                reject.dataset.url=report.statusUrl+'/0';
-                div.appendChild(reject);
+
+                div.innerText('-');
 
             }
             if(report.status==1)
