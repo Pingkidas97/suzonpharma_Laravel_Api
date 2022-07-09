@@ -256,65 +256,20 @@ class ReportController extends Controller
         ], 201);
     }
 
-    private function StoreCommonReportData(Request $request, Report $report, Array $rules)
+    private function StoreCommonReportData(Request $request, Report $report, Array $rules): \stdClass
     {
-        $valueslocation_id = $request->validate($rules);
-
+        // $valueslocation_id = $request->validate($rules);
         $rules = $this->getReportValidationRule($rules);
         $values = $request->validate($rules);
         $this->checkForSubmitPermissionReport($values);
         $this->checkForDoubleReport($values, $report);
-        $report = $this->storeReportModel($values, $report);
+        $report = $this->storeReportModel($values, $report); // TODO bring the function here.
         if (($values['type_id'] != 3) && ($values['type_id'] != 10) && ($values['type_id'] != 8) && ($values['type_id'] != 9)) {
-            $locationReports = $report->locationReports;
-            if ($locationReports->count() == 0) {
-                $locationReport = new LocationReport();
-                $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
-            } else {
-                foreach ($locationReports as $i => $locationReport) {
-                    if ($i != 0) {
-                        $locationReport->delete();
-                    } else {
-                        $locationReport->deleteTransits();
-                        $locationReport->deleteVisitables();
-                        $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
-                    }
-                }
-            }
+            // TODO Remove Condition
         } else if ($values['type_id'] == 3) {
-            $locationReports = $report->locationReports;
-            $count = $locationReports->count() < 2 ? 1 : $locationReports->count() - 1;
-            for (; $count > - 1; $count --) {
-                if ($count > 1) {
-                    $locationReports[$count]->delete();
-                } else {
-                    $locationTypeName = ($count == 0) ? "location_idTo" : "location_idFrom";
-                    $locationType = ($count == 0) ? "to" : "from";
-                    $locationReport = $LocationReports[$count] ?? new LocationReport();
-                    $locationReport->deleteVisitables();
-                    $this->storeLocationReport($locationReport, $report, $values[$locationTypeName]);
-                    $locationReportTransit = $locationReport->locationPlanTransits ?? new LocationReportTransit();
-                    $this->storeLocationReportTransit($locationReportTransit, $locationReport, $locationType);
-                }
-            }
+            // TODO remove condition
         } else if ($values['type_id'] == 8) {
-            $locationReports = $report->locationReports;
-            if ($locationReports->count() == 0) {
-                $locationReport = new LocationReport();
-                $this->storeLocationReport($locationReport, $report, $values["location_id"]);
-                $this->storeLocationReportVisitable($locationReport, Visitable::find($values['visitable_id']), $values['remarks']);
-            } else {
-                foreach ($locationReports as $i => $locationReport) {
-                    if ($i != 0) {
-                        $locationReport->delete();
-                    } else {
-                        $this->storeLocationReport($locationReport, $report, $values["location_id"]);
-                        $locationReport->deleteTransits();
-                        $locationReport->deleteVisitables();
-                        $this->storeLocationReportVisitable($locationReport, Visitable::find($values['visitable_id']), $values['remarks']);
-                    }
-                }
-            }
+            // TODO remove condition.
         } else if ($values['type_id'] == 10) {
             $visits = collect($values["visit_id"])->filter(function ($val, $key) {
                 return intval($val) > 1;
@@ -351,7 +306,7 @@ class ReportController extends Controller
                 $chemists[$key] = $arr[1];
             }
 
-            $uniqueLocations = collect($locations)/*->keys()->concat(collect($chemists)->keys())*/->unique();
+            $uniqueLocations = collect($locations)->unique();
             // dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
             // $locationReports = $report->locationReports;
             $count = ($uniqueLocations->count() > $report->locationReports->count()) ? ($uniqueLocations->count()) : ($report->locationReports->count());
@@ -396,7 +351,10 @@ class ReportController extends Controller
             // }
             // }
         }
-        return $report;
+        $returnValue = new \stdClass();
+        $returnValue->report = $report;
+        $returnValue->values = $values;
+        return $returnValue;
     }
 
     public function StoreReportAdminData(Request $request, Report $report)
@@ -407,15 +365,18 @@ class ReportController extends Controller
             "location_id" => "required|integer|exists:locations,id|integer",
             "purpose" => "required|string"
         ];
-        $valueslocation_id = $request->validate($rules);
+        // $valueslocation_id = $request->validate($rules);
 
-        $report = $this->StoreCommonReportData($request, $report, $rules);
+        $retVal = $this->StoreCommonReportData($request, $report, $rules);
+        $report = $retVal->report;
+        $values = $retVal->values;
+        $this->storeSingleLocation($report, $values["location_id"]);
         $purpose = $report->adminPurpose;
         if ($purpose == null) {
             $reports_admin = new ReportAdminDetails();
-            $this->storeReportAdmin($reports_admin, $report, $valueslocation_id["purpose"]);
+            $this->storeReportAdmin($reports_admin, $report, $values["purpose"]);
         } else {
-            $this->storeReportAdmin($report->adminPurpose, $report, $valueslocation_id["purpose"]);
+            $this->storeReportAdmin($report->adminPurpose, $report, $values["purpose"]);
         }
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
@@ -432,14 +393,17 @@ class ReportController extends Controller
             "cost" => "required|numeric",
             "noOf" => "required|integer"
         ];
-        $valueslocation_id = $request->validate($rules);
-        $report = $this->StoreCommonReportData($request, $report, $rules);
+        // $valueslocation_id = $request->validate($rules);
+        $retVal = $this->StoreCommonReportData($request, $report, $rules);
+        $report = $retVal->report;
+        $values = $retVal->values;
+        $this->storeSingleLocation($report, $values["location_id"]);
         $reportCme = $report->reportCme;
         if ($reportCme == null) {
             $reportCme = new ReportCmeDetails();
-            $this->storeReportCme($reportCme, $report, $valueslocation_id["cost"], $valueslocation_id["noOf"]);
+            $this->storeReportCme($reportCme, $report, $values["cost"], $values["noOf"]);
         } else {
-            $this->storeReportCme($report->reportCme, $report, $valueslocation_id["cost"], $valueslocation_id["noOf"]);
+            $this->storeReportCme($report->reportCme, $report, $values["cost"], $values["noOf"]);
         }
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
@@ -457,15 +421,31 @@ class ReportController extends Controller
             "km" => "required|numeric",
             "mode" => "required|string"
         ];
-        $valueslocation_id = $request->validate($rules);
-        $report = $this->StoreCommonReportData($request, $report, $rules);
-
+        // $valueslocation_id = $request->validate($rules);
+        $retVal = $this->StoreCommonReportData($request, $report, $rules);
+        $report = $retVal->report;
+        $values = $retVal->values;
+        $locationReports = $report->locationReports;
+        $count = $locationReports->count() < 2 ? 1 : $locationReports->count() - 1;
+        for (; $count > - 1; $count --) {
+            if ($count > 1) {
+                $locationReports[$count]->delete();
+            } else {
+                $locationTypeName = ($count == 0) ? "location_idTo" : "location_idFrom";
+                $locationType = ($count == 0) ? "to" : "from";
+                $locationReport = $locationReports[$count] ?? new LocationReport();
+                $locationReport->deleteVisitables();
+                $this->storeLocationReport($locationReport, $report, $values[$locationTypeName]);
+                $locationReportTransit = $locationReport->locationPlanTransits ?? new LocationReportTransit();
+                $this->storeLocationReportTransit($locationReportTransit, $locationReport, $locationType);
+            }
+        }
         $reportTransit = $report->reportTransit;
         if ($reportTransit == null) {
             $reportTransit = new ReportTransitDetails();
-            $this->storeReportTransit($reportTransit, $report, $valueslocation_id["km"], $valueslocation_id["mode"]);
+            $this->storeReportTransit($reportTransit, $report, $values["km"], $values["mode"]);
         } else {
-            $this->storeReportTransit($report->reportTransit, $report, $valueslocation_id["km"], $valueslocation_id["mode"]);
+            $this->storeReportTransit($report->reportTransit, $report, $values["km"], $values["mode"]);
         }
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
@@ -481,8 +461,8 @@ class ReportController extends Controller
         $rules = [
             "location_id" => "required|integer|exists:locations,id|integer"
         ];
-        $report = $this->StoreCommonReportData($request, $report, $rules);
-
+        $returnValue = $this->StoreCommonReportData($request, $report, $rules);
+        $this->storeSingleLocation($returnValue->report, $returnValue->values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
             'message' => $msg
@@ -499,10 +479,10 @@ class ReportController extends Controller
             'visitable_id' => "required|integer|exists:visitables,id|integer"
         ];
         $user = Auth::user();
-        $valuesvisitable_id = $request->validate($rules);
-        if (! $user->getAllPlanDoctorLocation()
+        // $valuesvisitable_id = $request->validate($rules);
+        if (isset($request->location_id) && ! $user->getAllPlanDoctorLocation()
             ->pluck('id')
-            ->contains($valuesvisitable_id['location_id'])) {
+            ->contains($request->location_id)) {
             return response()->json([
                 'message' => "The given data was invalid.",
                 "errors" => [
@@ -510,9 +490,9 @@ class ReportController extends Controller
                 ]
             ], 422);
         }
-        if (! Location::find($valuesvisitable_id['location_id'])->getLocationDoctors(Auth::user())
+        if (isset($request->location_id) && isset($request->visitable_id) && ! Location::find($request->location_id)->getLocationDoctors(Auth::user())
             ->pluck('id')
-            ->contains($valuesvisitable_id['visitable_id'])) {
+            ->contains($request->visitable_id)) {
             return response()->json([
                 'message' => "The given data was invalid.",
                 "errors" => [
@@ -520,7 +500,26 @@ class ReportController extends Controller
                 ]
             ], 422);
         }
-        $report = $this->StoreCommonReportData($request, $report, $rules);
+        $retVal = $this->StoreCommonReportData($request, $report, $rules);
+        $report = $retVal->report;
+        $values = $retVal->values;
+        $locationReports = $report->locationReports;
+        if ($locationReports->count() == 0) {
+            $locationReport = new LocationReport();
+            $this->storeLocationReport($locationReport, $report, $values["location_id"]);
+            $this->storeLocationReportVisitable($locationReport, Visitable::find($values['visitable_id']), $values['remarks']);
+        } else {
+            foreach ($locationReports as $i => $locationReport) {
+                if ($i != 0) {
+                    $locationReport->delete();
+                } else {
+                    $this->storeLocationReport($locationReport, $report, $values["location_id"]);
+                    $locationReport->deleteTransits();
+                    $locationReport->deleteVisitables();
+                    $this->storeLocationReportVisitable($locationReport, Visitable::find($values['visitable_id']), $values['remarks']);
+                }
+            }
+        }
 
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
@@ -534,7 +533,7 @@ class ReportController extends Controller
         $report->deleteReportCme();
         $report->deleteAdminPurpose();
         $rules = [];
-        $report = $this->StoreCommonReportData($request, $report, $rules);
+        $this->StoreCommonReportData($request, $report, $rules);
 
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
@@ -583,6 +582,12 @@ class ReportController extends Controller
         ], 201);
     }
 
+    /**
+     *
+     * @param LocationReport $locationPlan
+     * @param Model $visitable
+     * @param string $remarks
+     */
     private function storeLocationReportVisitable(LocationReport $locationPlan, Model $visitable, string $remarks)
     {
         $locationReportVisitable = new LocationReportVisitable();
@@ -687,7 +692,6 @@ class ReportController extends Controller
                 return $this->StoreReportCampData($request, $report);
             case 9:
                 return $this->StoreReportLeaveData($request, $report);
-            //
             case 10:
                 return $this->StoreFieldWorkData($request, $report);
             default:
@@ -738,12 +742,13 @@ class ReportController extends Controller
         ]);
     }
 
-    public function showMonthReport(Report $report = null)
+    public function showMonthReport(Report $report)
     {
         // $user = Auth::user();
         // return $report->report_date;
         $permissions = Permission::where("valid", ">=", Carbon::now())->where("endDate", ">=", $report->report_date)
             ->where("sectionName", "=", '2')
+            ->where("employee_id", "=", $report->employee->id)
             ->where("startDate", "<=", $report->report_date)
             ->get();
         $disabled = false;
@@ -791,6 +796,7 @@ class ReportController extends Controller
         $currentDate = Carbon::now();
         $permissions = Permission::where("valid", ">=", $currentDate)->where("endDate", ">=", $firstDate)
             ->where("sectionName", "=", '2')
+            ->where("employee_id", "=", Auth::user()->id)
             ->where("startDate", "<=", $endDate)
             ->get();
         $returnValue = [];
@@ -826,5 +832,24 @@ class ReportController extends Controller
     {
         $today = Carbon::today();
         return $this->getcalenderDetails($today);
+    }
+
+    private function storeSingleLocation(Report $report, int $locationId)
+    {
+        $locationReports = $report->locationReports;
+        if ($locationReports->count() == 0) {
+            $locationReport = new LocationReport();
+            $this->storeLocationReport($locationReport, $report, $locationId);
+        } else {
+            foreach ($locationReports as $i => $locationReport) {
+                if ($i != 0) {
+                    $locationReport->delete();
+                } else {
+                    $locationReport->deleteTransits();
+                    $locationReport->deleteVisitables();
+                    $this->storeLocationReport($locationReport, $report, $locationId);
+                }
+            }
+        }
     }
 }
