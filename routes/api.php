@@ -173,7 +173,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
             // Route::get('/{employee?}',[PlanController::class,'showPlan'])->name("admin.plan.show");
             Route::get('/',[PlanController::class,'showAllPlan'])->name("admin.plan.show");
             Route::get('showPlan/{plan}',[PlanController::class,'showPlan'])->name("admin.plan.showMonthPlan");
-            Route::post('/{plan}/status/{value?}',[ReportController::class,'statusPlan'])->name("admin.plan.status");
+            Route::post('/{plan}/status/{value?}',[PlanController::class,'statusPlan'])->name("admin.plan.status");
         });
 
         Route::prefix("chemist")->group(function(){
@@ -304,7 +304,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.employee']],function(){
             Route::get('showPlanReport/{plan}',[PlanController::class,'showPlanReport'])->name("employee.plan.showPlanReport");
 
             Route::post('/{plan}/status/{value?}',[ReportController::class,'statusPlan'])->name("employee.plan.status");
-            Route::get('showMonthReport/{plan}',[ReportController::class,'showMonthReport'])->name("employee.plan.showMonthReport");
+            Route::get('showMonthReport/{plan}',[PlanController::class,'showMonthReport'])->name("employee.plan.showMonthReport");
             Route::get('previouscalender/{monthYear}',[PlanController::class,'showPreviousCalender'])->name("employee.plan.showPreviousCalender");
             Route::get('nextcalender/{monthYear}',[PlanController::class,'showNextCalender'])->name("employee.plan.showNextCalender");
             // Route::get('employee/{employee}/{date}',[ReportController::class,'showDateReport']);
