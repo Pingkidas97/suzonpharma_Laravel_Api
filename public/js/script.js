@@ -519,7 +519,7 @@ function displayMainSection(mainContent){
         case "reportDateForm":
             showReportFormData(mainContent);
             closePopUpForm();
-            if(!mainContent.disabled)    {
+            if(!mainContent.disabled || mainContent.view=='admin')    {
                 storePopUpForm();
             }
             fieldDetailsContentReport(mainContent);
@@ -539,7 +539,7 @@ function displayMainSection(mainContent){
         case "planDateForm":
             showPlanFormData(mainContent);
             closePopUpForm();
-            if(!mainContent.disabled)    {
+            if(!mainContent.disabled || mainContent.view=='admin')    {
                 storePopUpForm();
             }
             fieldDetailsContent(mainContent);
