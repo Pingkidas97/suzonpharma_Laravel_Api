@@ -97,6 +97,13 @@ a:hover .RoleIcon,a.active .RoleIcon  ,.dashboard_icon.RoleIcon{
 a:hover .DesignationIcon,a.active .DesignationIcon  ,.dashboard_icon.DesignationIcon{
     background-image: url(../image/designation-hover.svg);
 }
+.HolidayIcon{
+    background: url(../image/holiday.svg) no-repeat;
+  }
+
+a:hover .HolidayIcon,a.active .DesignationIcon  ,.dashboard_icon.DesignationIcon{
+    background-image: url(../image/holiday-hover.svg);
+}
 #UserIcon {
     background: url(../image/circle-user-solid.svg) no-repeat;
   }
