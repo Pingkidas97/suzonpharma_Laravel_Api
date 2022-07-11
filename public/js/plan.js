@@ -115,10 +115,6 @@ initialiseSelectField = (mainContent) => {
 
 		}
 	}
-	// if(count==0)
-	// {
-	//     document.querySelector('#noFoundId').style='display:table-row';
-	// }
 }
 
 let selectVisitable = (checkbox, dataName) =>{
