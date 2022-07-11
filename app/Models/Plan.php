@@ -32,7 +32,7 @@ class Plan extends Model
         $pl->field = $this->type_id;
         $pl->duration =Utility::getDurationId($this->duration) ;
         $pl->showdate=date("d-M-Y", strtotime($this->plan_date));
-
+        $pl->status =  $this->status;
         $pl->url = route($editUrl,$this);
         $pl->locplan = collect();
         // $pl->cip = collect();
