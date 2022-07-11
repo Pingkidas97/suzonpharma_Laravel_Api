@@ -609,7 +609,7 @@ class ReportController extends Controller
                     $ids = explode("_", $values["chemist_id"][$i]);
                     $locationId = $ids[0];
                     $count = isset($visitables[$locationId])?count($visitables[$locationId]):0;
-                    $visitables[$locationId][$count]["visitable"] = $ids[1];
+                    $visitables[$locationId][$count]["chemist"] = $ids[1];
                 }
                 if($locationId > 0){
                     $visitables[$locationId][$count]["remarks"] = $values["remark_visitables"][$i];
