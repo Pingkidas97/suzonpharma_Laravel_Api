@@ -613,7 +613,7 @@ class ReportController extends Controller
                 }
                 if($locationId > 0){
                     $visitables[$locationId][$count]["remarks"] = $values["remark_visitables"][$i];
-                    $visitables[$locationId][$count]["medicines"] = $values["chemist_id"][$i];
+                    $visitables[$locationId][$count]["medicines"] = $values["medicine_id"][$i];
                 }
             }
         }
