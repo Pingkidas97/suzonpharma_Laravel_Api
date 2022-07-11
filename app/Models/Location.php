@@ -149,7 +149,7 @@ class Location extends Model
         return $loc;
     }
 
-    public function getRequiredDataForPlan(Employee $user): \stdClass
+    public function getRequiredDataForPlan(Employee $user, array $geoLocation = null): \stdClass
     {
         $loc = new \stdClass();
         $loc->id = $this->id;
@@ -157,7 +157,15 @@ class Location extends Model
         $loc->doc = collect();
         $loc->cip = collect();
         $loc->chemist = collect();
-        foreach ($this->vistables->whereIn("id", $user->visitables->pluck("id")->all()) as $visitable) {
+        if(isset($geoLocation)){
+            $visitables = Utility::getNearDoctors($geoLocation["lat"], $geoLocation["long"])->pluck("visitable_id")->all();
+        }
+        if(isset($visitables)){
+            $visitableIds = $user->visitables->whereIn("id", $visitables)->pluck("id")->all();
+        }else {
+            $visitableIds = $user->visitables->pluck("id")->all();
+        }
+        foreach ($this->vistables->whereIn("id", $visitableIds) as $visitable) {
             $vis = new \stdClass();
             $vis->id = $visitable->id;
             $vis->name = $visitable->name;

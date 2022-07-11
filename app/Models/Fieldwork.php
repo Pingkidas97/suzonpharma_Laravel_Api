@@ -9,7 +9,7 @@ class Fieldwork extends Model
 {
     use HasFactory;
 
-    public function getDataForField(Employee $user):array
+    public function getDataForField(Employee $user, array $geoLocation = null):array
     {
 
         switch ($this->field) {
@@ -17,7 +17,7 @@ class Fieldwork extends Model
                 $locations=$user->getAllLocations();
                 $locs = collect();
                 foreach($locations as $locaction){
-                    $locs = $locs->concat([$locaction->getRequiredDataForPlan($user)]);
+                    $locs = $locs->concat([$locaction->getRequiredDataForPlan($user, $geoLocation)]);
                 }
               return ["value" => $locs,"name"=>"multilocation"];
             case 2:

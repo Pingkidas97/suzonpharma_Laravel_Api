@@ -356,8 +356,9 @@ class ReportController extends Controller
         $returnValue->values = $values;
         return $returnValue;
     }
-    
-    private function storeLocationReportWithVisitable(LocationReport $locationReport, Report $report, int $locationId, array $visitableIds, array $chemistIds, array $medicineIds, array $remarks){
+
+    private function storeLocationReportWithVisitable(LocationReport $locationReport, Report $report, int $locationId, array $visitableIds, array $chemistIds, array $medicineIds, array $remarks)
+    {
         $this->storeLocationReport($locationReport, $report, $locationId);
         foreach ($visitableIds as $visitableId) {
             $this->storeLocationReportVisitable($locationReport, Visitable::find($visitableId));
@@ -366,8 +367,9 @@ class ReportController extends Controller
             $this->storeLocationReportVisitable($locationReport, Chemist::find($chemistId));
         }
     }
-    
-    private function storeLocationReportVisitable(LocationReport $locationReport, Model $visitable, string $remarks, array $medicines){
+
+    private function storeLocationReportVisitable(LocationReport $locationReport, Model $visitable, string $remarks, array $medicines)
+    {
         $locationReportVisitable = new LocationReportVisitable();
         $locationReportVisitable->LocationReports()->associate($locationReport);
         $locationReportVisitable->visitable()->associate($visitable);
@@ -579,7 +581,7 @@ class ReportController extends Controller
             "remark_visitables" => "array",
             "remark_visitables.*" => "nullable|string"
         ];
-//         $values = $request->validate($rules);
+        // $values = $request->validate($rules);
         $visits = collect($request->visit_id)->filter(function ($val, $key) {
             return intval($val) > 1;
         });
@@ -596,29 +598,29 @@ class ReportController extends Controller
         $report = $retVal->report;
         $values = $retVal->values;
         $visitables = array();
-        foreach ($values["visit_id"] as $i => $visit){
-            $locationId = -1;
-            if($visit == 2){
-                if($values["visitable_id"][$i] !== null){
+        foreach ($values["visit_id"] as $i => $visit) {
+            $locationId = - 1;
+            if ($visit == 2) {
+                if ($values["visitable_id"][$i] !== null) {
                     $ids = explode("_", $values["visitable_id"][$i]);
                     $locationId = $ids[0];
-                    $count = isset($visitables[$locationId])?count($visitables[$locationId]):0;
+                    $count = isset($visitables[$locationId]) ? count($visitables[$locationId]) : 0;
                     $visitables[$locationId][$count]["visitable"] = $ids[1];
                 }
-                if($values["chemist_id"][$i] !== null){
+                if ($values["chemist_id"][$i] !== null) {
                     $ids = explode("_", $values["chemist_id"][$i]);
                     $locationId = $ids[0];
-                    $count = isset($visitables[$locationId])?count($visitables[$locationId]):0;
+                    $count = isset($visitables[$locationId]) ? count($visitables[$locationId]) : 0;
                     $visitables[$locationId][$count]["chemist"] = $ids[1];
                 }
-                if($locationId > 0){
+                if ($locationId > 0) {
                     $visitables[$locationId][$count]["remarks"] = $values["remark_visitables"][$i];
                     $visitables[$locationId][$count]["medicines"] = $values["medicine_id"][$i];
                 }
             }
         }
-        
-        dd($visitables);
+
+//         dd($visitables);
 
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
@@ -632,15 +634,14 @@ class ReportController extends Controller
      * @param Model $visitable
      * @param string $remarks
      */
-//     private function storeLocationReportVisitable(LocationReport $locationPlan, Model $visitable, string $remarks)
-//     {
-//         $locationReportVisitable = new LocationReportVisitable();
-//         $locationReportVisitable->LocationReports()->associate($locationPlan);
-//         $locationReportVisitable->Visitable()->associate($visitable);
-//         $locationReportVisitable->remarks = $remarks;
-//         $locationReportVisitable->save();
-//     }
-
+    // private function storeLocationReportVisitable(LocationReport $locationPlan, Model $visitable, string $remarks)
+    // {
+    // $locationReportVisitable = new LocationReportVisitable();
+    // $locationReportVisitable->LocationReports()->associate($locationPlan);
+    // $locationReportVisitable->Visitable()->associate($visitable);
+    // $locationReportVisitable->remarks = $remarks;
+    // $locationReportVisitable->save();
+    // }
     private function storeLocationReportTransit(LocationReportTransit $LocationPlanTransit, LocationReport $locationPlan, string $transitType)
     {
         $LocationPlanTransit->LocationPlan()->associate($locationPlan);
@@ -693,7 +694,8 @@ class ReportController extends Controller
     {
         if ($values["duration"] == 1) {
             $reports = Report::where("report_date", $values["report_date"])->where("id", "<>", $report->id)
-            ->where("employee_id","=",Auth::user()->id)->get();
+                ->where("employee_id", "=", Auth::user()->id)
+                ->get();
             foreach ($reports as $report) {
                 $report->delete();
             }
@@ -784,7 +786,7 @@ class ReportController extends Controller
         ]);
     }
 
-    public function showMonthReport(Report $report)
+    public function showMonthReport(Request $request, Report $report)
     {
         // $user = Auth::user();
         // return $report->report_date;
@@ -817,6 +819,11 @@ class ReportController extends Controller
             ], 403);
         }
 
+        if (isset($request->lat)) {
+            $geoLocation["lat"] = $request->lat;
+            $geoLocation["long"] = $request->long;
+        }
+
         $fieldworks = ReportFieldwork::where('work_id', '=', $report->type_id)->get();
         return response()->json([
             'reports' => $report->getRequiredDataCAlenderReport("employee.report.store"),
@@ -826,7 +833,7 @@ class ReportController extends Controller
             "csrf" => csrf_token(),
             "works" => Work::getAllWorks(),
             "durations" => Utility::getDuration(),
-            "content" => Utility::getFieldWorkDetails($fieldworks, $user),
+            "content" => Utility::getFieldWorkDetails($fieldworks, $user, isset($geoLocation) ?? null),
             "disabled" => $disabled
         ], 201);
     }
