@@ -96,7 +96,7 @@ initialiseSelectField = (mainContent) => {
 				if (Object.hasOwnProperty.call(element.visitables, key)) {
 					const elementvisitables = element.visitables[key];
 					if (elementvisitables.class.indexOf("Chemist") > -1) {
-						let checkbox = document.querySelector("#FieldWorkList input[name*='chemist_id'][value='" + element.location_id + "_" + elementvisitables.id + "']");
+						let checkbox = document.querySelector("#FieldWorkList input[id*='chemist'][value='" + element.location_id + "_" + elementvisitables.id + "']");
 						if (checkbox != null) {
 							checkbox.checked = true;
 							visitableChangeFunction(checkbox);
@@ -108,16 +108,23 @@ initialiseSelectField = (mainContent) => {
 							// }
 						}
 
-					}else if (elementvisitables.class.indexOf("Doctor") > -1 || elementvisitables.class.indexOf("Cip") > -1) {
-						let checkbox = document.querySelector("#FieldWorkList input[value='" + element.location_id + "_" + elementvisitables.id + "']");
+					}else if (elementvisitables.class.indexOf("Doctor") > -1 ){
+						let checkbox = document.querySelector("#FieldWorkList input[id*='doc'][value='" + element.location_id + "_" + elementvisitables.id + "']");
+						if (checkbox != null) {
+							checkbox.checked = true;
+							visitableChangeFunction(checkbox);
+                        }
+                    }
+                    else if(elementvisitables.class.indexOf("Cip") > -1) {
+						let checkbox = document.querySelector("#FieldWorkList input[id*='cip'][value='" + element.location_id + "_" + elementvisitables.id + "']");
 						if (checkbox != null) {
 							checkbox.checked = true;
 							visitableChangeFunction(checkbox);
 							// inputfield.checked=true;
-							if (mainContent.type == 'reportDateForm') {
-								let tr = document.querySelector("tr[data-name*='visitable_id'][data-value='" + element.location_id + "_" + elementvisitables.id + "']");
-								tr.style = "display:table-row";
-							}
+							// if (mainContent.type == 'reportDateForm') {
+							// 	let tr = document.querySelector("tr[data-name*='visitable_id'][data-value='" + element.location_id + "_" + elementvisitables.id + "']");
+							// 	tr.style = "display:table-row";
+							// }
 						}
 
 					}
