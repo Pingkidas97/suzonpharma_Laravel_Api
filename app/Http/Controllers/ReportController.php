@@ -356,6 +356,24 @@ class ReportController extends Controller
         $returnValue->values = $values;
         return $returnValue;
     }
+    
+    private function storeLocationReportWithVisitable(LocationReport $locationReport, Report $report, int $locationId, array $visitableIds, array $chemistIds, array $medicineIds, array $remarks){
+        $this->storeLocationReport($locationReport, $report, $locationId);
+        foreach ($visitableIds as $visitableId) {
+            $this->storeLocationReportVisitable($locationReport, Visitable::find($visitableId));
+        }
+        foreach ($chemistIds as $chemistId) {
+            $this->storeLocationReportVisitable($locationReport, Chemist::find($chemistId));
+        }
+    }
+    
+    private function storeLocationReportVisitable(LocationReport $locationReport, Model $visitable, string $remarks, array $medicines){
+        $locationReportVisitable = new LocationReportVisitable();
+        $locationReportVisitable->LocationReports()->associate($locationReport);
+        $locationReportVisitable->visitable()->associate($visitable);
+        $locationReportVisitable->remarks = $remarks;
+        $locationReportVisitable->save();
+    }
 
     public function StoreReportAdminData(Request $request, Report $report)
     {
@@ -561,8 +579,8 @@ class ReportController extends Controller
             "remark_visitables" => "array",
             "remark_visitables.*" => "nullable|string"
         ];
-        $values = $request->validate($rules);
-        $visits = collect($values["visit_id"])->filter(function ($val, $key) {
+//         $values = $request->validate($rules);
+        $visits = collect($request->visit_id)->filter(function ($val, $key) {
             return intval($val) > 1;
         });
         if ($visits->count() < 1) {
@@ -574,7 +592,33 @@ class ReportController extends Controller
             ], 422);
         }
 
-        $report = $this->StoreCommonReportData($request, $report, $rules);
+        $retVal = $this->StoreCommonReportData($request, $report, $rules);
+        $report = $retVal->report;
+        $values = $retVal->values;
+        $visitables = array();
+        foreach ($values["visit_id"] as $i => $visit){
+            $locationId = -1;
+            if($visit == 2){
+                if($values["visitable_id"][$i] !== null){
+                    $ids = explode("_", $values["visitable_id"][$i]);
+                    $locationId = $ids[0];
+                    $count = isset($visitables[$locationId])?count($visitables[$locationId]):0;
+                    $visitables[$locationId][$count]["visitable"] = $ids[1];
+                }
+                if($values["chemist_id"][$i] !== null){
+                    $ids = explode("_", $values["chemist_id"][$i]);
+                    $locationId = $ids[0];
+                    $count = isset($visitables[$locationId])?count($visitables[$locationId]):0;
+                    $visitables[$locationId][$count]["chemist"] = $ids[1];
+                }
+                if($locationId > 0){
+                    $visitables[$locationId][$count]["remarks"] = $values["remark_visitables"][$i];
+                    $visitables[$locationId][$count]["medicines"] = $values["medicine_id"][$i];
+                }
+            }
+        }
+        
+        dd($visitables);
 
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
@@ -588,18 +632,15 @@ class ReportController extends Controller
      * @param Model $visitable
      * @param string $remarks
      */
-    private function storeLocationReportVisitable(LocationReport $locationPlan, Model $visitable, string $remarks)
-    {
-        $locationReportVisitable = new LocationReportVisitable();
-        $locationReportVisitable->LocationReports()->associate($locationPlan);
-        $locationReportVisitable->Visitable()->associate($visitable);
-        $locationReportVisitable->remarks = $remarks;
-        $locationReportVisitable->save();
-    }
+//     private function storeLocationReportVisitable(LocationReport $locationPlan, Model $visitable, string $remarks)
+//     {
+//         $locationReportVisitable = new LocationReportVisitable();
+//         $locationReportVisitable->LocationReports()->associate($locationPlan);
+//         $locationReportVisitable->Visitable()->associate($visitable);
+//         $locationReportVisitable->remarks = $remarks;
+//         $locationReportVisitable->save();
+//     }
 
-    // private function storeLocationReportVisitable(LocationReport $locRep, Model $visitable, string $remark, Collection $medicines){
-
-    // }
     private function storeLocationReportTransit(LocationReportTransit $LocationPlanTransit, LocationReport $locationPlan, string $transitType)
     {
         $LocationPlanTransit->LocationPlan()->associate($locationPlan);
