@@ -185,7 +185,7 @@ class UserApiController extends Controller
         $adminDashboard[]=array('name' => 'Employee Role', 'url' =>route("admin.employeerole.show"), 'iconId' => 'RoleIcon','total'=>sprintf("%02d", Employeerole::all()->count()));
         $adminDashboard[]=array('name' => 'Holiday', 'url' =>route("admin.holiday.show"), 'iconId' => 'HolidayIcon','total'=>sprintf("%02d", Holiday::all()->count()));
         $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon','total'=>sprintf("%02d", Location::all()->count()));
-        $adminDashboard[]=array('name' => 'Plan', 'url' => route("admin.plan.show"), 'iconId' => 'PlanIcon','total'=>sprintf("%02d", Plan::all()->count()));
+        $adminDashboard[]=array('name' => 'View Plan', 'url' => route("admin.plan.show"), 'iconId' => 'PlanIcon','total'=>sprintf("%02d", Plan::all()->count()));
         $adminDashboard[]=array('name' => 'View Report', 'url' =>route("admin.report.show"), 'iconId' => 'ReportIcon','total'=>sprintf("%02d", Report::all()->count()));
         $adminDashboard[]=array('name' => 'S F C', 'url' =>route("admin.sfc.show"), 'iconId' => 'WorkIcon','total'=>sprintf("%02d", Sfc::all()->count()));
         $adminDashboard[]=array('name' => 'Work Type', 'url' =>route("admin.work.show"), 'iconId' => 'WorkIcon','total'=>sprintf("%02d", Work::all()->count()));
