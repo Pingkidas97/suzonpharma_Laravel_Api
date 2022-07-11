@@ -266,31 +266,17 @@ function showReportFormData(mainContent) {
             }
             if(mainContent.reports.status==1)
             {
-                // var input = createHtmlElement({ tag: "button", type: 'button', className: 'PopUpButton', innerText: 'Approve', });
-                //     input.dataset.url=mainContent.statusUrl+'/1';
-                //     input.dataset.csrf = mainContent.csrf;
-                //     form.appendChild(input);
                 var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
                     divInner.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false'}));
                 form.appendChild(divInner);
             }
             if(mainContent.reports.status==0)
             {
-                // var input = createHtmlElement({ tag: "button", type: 'button', className: 'PopUpButton', innerText: 'Reject', });
-                //     input.dataset.url=mainContent.statusUrl+'/0';
-                //     input.dataset.csrf = mainContent.csrf;
-                //     form.appendChild(input);
-
                 var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
                     divInner.appendChild(createFieldSet({ tag: "input", value: 'Rejected', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false'}));
                 form.appendChild(divInner);
-
-                    // form.appendChild(createFieldSet({ tag: "input", value: 'Rejected', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false',style:"grid-column: 1 / 3;" }));
             }
-
-        }
-
-        else{
+        }else{
             if (!mainContent.disabled) {
             var input = createHtmlElement({ tag: "button", type: 'button', className: 'PopUpButton', innerText: ((mainContent.reports == undefined) ? "Save" : 'Update'), });
             input.dataset.url = ((mainContent.plans != undefined) ? mainContent.plans.url : (mainContent.reports != undefined) ? mainContent.reports.url : mainContent.url);
