@@ -173,7 +173,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
             // Route::get('/{employee?}',[PlanController::class,'showPlan'])->name("admin.plan.show");
             Route::get('/',[PlanController::class,'showAllPlan'])->name("admin.plan.show");
             Route::get('showPlan/{plan}',[PlanController::class,'showPlan'])->name("admin.plan.showMonthPlan");
-            Route::post('/{plan}/status/{value?}',[ReportController::class,'statusPlan'])->name("admin.plan.status");
+            Route::post('/{plan}/status/{value?}',[PlanController::class,'statusPlan'])->name("admin.plan.status");
         });
 
         Route::prefix("chemist")->group(function(){
