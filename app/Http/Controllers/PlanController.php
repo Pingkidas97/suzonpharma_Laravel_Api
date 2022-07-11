@@ -264,7 +264,7 @@ class PlanController extends Controller
             'message' => 'Status Update Succesfully'
         ], 201);
     }
-    public function showPlanReport(Plan $plan = null)
+    public function showPlanReport(Request $request, Plan $plan = null)
     {
         $user = Auth::user();
 
@@ -276,13 +276,17 @@ class PlanController extends Controller
         // }
         // }
 
+        if (isset($request->lat)) {
+            $geoLocation["lat"] = $request->lat;
+            $geoLocation["long"] = $request->long;
+        }
         $fieldworks = ReportFieldwork::where('work_id', '=', $plan->type_id)->get();
         return response()->json([
             'plans' => $plan->getRequiredDataForReport("employee.report.store"),
             'type' => 'reportDateForm',
             "works" => Work::getAllWorks(),
             "durations" => Utility::getDuration(),
-            "content" => Utility::getFieldWorkDetails($fieldworks, $user)
+            "content" => Utility::getFieldWorkDetails($fieldworks, $user, isset($geoLocation) ?? null)
             // , "disabled"=>$disabled
         ], 201);
     }
