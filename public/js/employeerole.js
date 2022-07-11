@@ -37,9 +37,9 @@ function showEmployeeroleTable(mainContent){
     var span = createHtmlElement({tag:"span",innerText:'Dashboard',className:'sidebar_item'});
     span.dataset.url=mainContent.dashboardUrl;
     div.appendChild(span);
-    var span = createHtmlElement({tag:"span",innerText:' > Role',});
+    var span = createHtmlElement({tag:"span",innerText:' > Employee Role',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Role List'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Employee Role List'});
     header.appendChild(div);
     header.appendChild(h1);
 

@@ -492,6 +492,12 @@ class EmployeeApiController extends Controller
             'url' => route("employee.cip.show"),
             'iconId' => 'CipIcon'
         );
+        $adminDashboard[]=array('name' => 'View Plan', 'url' => route("admin.plan.show"), 'iconId' => 'PlanIcon','total'=>sprintf("%02d", Plan::all()->count()));
+        $employeeDashboard[] = array(
+            'name' => 'View Plan',
+            'url' => route("employee.plan.showAllPlan"),
+            'iconId' => 'PlanIcon'
+        );
 
         $employeeDashboard[] = array(
             'name' => 'View Report',

@@ -7,12 +7,15 @@ use App\Models\Adminrole;
 use App\Models\Cip;
 use App\Models\Deesignation;
 use App\Models\Doctor;
+use App\Models\Employee;
 use App\Models\User;
 use App\Models\Employeerole;
+use App\Models\Holiday;
 use App\Models\Location;
 use App\Models\Plan;
 use App\Models\Report;
 use App\Models\Role;
+use App\Models\Sfc;
 use App\Models\Utility;
 use App\Models\Work;
 use Illuminate\Http\Request;
@@ -172,24 +175,29 @@ class UserApiController extends Controller
 
     public function DashboardDetails(){
         $adminDashboard= array();
-
-        $adminDashboard[]=array('name' => 'Role', 'url' =>route("admin.employeerole.show"), 'iconId' => 'RoleIcon','total'=>sprintf("%02d", Employeerole::all()->count()));
-
+        $adminDashboard[]=array('name' => 'Admin Role', 'url' =>route("admin.role.show"), 'iconId' => 'RoleIcon','total'=>sprintf("%02d", Adminrole::all()->count()));
+        $adminDashboard[]=array('name' => 'Admin user', 'url' =>route("admin.user.show"), 'iconId' => 'SubordinatesIcon','total'=>sprintf("%02d", user::all()->count()));
+        $adminDashboard[]= array('name' => 'Chemist', 'url' =>route("admin.chemist.show"), 'iconId' => 'ChemistIcon','total'=>sprintf("%02d", Cip::all()->count()));
+        $adminDashboard[]= array('name' => 'Cip', 'url' =>route("admin.cip.show"), 'iconId' => 'CipIcon','total'=>sprintf("%02d", Cip::all()->count()));
         $adminDashboard[]=array('name' => 'Designation', 'url' =>route("admin.deesignation.show"), 'iconId' => 'DesignationIcon','total'=>sprintf("%02d", Deesignation::all()->count()));
-
+        $adminDashboard[]= array('name' => 'Doctor', 'url' =>route("admin.doctor.show"), 'iconId' => 'DoctorIcon','total'=>sprintf("%02d", Doctor::all()->count()));
+        $adminDashboard[]=array('name' => 'Employee', 'url' =>route("admin.employee.show"), 'iconId' => 'SubordinatesIcon','total'=>sprintf("%02d", Employee::all()->count()));
+        $adminDashboard[]=array('name' => 'Employee Role', 'url' =>route("admin.employeerole.show"), 'iconId' => 'RoleIcon','total'=>sprintf("%02d", Employeerole::all()->count()));
+        $adminDashboard[]=array('name' => 'Holiday', 'url' =>route("admin.holiday.show"), 'iconId' => 'HolidayIcon','total'=>sprintf("%02d", Holiday::all()->count()));
+        $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon','total'=>sprintf("%02d", Location::all()->count()));
+        $adminDashboard[]=array('name' => 'View Plan', 'url' => route("admin.plan.show"), 'iconId' => 'PlanIcon','total'=>sprintf("%02d", Plan::all()->count()));
+        $adminDashboard[]=array('name' => 'View Report', 'url' =>route("admin.report.show"), 'iconId' => 'ReportIcon','total'=>sprintf("%02d", Report::all()->count()));
+        $adminDashboard[]=array('name' => 'S F C', 'url' =>route("admin.sfc.show"), 'iconId' => 'WorkIcon','total'=>sprintf("%02d", Sfc::all()->count()));
         $adminDashboard[]=array('name' => 'Work Type', 'url' =>route("admin.work.show"), 'iconId' => 'WorkIcon','total'=>sprintf("%02d", Work::all()->count()));
 
-        $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon','total'=>sprintf("%02d", Location::all()->count()));
 
-        $adminDashboard[]=array('name' => 'user', 'url' =>route("admin.user.show"), 'iconId' => 'SubordinatesIcon','total'=>sprintf("%02d", user::all()->count()));
 
-        $adminDashboard[]= array('name' => 'Doctor', 'url' =>route("admin.doctor.show"), 'iconId' => 'DoctorIcon','total'=>sprintf("%02d", Doctor::all()->count()));
 
-        $adminDashboard[]= array('name' => 'Cip', 'url' =>route("admin.cip.show"), 'iconId' => 'CipIcon','total'=>sprintf("%02d", Cip::all()->count()));
 
-        $adminDashboard[]=array('name' => 'View Report', 'url' =>route("admin.report.show"), 'iconId' => 'ReportIcon','total'=>sprintf("%02d", Report::all()->count()));
 
-        $adminDashboard[]=array('name' => 'Plan', 'url' => route("admin.plan.show"), 'iconId' => 'PlanIcon','total'=>sprintf("%02d", Plan::all()->count()));
+
+
+
         return $adminDashboard;
     }
 
@@ -205,7 +213,7 @@ class UserApiController extends Controller
         $adminDashboard[]=array('name' => 'Designation', 'url' =>route("admin.deesignation.show"), 'iconId' => 'DesignationIcon');
         $adminDashboard[]= array('name' => 'Doctor', 'url' =>route("admin.doctor.show"), 'iconId' => 'DoctorIcon');$adminDashboard[]=array('name' => 'Employee', 'url' =>route("admin.employee.show"), 'iconId' => 'SubordinatesIcon');
         $adminDashboard[]=array('name' => 'employee Role', 'url' =>route("admin.employeerole.show"), 'iconId' => 'RoleIcon');
-        $adminDashboard[]=array('name' => 'Holiday', 'url' =>route("admin.holiday.show"), 'iconId' => 'PermissionIcon');
+        $adminDashboard[]=array('name' => 'Holiday', 'url' =>route("admin.holiday.show"), 'iconId' => 'HolidayIcon');
         $adminDashboard[]=array('name' => 'Location', 'url' =>route("admin.location.show"), 'iconId' => 'LocationIcon');
         // $adminDashboard[]=array('name' => 'Medicine', 'url' =>route("admin.medicine.show"), 'iconId' => 'PermissionIcon');
         $adminDashboard[]=array('name' => 'Permission', 'url' =>route("admin.permission.show"), 'iconId' => 'PermissionIcon');
