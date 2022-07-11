@@ -602,13 +602,13 @@ class ReportController extends Controller
                 if($values["visitable_id"][$i] !== null){
                     $ids = explode("_", $values["visitable_id"][$i]);
                     $locationId = $ids[0];
-                    $count = count($visitables[$locationId]);
+                    $count = isset($visitables[$locationId])?count($visitables[$locationId]):0;
                     $visitables[$locationId][$count]["visitable"] = $ids[1];
                 }
                 if($values["chemist_id"][$i] !== null){
                     $ids = explode("_", $values["chemist_id"][$i]);
                     $locationId = $ids[0];
-                    $count = count($visitables[$locationId]);
+                    $count = isset($visitables[$locationId])?count($visitables[$locationId]):0;
                     $visitables[$locationId][$count]["visitable"] = $ids[1];
                 }
                 if($locationId > 0){
