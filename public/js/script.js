@@ -193,9 +193,12 @@ function closePopUpForm()
                 document.querySelectorAll("#PopUpAlert").forEach((ele,i,arr)=>{
                     ele.remove();
                 });
-                let element = createHtmlElement({tag:"a"});
-                element.dataset.url = window.sessionStorage.getItem("url");
-                CallForshowTable(element);
+                if(window.sessionStorage.getItem("api-token")!=undefined){
+                    let element = createHtmlElement({tag:"a"});
+                    element.dataset.url = window.sessionStorage.getItem("url");
+                    CallForshowTable(element);
+                }
+
             }
 
         });
@@ -354,7 +357,6 @@ function displayMainSection(mainContent){
             selectSidebar(document.querySelector("#ViewPlan"));
             editForm();
             break;
-
         case 'employeeroleList':
             showEmployeeroleTable(mainContent);
             addEventTotoggle_button();
@@ -514,7 +516,6 @@ function displayMainSection(mainContent){
             editForm();
             selectSidebar(document.querySelector("#Plan"));
             break;
-
         case "reportDateForm":
             showReportFormData(mainContent);
             closePopUpForm();
