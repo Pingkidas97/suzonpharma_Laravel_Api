@@ -101,7 +101,7 @@ a:hover .DesignationIcon,a.active .DesignationIcon  ,.dashboard_icon.Designation
     background: url(../image/holiday.svg) no-repeat;
   }
 
-a:hover .HolidayIcon,a.active .DesignationIcon  ,.dashboard_icon.DesignationIcon{
+a:hover .HolidayIcon,a.active .HolidayIcon  ,.dashboard_icon.HolidayIcon{
     background-image: url(../image/holiday-hover.svg);
 }
 #UserIcon {
