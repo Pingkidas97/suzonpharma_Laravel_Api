@@ -235,7 +235,7 @@ class Utility
         $responseArray = array();
         // dd($fieldworks);
         foreach ($fieldworks as $i => $fieldwork) {
-            $data = $fieldwork->getDataForField($user);
+            $data = $fieldwork->getDataForField($user, $geoLocation);
             $field = $data["name"];
             // $responseArray[$field]= $data["value"];
             // $responseArray['count']= $fieldwork->count;
@@ -258,19 +258,19 @@ class Utility
         return $responseArray;
     }
 
-    public static function getFieldWorkReportDetails(Collection $fieldworks, $user): array
-    {
-        $responseArray = array();
-        // dd($fieldworks);
-        foreach ($fieldworks as $i => $fieldwork) {
-            $data = $fieldwork->getDataForField($user);
-            $field = $data["name"];
-            $responseArray[$i][$field] = $data["value"];
-            $responseArray[$i]['count'] = $fieldwork->count;
-            $responseArray[$i]['field'] = $fieldwork->work_id;
-        }
-        return $responseArray;
-    }
+//     public static function getFieldWorkReportDetails(Collection $fieldworks, $user): array
+//     {
+//         $responseArray = array();
+//         // dd($fieldworks);
+//         foreach ($fieldworks as $i => $fieldwork) {
+//             $data = $fieldwork->getDataForField($user);
+//             $field = $data["name"];
+//             $responseArray[$i][$field] = $data["value"];
+//             $responseArray[$i]['count'] = $fieldwork->count;
+//             $responseArray[$i]['field'] = $fieldwork->work_id;
+//         }
+//         return $responseArray;
+//     }
 
     public static function checkDisallowedDate(Carbon $firstDate): bool
     {

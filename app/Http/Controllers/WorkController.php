@@ -83,7 +83,7 @@ class WorkController extends Controller
 
         $work->name = $values["name"];
         $work->save();
-//         $msg1 = 'Mail Sent Successfully';
+        // $msg1 = 'Mail Sent Successfully';
         $msg = 'Great! Work Successfully Stored ';
         return response()->json([
             'message' => $msg
@@ -101,12 +101,16 @@ class WorkController extends Controller
         ], 201);
     }
 
-    public function getWorkDetails(Work $work)
+    public function getWorkDetails(Request $request, Work $work)
     {
+        if (isset($request->lat)) {
+            $geoLocation["lat"] = $request->lat;
+            $geoLocation["long"] = $request->long;
+        }
         $fieldworks = $work->fieldWork;
         $user = Auth::user();
         if (get_class($user) == Employee::class) {
-            $returnArray = Utility::getFieldWorkDetails($fieldworks, $user);
+            $returnArray = Utility::getFieldWorkDetails($fieldworks, $user, $geoLocation ?? null);
             // $responseArray["type"]="fieldDetails";
             return response()->json([
                 "type" => "fieldDetails",
@@ -117,13 +121,16 @@ class WorkController extends Controller
         }
     }
 
-    public function getWorkDetailsReport(Work $work)
+    public function getWorkDetailsReport(Request $request, Work $work)
     {
         $fieldworks = $work->reportFieldWork;
-        // dd($work,$work->reportFieldWork);
+        if (isset($request->lat)) {
+            $geoLocation["lat"] = $request->lat;
+            $geoLocation["long"] = $request->long;
+        }
         $user = Auth::user();
         if (get_class($user) == Employee::class) {
-            $returnArray = Utility::getFieldWorkDetails($fieldworks, $user);
+            $returnArray = Utility::getFieldWorkDetails($fieldworks, $user, $geoLocation ?? null);
             // $responseArray["type"]="fieldDetails";
             return response()->json([
                 "type" => "reportfieldDetails",
