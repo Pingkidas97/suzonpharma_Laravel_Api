@@ -20,7 +20,7 @@ function loader(){
         let svgSecond = document.createElementNS(xmlns, 'svg');
         svgSecond.setAttribute("width", "100");
         svgSecond.setAttribute("height", "100");
-        svgSecond.setAttribute("class", "progress-ring clockwiseSpin ring2");
+        svgSecond.setAttribute("class", "progress-ring antiClockwiseSpin ring2");
             let circleSecond = document.createElementNS(xmlns, 'circle');
             circleSecond.setAttribute("stroke", "#f2f2f2");
             circleSecond.setAttribute("stroke-width", "4");
