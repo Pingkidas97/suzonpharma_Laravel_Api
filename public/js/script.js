@@ -684,6 +684,9 @@ initialiseTableSearchBox =()=>{
             element = evt.currentTarget;
             value=element.value;
             element.dataset.url = element.dataset.url + "?search="+element.value;
+            evt.addEventListener("focus", function(){
+                this.blur();
+            });
             CallForshowTable(element);
         }
 
