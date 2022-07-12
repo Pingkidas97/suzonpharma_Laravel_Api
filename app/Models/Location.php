@@ -160,7 +160,7 @@ class Location extends Model
         if(isset($geoLocation)){
             $visitables = Utility::getNearDoctors($geoLocation["lat"], $geoLocation["long"])->pluck("visitable_id")->all();
         }
-        dd($geoLocation,$visitables??"not set");
+//         dd($geoLocation,$visitables??"not set");
         if(isset($visitables)){
             $visitableIds = $user->visitables->whereIn("id", $visitables)->pluck("id")->all();
         }else {
