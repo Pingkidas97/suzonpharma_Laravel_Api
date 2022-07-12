@@ -1,5 +1,5 @@
 function loader(){
-    var div = createHtmlElement({tag:"div",className:'loaderBackground'});
+    var div = createHtmlElement({tag:"div",className:'loaderBackground',id:"Loader"});
     let xmlns = "http://www.w3.org/2000/svg";
 
     let svgFirst = document.createElementNS(xmlns, 'svg');
