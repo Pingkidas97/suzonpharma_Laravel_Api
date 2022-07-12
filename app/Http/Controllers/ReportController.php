@@ -806,7 +806,7 @@ class ReportController extends Controller
 
         if ($user->is(Auth::user())) {
             $view = 'emp';
-        } elseif ($user->getAllManagers()->contains(Auth::user())) {
+        } elseif ($user->getAllManagers()->pluck("id")->contains(Auth::user()->id)) {
             $view = 'admin';
             if (get_class(Auth::user()) == User::class) {
                 $status = route("admin.report.status", $report);
