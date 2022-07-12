@@ -233,7 +233,7 @@ class Utility
     public static function getFieldWorkDetails(Collection $fieldworks, $user, $geoLocation): array
     {
         $responseArray = array();
-        dd($fieldworks, $geoLocation);
+//         dd($fieldworks, $geoLocation);
         foreach ($fieldworks as $i => $fieldwork) {
             $data = $fieldwork->getDataForField($user, $geoLocation);
             $field = $data["name"];
