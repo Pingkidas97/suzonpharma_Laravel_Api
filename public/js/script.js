@@ -671,30 +671,27 @@ function callForLogout(element)
 }
 
 initialiseTableSearchBox =()=>{
-
+    document.getElementById("tableSearchBox").focus();
     document.querySelector('#tableSearchButton').addEventListener('click',evt=>{
-        element = document.getElementById("tableSearchBox");
-        value=element.value;
-        element.dataset.url = element.dataset.url + "?search="+element.value;
-        CallForshowTable(element);
+        searchData(document.getElementById("tableSearchBox"));
+        // value=element.value;
+        // element.dataset.url = element.dataset.url + "?search="+element.value;
+        // CallForshowTable(element);
     });
     document.getElementById("tableSearchBox").addEventListener("keypress", evt=>{
         if (evt.key=== 'Enter')
         {
-            document.getElementById("tableSearchBox").blur();
-            element = evt.currentTarget;
-            value=element.value;
-            element.dataset.url = element.dataset.url + "?search="+element.value;
-            document.getElementById("tableSearchBox").focus();
-            CallForshowTable(element);
-
-        }
-        else{
-            document.getElementById("tableSearchBox").focus();
-        }
+           searchData(evt.currentTarget);
+       }
 
     });
 }
+searchData = element =>{
+    value=element.value;
+    element.dataset.url = element.dataset.url + "?search="+element.value;
+    document.querySelector("h1").focus();
+    CallForshowTable(element);
+};
 initialiseMenubar =()=>{
         document.querySelectorAll('.sidebar_item, .adminDeshboardgrid').forEach((ele,i,arr)=>{
         ele.addEventListener('click',changeSidebar);
