@@ -24,6 +24,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 
 class PlanController extends Controller
 {
+
     public function showAllPlan(Request $request)
     {
         $user = Auth::user();
@@ -71,8 +72,6 @@ class PlanController extends Controller
             ], 200);
         }
         throw new AuthorizationException("You are not authorised to view this plan");
-
-
     }
 
     private function getEmployees($user, $selectedEmployee)
@@ -91,7 +90,7 @@ class PlanController extends Controller
         foreach ($employees as $employee) {
             $employeeArray[$employee->id] = $employee->getRequiredDataForViewPlan($url);
             // $emps = $emps->concat([
-            //     $emp->getRequiredData($editUrl, $statusUrl, $lastno)
+            // $emp->getRequiredData($editUrl, $statusUrl, $lastno)
             // ]);
         }
         // $employeeArray[$employee->id]
@@ -170,10 +169,10 @@ class PlanController extends Controller
             $lastno ++;
             if (get_class(Auth::user()) == User::class) {
                 // $status = "admin.plan.status";
-                $show="admin.plan.showMonthPlan";
+                $show = "admin.plan.showMonthPlan";
             } else {
                 // $status = "employee.plan.status";
-                $show="employee.plan.show";
+                $show = "employee.plan.show";
             }
 
             $rep = $rep->concat([
@@ -198,27 +197,25 @@ class PlanController extends Controller
         // return ["plans"=>($plans->values()->skip(($page-1)*$count)->take($count)->all()),"lastPage"=>$lastPage, "currentPage"=>($plans->count() == 0)?0:intval($page)];
     }
 
-
     public function showPlan(Plan $plan)
     {
         // $user = Auth::user();
         // if (get_class($user) == User::class) {
 
-        //     // if($employee==null)
-        //     // {
-        //     // return response()->json(['employees'=>Employee::all()],201);
-        //     // }
-        //     return response()->json([
-        //         'plans' => $user->plans
-        //     ], 201);
+        // // if($employee==null)
+        // // {
+        // // return response()->json(['employees'=>Employee::all()],201);
+        // // }
+        // return response()->json([
+        // 'plans' => $user->plans
+        // ], 201);
         // }
-
         $permissions = Permission::where("valid", ">=", Carbon::now())->where("endDate", ">=", $plan->plan_date)
             ->where("sectionName", "=", '1')
             ->where("startDate", "<=", $plan->plan_date)
-            ->where("employee_id","=",$plan->employee_id)
+            ->where("employee_id", "=", $plan->employee_id)
             ->get();
-        $planDate=Carbon::createFromFormat("Y-m-d", $plan->plan_date);
+        $planDate = Carbon::createFromFormat("Y-m-d", $plan->plan_date);
         $disabled = false;
         $disabled = (Utility::checkDisallowedDate($planDate) && Utility::isDisabled($planDate, $permissions));
 
@@ -227,7 +224,9 @@ class PlanController extends Controller
 
         if ($user->is(Auth::user())) {
             $view = 'emp';
-        } elseif ($user->getAllManagers()->pluck('id')->contains(Auth::user()->id)) {
+        } elseif ($user->getAllManagers()
+            ->pluck('id')
+            ->contains(Auth::user()->id)) {
             $view = 'admin';
             if (get_class(Auth::user()) == User::class) {
                 $status = route("admin.plan.status", $plan);
@@ -240,15 +239,13 @@ class PlanController extends Controller
             ], 403);
         }
 
-
-
         $fieldworks = Fieldwork::where('work_id', '=', $plan->type_id)->get();
         return response()->json([
             'plans' => $plan->getRequiredData("employee.plan.store"),
             'type' => 'planDateForm',
             "works" => Work::getPlanWorks(),
             "durations" => Utility::getDuration(),
-            "content" => Utility::getFieldWorkDetails($fieldworks, $user),
+            "content" => Utility::getFieldWorkDetails($fieldworks, $user, null),
             "disabled" => $disabled,
             'view' => $view,
             'statusUrl' => $status,
@@ -256,6 +253,7 @@ class PlanController extends Controller
             "permissions" => $permissions
         ], 201);
     }
+
     public function statusPlan(Plan $plan, $value)
     {
         $plan->status = $value;
@@ -264,7 +262,8 @@ class PlanController extends Controller
             'message' => 'Status Update Succesfully'
         ], 201);
     }
-    public function showPlanReport(Plan $plan = null)
+
+    public function showPlanReport(Request $request, Plan $plan = null)
     {
         $user = Auth::user();
 
@@ -276,13 +275,17 @@ class PlanController extends Controller
         // }
         // }
 
+        if (isset($request->lat)) {
+            $geoLocation["lat"] = $request->lat;
+            $geoLocation["long"] = $request->long;
+        }
         $fieldworks = ReportFieldwork::where('work_id', '=', $plan->type_id)->get();
         return response()->json([
             'plans' => $plan->getRequiredDataForReport("employee.report.store"),
             'type' => 'reportDateForm',
             "works" => Work::getAllWorks(),
             "durations" => Utility::getDuration(),
-            "content" => Utility::getFieldWorkDetails($fieldworks, $user)
+            "content" => Utility::getFieldWorkDetails($fieldworks, $user, $geoLocation ?? null)
             // , "disabled"=>$disabled
         ], 201);
     }
@@ -563,8 +566,8 @@ class PlanController extends Controller
     {
         if ($values["duration"] == 1) {
             $plans = Plan::where("plan_date", $values["plan_date"])->where("id", "<>", $plan->id)
-            ->where("employee_id","=",Auth::user()->id)
-            ->get();
+                ->where("employee_id", "=", Auth::user()->id)
+                ->get();
             foreach ($plans as $plan) {
                 $plan->delete();
             }
@@ -574,7 +577,7 @@ class PlanController extends Controller
     private function checkForSubmitPermissionPlan(array $values)
     {
         $today = Carbon::today();
-        //TODO
+        // TODO
     }
 
     private function storeLocationPlanTransit(LocationPlanTransit $LocationPlanTransit, LocationPlan $locationPlan, string $transitType)
@@ -695,11 +698,10 @@ class PlanController extends Controller
         $endDate = $firstDate->clone();
         $endDate->addMonth()->subDay();
         $currentDate = Carbon::now();
-        $permissions = Permission::where("valid", ">=", $currentDate->format("Y-m-d"))
-            ->where("endDate", ">=", $firstDate->format("Y-m-d"))
+        $permissions = Permission::where("valid", ">=", $currentDate->format("Y-m-d"))->where("endDate", ">=", $firstDate->format("Y-m-d"))
             ->where("sectionName", "=", '1')
             ->where("startDate", "<=", $endDate->format("Y-m-d"))
-            ->where("employee_id","=",Auth::user()->id)
+            ->where("employee_id", "=", Auth::user()->id)
             ->get();
         // dd($permissions,$firstDate,$endDate,$currentDate);
         if (Utility::checkDisallowedDate($firstDate)) {
