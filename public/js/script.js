@@ -48,6 +48,7 @@ function successAlert(mainContent)
 
 }
 function formload(evt){
+    document.getElementById("Loader").remove();
     if(evt.target.status == 200){
         response = JSON.parse(evt.target.response);
         window.sessionStorage.setItem("api-token", response.token);
@@ -255,6 +256,7 @@ function callForStoreForm(element)
     xhr.setRequestHeader("Content-Type","application/json");
     xhr.setRequestHeader("X-CSRF-TOKEN", window.sessionStorage.getItem("csrf"));
     xhr.send(json);
+    loader();
 }
 function storePopUpForm()
 {
@@ -611,7 +613,9 @@ function CallForshowTable(element)
     // alert(element.dataset.url);
     // alert(window.sessionStorage.getItem("api-token"));
     fetch(element.dataset.url,{headers: myHeaders}).then((response)=> {
+        document.getElementById("Loader").remove();
         if (!response.ok) {
+
             if(response.status == 401){
                 window.sessionStorage.removeItem("api-token");
                 callCommonUrl();
@@ -625,6 +629,7 @@ function CallForshowTable(element)
     })
     .then(displayMainSection);
 
+    loader();
 }
 
 function changeSidebar(evt)
