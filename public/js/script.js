@@ -613,8 +613,9 @@ function CallForshowTable(element)
     // alert(element.dataset.url);
     // alert(window.sessionStorage.getItem("api-token"));
     fetch(element.dataset.url,{headers: myHeaders}).then((response)=> {
+        document.getElementById("Loader").remove();
         if (!response.ok) {
-            document.getElementById("Loader").remove();
+
             if(response.status == 401){
                 window.sessionStorage.removeItem("api-token");
                 callCommonUrl();
