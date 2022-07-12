@@ -308,7 +308,7 @@ class Utility
                            cos( radians( lat ) )
                            * cos( radians( `long`) - radians(?)
                            ) + sin( radians(?) ) *
-                           sin( radians( latitude ) ) )
+                           sin( radians( lat ) ) )
                          ) AS distance", [
             $lat,
             $long,
