@@ -657,3 +657,6 @@ fieldset > label
 .sidebar_item,.sidebar_item_sub_changepassword,.sidebar_item_sub {
 	cursor: pointer;
 }
+.editimg {
+  cursor: pointer;
+}
