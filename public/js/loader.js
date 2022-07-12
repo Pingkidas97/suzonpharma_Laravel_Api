@@ -18,32 +18,32 @@ function loader(){
         div.appendChild(svgFirst);
 
         let svgSecond = document.createElementNS(xmlns, 'svg');
-        svgSecond.setAttribute("width", "120");
-        svgSecond.setAttribute("height", "120");
-        svgSecond.setAttribute("class", "progress-ring clockwiseSpin ring1");
+        svgSecond.setAttribute("width", "100");
+        svgSecond.setAttribute("height", "100");
+        svgSecond.setAttribute("class", "progress-ring clockwiseSpin ring2");
             let circleSecond = document.createElementNS(xmlns, 'circle');
             circleSecond.setAttribute("stroke", "#f2f2f2");
             circleSecond.setAttribute("stroke-width", "4");
             circleSecond.setAttribute("fill", "transparent");
-            circleSecond.setAttribute("stroke-dasharray", "280");
-            circleSecond.setAttribute("cx", "60");
-            circleSecond.setAttribute("cy", "60");
-            circleSecond.setAttribute("r", "56");
+            circleSecond.setAttribute("stroke-dasharray", "228");
+            circleSecond.setAttribute("cx", "50");
+            circleSecond.setAttribute("cy", "50");
+            circleSecond.setAttribute("r", "46");
             svgSecond.appendChild(circleSecond);
             div.appendChild(svgSecond);
 
         let svgThird = document.createElementNS(xmlns, 'svg');
-        svgThird.setAttribute("width", "120");
-        svgThird.setAttribute("height", "120");
-        svgThird.setAttribute("class", "progress-ring clockwiseSpin ring1");
+        svgThird.setAttribute("width", "80");
+        svgThird.setAttribute("height", "80");
+        svgThird.setAttribute("class", "progress-ring clockwiseSpin ring3");
             let circleThird = document.createElementNS(xmlns, 'circle');
             circleThird.setAttribute("stroke", "#077ad9");
             circleThird.setAttribute("stroke-width", "4");
             circleThird.setAttribute("fill", "transparent");
-            circleThird.setAttribute("stroke-dasharray", "280");
-            circleThird.setAttribute("cx", "60");
-            circleThird.setAttribute("cy", "60");
-            circleThird.setAttribute("r", "56");
+            circleThird.setAttribute("stroke-dasharray", "180");
+            circleThird.setAttribute("cx", "40");
+            circleThird.setAttribute("cy", "40");
+            circleThird.setAttribute("r", "36");
             svgThird.appendChild(circleThird);
             div.appendChild(svgThird);
 
