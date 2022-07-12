@@ -13,6 +13,7 @@
         <link rel="stylesheet" href="css/table.css">
         <link rel="stylesheet" href="css/media450.css">
         <link rel="stylesheet" href="css/status.css">
+        <link rel="stylesheet" href="css/loader.css">
     </head>
     <body >
 
@@ -45,6 +46,5 @@
         <script src="js/sfc.js"></script>
         <script src="js/adminuser.js"></script>
         <script src="js/loader.js"></script>
-        <script src="js/loader.css"></script>
     </body>
  </html>
