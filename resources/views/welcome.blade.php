@@ -44,5 +44,7 @@
         <script src="js/role.js"></script>
         <script src="js/sfc.js"></script>
         <script src="js/adminuser.js"></script>
+        <script src="js/loader.js"></script>
+        <script src="js/loader.css"></script>
     </body>
  </html>

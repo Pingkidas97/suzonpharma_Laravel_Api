@@ -496,6 +496,7 @@ function displayMainSection(mainContent){
             break;
         case "dashboard":
             dashboardContent(mainContent);
+            loader();
             // initialiseHideShow();
             initialiseCalender(mainContent);
             initializeCalenderevent(mainContent);
