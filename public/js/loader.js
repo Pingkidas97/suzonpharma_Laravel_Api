@@ -38,7 +38,7 @@ function loader(){
         svgThird.setAttribute("class", "progress-ring clockwiseSpin ring1");
             let circleThird = document.createElementNS(xmlns, 'circle');
             circleThird.setAttribute("stroke", "#077ad9");
-            circleThirdt.setAttribute("stroke-width", "4");
+            circleThird.setAttribute("stroke-width", "4");
             circleThird.setAttribute("fill", "transparent");
             circleThird.setAttribute("stroke-dasharray", "280");
             circleThird.setAttribute("cx", "60");
