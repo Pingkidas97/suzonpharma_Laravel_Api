@@ -689,7 +689,9 @@ initialiseTableSearchBox =()=>{
 searchData = element =>{
     value=element.value;
     element.dataset.url = element.dataset.url + "?search="+element.value;
-    document.querySelector("h1").focus();
+    let but = document.querySelector("#TableAddButton");
+    but.disabled = disabled;
+    but.focus();
     CallForshowTable(element);
 };
 initialiseMenubar =()=>{
