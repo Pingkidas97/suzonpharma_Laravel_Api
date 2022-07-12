@@ -671,7 +671,7 @@ function callForLogout(element)
 }
 
 initialiseTableSearchBox =()=>{
-    document.getElementById("tableSearchBox").focus();
+
     document.querySelector('#tableSearchButton').addEventListener('click',evt=>{
         element = document.getElementById("tableSearchBox");
         value=element.value;
@@ -684,10 +684,12 @@ initialiseTableSearchBox =()=>{
             element = evt.currentTarget;
             value=element.value;
             element.dataset.url = element.dataset.url + "?search="+element.value;
-            evt.addEventListener("focus", function(){
-                this.blur();
-            });
+            document.getElementById("tableSearchBox").blur();
             CallForshowTable(element);
+            document.getElementById("tableSearchBox").focus();
+        }
+        else{
+            document.getElementById("tableSearchBox").focus();
         }
 
     });
