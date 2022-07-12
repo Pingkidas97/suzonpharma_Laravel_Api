@@ -6,7 +6,7 @@ function loader(){
     svgFirst.setAttribute("width", "120");
     svgFirst.setAttribute("height", "120");
     svgFirst.setAttribute("class", "progress-ring clockwiseSpin ring1");
-        let circleFirst = document.createElementNS(xmlns, 'svg');
+        let circleFirst = document.createElementNS(xmlns, 'circle');
         circleFirst.setAttribute("stroke", "#ff0000");
         circleFirst.setAttribute("stroke-width", "4");
         circleFirst.setAttribute("fill", "transparent");
