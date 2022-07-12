@@ -310,6 +310,7 @@ fieldset > label
     background-color: #192b60;
     color: #f2f2f2;
     text-transform:capitalize;
+    cursor: default;
 }
 #calenderTable td
 {
@@ -334,13 +335,10 @@ fieldset > label
     opacity: .3;
     cursor: default;
 }
-#calenderTable td,#calenderTable th {
+#calenderTable td, #calenderTable .calenderevent{
     width: 50px;
     height: 50px;
     cursor: pointer;
-    /* margin: 20px;
-    padding: 20px 15px; */
-
     }
 .table_text {
     background-color: rgba(255, 255, 255, 0.035);
