@@ -152,7 +152,9 @@ function loginContainer(mainContent)
             form_border.appendChild(loginForm);
         form_section.appendChild(form_border);
     LoginContrainer.appendChild(form_section);
-    document.querySelector('body').innerText(LoginContrainer);
+    let body = createHtmlElement({tag:"body"});
+    body.appendChild(LoginContrainer);
+    document.querySelector('body').replaceWith(body);
 }
 function showForgotPasswordFormData(mainContent)
 {
