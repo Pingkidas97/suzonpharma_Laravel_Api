@@ -314,10 +314,9 @@ class Utility
             $long,
             $lat
         ])
-            ->having("distance", "<", 200)
+            ->where("distance", "<", 200.0)
             ->orderBy("distance", 'asc')
             ->offset(0)
-            ->limit(20)
             ->distinct()
             ->get();
     }
