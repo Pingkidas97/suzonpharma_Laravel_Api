@@ -681,12 +681,13 @@ initialiseTableSearchBox =()=>{
     document.getElementById("tableSearchBox").addEventListener("keypress", evt=>{
         if (evt.key=== 'Enter')
         {
+            document.getElementById("tableSearchBox").blur();
             element = evt.currentTarget;
             value=element.value;
             element.dataset.url = element.dataset.url + "?search="+element.value;
-            document.getElementById("tableSearchBox").blur();
-            CallForshowTable(element);
             document.getElementById("tableSearchBox").focus();
+            CallForshowTable(element);
+
         }
         else{
             document.getElementById("tableSearchBox").focus();
