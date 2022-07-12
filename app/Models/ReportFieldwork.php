@@ -9,7 +9,7 @@ class ReportFieldwork extends Model
 {
     use HasFactory;
 
-    public function getDataForField(Employee $user, array $geoLocation):array
+    public function getDataForField(Employee $user, array $geoLocation=null):array
     {
 
         switch ($this->field) {
