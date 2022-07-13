@@ -158,9 +158,9 @@
     .main_table_header,#TableAddButton {
         font-size: 1em;
     }
-    /* .grid {
+    .tableSearchArea .grid {
         display: table-column;
-    } */
+    }
     #tableSearchBox {
         width: calc(100vw - 4em);
     }
