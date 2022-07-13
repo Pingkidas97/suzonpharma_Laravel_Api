@@ -357,9 +357,9 @@ function showEmployeeTeamTable(mainContent){
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
     var input =createHtmlElement({tag:"button"});
-    input.id='TableAddButton';
     if(mainContent.type2==''){
         input.type='button';
+    input.id='TableAddButton';
         input.innerText='+ Add Employee';
         input.dataset.url=mainContent.storeUrl;
         input.dataset.locations = JSON.stringify(mainContent.locations) ;
