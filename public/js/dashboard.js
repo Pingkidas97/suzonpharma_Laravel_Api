@@ -91,7 +91,7 @@ function dashboardContent(mainContent){
     main.className='mainfortable';
     document.getElementById("mainSection").innerHTML='';
     document.querySelector("#mainSection").appendChild(header);
-    var maindiv = createHtmlElement({tag:"div",style:'display:flex;height:100%;'});
+    var maindiv = createHtmlElement({tag:"div",className:'MainDashboardSection'});
 
         var left_section=createHtmlElement({tag:"section",className:"left_section"});
         var calenderTable=createHtmlElement({tag:"table",id:"calenderTable"});

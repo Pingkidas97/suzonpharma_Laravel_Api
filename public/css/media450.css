@@ -152,5 +152,7 @@
     .mainHeader{
         display: none;
     }
-
+    .MainDashboardSection{
+        flex-direction: column;
+    }
 }

@@ -658,3 +658,7 @@ fieldset > label
 .editimg {
   cursor: pointer;
 }
+.MainDashboardSection{
+    display: flex;
+    height: 100%;
+}
