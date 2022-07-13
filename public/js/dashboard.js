@@ -122,7 +122,7 @@ function dashboardContent(mainContent){
 
                 //birthday
                 let outerUL =createHtmlElement({tag:"ul"});
-                let dobLi =createHtmlElement({tag:"li",className:"dobLi list breadcrumbs",style:'color:#f2f2f2'});
+                let dobLi =createHtmlElement({tag:"li",className:"dobLi list dashboardList",style:'color:#f2f2f2'});
                 let gridDiv =createHtmlElement({tag:"div",className:"grid"});
                 var firstdiv=createHtmlElement({tag:"div",});
                 var label=createHtmlElement({tag:"label",innerText:'Upcoming Birthday'});
@@ -185,7 +185,7 @@ function dashboardContent(mainContent){
 
             //anniversary
             let outerULanni =createHtmlElement({tag:"ul"});
-            let annLi =createHtmlElement({tag:"li",className:"annLi list breadcrumbs",style:'color:#f2f2f2'});
+            let annLi =createHtmlElement({tag:"li",className:"annLi list dashboardList",style:'color:#f2f2f2'});
             let gridDivanni =createHtmlElement({tag:"div",className:"grid"});
             var firstdiv=createHtmlElement({tag:"div",});
             var label=createHtmlElement({tag:"label",innerText:'Upcoming Anniversary'});
@@ -252,7 +252,7 @@ function dashboardContent(mainContent){
 
             //plan
             let outerULplan =createHtmlElement({tag:"ul"});
-                let planLi =createHtmlElement({tag:"li",className:"planLi list breadcrumbs",style:'color:#f2f2f2'});
+                let planLi =createHtmlElement({tag:"li",className:"planLi list dashboardList",style:'color:#f2f2f2'});
                 	let gridDivplan =createHtmlElement({tag:"div",className:"grid"});
                			var firstdiv=createHtmlElement({tag:"div",});
                 			var label=createHtmlElement({tag:"label",innerText:'Plan ( '+ mainContent.date +' )'});

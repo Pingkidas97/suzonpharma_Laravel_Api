@@ -489,7 +489,7 @@ fieldset > label
     justify-content: flex-start;
     overflow: scroll;
 }
-.breadcrumbs {
+.breadcrumbs ,.dashboardList{
 	background: #051851;
 	font-size: 0.9em;
 }
