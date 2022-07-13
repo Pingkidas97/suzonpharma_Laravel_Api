@@ -155,4 +155,10 @@
     .MainDashboardSection{
         flex-direction: column;
     }
+    .main_table_header,#TableAddButton {
+        font-size: 1.3em;
+    }
+    .tableSearchArea.grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
