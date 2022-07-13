@@ -57,6 +57,8 @@ function showLocationTable(mainContent){
     var img=createHtmlElement({tag:"span",className:'search',id:'tableSearchButton' });
     searchdiv.appendChild(img);
     div.appendChild(searchdiv);
+    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',style:'display:none'});
+    div.appendChild(input);
     document.querySelector("#mainSection").appendChild(div);
 
     document.querySelector("#mainSection").appendChild(table);
