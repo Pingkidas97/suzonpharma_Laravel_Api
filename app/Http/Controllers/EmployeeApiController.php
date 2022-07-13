@@ -389,7 +389,7 @@ class EmployeeApiController extends Controller
             $employees = $user->getAllEmployees();
             if ($search != null) {
                 $employees = $employees->filter(function ($emp, $i) use ($search) {
-                    return strpos(strtolower($emp->name), $search) !== false || strpos(strtolower($emp->email), $search) !== false || strpos($emp->phone, $search) !== false || strpos(strtolower($emp->headQuarter->name), $search) !== false || strpos(strtolower($emp->designation->name), $search) !== false || strpos(strtolower($emp->creator->name), $search) !== false || strpos(strtolower($emp->role->name), $search) !== false;
+                    return strpos(strtolower($emp->name), $search) !== false || strpos(strtolower($emp->email), $search) !== false || strpos($emp->phone, $search) !== false || strpos(strtolower($emp->getHeadQuarter()->name), $search) !== false || strpos(strtolower($emp->designation->name), $search) !== false || strpos(strtolower($emp->creator->name), $search) !== false || strpos(strtolower($emp->role->name), $search) !== false;
                 });
             }
             $lastPage = ($employees->count() % $count == 0) ? intdiv($employees->count(), $count) : intdiv($employees->count(), $count) + 1;
