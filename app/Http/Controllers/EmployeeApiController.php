@@ -440,14 +440,23 @@ class EmployeeApiController extends Controller
             $type2='';
             if (get_class($user) == Employee::class) {
                 $type2='team';
+                $dashboardUrl= route("employee.dashboard");
+                $searchUrl= route("employee.subordinate");
+                $storeUrl= '';
+                // route("employee.subordinate.store");
+            }
+            else{
+                $dashboardUrl= route("admin.dashboard");
+                $searchUrl= route("admin.employee.show");
+                $storeUrl= route("admin.employee.store");
             }
             return response()->json([
                 "employees" => $emps,
                 "pagination" => Utility::getPagination($page, $lastPage, $parameters, $editUrl),
                 "type" => "employeeteamList",
-                "dashboardUrl" => route("admin.dashboard"),
-                "searchUrl" => route("admin.employee.show"),
-                "storeUrl" => route("admin.employee.store"),
+                "dashboardUrl" => $dashboardUrl,
+                "searchUrl" => $searchUrl,
+                "storeUrl" => $storeUrl,
                 'locations' => Location::all(),
                 "roles" => Employeerole::all(),
                 "designations" => $dee,
