@@ -118,7 +118,7 @@
         color: #f2f2f2;
       }
 
-      .dropdown:hover .dropdown-content {
+    .dropdown:hover .dropdown-content {
         display: block;
         color:  #162440;
         background-color : #f2f2f2;
@@ -143,11 +143,8 @@
 
         }
     .table_text {
-        background-color: rgba(255,255,255,0.05);
-        border-radius: 50%;
-        padding: 10px;
-        display: flex;
-        justify-content: center;
+        padding: 2px;
+        display: table-cell;
     }
     #loginForm {
         height: fit-content;
