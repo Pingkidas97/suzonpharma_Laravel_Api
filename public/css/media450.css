@@ -161,4 +161,7 @@
     .grid {
         display: table-column;
     }
+    #tableSearchBox {
+        width: calc(100vw - 3em);
+    }
 }
