@@ -8,7 +8,7 @@ function initialiseCalender(mainContent)
     if(holidays == undefined){
         holidays = Array();
     }
-    console.log(day);
+    // console.log(day);
     var showDate='';
     do {
         var tr=createHtmlElement({tag:"tr"});;

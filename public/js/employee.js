@@ -105,7 +105,7 @@ function showEmployeeTable(mainContent){
 
 function logoutPopup(mainContent)
 {
-    console.log(mainContent);
+    // console.log(mainContent);
     var form = createHtmlElement({tag:"form",id:"employeeForm",className:'grid formDiv'});
 
 
@@ -132,7 +132,7 @@ function logoutPopup(mainContent)
 }
 function showEmployeeFormData(mainContent)
 {
-    console.log(mainContent);
+    // console.log(mainContent);
     var form = createHtmlElement({tag:"form",id:"employeeForm",className:'grid formDiv'});
     var div =createHtmlElement({tag:"div",id:'PopUpForm'});
 

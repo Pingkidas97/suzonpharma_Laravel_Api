@@ -101,7 +101,7 @@ function showUserTable(mainContent){
 
 function logoutPopup(mainContent)
 {
-    console.log(mainContent);
+    // console.log(mainContent);
     var form = createHtmlElement({tag:"form",id:"employeeForm",className:'grid formDiv'});
 
 
@@ -128,7 +128,7 @@ function logoutPopup(mainContent)
 }
 function showUserFormData(mainContent)
 {
-    console.log(mainContent);
+    // console.log(mainContent);
     var form = createHtmlElement({tag:"form",id:"employeeForm",className:'grid formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.user==undefined)?"":mainContent.user.name),id:"Name",name:"name",type:"text",innerText:"Name"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.user==undefined)?"":mainContent.user.email),id:"Email",name:"email",type:"email",innerText:"Email Id"}));
