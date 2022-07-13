@@ -165,7 +165,7 @@
         width: calc(100vw - 4em);
     }
 
-    thead {
+    .table thead {
         display: none;
     }
     .table tbody td:first-child {
