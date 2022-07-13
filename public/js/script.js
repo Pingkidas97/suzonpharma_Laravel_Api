@@ -687,12 +687,13 @@ initialiseTableSearchBox =()=>{
     });
 }
 searchData = element =>{
-    value=element.value;
-    element.dataset.url = element.dataset.url + "?search="+element.value;
-    let but = document.querySelector("#TableAddButton");
-    but.focus();
-    but.disabled = 'disabled';
-    CallForshowTable(element);
+    // value=element.value;
+    let ele = document.createElement("span");
+    ele.dataset.url = element.dataset.url + "?search="+element.value;
+    // let but = document.querySelector("#TableAddButton");
+    // but.focus();
+    // but.disabled = 'disabled';
+    CallForshowTable(ele);
 };
 initialiseMenubar =()=>{
         document.querySelectorAll('.sidebar_item, .adminDeshboardgrid').forEach((ele,i,arr)=>{
