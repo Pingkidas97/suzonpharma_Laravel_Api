@@ -158,7 +158,7 @@
     .main_table_header,#TableAddButton {
         font-size: 1em;
     }
-    .tableSearchArea .grid {
+    .tableSearchArea.grid {
         display: table-column;
     }
     #tableSearchBox {
