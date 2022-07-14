@@ -501,7 +501,35 @@ class EmployeeApiController extends Controller
             'url' => route("employee.cip.show"),
             'iconId' => 'CipIcon'
         );
-        $adminDashboard[]=array('name' => 'View Plan', 'url' => route("admin.plan.show"), 'iconId' => 'PlanIcon','total'=>sprintf("%02d", Plan::all()->count()));
+        $employeeDashboard[] = array(
+            'name' => 'Chemist',
+            'url' => route("employee.chemist.show"),
+            'iconId' => 'SubordinatesIcon'
+        );
+        $employeeDashboard[] = array(
+            'name' => 'Location',
+            'url' => route("employee.location.show"),
+            'iconId' => 'LocationIcon'
+        );
+
+        $employeeDashboard[] = array(
+            'name' => 'Plan',
+            'url' => route("employee.plan.nextMonthPlan"),
+            'iconId' => 'PlanIcon'
+        );
+        $employeeDashboard[] = array(
+            'name' => 'Report',
+            'url' => route("employee.report.nextMonthReport"),
+            'iconId' => 'PlanIcon'
+        );
+        if ($employeeListLength > 1) {
+            $employeeDashboard[] = array(
+                'name' => 'Team',
+                'url' => route("employee.subordinate"),
+                'iconId' => 'SubordinatesIcon'
+            );
+        }
+
         $employeeDashboard[] = array(
             'name' => 'View Plan',
             'url' => route("employee.plan.showAllPlan"),
@@ -514,37 +542,6 @@ class EmployeeApiController extends Controller
             'iconId' => 'ReportIcon'
         );
 
-        $employeeDashboard[] = array(
-            'name' => 'Location',
-            'url' => route("employee.location.show"),
-            'iconId' => 'LocationIcon'
-        );
-
-        $employeeDashboard[] = array(
-            'name' => 'Plan',
-            'url' => route("employee.plan.nextMonthPlan"),
-            'iconId' => 'PlanIcon'
-        );
-
-        $employeeDashboard[] = array(
-            'name' => 'Chemist',
-            'url' => route("employee.chemist.show"),
-            'iconId' => 'SubordinatesIcon'
-        );
-
-        $employeeDashboard[] = array(
-            'name' => 'Report',
-            'url' => route("employee.report.nextMonthReport"),
-            'iconId' => 'PlanIcon'
-        );
-
-        if ($employeeListLength > 1) {
-            $employeeDashboard[] = array(
-                'name' => 'Team',
-                'url' => route("employee.subordinate"),
-                'iconId' => 'SubordinatesIcon'
-            );
-        }
 
         return response()->json([
             'sidebar' => $employeeDashboard,
