@@ -83,16 +83,34 @@ function formload(evt){
 function createTableBody(tabledata)
 {
     var tr = createHtmlElement({tag:"tr"});
-    for (let index = 0; index < tabledata.length; index++) {
-         if(tabledata[index].nodeName!=undefined)
-        {
-            var td = createHtmlElement({tag:"td",appendChild:tabledata[index]});
-        tr.appendChild(td);
-        }
-        else
-        {
-            var td = createHtmlElement({tag:"td",innerHTML:  tabledata[index]});
-            tr.appendChild(td);
+    // for (let index = 0; index < tabledata.length; index++) {
+    //      if(tabledata[index].nodeName!=undefined)
+    //     {
+    //         var td = createHtmlElement({tag:"td",appendChild:tabledata[index]});
+    //     tr.appendChild(td);
+    //     }
+    //     else
+    //     {
+    //         var td = createHtmlElement({tag:"td",innerHTML:  tabledata[index]});
+    //         tr.appendChild(td);
+    //     }
+    // }
+    for (const key in tabledata) {
+        if (Object.hasOwnProperty.call(tabledata, key)) {
+            const data = tabledata[key];
+            let span=createHtmlElement({tag:"span",innerHTML:key+' : ',className:'responsive_table_heading'});
+            let td = createHtmlElement({tag:"td",appendChild:span });
+            span.after(data);
+            // if(data.nodeName!=undefined)
+            //     {
+            //        td.appendChild();
+            //     }
+            //     else
+            //     {
+            //         var td = createHtmlElement({tag:"td",innerHTML:  tabledata[index]});
+            //     }
+                // createHtmlElement({tag:"span",innerHTML:key});
+                tr.appendChild(td);
         }
     }
     return tr;

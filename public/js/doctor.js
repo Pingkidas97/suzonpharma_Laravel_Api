@@ -41,6 +41,7 @@ function showDoctorTable(mainContent){
             outerDiv.appendChild(div);
             var input =createHtmlElement({tag:"input",type:'hidden',value:doctor.status,id:'ball'});
             outerDiv.appendChild(input);
+            doctor.status=outerDiv;
             //end status
         }
 
@@ -48,13 +49,15 @@ function showDoctorTable(mainContent){
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=doctor.editUrl;
+        doctor.edit = img;
         //end action
         if(mainContent.view=='admin'){
             var tr=createTableBody([doctor.srNo,doctor.name,doctor.email,doctor.phone,doctor.speciality,doctor.qualification,img]) ;
         }
         else
         {
-            var tr=createTableBody([doctor.srNo,doctor.name,doctor.email,doctor.phone,doctor.speciality,doctor.category,doctor.qualification,outerDiv,img]) ;
+          //  var tr=createTableBody([doctor.srNo,doctor.name,doctor.email,doctor.phone,doctor.speciality,doctor.category,doctor.qualification,outerDiv,img]) ;
+          var tr=createTableBody(doctor);
         }
 
 
