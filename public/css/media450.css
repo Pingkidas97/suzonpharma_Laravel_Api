@@ -196,11 +196,13 @@
         background: #f2f2f2;
         color: #1d2c59;
         margin: 10px;
-        min-width: 70px;
         text-align: center;
         font-size: .8em;
         border-radius: .25rem;
         font-weight: 800;
         cursor: default;
+    }
+    .pagination_button {
+        display: none;
     }
 }
