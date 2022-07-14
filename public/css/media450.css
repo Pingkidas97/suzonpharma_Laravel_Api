@@ -212,7 +212,10 @@
     .formDiv {
         margin-top: 3.8em;
     }
-    .listheading.listheadinglist {
+    /* .listheading.listheadinglist {
+        font-weight: bold;
+    } */
+    .listheadinglist {
         font-weight: bold;
     }
 }
