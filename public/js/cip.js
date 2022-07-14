@@ -65,7 +65,7 @@ function showCipTable(mainContent){
             // var tr=createTableBody([cip.srNo,cip['name'],cip['email'],cip['phone'],cip.associated_hospital,cip['category'],outerDiv,img]) ;
         }
 
-
+        var tr=createTableBody(cipTableData);
         tbody.appendChild(tr);
     }
     if(mainContent.cips.length==0)
