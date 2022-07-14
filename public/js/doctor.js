@@ -52,20 +52,20 @@ function showDoctorTable(mainContent){
         img.dataset.url=doctor.editUrl;
         //end action
         if(mainContent.view=='admin'){
-            var tr=createTableBody([doctor.srNo,doctor.name,doctor.email,doctor.phone,doctor.speciality,doctor.qualification,img]) ;
+            // var tr=createTableBody([doctor.srNo,doctor.name,doctor.email,doctor.phone,doctor.speciality,doctor.qualification,img]) ;
             doctorTableData.srNo=doctor.srNo;
             doctorTableData.name=doctor.name;
             doctorTableData.email=doctor.email;
             doctorTableData.phone=doctor.phone;
             doctorTableData.speciality=doctor.speciality;
             doctorTableData.qualification=doctor.qualification;
-            doctorTableData.status=outerDiv;
-            doctorTableData.edit = img;
+            // doctorTableData.status=outerDiv;
+            doctorTableData.action = img;
         }
         else
         {
           //  var tr=createTableBody([doctor.srNo,doctor.name,doctor.email,doctor.phone,doctor.speciality,doctor.category,doctor.qualification,outerDiv,img]) ;
-          doctorTableData.srNo=doctor.srNo;
+            doctorTableData.srNo=doctor.srNo;
             doctorTableData.name=doctor.name;
             doctorTableData.email=doctor.email;
             doctorTableData.phone=doctor.phone;
@@ -73,7 +73,7 @@ function showDoctorTable(mainContent){
             doctorTableData.category=doctor.category;
             doctorTableData.qualification=doctor.qualification;
             doctorTableData.status=outerDiv;
-            doctorTableData.edit = img;
+            doctorTableData.action = img;
 
         }
 

@@ -22,6 +22,7 @@ function showCipTable(mainContent){
     var tbody = createHtmlElement({tag:"tbody"});
     for (const i in mainContent.cips) {
         let cip = mainContent.cips[i];
+        let cipTableData={};
         //start status
         var outerDiv = createHtmlElement({tag:"div"});
         if(cip.status=='0')
@@ -43,11 +44,25 @@ function showCipTable(mainContent){
         img.dataset.url=cip.editUrl;
         //end action
         if(mainContent.view=='admin'){
-             var tr=createTableBody([cip.srNo,cip['name'],cip['email'],cip['phone'],cip.associated_hospital,img]) ;
+            cipTableData.srNo=cip.srNo;
+            cipTableData.name=cip.name;
+            cipTableData.email=cip.email;
+            cipTableData.phone=cip.phone;
+            cipTableData.hospital=cip.associated_hospital;
+            cipTableData.action=img;
+            //  var tr=createTableBody([cip.srNo,cip['name'],cip['email'],cip['phone'],cip.associated_hospital,img]) ;
         }
         else
         {
-            var tr=createTableBody([cip.srNo,cip['name'],cip['email'],cip['phone'],cip.associated_hospital,cip['category'],outerDiv,img]) ;
+            cipTableData.srNo=cip.srNo;
+            cipTableData.name=cip.name;
+            cipTableData.email=cip.email;
+            cipTableData.phone=cip.phone;
+            cipTableData.hospital=cip.associated_hospital;
+            cipTableData.category=cip.category;
+            cipTableData.status=outerDiv;
+            cipTableData.action=img;
+            // var tr=createTableBody([cip.srNo,cip['name'],cip['email'],cip['phone'],cip.associated_hospital,cip['category'],outerDiv,img]) ;
         }
 
 
