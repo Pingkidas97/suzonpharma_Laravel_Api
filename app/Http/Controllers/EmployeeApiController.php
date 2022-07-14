@@ -474,7 +474,8 @@ class EmployeeApiController extends Controller
             "roles" => Employeerole::all(),
             "type" => "myProfile",
             "type2" => "team",
-            "updateUrl" => route("employee.subordinate.store", Auth::user())
+            "updateUrl" => ''
+            // route("employee.subordinate.store", Auth::user())
         ], 201);
     }
 
