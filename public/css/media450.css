@@ -7,7 +7,7 @@
 
     .responsive_table_heading {
         display: table-cell;
-        max-width: 50%;
+        width: 40%;
         padding: 2px 10px;
     }
 
