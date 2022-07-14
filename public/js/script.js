@@ -737,7 +737,7 @@ cretePagination = response =>{
     paginationSection.appendChild(a);
 
 
-    a = createHtmlElement({tag:"a",className:"pagination_button responsive_pegination"});
+    a = createHtmlElement({tag:"a",className:"responsive_pegination"});
     a.innerText = "<<";
     if(response.pagination.firstPage != undefined){
         a.dataset.url = response.pagination.firstPage.url;
@@ -756,7 +756,7 @@ cretePagination = response =>{
     }
     paginationSection.appendChild(a);
 
-    a = createHtmlElement({tag:"a",className:"pagination_button responsive_pegination"});
+    a = createHtmlElement({tag:"a",className:"responsive_pegination"});
     a.innerText = "<";
     if( response.pagination.previousPage !== undefined){
         a.dataset.url = response.pagination.previousPage.url;
@@ -778,10 +778,10 @@ cretePagination = response =>{
     paginationSection.appendChild(a);
 
 
-    a = createHtmlElement({tag:"a",className:"pagination_button responsive_pegination"});
+    a = createHtmlElement({tag:"a",className:"responsive_pegination"});
     a.innerText = response.pagination.currentPage.page+" / "+response.pagination.currentPage.last;
     paginationSection.appendChild(a);
-    a = createHtmlElement({tag:"a",className:"pagination_button responsive_pegination"});
+    a = createHtmlElement({tag:"a",className:"responsive_pegination"});
     a.innerText = ">";
     if(response.pagination.nextPage !== undefined){
         a.dataset.url = response.pagination.nextPage.url;
@@ -801,7 +801,7 @@ cretePagination = response =>{
     paginationSection.appendChild(a);
 
 
-    a = createHtmlElement({tag:"a",className:"pagination_button responsive_pegination"});
+    a = createHtmlElement({tag:"a",className:"responsive_pegination"});
     a.innerText = ">>";
     if(response.pagination.lastPage !== undefined){
         a.dataset.url = response.pagination.lastPage.url;

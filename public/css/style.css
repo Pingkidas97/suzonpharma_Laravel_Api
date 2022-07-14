@@ -666,3 +666,6 @@ fieldset > label
 	display: none;
     font-weight: bold;
 }
+.responsive_pegination {
+	display: none;
+}
