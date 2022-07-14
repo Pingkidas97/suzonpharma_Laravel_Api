@@ -201,14 +201,15 @@
         border-radius: .25rem;
         font-weight: 800;
         cursor: default;
+        display: inline;
     }
     .pagination_button {
         display: none;
     }
-    /* .formDiv.grid {
+    .formDiv.grid {
         display: block;
     }
     .formDiv {
         margin-top: 3.8em;
-    } */
+    }
 }
