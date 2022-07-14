@@ -244,7 +244,11 @@ function showMyProfile(mainContent)
             let employeeStoreLocation =  mainContent.employeeStoreLocation[i];
             let selectLocation = createHtmlElement({tag:"input",value:employeeStoreLocation.name,disabled:'true'});
             let selectLocationType = createHtmlElement({tag:"input",value:employeeStoreLocation.location_type,disabled:'true'});
-            var tr=createTableBody([selectLocation,selectLocationType]) ;
+            let teamTabledata={};
+            teamTabledata.location=selectLocation
+            teamTabledata.Type=selectLocationType
+            var tr=createTableBody(teamTabledata);
+            // var tr=createTableBody([selectLocation,selectLocationType]) ;
 
             tbody.appendChild(tr);
         }
@@ -467,7 +471,12 @@ function createrow(mainContent, location)
             tbody.appendChild(tr);
         }
     });
-    var tr=createTableBody([selectLocation,selectLocationType,img]) ;
+    let teamTabledata={};
+    teamTabledata.location=selectLocation
+    teamTabledata.Type=selectLocationType
+    teamTabledata.action=img
+    // var tr=createTableBody([selectLocation,selectLocationType,img]) ;
+    var tr=createTableBody(teamTabledata);
     return tr;
 }
 function createNewRow(mainContent)
