@@ -662,3 +662,7 @@ fieldset > label
     display: flex;
     height: 100%;
 }
+.responsive_table_heading {
+	display: none;
+    font-weight: bold;
+}

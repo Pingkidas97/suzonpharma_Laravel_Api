@@ -5,7 +5,9 @@
         flex-direction: column;
     }
 
-
+    .responsive_table_heading {
+        display: inline;
+    }
 
 
     #LoginContrainer {
