@@ -738,7 +738,7 @@ cretePagination = response =>{
 
 
     a = createHtmlElement({tag:"a",className:"pagination_button responsive_pegination"});
-    a.innerText = "First";
+    a.innerText = "<<";
     if(response.pagination.firstPage != undefined){
         a.dataset.url = response.pagination.firstPage.url;
         a.addEventListener("click", paginationClicked)
@@ -755,6 +755,16 @@ cretePagination = response =>{
         a.classList.add("clickable");
     }
     paginationSection.appendChild(a);
+
+    a = createHtmlElement({tag:"a",className:"pagination_button responsive_pegination"});
+    a.innerText = "<";
+    if( response.pagination.previousPage !== undefined){
+        a.dataset.url = response.pagination.previousPage.url;
+        a.addEventListener("click", paginationClicked)
+        a.classList.add("clickable");
+    }
+    paginationSection.appendChild(a);
+
     a = createHtmlElement({tag:"a",className:"pagination_button"});
     a.innerText = "Page "+response.pagination.currentPage.page+" of "+response.pagination.currentPage.last;
     paginationSection.appendChild(a);
@@ -766,6 +776,21 @@ cretePagination = response =>{
         a.classList.add("clickable");
     }
     paginationSection.appendChild(a);
+
+
+    a = createHtmlElement({tag:"a",className:"pagination_button responsive_pegination"});
+    a.innerText = response.pagination.currentPage.page+" / "+response.pagination.currentPage.last;
+    paginationSection.appendChild(a);
+    a = createHtmlElement({tag:"a",className:"pagination_button responsive_pegination"});
+    a.innerText = ">";
+    if(response.pagination.nextPage !== undefined){
+        a.dataset.url = response.pagination.nextPage.url;
+        a.addEventListener("click", paginationClicked)
+        a.classList.add("clickable");
+    }
+    paginationSection.appendChild(a);
+
+
     a = createHtmlElement({tag:"a",className:"pagination_button"});
     a.innerText = "Last";
     if(response.pagination.lastPage !== undefined){
@@ -774,6 +799,18 @@ cretePagination = response =>{
         a.classList.add("clickable");
     }
     paginationSection.appendChild(a);
+
+
+    a = createHtmlElement({tag:"a",className:"pagination_button responsive_pegination"});
+    a.innerText = ">>";
+    if(response.pagination.lastPage !== undefined){
+        a.dataset.url = response.pagination.lastPage.url;
+        a.addEventListener("click", paginationClicked)
+        a.classList.add("clickable");
+    }
+    paginationSection.appendChild(a);
+
+
     return paginationSection;
 };
 
