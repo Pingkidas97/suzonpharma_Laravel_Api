@@ -63,6 +63,7 @@
         height: fit-content;
         width: fit-content;
         font-size: 0.8em;
+        z-index: 1;
         background: #f2f2f2;
     }
     .dropdown {
@@ -212,9 +213,7 @@
     .formDiv {
         margin-top: 3.8em;
     }
-    /* .listheading.listheadinglist {
-        font-weight: bold;
-    } */
+
     .listheadinglist {
         font-weight: bold;
     }

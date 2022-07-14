@@ -19,6 +19,7 @@ function showChemistTable(mainContent){
     var tbody = createHtmlElement({tag:"tbody"});
     for (const i in mainContent.chemists) {
         let chemist = mainContent.chemists[i];
+        let chemistDataTale={};
         //start status
         var outerDiv = createHtmlElement({tag:"div"});
         if(chemist.status=='0')
@@ -39,8 +40,17 @@ function showChemistTable(mainContent){
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=chemist.editUrl;
         //end action
-        var tr=createTableBody([chemist.srNo,chemist['name'],chemist['email'],chemist['phone'],chemist.contact_person,chemist['amount'],outerDiv,img]) ;
 
+        chemistDataTale.srno=chemist.srNo;
+        chemistDataTale.name=chemist.name;
+        chemistDataTale.email=chemist.email;
+        chemistDataTale.phone=chemist.phone;
+        chemistDataTale.Person=chemist.contact_person;
+        chemistDataTale.amount=chemist.amount;
+        chemistDataTale.status=outerDiv;
+        chemistDataTale.action=img;
+        // var tr=createTableBody([chemist.srNo,chemist['name'],chemist['email'],chemist['phone'],chemist.contact_person,chemist['amount'],outerDiv,img]) ;
+        var tr=createTableBody(chemistDataTale);
         tbody.appendChild(tr);
     }
     if(mainContent.chemists.length==0)

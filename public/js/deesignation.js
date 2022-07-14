@@ -12,13 +12,17 @@ function showDeesignationTable(mainContent){
     var tbody = createHtmlElement({tag:"tbody"});
     for (const i in mainContent.deesignations) {
         let deesignation = mainContent.deesignations[i];
+        let deesignationTableData={};
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=deesignation.editUrl;
         //end action
-
-        var tr=createTableBody([deesignation.srNo,deesignation['name']/*,deesignation['location_type']*/,deesignation['valuation'],img]) ;
-
+        deesignationTableData.srNo=deesignation.srNo;
+        deesignationTableData.name=deesignation.name;
+        deesignationTableData.valuation=deesignation.valuation
+        deesignationTableData.action=img;
+        // var tr=createTableBody([deesignation.srNo,deesignation['name']/*,deesignation['location_type']*/,deesignation['valuation'],img]) ;
+        var tr=createTableBody(deesignationTableData);
         tbody.appendChild(tr);
     }
     if(tbody.children.length == 0)

@@ -318,11 +318,21 @@ function showEmployeeTeamTable(mainContent){
     var tbody = createHtmlElement({tag:"tbody"});
     for (const i in mainContent.employees) {
         let employee = mainContent.employees[i];
+        let employeeTabledata={};
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=employee.editUrl;
-
-        var tr=createTableBody([employee.srNo,employee['name'],employee['email'],employee['phone'],employee['doj'],employee.location,employee.designation,employee.manager,employee.role/*,outerDiv*/,img]) ;
-
+        employeeTabledata.srno=employee.srNo;
+        employeeTabledata.name=employee.name;
+        employeeTabledata.email=employee.email;
+        employeeTabledata.phone=employee.phone;
+        employeeTabledata.joining=employee.doj;
+        employeeTabledata.location=employee.location;
+        employeeTabledata.designation=employee.designation;
+        employeeTabledata.manager=employee.manager;
+        employeeTabledata.role=employee.role;
+        employeeTabledata.action=img;
+        // var tr=createTableBody([employee.srNo,employee['name'],employee['email'],employee['phone'],employee['doj'],employee.location,employee.designation,employee.manager,employee.role/*,outerDiv*/,img]) ;
+        var tr=createTableBody(employeeTabledata);
         tbody.appendChild(tr);
     }
     if(tbody.children.length == 0)
