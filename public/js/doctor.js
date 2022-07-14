@@ -25,6 +25,7 @@ function showDoctorTable(mainContent){
     var tbody = createHtmlElement({tag:"tbody"});
     for (const i in mainContent.doctors) {
         let doctor = mainContent.doctors[i];
+        let doctorTableData={};
         if(mainContent.doctors[0].statusUrl!=undefined)
         {
             //start status
@@ -41,7 +42,7 @@ function showDoctorTable(mainContent){
             outerDiv.appendChild(div);
             var input =createHtmlElement({tag:"input",type:'hidden',value:doctor.status,id:'ball'});
             outerDiv.appendChild(input);
-            doctor.status=outerDiv;
+
             //end status
         }
 
@@ -49,18 +50,34 @@ function showDoctorTable(mainContent){
         //start action
         var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
         img.dataset.url=doctor.editUrl;
-        doctor.edit = img;
         //end action
         if(mainContent.view=='admin'){
             var tr=createTableBody([doctor.srNo,doctor.name,doctor.email,doctor.phone,doctor.speciality,doctor.qualification,img]) ;
+            doctorTableData.srNo=doctor.srNo;
+            doctorTableData.name=doctor.name;
+            doctorTableData.email=doctor.email;
+            doctorTableData.phone=doctor.phone;
+            doctorTableData.speciality=doctor.speciality;
+            doctorTableData.qualification=doctor.qualification;
+            doctorTableData.status=outerDiv;
+            doctorTableData.edit = img;
         }
         else
         {
           //  var tr=createTableBody([doctor.srNo,doctor.name,doctor.email,doctor.phone,doctor.speciality,doctor.category,doctor.qualification,outerDiv,img]) ;
-          var tr=createTableBody(doctor);
+          doctorTableData.srNo=doctor.srNo;
+            doctorTableData.name=doctor.name;
+            doctorTableData.email=doctor.email;
+            doctorTableData.phone=doctor.phone;
+            doctorTableData.speciality=doctor.speciality;
+            doctorTableData.category=doctor.category;
+            doctorTableData.qualification=doctor.qualification;
+            doctorTableData.status=outerDiv;
+            doctorTableData.edit = img;
+
         }
 
-
+        var tr=createTableBody(doctorTableData);
         tbody.appendChild(tr);
     }
     if(tbody.children.length == 0)
