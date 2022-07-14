@@ -205,10 +205,10 @@
     .pagination_button {
         display: none;
     }
-    .formDiv.grid {
+    /* .formDiv.grid {
         display: block;
     }
     .formDiv {
         margin-top: 3.8em;
-    }
+    } */
 }
