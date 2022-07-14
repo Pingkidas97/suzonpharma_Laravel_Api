@@ -92,7 +92,7 @@ class Report extends Model
         $pl->locplan = collect();
         if( $this->type_id==1)
         {
-            $pl->purpouse=$this->adminPurpose->getPurposeDetails();
+            $pl->purpose=$this->adminPurpose->getPurposeDetails();
         }
         if( $this->type_id==2)
         {

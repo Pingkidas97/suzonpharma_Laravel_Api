@@ -12,11 +12,11 @@ class ReportAdminDetails extends Model
     {
         return $this->belongsTo(Report::class, "report_id");
     }
-    
+
     public function getPurposeDetails():\stdClass{
         $r = new \stdClass();
         $r->id = $this->id;
-        $r->purpose = $this->purpose;
+        $r->purpose = $this->purpouse;
         return $r;
     }
 }
