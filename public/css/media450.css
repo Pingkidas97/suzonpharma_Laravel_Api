@@ -7,6 +7,8 @@
 
     .responsive_table_heading {
         display: table-cell;
+        max-width: 50%;
+        padding: 2px 10px;
     }
 
 
@@ -181,7 +183,7 @@
     }
     .table tbody td {
         padding: 2px 0 4px 20px;
-        display: table;
+        display: table-row;
     }
     .table tbody td:nth-child(2) {
         padding-top: 10px;
