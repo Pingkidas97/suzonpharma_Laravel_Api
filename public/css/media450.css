@@ -175,7 +175,7 @@
     }
     .table tbody tr {
         display: table;
-        width: calc(100vw - 8px);
+        width: 100%;
         text-align: left;
         margin: 2px;
     }
