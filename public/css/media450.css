@@ -217,4 +217,7 @@
     .listheadinglist {
         font-weight: bold;
     }
+    #EmployeeLocationTableId td {
+        display: table-row;
+    }
 }
