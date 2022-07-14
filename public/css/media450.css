@@ -220,4 +220,21 @@
     #EmployeeLocationTableId td {
         display: table-row;
     }
+    .tableSearchArea.gridreport {
+        display: block;
+        /* padding: 3px; */
+        font-size: 0.8em;
+    }
+    .tableSearchArea.gridreport {
+        display: block;
+        font-size: 0.8em;
+      }
+      .tableSelectHeading.grid {
+        display: block;
+        padding: 2px;
+      }
+      .tableSelectHeading.grid>* {
+        display: inline-block;
+        width: 50%;
+      }
 }
