@@ -118,7 +118,7 @@ class Employee extends Model
         foreach ($this->subordinates as $emp){
             $returnArray = $returnArray->concat([$this->getEmployeeDetails($emp)]);
         }
-        return $returnArray;
+        return $returnArray->all();
     }
     
     private function getEmployeeDetails(Employee $emp){
