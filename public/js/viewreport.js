@@ -491,7 +491,7 @@ function fieldDetailsContentReport(mainContent) {
 							style: "width: 100%;padding-bottom:15px;position:stricy;"
 						});
 						var thead = createHtmlElement({ tag: "thead", style: "position: sticky;top: 0;" });
-						var tr = createTableHeader(['Name', 'Visit / Not Visit', 'Medicine', 'Remarks']);
+						var tr = createTableHeader(['Name', 'Visit / Not Visit','Visit with', 'Medicine', 'Remarks']);
 						thead.appendChild(tr);
 						table.appendChild(thead);
 						var tbody = createHtmlElement({ tag: "tbody", id: 'ReportTableTbody' });
@@ -677,6 +677,19 @@ function CreateRow(value, name, element1, i, dataname, checked) {
 		// }
 		fieldsetdiv.appendChild(checkbox);
 		var label = createHtmlElement({ tag: "label", for: "medicine" + medicine['id'], innerText: medicine['name'] })
+		fieldsetdiv.appendChild(label);
+		div.appendChild(fieldsetdiv);
+
+	}
+    for (const ii in element1.employee) {
+		let employee = element1.employee[ii];
+		var fieldsetdiv = createHtmlElement({ tag: "div" });
+		var checkbox = createHtmlElement({ tag: "input", value: employee['id'], name: "employee_id[" + i + "][" + ii + "]", type: "checkbox", id: "employee" + employee['id'] })
+		// if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(medicine['id']) !== -1)){
+		//     checkbox.checked=true;
+		// }
+		fieldsetdiv.appendChild(checkbox);
+		var label = createHtmlElement({ tag: "label", for: "employee" + employee['id'], innerText: employee['name'] })
 		fieldsetdiv.appendChild(label);
 		div.appendChild(fieldsetdiv);
 
