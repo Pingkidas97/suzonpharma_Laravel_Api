@@ -681,6 +681,7 @@ function CreateRow(value, name, element1, i, dataname, checked) {
 		div.appendChild(fieldsetdiv);
 
 	}
+    var employeeDiv = createHtmlElement({ tag: "div", className: "MedicineCheckbox" });
     for (const ii in element1.employee) {
 		let employee = element1.employee[ii];
 		var fieldsetdiv = createHtmlElement({ tag: "div" });
@@ -691,7 +692,7 @@ function CreateRow(value, name, element1, i, dataname, checked) {
 		fieldsetdiv.appendChild(checkbox);
 		var label = createHtmlElement({ tag: "label", for: "employee" + employee['id'], innerText: employee['name'] })
 		fieldsetdiv.appendChild(label);
-		div.appendChild(fieldsetdiv);
+		employeeDiv.appendChild(fieldsetdiv);
 
 	}
 	// form.appendChild(fieldset);
@@ -708,7 +709,7 @@ function CreateRow(value, name, element1, i, dataname, checked) {
 	var tr = createTableBody([
 		divsection,
 		createFieldSet({ tag: "select", value: '', name: "visit_id[" + i + "]", list: element1.visit }),
-		div,
+		employeeDiv,div,
 		// createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
 		createFieldSet({ tag: "input", value: '', name: "remark_visitables[" + i + "]" }),
 	]);
