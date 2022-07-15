@@ -16,8 +16,8 @@ class ReportFieldwork extends Model
             case 1:
                 $locations=$user->getAllLocations();
                 $locs = collect();
-                foreach($locations as $locaction){
-                    $locs = $locs->concat([$locaction->getRequiredDataForPlan($user, $geoLocation)]);
+                foreach($locations as $location){
+                    $locs = $locs->concat([$location->getRequiredDataForPlan($user, $geoLocation)]);
                 }
               return ["value" => $locs,"name"=>"multilocation"];
             case 2:

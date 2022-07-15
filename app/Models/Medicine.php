@@ -11,6 +11,11 @@ class Medicine extends Model
     protected $fillable = [
         'name',
     ];
+    
+    public function locationReportVisitable() {
+        return $this->belongsToMany(LocationReportVisitable::class, "visitable_medicines", "location_report_visitables_id", "medicine_id");
+    }
+    
     public function getRequiredData(string $editUrl,string $srNo):\stdClass{
         $hol = new \stdClass();
             $hol->name =$this->name ;

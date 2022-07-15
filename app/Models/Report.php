@@ -8,7 +8,7 @@ class Report extends Model
 {
     use HasFactory;
 
-    protected $with =["reportlocations","reportcallnotes","medicines"];
+    protected $with =["reportlocations","reportcallnotes"];
 
     public function employee()
     {
@@ -63,10 +63,10 @@ class Report extends Model
     {
         return $this->hasOne(Reportcallnotes::class,'id');
     }
-    public function medicines()
-    {
-        return $this->belongsToMany(Medicine::class);
-    }
+//     public function medicines()
+//     {
+//         return $this->belongsToMany(Medicine::class, "visitable_medicines");
+//     }
     public function getRequiredData(string $srNo,string $statusUrl,string $showUrl):\stdClass{
         $rep = new \stdClass();
         $rep->id = $this->id;

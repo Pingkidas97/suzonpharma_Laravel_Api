@@ -22,14 +22,13 @@ class Employee extends Model
         'status'
     ];
 
-//     protected $with = [
-//         "creator",
-//         "headQuarter",
-//         "locations",
-//         "designation",
-//         "manager"
-//     ];
-
+    // protected $with = [
+    // "creator",
+    // "headQuarter",
+    // "locations",
+    // "designation",
+    // "manager"
+    // ];
     public function creator()
     {
         return $this->belongsTo(User::class, "user_id");
@@ -110,6 +109,25 @@ class Employee extends Model
         return $this->visitables->whereNotNull("doctor");
     }
 
+    public function getAllSeniorAndJunior(): array
+    {
+        $returnArray = collect();
+        foreach($this->getManagers() as $emp){
+            $returnArray = $returnArray->concat([$this->getEmployeeDetails($emp)]);
+        }
+        foreach ($this->subordinates as $emp){
+            $returnArray = $returnArray->concat([$this->getEmployeeDetails($emp)]);
+        }
+        return $returnArray->all();
+    }
+    
+    private function getEmployeeDetails(Employee $emp){
+        $employee = new \stdClass();
+        $employee->name = $emp->name;
+        $employee->id = $emp->id;
+        return $employee;
+    }
+
     public function getAllEmployeeCips()
     {
         return $this->visitables->whereNotNull("cip");
@@ -123,8 +141,10 @@ class Employee extends Model
         }
         return $doctors;
     }
-    private function getManagers():Collection{
-        if($this->manager==null){
+
+    private function getManagers(): Collection
+    {
+        if ($this->manager == null) {
             return collect();
         }
         return $this->manager->getManagers()->concat($this->manager);
@@ -133,11 +153,10 @@ class Employee extends Model
     public function getAllManagers(): Collection
     {
         $manegers = User::all();
-        $manegers =$manegers->concat($this->getManagers());
+        $manegers = $manegers->concat($this->getManagers());
         return $manegers;
     }
-
-
+    
     public function getAllLocations(): Collection
     {
         $allLocations = $this->locations;
@@ -423,16 +442,23 @@ class Employee extends Model
         return $employees;
     }
 
-    public function getRequiredDataForViewReport(string $url){
+    public function getRequiredDataForViewReport(string $url)
+    {
         $emp = new \stdClass();
         $emp->name = $this->name;
-        $emp->url = route($url, ["employee"=>$this]);
+        $emp->url = route($url, [
+            "employee" => $this
+        ]);
         return $emp;
     }
-    public function getRequiredDataForViewPlan(string $url){
+
+    public function getRequiredDataForViewPlan(string $url)
+    {
         $emp = new \stdClass();
         $emp->name = $this->name;
-        $emp->url = route($url, ["employee"=>$this]);
+        $emp->url = route($url, [
+            "employee" => $this
+        ]);
         return $emp;
     }
 }

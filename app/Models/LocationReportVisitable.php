@@ -28,6 +28,15 @@ class LocationReportVisitable extends Model
     {
         return $this->morphTo();
     }
+    
+    public function medicines() {
+        return $this->belongsToMany(Medicine::class, "visitable_medicines", "medicine_id","location_report_visitables_id");
+    }
+    
+    public function visitWith() {
+        return $this->belongsToMany(Employee::class, "visitable_with_employees", "employee_id", "location_report_visitables_id");
+    }
+    
     public function getRequiredData(){
         $visitable = new stdClass();
         $visitable->id = $this->visitable->id;
