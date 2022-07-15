@@ -139,7 +139,15 @@ function showReportTable(mainContent) {
             var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
             img.dataset.url=report.showUrl;
             //end action
-			var tr = createTableBody([report.srNo, report.field, report.duration + ' Day', report.remarks,div,img]);
+            let showTableData={};
+            showTableData.sno=report.srNo;
+            showTableData.Work=report.field;
+            showTableData.Duration=report.duration + ' Day';
+            showTableData.status=div;
+            showTableData.view=img;
+			// var tr = createTableBody([plan.srNo, plan.field, plan.duration + ' Day',div,img]);
+            var tr = createTableBody(showTableData);
+			// var tr = createTableBody([report.srNo, report.field, report.duration + ' Day', report.remarks,div,img]);
 
 			tbody.appendChild(tr);
 		}
