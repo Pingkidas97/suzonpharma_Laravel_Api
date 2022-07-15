@@ -709,7 +709,7 @@ function CreateRow(value, name, element1, i, dataname, checked) {
 	var tr = createTableBody([
 		divsection,
 		createFieldSet({ tag: "select", value: '', name: "visit_id[" + i + "]", list: element1.visit }),
-		div,employeeDiv,
+		employeeDiv,div,
 		// createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
 		createFieldSet({ tag: "input", value: '', name: "remark_visitables[" + i + "]" }),
 	]);
