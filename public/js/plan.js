@@ -689,8 +689,14 @@ function showPlanTable(mainContent) {
             var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
             img.dataset.url=plan.showUrl;
             //end action
-			var tr = createTableBody([plan.srNo, plan.field, plan.duration + ' Day',div,img]);
-
+            let showTableData={};
+            showTableData.sno=plan.srNo;
+            showTableData.Work=plan.field;
+            showTableData.Duration=plan.duration + ' Day';
+            showTableData.status=div;
+            showTableData.view=img;
+			// var tr = createTableBody([plan.srNo, plan.field, plan.duration + ' Day',div,img]);
+            var tr = createTableBody(showTableData);
 			tbody.appendChild(tr);
 		}
 	}
