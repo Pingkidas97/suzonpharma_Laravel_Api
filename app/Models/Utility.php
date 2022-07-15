@@ -249,6 +249,7 @@ class Utility
             if ($responseArray[$i]['field'] == '10') {
                 $responseArray[$i]['medicine'] = Medicine::all();
                 $responseArray[$i]['visit'] = Utility::getVisitOption();
+                $responseArray[$i]["employee"] = $user->getAllSeniorAndJunior();
             }
             if ($responseArray[$i]['field'] == '3') {
                 $responseArray[$i]['url'] = route("employee.sfc.distance");
