@@ -832,13 +832,6 @@ class ReportController extends Controller
         }
 
         $fieldworks = ReportFieldwork::where('work_id', '=', $report->type_id)->get();
-        $content = Utility::getFieldWorkDetails($fieldworks, $user, $geoLocation ?? null);
-        if (in_array($report->type_id, [
-            3,
-            10
-        ])) {
-            $content = Utility::getCommonFieldsForWork($report->type_id, Auth::user(), $content);
-        }
         return response()->json([
             'reports' => $report->getRequiredDataCAlenderReport("employee.report.store"),
             'type' => 'reportDateForm',
@@ -847,7 +840,7 @@ class ReportController extends Controller
             "csrf" => csrf_token(),
             "works" => Work::getAllWorks(),
             "durations" => Utility::getDuration(),
-            "content" => $content,
+            "content" => Utility::getFieldWorkDetails($fieldworks, $user, $report->type_id, $geoLocation ?? null),
             "disabled" => $disabled
         ], 201);
     }
