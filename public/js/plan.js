@@ -455,8 +455,8 @@ let createMultiLocations = (element,view) => {
 	let outerUL = createHtmlElement({ tag: "ul", id:"FieldWorkList" });
 	let visitableCounter = 0;
 	let chemistCounter = 0;
-	for (const i in element) {
-		let locationData = element[i];
+	for (const i in element.value) {
+		let locationData = element.value[i];
 		if (locationData.doc.length > 0 || locationData.cip.length > 0 || locationData.chemist.length > 0) {
 			let locationLi = createHtmlElement({ tag: "li", className: "locationLi list" });
 			let gridDiv = createHtmlElement({ tag: "div", className: "grid" });
