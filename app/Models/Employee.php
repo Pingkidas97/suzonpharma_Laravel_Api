@@ -393,7 +393,7 @@ class Employee extends Model
 
     public function getHq(): \stdClass
     {
-        return $this->headQuarter->first()->getRequiredPlanData();
+        return $this->headQuarter->first()->only(["id","name"]);
     }
 
     public function getAllPlanLocation(): Collection
