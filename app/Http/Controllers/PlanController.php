@@ -245,7 +245,7 @@ class PlanController extends Controller
             'type' => 'planDateForm',
             "works" => Work::getPlanWorks(),
             "durations" => Utility::getDuration(),
-            "content" => Utility::getFieldWorkDetails($fieldworks, $user, null),
+            "content" => Utility::getFieldWorkDetails($fieldworks, $user, $plan->type_id, null),
             "disabled" => $disabled,
             'view' => $view,
             'statusUrl' => $status,
