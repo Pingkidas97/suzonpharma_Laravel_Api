@@ -383,8 +383,8 @@ function fieldDetailsContentReport(mainContent) {
 	let div = createHtmlElement({ tag: "div" });
 
 	var casefield = '';
-	for (let index = 0; index < mainContent.content.length; index++) {
-		const element1 = mainContent.content[index];
+	// for (let index = 0; index < mainContent.content.length; index++) {
+		const element1 = mainContent.content.form_items;
 		for (const key in element1) {
 			if (Object.hasOwnProperty.call(element1, key)) {
 				const element = element1[key];
@@ -643,7 +643,7 @@ function fieldDetailsContentReport(mainContent) {
 
 			}
 		}
-	}
+	// }
 	document.getElementById('FieldDetails').innerHTML = '';
 
 	document.getElementById('FieldDetails').appendChild(div);
