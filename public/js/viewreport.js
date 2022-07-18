@@ -398,8 +398,8 @@ function fieldDetailsContentReport(mainContent) {
 
 						for (let index = 0; index < element.count; index++) {
 							let outerUL = createHtmlElement({ tag: "ul", className: "scrollbar", id:"FieldWorkList" });
-							for (const i in element) {
-								let locationData = element[i];
+							for (const i in element.value) {
+								let locationData = element.value[i];
 								let locationLi = createHtmlElement({ tag: "li", className: "locationLi list", style: "background-color:#e6e0e0;" });
 								let gridDiv = createHtmlElement({ tag: "div", className: "grid" });
 								var firstdiv = createHtmlElement({ tag: "div", });
@@ -498,14 +498,14 @@ function fieldDetailsContentReport(mainContent) {
 						sr = 0;
 						for (let index = 0; index < element.count; index++) {
 
-							for (const i in element) {
-								let locationData = element[i];
+							for (const i in element.value ){
+								let locationData = element.value[i];
 								if (locationData.doc.length > 0) {
 									for (const ii in locationData.doc) {
 										let doc = locationData.doc[ii];
 										var value = locationData['id'] + '_' + doc['id'];
 										var name = 'Doctor : ' + doc['name'] + ' - ' + locationData['name'];
-										tr = CreateRow(value, name, element1, sr++, "visitable_id", checkCheked(multilocation, "Visitable", value));
+										tr = CreateRow(value, name, mainContent.content, sr++, "visitable_id", checkCheked(multilocation, "Visitable", value));
 										tbody.appendChild(tr);
 									}
 
@@ -515,7 +515,7 @@ function fieldDetailsContentReport(mainContent) {
 										let cip = locationData.cip[ii];
 										var value = locationData['id'] + '_' + cip['id'];
 										var name = 'Cip : ' + cip['name'] + ' - ' + locationData['name'];
-										tr = CreateRow(value, name, element1, sr++, "visitable_id", checkCheked(multilocation, "Visitable", value));
+										tr = CreateRow(value, name, mainContent.content, sr++, "visitable_id", checkCheked(multilocation, "Visitable", value));
 										tbody.appendChild(tr);
 
 									}
@@ -526,7 +526,7 @@ function fieldDetailsContentReport(mainContent) {
 										let chemist = locationData.chemist[ii];
 										var value = locationData['id'] + '_' + chemist['id'];
 										var name = 'Chemist : ' + chemist['name'] + ' - ' + locationData['name'];
-										tr = CreateRow(value, name, element1, sr++, "chemist_id", checkCheked(multilocation, "Chemist", value));
+										tr = CreateRow(value, name, mainContent.content, sr++, "chemist_id", checkCheked(multilocation, "Chemist", value));
 										tbody.appendChild(tr);
 
 									}
@@ -563,18 +563,18 @@ function fieldDetailsContentReport(mainContent) {
 							if (mainContent.content.field == "3") {
                                 casefield='distancefind';
 								div.className = 'grid';
-								if (index == 1) {
+								if (index == 0) {
 									id = "location_idTo";
 									name = "location_idTo";
 									innerText = "To Location";
-									var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[1].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[1].location_id : '');
+									var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[0].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[0].location_id : '');
                                     url=mainContent.content.url;
 								}
-								else if (index == 0) {
+								else if (index == 1) {
 									id = "location_idFrom";
 									name = "location_idFrom";
 									innerText = "From Location";
-									var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[0].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[0].location_id : '');
+									var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[1].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[1].location_id : '');
                                     url=mainContent.content.url;
 								}
 							}
@@ -614,7 +614,9 @@ function fieldDetailsContentReport(mainContent) {
 						break;
 					case "km":
 						for (let index = 0; index < element.count; index++) {
-							var value = (mainContent.reports != undefined) ? mainContent.reports.transit.distance : '';
+							var value =
+                            // (mainContent.reports != undefined) ? mainContent.reports.transit.distance : '';
+                            ((mainContent.plans != undefined) ? mainContent.plans.distance : (mainContent.reports != undefined) ? mainContent.reports.transit.distance : '');
 							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'km', name: 'km', innerText: 'Km Travellled'  , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						break;
@@ -627,14 +629,14 @@ function fieldDetailsContentReport(mainContent) {
 					case "allDoctorLocation":
 						for (let index = 0; index < element.count; index++) {
 							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[index].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[index].location_id : '');
-							div.appendChild(createFieldSet({ tag: "select", value: value, id: "location_id", name: "location_id", innerText: "Location", list: element1.allDoctorLocation , disabled: (mainContent.view=='admin')? 'true' :'false' }));
+							div.appendChild(createFieldSet({ tag: "select", value: value, id: "location_id", name: "location_id", innerText: "Location", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						casefield = "allDoctorLocation";
 						break;
 					case "allDoctor":
 						for (let index = 0; index < element.count; index++) {
-							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[index].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[index].location_id : '');
-							div.appendChild(createFieldSet({ tag: "select", value: value, id: "visitable_id", name: "visitable_id", innerText: "Doctor", list: element1.allDoctor , disabled: (mainContent.view=='admin')? 'true' :'false' }));
+							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[index].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[index].visitables.id : '');
+							div.appendChild(createFieldSet({ tag: "select", value: value, id: "visitable_id", name: "visitable_id", innerText: "Doctor", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
 					default:
@@ -655,7 +657,8 @@ function fieldDetailsContentReport(mainContent) {
 		if (mainContent.plans != undefined) {
 			CallForshowTable(document.querySelector("#location_id").selectedOptions[0]);
 		}
-		document.querySelector("#visitable_id").dataset.selectedOptions = mainContent.plans.locplan[0].visitables[0].id;
+		document.querySelector("#visitable_id").dataset.selectedOptions =((mainContent.plans != undefined) ? mainContent.plans.locplan[0].visitables[0].id : (mainContent.reports != undefined) ? mainContent.reports.locplan[0].visitables[0].id : '')
+        //  mainContent.plans.locplan[0].visitables[0].id;
 
 	}
 
