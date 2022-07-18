@@ -302,13 +302,13 @@ function showPlanFormData(mainContent) {
             if(mainContent.plans.status==1)
             {
                 var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
-                    divInner.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+                    divInner.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Plan Status' , disabled: (mainContent.view=='admin')? 'true' :'false'}));
                 form.appendChild(divInner);
             }
             if(mainContent.plans.status==0)
             {
                 var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
-                    divInner.appendChild(createFieldSet({ tag: "input", value: 'Rejected', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+                    divInner.appendChild(createFieldSet({ tag: "input", value: 'Rejected', id: 'cost', name: 'cost', innerText: 'Plan Status' , disabled: (mainContent.view=='admin')? 'true' :'false'}));
                 form.appendChild(divInner);
             }
 
@@ -317,19 +317,19 @@ function showPlanFormData(mainContent) {
                 if(mainContent.plans.status==1)
                 {
                     var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
-                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
+                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Plan Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
                     form.appendChild(divInner);
                 }
                 if(mainContent.plans.status==0)
                 {
                     var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
-                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Rejected', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
+                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Rejected', id: 'cost', name: 'cost', innerText: 'Plan Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
                     form.appendChild(divInner);
                 }
                 if(mainContent.plans.status==null)
                 {
                     var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
-                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Pending', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
+                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Pending', id: 'cost', name: 'cost', innerText: 'Plan Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
                     form.appendChild(divInner);
                 }
             }
@@ -376,7 +376,7 @@ function fieldDetailsContent(mainContent) {
 							var name = "location_id";
 							var innerText = "Location";
 							var value = ((mainContent.plans == undefined) ? '' : mainContent.plans.locplan[0].location_id);
-							if (element1.field == "3") {
+							if (mainContent.content.field == "3") {
                                 div.className = 'grid';
 								if (index == 1) {
 									id = "location_idTo";
@@ -396,13 +396,13 @@ function fieldDetailsContent(mainContent) {
 						break;
 					case "allDoctorLocation":
 						for (let index = 0; index < element.count; index++) {
-							div.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans == undefined) ? element1.location : mainContent.plans.locplan[0].location_id), id: "location_id", name: "location_id", innerText: "Location", list: element1.allDoctorLocation , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+							div.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans == undefined) ? element1.location : mainContent.plans.locplan[0].location_id), id: "location_id", name: "location_id", innerText: "Location", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						casefield = "allDoctorLocation";
 						break;
 					case "allDoctor":
 						for (let index = 0; index < element.count; index++) {
-							div.appendChild(createFieldSet({ tag: "select", value: '', id: "visitable_id", name: "visitable_id", innerText: "Doctor", list: element1.allDoctor , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+							div.appendChild(createFieldSet({ tag: "select", value: '', id: "visitable_id", name: "visitable_id", innerText: "Doctor", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						break;
 					default:
@@ -455,8 +455,8 @@ let createMultiLocations = (element,view) => {
 	let outerUL = createHtmlElement({ tag: "ul", id:"FieldWorkList" });
 	let visitableCounter = 0;
 	let chemistCounter = 0;
-	for (const i in element) {
-		let locationData = element[i];
+	for (const i in element.value) {
+		let locationData = element.value[i];
 		if (locationData.doc.length > 0 || locationData.cip.length > 0 || locationData.chemist.length > 0) {
 			let locationLi = createHtmlElement({ tag: "li", className: "locationLi list" });
 			let gridDiv = createHtmlElement({ tag: "div", className: "grid" });
