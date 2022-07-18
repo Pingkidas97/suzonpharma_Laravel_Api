@@ -75,7 +75,7 @@ class Plan extends Model
         $pl = new \stdClass();
         $pl->id = $this->id;
         $pl->date = $this->plan_date;
-        $pl->field = $this->type_id;
+        $pl->field = $this->work->id;
         $pl->duration =Utility::getDurationId($this->duration) ;
         $pl->showdate=date("d-M-Y", strtotime($this->plan_date));
 
@@ -84,6 +84,11 @@ class Plan extends Model
         // $pl->cip = collect();
         foreach($this->locationPlans as $locationPlan){
             $pl->locplan = $pl->locplan->concat([$locationPlan->getRequiredData()]);
+        }
+        if($this->work->id == 3){
+            $locations = $this->locationPlans->pluck("location")->flatten()->pluck("id")->all();
+            $distance = Sfc::whereIn("location_id1", $locations)->whereIn("location_id2", $locations)->get(["distance"])->first();
+            $pl->distance = $distance?$distance->distance:0;
         }
         return $pl;
     }
