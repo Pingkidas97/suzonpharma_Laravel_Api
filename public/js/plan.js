@@ -313,24 +313,27 @@ function showPlanFormData(mainContent) {
             }
 
         }else{
-            if(mainContent.plans.status==1)
-            {
-                var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
-                    divInner.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
-                form.appendChild(divInner);
+            if(mainContent.plans!=undefined){
+                if(mainContent.plans.status==1)
+                {
+                    vardivInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
+                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
+                    form.appendChild(divInner);
+                }
+                if(mainContent.plans.status==0)
+                {
+                    var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
+                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Rejected', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
+                    form.appendChild(divInner);
+                }
+                if(mainContent.plans.status==null)
+                {
+                    var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
+                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Pending', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
+                    form.appendChild(divInner);
+                }
             }
-            if(mainContent.plans.status==0)
-            {
-                var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
-                    divInner.appendChild(createFieldSet({ tag: "input", value: 'Rejected', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
-                form.appendChild(divInner);
-            }
-            if(mainContent.plans.status==null)
-            {
-                var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
-                    divInner.appendChild(createFieldSet({ tag: "input", value: 'Pending', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
-                form.appendChild(divInner);
-            }
+
         if (!mainContent.disabled) {
             var input = createHtmlElement({ tag: "button", type: 'button', className: 'PopUpButton', innerText: ((mainContent.plans == undefined) ? "Save" : 'Update'), });
             input.dataset.url = ((mainContent.plans != undefined) ? mainContent.plans.url : (mainContent.plans != undefined) ? mainContent.reports.url : mainContent.url);
