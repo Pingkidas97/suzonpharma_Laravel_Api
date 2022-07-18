@@ -396,13 +396,13 @@ function fieldDetailsContent(mainContent) {
 						break;
 					case "allDoctorLocation":
 						for (let index = 0; index < element.count; index++) {
-							div.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans == undefined) ? element1.location : mainContent.plans.locplan[0].location_id), id: "location_id", name: "location_id", innerText: "Location", list: element1.allDoctorLocation , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+							div.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans == undefined) ? element1.location : mainContent.plans.locplan[0].location_id), id: "location_id", name: "location_id", innerText: "Location", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						casefield = "allDoctorLocation";
 						break;
 					case "allDoctor":
 						for (let index = 0; index < element.count; index++) {
-							div.appendChild(createFieldSet({ tag: "select", value: '', id: "visitable_id", name: "visitable_id", innerText: "Doctor", list: element1.allDoctor , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+							div.appendChild(createFieldSet({ tag: "select", value: '', id: "visitable_id", name: "visitable_id", innerText: "Doctor", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						break;
 					default:
