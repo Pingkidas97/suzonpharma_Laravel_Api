@@ -110,7 +110,7 @@ class WorkController extends Controller
         $fieldworks = $work->fieldWork;
         $user = Auth::user();
         if (get_class($user) == Employee::class) {
-            $returnArray = Utility::getFieldWorkDetails($fieldworks, $user, $geoLocation ?? null);
+            $returnArray = Utility::getFieldWorkDetails($fieldworks, $user, $work->id, $geoLocation ?? null);
             // $responseArray["type"]="fieldDetails";
             return response()->json([
                 "type" => "fieldDetails",
@@ -130,7 +130,7 @@ class WorkController extends Controller
         }
         $user = Auth::user();
         if (get_class($user) == Employee::class) {
-            $returnArray = Utility::getFieldWorkDetails($fieldworks, $user, $geoLocation ?? null);
+            $returnArray = Utility::getFieldWorkDetails($fieldworks, $user, $work->id, $geoLocation ?? null);
             // $responseArray["type"]="fieldDetails";
             return response()->json([
                 "type" => "reportfieldDetails",

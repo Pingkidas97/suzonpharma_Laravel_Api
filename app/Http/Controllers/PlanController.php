@@ -285,7 +285,7 @@ class PlanController extends Controller
             'type' => 'reportDateForm',
             "works" => Work::getAllWorks(),
             "durations" => Utility::getDuration(),
-            "content" => Utility::getFieldWorkDetails($fieldworks, $user, $geoLocation ?? null)
+            "content" => Utility::getFieldWorkDetails($fieldworks, $user, $plan->type_id, $geoLocation ?? null)
             // , "disabled"=>$disabled
         ], 201);
     }
