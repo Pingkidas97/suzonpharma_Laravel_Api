@@ -376,7 +376,7 @@ function fieldDetailsContent(mainContent) {
 							var name = "location_id";
 							var innerText = "Location";
 							var value = ((mainContent.plans == undefined) ? '' : mainContent.plans.locplan[0].location_id);
-							if (element1.field == "3") {
+							if (mainContent.content.field == "3") {
                                 div.className = 'grid';
 								if (index == 1) {
 									id = "location_idTo";
