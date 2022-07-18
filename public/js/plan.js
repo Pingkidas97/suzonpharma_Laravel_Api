@@ -356,8 +356,8 @@ function fieldDetailsContent(mainContent) {
 	let div = createHtmlElement({ tag: "div" });
 
 	var casefield = '';
-	for (let index = 0; index < mainContent.content.length; index++) {
-		const element1 = mainContent.content[index];
+	// for (let index = 0; index < mainContent.content.length; index++) {
+		const element1 = mainContent.content.form_items;
 		for (const key in element1) {
 			if (Object.hasOwnProperty.call(element1, key)) {
 				const element = element1[key];
@@ -366,12 +366,12 @@ function fieldDetailsContent(mainContent) {
 						div.appendChild(createMultiLocations(element,mainContent.view));
 						break;
 					case "adminHQ":
-						for (let index = 0; index < element1.count; index++) {
-							div.appendChild(createFieldSet({ tag: "select", value: '', id: "location_id", name: "location_id", innerText: "Location", list: [element1.adminHQ], disabled: (mainContent.view=='admin')? 'true' :'false' }));
+						for (let index = 0; index < element.count; index++) {
+							div.appendChild(createFieldSet({ tag: "select", value: '', id: "location_id", name: "location_id", innerText: "Location", list: [element.value], disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
 					case "allPlanLocation":
-						for (let index = 0; index < element1.count; index++) {
+						for (let index = 0; index < element.count; index++) {
 							var id = "location_id";
 							var name = "location_id";
 							var innerText = "Location";
@@ -391,17 +391,17 @@ function fieldDetailsContent(mainContent) {
 									var value = ((mainContent.plans !== undefined) ?((mainContent.plans.locplan[1].transit == "to")?mainContent.plans.locplan[0].location_id:mainContent.plans.locplan[1].location_id): '');
 								}
 							}
-							div.appendChild(createFieldSet({ tag: "select", value: value, id: id, name: name, innerText: innerText, list: element1.allPlanLocation, disabled: (mainContent.view=='admin')? 'true' :'false' }));
+							div.appendChild(createFieldSet({ tag: "select", value: value, id: id, name: name, innerText: innerText, list: element.value, disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
 					case "allDoctorLocation":
-						for (let index = 0; index < element1.count; index++) {
+						for (let index = 0; index < element.count; index++) {
 							div.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans == undefined) ? element1.location : mainContent.plans.locplan[0].location_id), id: "location_id", name: "location_id", innerText: "Location", list: element1.allDoctorLocation , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						casefield = "allDoctorLocation";
 						break;
 					case "allDoctor":
-						for (let index = 0; index < element1.count; index++) {
+						for (let index = 0; index < element.count; index++) {
 							div.appendChild(createFieldSet({ tag: "select", value: '', id: "visitable_id", name: "visitable_id", innerText: "Doctor", list: element1.allDoctor , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						break;
@@ -411,7 +411,7 @@ function fieldDetailsContent(mainContent) {
 
 			}
 		}
-	}
+	// }
 	document.getElementById('FieldDetails').innerHTML = '';
 
 	document.getElementById('FieldDetails').appendChild(div);
