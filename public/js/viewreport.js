@@ -549,7 +549,7 @@ function fieldDetailsContentReport(mainContent) {
 						break;
 					case "adminHQ":
 						for (let index = 0; index < element.count; index++) {
-							div.appendChild(createFieldSet({ tag: "select", value: '', id: "location_id", name: "location_id", innerText: "Location", list: [element1.adminHQ], disabled: (mainContent.view=='admin')? 'true' :'false' }));
+							div.appendChild(createFieldSet({ tag: "select", value: '', id: "location_id", name: "location_id", innerText: "Location", list: [element.value], disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 
 						break;
