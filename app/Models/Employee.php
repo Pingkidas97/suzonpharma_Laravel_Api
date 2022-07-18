@@ -391,7 +391,7 @@ class Employee extends Model
         return $emps;
     }
 
-    public function getHq(): \stdClass
+    public function getHq(): array
     {
         return $this->headQuarter->first()->only(["id","name"]);
     }
