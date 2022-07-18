@@ -811,7 +811,9 @@ class ReportController extends Controller
 
         if ($user->is(Auth::user())) {
             $view = 'emp';
-        } elseif ($user->getAllManagers()->pluck("id")->contains(Auth::user()->id)) {
+        } elseif ($user->getAllManagers()
+            ->pluck("id")
+            ->contains(Auth::user()->id)) {
             $view = 'admin';
             if (get_class(Auth::user()) == User::class) {
                 $status = route("admin.report.status", $report);
@@ -830,6 +832,13 @@ class ReportController extends Controller
         }
 
         $fieldworks = ReportFieldwork::where('work_id', '=', $report->type_id)->get();
+        $content = Utility::getFieldWorkDetails($fieldworks, $user, $geoLocation ?? null);
+        if (in_array($report->type_id, [
+            3,
+            10
+        ])) {
+            $content = Utility::getCommonFieldsForWork($report->type_id, Auth::user(), $content);
+        }
         return response()->json([
             'reports' => $report->getRequiredDataCAlenderReport("employee.report.store"),
             'type' => 'reportDateForm',
@@ -838,7 +847,7 @@ class ReportController extends Controller
             "csrf" => csrf_token(),
             "works" => Work::getAllWorks(),
             "durations" => Utility::getDuration(),
-            "content" => Utility::getFieldWorkDetails($fieldworks, $user, $geoLocation ?? null),
+            "content" => $content,
             "disabled" => $disabled
         ], 201);
     }

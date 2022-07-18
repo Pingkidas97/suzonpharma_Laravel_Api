@@ -236,27 +236,47 @@ class Utility
 //         dd($fieldworks, $geoLocation);
         foreach ($fieldworks as $i => $fieldwork) {
             $data = $fieldwork->getDataForField($user, $geoLocation);
-            $field = $data["name"];
+            $responseArray[$data["name"]]["value"] = $data["value"];
+            $responseArray[$data["name"]]["count"] = $fieldwork->count;
+        }
+//         $responseArray["field"] = $
+//             $field = $data["name"];
             // $responseArray[$field]= $data["value"];
             // $responseArray['count']= $fieldwork->count;
             // $responseArray['field']= $fieldwork->work_id;
-            $responseArray[$i][$field] = $data["value"];
-            $responseArray[$i]['count'] = $fieldwork->count;
-            $responseArray[$i]['field'] = $fieldwork->work_id;
-            if ($responseArray[$i]['field'] == '8') {
-                $responseArray[$i]['location'] = $user->location_id;
-            }
-            if ($responseArray[$i]['field'] == '10') {
-                $responseArray[$i]['medicine'] = Medicine::all();
-                $responseArray[$i]['visit'] = Utility::getVisitOption();
-                $responseArray[$i]["employee"] = $user->getAllSeniorAndJunior();
-            }
-            if ($responseArray[$i]['field'] == '3') {
-                $responseArray[$i]['url'] = route("employee.sfc.distance");
-            }
-        }
+//             $responseArray[$i][$field] = $data["value"];
+//             $responseArray[$i]['count'] = $fieldwork->count;
+//             $responseArray[$i]['field'] = $fieldwork->work_id;
+//             if ($responseArray[$i]['field'] == '8') {
+//                 $responseArray[$i]['location'] = $user->location_id;
+//             }
+//             if ($responseArray[$i]['field'] == '10') {
+//                 $responseArray[$i]['medicine'] = Medicine::all();
+//                 $responseArray[$i]['visit'] = Utility::getVisitOption();
+//                 $responseArray[$i]["employee"] = $user->getAllSeniorAndJunior();
+//             }
+//             if ($responseArray[$i]['field'] == '3') {
+//                 $responseArray[$i]['url'] = route("employee.sfc.distance");
+//             }
+//         }
 
         return $responseArray;
+    }
+    
+    public static function getCommonFieldsForWork(int $type, Employee $user, array $content):array{
+        switch ($type){
+            case 3:
+                $content['url'] = route("employee.sfc.distance");
+                break;
+            case 10:
+                $content['medicine'] = Medicine::all();
+                $content['visit'] = Utility::getVisitOption();
+                $content["employee"] = $user->getAllSeniorAndJunior();
+                break;
+            default:
+                break;
+        }
+        return $content;
     }
 
 //     public static function getFieldWorkReportDetails(Collection $fieldworks, $user): array
