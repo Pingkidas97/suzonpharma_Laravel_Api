@@ -575,6 +575,9 @@ class ReportController extends Controller
             "medicine_id" => "nullable|array",
             "medicine_id.*" => "nullable|array",
             "medicine_id.*.*" => "nullable|integer|exists:" . Medicine::class . ",id",
+            "employee_id" => "nullable|array",
+            "employee_id.*" => "nullable|array",
+            "employee_id.*.*" => "nullable|integer|exists:" . Employee::class . ",id",
             // "remarks" => "nullable|string",
             // "report_date" => "required|date",
             // "type_id" => "required|integer|in:10",
@@ -616,6 +619,7 @@ class ReportController extends Controller
                 if ($locationId > 0) {
                     $visitables[$locationId][$count]["remarks"] = $values["remark_visitables"][$i];
                     $visitables[$locationId][$count]["medicines"] = $values["medicine_id"][$i];
+                    $visitables[$locationId][$count]["employees"] = $values["employee_id"][$i];
                 }
             }
         }
