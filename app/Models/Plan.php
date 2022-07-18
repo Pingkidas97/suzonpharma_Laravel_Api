@@ -88,7 +88,7 @@ class Plan extends Model
         if($this->work->id == 3){
             $locations = $this->locationPlans->pluck("location")->flatten()->pluck("id")->all();
             $distance = Sfc::whereIn("location_id1", $locations)->whereIn("location_id2", $locations)->get(["distance"])->first();
-            $pl->distance = $distance??0;
+            $pl->distance = $distance?$distance->distance:0;
         }
         return $pl;
     }
