@@ -614,13 +614,13 @@ function fieldDetailsContentReport(mainContent) {
 						break;
 					case "km":
 						for (let index = 0; index < element1.count; index++) {
-							var value = (mainContent.reports != undefined) ? mainContent.reports.locplan[index].km : '';
+							var value = (mainContent.reports != undefined) ? mainContent.reports.transit[index].distance : '';
 							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'km', name: 'km', innerText: 'Km Travellled'  , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						break;
 					case "mode":
 						for (let index = 0; index < element1.count; index++) {
-							var value = (mainContent.reports != undefined) ? mainContent.reports.locplan[index].mode : '';
+							var value = (mainContent.reports != undefined) ? mainContent.reports.transit[index].transport_mode : '';
 							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'mode', name: 'mode', innerText: 'Mode of Transportation' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
