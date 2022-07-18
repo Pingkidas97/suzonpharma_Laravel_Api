@@ -563,18 +563,18 @@ function fieldDetailsContentReport(mainContent) {
 							if (mainContent.content.field == "3") {
                                 casefield='distancefind';
 								div.className = 'grid';
-								if (index == 1) {
+								if (index == 0) {
 									id = "location_idTo";
 									name = "location_idTo";
 									innerText = "To Location";
-									var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[1].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[1].location_id : '');
+									var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[0].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[0].location_id : '');
                                     url=mainContent.content.url;
 								}
-								else if (index == 0) {
+								else if (index == 1) {
 									id = "location_idFrom";
 									name = "location_idFrom";
 									innerText = "From Location";
-									var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[0].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[0].location_id : '');
+									var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[1].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[1].location_id : '');
                                     url=mainContent.content.url;
 								}
 							}
