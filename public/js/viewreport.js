@@ -498,8 +498,8 @@ function fieldDetailsContentReport(mainContent) {
 						sr = 0;
 						for (let index = 0; index < element.count; index++) {
 
-							for (const i in element) {
-								let locationData = element[i];
+							for (const i in element.value ){
+								let locationData = element.value[i];
 								if (locationData.doc.length > 0) {
 									for (const ii in locationData.doc) {
 										let doc = locationData.doc[ii];
