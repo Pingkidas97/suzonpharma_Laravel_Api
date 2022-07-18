@@ -98,6 +98,10 @@ class Report extends Model
         {
             $pl->cme=$this->reportCme;
         }
+        if( $this->type_id==3)
+        {
+            $pl->transit=$this->reportTransit;
+        }
         // $pl->cip = collect();
         foreach($this->locationReports as $locationReport){
             $pl->locplan = $pl->locplan->concat([$locationReport->getRequiredData()]);

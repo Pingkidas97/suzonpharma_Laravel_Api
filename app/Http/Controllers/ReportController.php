@@ -368,7 +368,8 @@ class ReportController extends Controller
         }
     }
 
-    private function storeLocationReportVisitable(LocationReport $locationReport, Model $visitable, string $remarks, array $medicines)
+    private function storeLocationReportVisitable(LocationReport $locationReport, Model $visitable, string $remarks
+    /*, array $medicines*/)
     {
         $locationReportVisitable = new LocationReportVisitable();
         $locationReportVisitable->LocationReports()->associate($locationReport);
