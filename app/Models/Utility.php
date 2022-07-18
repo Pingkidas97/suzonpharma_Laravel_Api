@@ -230,12 +230,12 @@ class Utility
         ]);
     }
 
-    public static function getFieldWorkDetails(Collection $fieldworks, $user, $type, $geoLocation): array
+    public static function getFieldWorkDetails(Collection $fieldworks, $user, $type, $geoLocation, Report $report=null): array
     {
         $responseArray = Utility::getCommonFieldsForWork($type, $user);
 //         dd($fieldworks, $geoLocation);
         foreach ($fieldworks as $fieldwork) {
-            $data = $fieldwork->getDataForField($user, $geoLocation);
+            $data = $fieldwork->getDataForField($user, $geoLocation, $report);
             $responseArray["form_items"][$data["name"]]["value"] = $data["value"];
             $responseArray["form_items"][$data["name"]]["count"] = $fieldwork->count;
         }
