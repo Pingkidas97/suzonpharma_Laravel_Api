@@ -560,7 +560,7 @@ function fieldDetailsContentReport(mainContent) {
 							var innerText = "Location";
                             var url='';
 							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[0].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[0].location_id : '');
-							if (element1.field == "3") {
+							if (mainContent.content.field == "3") {
                                 casefield='distancefind';
 								div.className = 'grid';
 								if (index == 1) {
@@ -568,14 +568,14 @@ function fieldDetailsContentReport(mainContent) {
 									name = "location_idTo";
 									innerText = "To Location";
 									var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[1].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[1].location_id : '');
-                                    url=element1.url;
+                                    url=mainContent.content.url;
 								}
 								else if (index == 0) {
 									id = "location_idFrom";
 									name = "location_idFrom";
 									innerText = "From Location";
 									var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[0].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[0].location_id : '');
-                                    url=element1.url;
+                                    url=mainContent.content.url;
 								}
 							}
                             hiddenele=createHtmlElement({ tag: "input", type: "hidden",id:'distanceUrl' })
