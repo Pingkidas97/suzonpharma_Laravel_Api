@@ -398,8 +398,8 @@ function fieldDetailsContentReport(mainContent) {
 
 						for (let index = 0; index < element.count; index++) {
 							let outerUL = createHtmlElement({ tag: "ul", className: "scrollbar", id:"FieldWorkList" });
-							for (const i in element) {
-								let locationData = element[i];
+							for (const i in element.value) {
+								let locationData = element.value[i];
 								let locationLi = createHtmlElement({ tag: "li", className: "locationLi list", style: "background-color:#e6e0e0;" });
 								let gridDiv = createHtmlElement({ tag: "div", className: "grid" });
 								var firstdiv = createHtmlElement({ tag: "div", });
