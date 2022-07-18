@@ -316,7 +316,7 @@ function showPlanFormData(mainContent) {
             if(mainContent.plans!=undefined){
                 if(mainContent.plans.status==1)
                 {
-                    vardivInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
+                    var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
                         divInner.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
                     form.appendChild(divInner);
                 }
