@@ -230,14 +230,14 @@ class Utility
         ]);
     }
 
-    public static function getFieldWorkDetails(Collection $fieldworks, $user, $geoLocation): array
+    public static function getFieldWorkDetails(Collection $fieldworks, $user, $type, $geoLocation): array
     {
-        $responseArray = array();
+        $responseArray = Utility::getCommonFieldsForWork($type, $user);
 //         dd($fieldworks, $geoLocation);
-        foreach ($fieldworks as $i => $fieldwork) {
+        foreach ($fieldworks as $fieldwork) {
             $data = $fieldwork->getDataForField($user, $geoLocation);
-            $responseArray[$data["name"]]["value"] = $data["value"];
-            $responseArray[$data["name"]]["count"] = $fieldwork->count;
+            $responseArray["form_items"][$data["name"]]["value"] = $data["value"];
+            $responseArray["form_items"][$data["name"]]["count"] = $fieldwork->count;
         }
 //         $responseArray["field"] = $
 //             $field = $data["name"];
@@ -263,7 +263,8 @@ class Utility
         return $responseArray;
     }
     
-    public static function getCommonFieldsForWork(int $type, Employee $user, array $content):array{
+    public static function getCommonFieldsForWork(int $type, Employee $user):array{
+        $content["field"] = $type;
         switch ($type){
             case 3:
                 $content['url'] = route("employee.sfc.distance");
