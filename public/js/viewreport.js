@@ -614,7 +614,9 @@ function fieldDetailsContentReport(mainContent) {
 						break;
 					case "km":
 						for (let index = 0; index < element.count; index++) {
-							var value = (mainContent.reports != undefined) ? mainContent.reports.transit.distance : '';
+							var value =
+                            // (mainContent.reports != undefined) ? mainContent.reports.transit.distance : '';
+                            ((mainContent.plans != undefined) ? mainContent.plans.distance : (mainContent.reports != undefined) ? mainContent.reports.transit.distance : '');
 							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'km', name: 'km', innerText: 'Km Travellled'  , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						break;
