@@ -635,10 +635,17 @@ class ReportController extends Controller
             $values["geo_location"]["lat"] = $request->lat;
             $values["geo_location"]["long"] = $request->long;
         }
+        
+        $locationIds = collect($visitables)->keys();
+        $reportLocationIds = $report->locationReports->pluck("Location")->flatten()->pluck("id");
+        
+        dd($locationIds, $reportLocationIds);
 
         if (isset($values["geo_location"])) {
             // TODO when location is present
-        } else {}
+        } else {
+            
+        }
         // TODO
 
         dd($visitables);
