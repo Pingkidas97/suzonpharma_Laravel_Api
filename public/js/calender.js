@@ -172,12 +172,13 @@ function initialiseCalender(mainContent)
                         break;
                 }
             }
-            if(mainContent.type=='dashboard' && day==showDate)
-            {
-                td.classList.add('currentday');
-            }
+
 
             if(mainContent.type=='dashboard'){
+                if(day==showDate)
+                {
+                    td.classList.add('currentday');
+                }
                 if(showDate<10){
                     day='0'+showDate;
                 }
