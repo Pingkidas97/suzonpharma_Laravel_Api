@@ -396,7 +396,7 @@ function fieldDetailsContent(mainContent) {
 						break;
 					case "allDoctorLocation":
 						for (let index = 0; index < element.count; index++) {
-							div.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans == undefined) ? element1.location : mainContent.plans.locplan[0].location_id), id: "location_id", name: "location_id", innerText: "Location", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+							div.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans == undefined) ? mainContent.content.selected_location.id : mainContent.plans.locplan[0].location_id), id: "location_id", name: "location_id", innerText: "Location", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						casefield = "allDoctorLocation";
 						break;
