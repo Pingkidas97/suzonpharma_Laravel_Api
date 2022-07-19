@@ -74,7 +74,7 @@ class ReportFieldwork extends Model
             case 10:
 //                 dd(isset($report) /* , $report->work->id == 8 , $report->locationReports->first() != null */);
                 if (isset($report) && $report->work->id == 8 && $report->locationReports->first() != null) {
-                    $values = $report->locationReports->first()->getLocationDoctors($user);
+                    $values = $report->locationReports->first()->Location->getLocationDoctors($user);
                 } else {
                     $values = $user->headQuarter->first()->getLocationDoctors($user);
                 }
