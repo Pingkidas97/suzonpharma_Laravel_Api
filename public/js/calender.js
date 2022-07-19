@@ -2,7 +2,7 @@ function initialiseCalender(mainContent)
 {
     var startdayposition=mainContent.firstday;
     var totalNoDay=mainContent.totalDay;
-    var day=parseInt(mainContent.day);
+    var currentday=parseInt(mainContent.day);
     let holidays = mainContent.holidays;
 
     if(holidays == undefined){
@@ -175,16 +175,19 @@ function initialiseCalender(mainContent)
 
 
             if(mainContent.type=='dashboard'){
-                if(day==showDate )
+                if(currentday==showDate )
                 {
                     td.classList.add('currentday');
                 }
-                if(showDate<10 && showDate!=''){
-                    day='0'+showDate;
+                if(showDate!=''){
+                    if(showDate<10){
+                        day='0'+showDate;
+                    }
+                    else{
+                        day=showDate;
+                    }
                 }
-                else{
-                    day=showDate;
-                }
+
                 td.dataset.url=mainContent.url+'/'+mainContent.year+'-'+mainContent.monthnumber+'-'+ day;
                 td.classList.add("editPlan");
                 editForm();
