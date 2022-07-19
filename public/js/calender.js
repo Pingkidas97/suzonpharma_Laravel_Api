@@ -179,12 +179,15 @@ function initialiseCalender(mainContent)
                 {
                     td.classList.add('currentday');
                 }
-                if(showDate<10 && showDate!=''){
-                    day='0'+showDate;
+                if(showDate!=''){
+                    if(showDate<10){
+                        day='0'+showDate;
+                    }
+                    else{
+                        day=showDate;
+                    }
                 }
-                else{
-                    day=showDate;
-                }
+
                 td.dataset.url=mainContent.url+'/'+mainContent.year+'-'+mainContent.monthnumber+'-'+ day;
                 td.classList.add("editPlan");
                 editForm();
