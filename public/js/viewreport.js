@@ -143,6 +143,7 @@ function showReportTable(mainContent) {
             showTableData.sno=report.srNo;
             showTableData.Work=report.field;
             showTableData.Duration=report.duration + ' Day';
+			showTableData.Remarks=report.remarks;
             showTableData.status=div;
             showTableData.view=img;
 			// var tr = createTableBody([plan.srNo, plan.field, plan.duration + ' Day',div,img]);
