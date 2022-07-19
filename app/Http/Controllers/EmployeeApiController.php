@@ -568,7 +568,7 @@ class EmployeeApiController extends Controller
         $startDate=Carbon::now();
         if($monthnumber==$startDate->month)
         {
-            $day = $carbon->day;
+            $day = $startDate->day;
         }
         $showDate='';
         if($date==null)
