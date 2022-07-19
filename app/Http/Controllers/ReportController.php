@@ -598,9 +598,9 @@ class ReportController extends Controller
             ], 422);
         }
 
-        $retVal = $this->StoreCommonReportData($request, $report, $rules);
-        $report = $retVal->report;
-        $values = $retVal->values;
+//         $retVal = $this->StoreCommonReportData($request, $report, $rules);
+//         $report = $retVal->report;
+//         $values = $retVal->values;
         $visitables = array();
         foreach ($values["visit_id"] as $i => $visit) {
             $locationId = - 1;
@@ -625,7 +625,7 @@ class ReportController extends Controller
             }
         }
 
-        // dd($visitables);
+        dd($visitables);
 
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
