@@ -619,7 +619,9 @@ class ReportController extends Controller
                 }
                 if ($locationId > 0) {
                     $visitables[$locationId][$count]["remarks"] = $values["remark_visitables"][$i];
-                    $visitables[$locationId][$count]["medicines"] = $values["medicine_id"][$i];
+                    $visitables[$locationId][$count]["medicines"] = collect($values["medicine_id"][$i])->filter(function($value, $key){
+                        return $value != null;
+                    })->all();
                     $visitables[$locationId][$count]["employees"] = $values["employee_id"][$i];
                 }
             }
