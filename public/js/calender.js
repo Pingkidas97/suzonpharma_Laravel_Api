@@ -179,6 +179,7 @@ function initialiseCalender(mainContent)
                 {
                     td.classList.add('currentday');
                 }
+                day='';
                 if(showDate!=''){
                     if(showDate<10){
                         day='0'+showDate;
