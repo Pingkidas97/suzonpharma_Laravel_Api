@@ -622,7 +622,7 @@ class ReportController extends Controller
                     $visitables[$locationId][$count]["medicines"] = collect($values["medicine_id"][$i])->filter(function ($value, $key) {
                         return $value != null;
                     })->all();
-                    if (isset($visitables[$locationId][$count]["employees"])) {
+                    if (isset($values["employee_id"][$i])) {
                         $visitables[$locationId][$count]["employees"] = collect($values["employee_id"][$i])->filter(function ($value, $key) {
                             return $value != null;
                         })->all();
