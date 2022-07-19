@@ -2,7 +2,7 @@ function initialiseCalender(mainContent)
 {
     var startdayposition=mainContent.firstday;
     var totalNoDay=mainContent.totalDay;
-    var day=parseInt(mainContent.day);
+    var currentday=parseInt(mainContent.day);
     let holidays = mainContent.holidays;
 
     if(holidays == undefined){
@@ -175,7 +175,7 @@ function initialiseCalender(mainContent)
 
 
             if(mainContent.type=='dashboard'){
-                if(day==showDate )
+                if(currentday==showDate )
                 {
                     td.classList.add('currentday');
                 }
