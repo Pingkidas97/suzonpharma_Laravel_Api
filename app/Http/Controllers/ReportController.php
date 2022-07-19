@@ -350,7 +350,7 @@ class ReportController extends Controller
             // $this->storeLocationPlanWithVisitables($locationPlan, $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
             // }
             // }
-        }
+//         }
         $returnValue = new \stdClass();
         $returnValue->report = $report;
         $returnValue->values = $values;
