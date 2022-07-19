@@ -840,7 +840,7 @@ class ReportController extends Controller
             "csrf" => csrf_token(),
             "works" => Work::getAllWorks(),
             "durations" => Utility::getDuration(),
-            "content" => Utility::getFieldWorkDetails($fieldworks, $user, $report->type_id, $geoLocation ?? null),
+            "content" => Utility::getFieldWorkDetails($fieldworks, $user, $report->type_id, $geoLocation ?? null, $report),
             "disabled" => $disabled
         ], 201);
     }
