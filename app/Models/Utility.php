@@ -269,6 +269,9 @@ class Utility
             case 3:
                 $content['url'] = route("employee.sfc.distance");
                 break;
+            case 8:
+                $content["selected_location"] = $user->getHeadQuarter();
+                break;
             case 10:
                 $content['medicine'] = Medicine::all();
                 $content['visit'] = Utility::getVisitOption();

@@ -622,13 +622,20 @@ class ReportController extends Controller
                     $visitables[$locationId][$count]["medicines"] = collect($values["medicine_id"][$i])->filter(function($value, $key){
                         return $value != null;
                     })->all();
-                    $visitables[$locationId][$count]["employees"] = $values["employee_id"][$i]->filter(function($value, $key){
+                    $visitables[$locationId][$count]["employees"] = collect($values["employee_id"][$i])->filter(function($value, $key){
                         return $value != null;
                     })->all();
                 }
             }
         }
-
+        
+        if(isset($request->lat)){
+            $values["geo_location"]["lat"]= $request->lat;
+            $values["geo_location"]["long"] = $request->long;
+        }
+        
+//         TODO
+        
         dd($visitables);
 
         $msg = 'Great! Report Successfully Stored ';
