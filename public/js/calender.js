@@ -175,7 +175,7 @@ function initialiseCalender(mainContent)
 
 
             if(mainContent.type=='dashboard'){
-                if(day==showDate)
+                if(day==showDate && showDate!='')
                 {
                     td.classList.add('currentday');
                 }
