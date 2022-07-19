@@ -175,11 +175,11 @@ function initialiseCalender(mainContent)
 
 
             if(mainContent.type=='dashboard'){
-                if(day==showDate && showDate!='')
+                if(day==showDate )
                 {
                     td.classList.add('currentday');
                 }
-                if(showDate<10){
+                if(showDate<10 && showDate!=''){
                     day='0'+showDate;
                 }
                 else{
