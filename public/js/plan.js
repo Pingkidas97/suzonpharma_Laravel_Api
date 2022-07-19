@@ -396,7 +396,7 @@ function fieldDetailsContent(mainContent) {
 						break;
 					case "allDoctorLocation":
 						for (let index = 0; index < element.count; index++) {
-							div.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans == undefined) ? element1.location : mainContent.plans.locplan[0].location_id), id: "location_id", name: "location_id", innerText: "Location", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+							div.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans == undefined) ? mainContent.content.selected_location.id : mainContent.plans.locplan[0].location_id), id: "location_id", name: "location_id", innerText: "Location", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						casefield = "allDoctorLocation";
 						break;
@@ -420,10 +420,10 @@ function fieldDetailsContent(mainContent) {
 			CallForshowTable(evt.target.selectedOptions[0]);
 		});
 
-		if (mainContent.plans != undefined) {
+		if (mainContent.plans == undefined) {
 			CallForshowTable(document.querySelector("#location_id").selectedOptions[0]);
 		}
-		if (mainContent.plans.locplan[0].visitables[0] != undefined) {
+		else if (mainContent.plans.locplan[0].visitables[0] != undefined) {
 			document.querySelector("#visitable_id").dataset.selectedOptions = mainContent.plans.locplan[0].visitables[0].id;
 		}
 
