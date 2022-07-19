@@ -420,7 +420,7 @@ function fieldDetailsContent(mainContent) {
 			CallForshowTable(evt.target.selectedOptions[0]);
 		});
 
-		if (mainContent.plans != undefined) {
+		if (mainContent.plans == undefined) {
 			CallForshowTable(document.querySelector("#location_id").selectedOptions[0]);
 		}
 		else if (mainContent.plans.locplan[0].visitables[0] != undefined) {
