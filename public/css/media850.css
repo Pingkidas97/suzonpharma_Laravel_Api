@@ -1,5 +1,5 @@
 @media screen and (max-width: 850px){
-    body
+    /* body
     {
         flex-direction: column;
     }
@@ -32,7 +32,7 @@
         padding: 19px;
     }
 
-/*
+
     .sidebar {
         flex-direction: row;
         width: 100vw;
@@ -64,7 +64,7 @@
         font-size: 0.8em;
         z-index: 1;
         background: #f2f2f2;
-    } */
+    }
     .dropdown {
         margin-top:0;
     }
@@ -167,7 +167,7 @@
     }
     #tableSearchBox {
         width: calc(100vw - 4em);
-    }
+    } */
 
     .table thead {
         display: none;
@@ -191,7 +191,7 @@
     #calenderTable {
         max-width: fit-content;
     }
-    .responsive_pegination {
+    /* .responsive_pegination {
         padding: 5px;
         background: #f2f2f2;
         color: #1d2c59;
@@ -215,7 +215,7 @@
 
     .listheadinglist {
         font-weight: bold;
-    }
+    } */
     #EmployeeLocationTableId td {
         display: table-row;
     }
