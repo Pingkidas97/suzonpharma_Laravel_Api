@@ -669,11 +669,12 @@ class ReportController extends Controller
             $values["geo_location"]["long"] = $request->long;
         }
 
-        $locationIds = collect($visitables)->keys();
+        $locationIds = collect($visitables)->keys()->all();
         // $reportLocationIds = $report->locationReports;
 
         // dd($locationIds, $reportLocationIds);
-
+        dd($visitables, $locationIds);
+        
         if (isset($values["geo_location"])) {
             $this->storeLocationReports($report, $locationIds, $visitables, $values["geo_location"]);
         } else {
@@ -686,7 +687,6 @@ class ReportController extends Controller
         }
         // TODO
 
-        dd($visitables);
 
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
@@ -694,7 +694,7 @@ class ReportController extends Controller
         ], 201);
     }
 
-    private function storeLocationReports(Report $report, int $locationIds, array $visitables, array $geoLocation = null)
+    private function storeLocationReports(Report $report, array $locationIds, array $visitables, array $geoLocation = null)
     {
         foreach ($locationIds as $locationId) {
             $locationReport = $report->locationReports->filter(function ($item, $key) use ($locationId) {
