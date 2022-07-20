@@ -1,9 +1,9 @@
 @media screen and (max-width: 950px){
     .sidebar{
-        width: 22vw;
+        width: 28vw;
     }
     #mainSection{
-        width: 78vw;
+        width: 72vw;
     }
     #calenderTable td, #calenderTable .calenderevent {
         width: 30px;
