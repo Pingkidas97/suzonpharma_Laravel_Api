@@ -1,4 +1,8 @@
 @media screen and (max-width: 950px){
+    body
+    {
+        flex-direction: column;
+    }
     .sidebar{
         width: 28vw;
     }
