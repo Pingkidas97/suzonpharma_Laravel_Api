@@ -27,7 +27,7 @@
     #calenderTable {
         max-width: fit-content;
     }
-    /* .responsive_pegination {
+    .responsive_pegination {
         padding: 5px;
         background: #f2f2f2;
         color: #1d2c59;
@@ -42,7 +42,7 @@
     .pagination_button {
         display: none;
     }
-    .formDiv.grid {
+    /* .formDiv.grid {
         display: block;
     }
     .formDiv {
