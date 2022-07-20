@@ -636,7 +636,7 @@ function fieldDetailsContentReport(mainContent) {
 						break;
 					case "allDoctor":
 						for (let index = 0; index < element.count; index++) {
-							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[index].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[index].visitables.id : '');
+							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[index].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[index].visitables[0].id : '');
 							div.appendChild(createFieldSet({ tag: "select", value: value, id: "visitable_id", name: "visitable_id", innerText: "Doctor", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
