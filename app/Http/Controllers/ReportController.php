@@ -263,7 +263,7 @@ class ReportController extends Controller
         $values = $request->validate($rules);
         $this->checkForSubmitPermissionReport($values);
         $this->checkForDoubleReport($values, $report);
-        // $report = $this->storeReportModel($values, $report); // TODO bring the function here.
+        $report = $this->storeReportModel($values, $report); // TODO bring the function here.
         // if (($values['type_id'] != 3) && ($values['type_id'] != 10) && ($values['type_id'] != 8) && ($values['type_id'] != 9)) {
         // // TODO Remove Condition
         // } else if ($values['type_id'] == 3) {
