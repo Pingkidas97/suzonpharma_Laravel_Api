@@ -672,7 +672,7 @@ class ReportController extends Controller
         // }
         // TODO
 
-        // dd($visitables);
+        dd($visitables);
 
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
