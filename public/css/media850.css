@@ -1,11 +1,12 @@
 @media screen and (max-width: 950px){
-
+    .MainDashboardSection {
+        flex-direction: column;
+    }
     .sidebar{
         width: 28vw;
     }
     #mainSection{
         width: 72vw;
-        flex-direction: column;
     }
     #calenderTable td, #calenderTable .calenderevent {
         width: 30px;
