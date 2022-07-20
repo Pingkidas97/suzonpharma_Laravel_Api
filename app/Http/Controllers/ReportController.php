@@ -264,28 +264,28 @@ class ReportController extends Controller
         $this->checkForSubmitPermissionReport($values);
         $this->checkForDoubleReport($values, $report);
         $report = $this->storeReportModel($values, $report); // TODO bring the function here.
-        // if (($values['type_id'] != 3) && ($values['type_id'] != 10) && ($values['type_id'] != 8) && ($values['type_id'] != 9)) {
-        // // TODO Remove Condition
-        // } else if ($values['type_id'] == 3) {
-        // // TODO remove condition
-        // } else if ($values['type_id'] == 8) {
-        // // TODO remove condition.
-        // } else if ($values['type_id'] == 10) {
-        // $visits = collect($values["visit_id"])->filter(function ($val, $key) {
-        // return intval($val) > 1;
-        // });
-        // $keys = $visits->keys()->toArray();
-        // $visitableIds = collect($values["visitable_id"])->only($keys)->filter(function ($val, $key) {
-        // return $val != null;
-        // });
-        // $chemistIds = collect($values["chemist_id"])->only($keys)->filter(function ($val, $key) {
-        // return $val != null;
-        // });
-        // $visitableRemarks = collect($values["remark_visitables"])->only($keys);
-        // $medicines = collect($values["medicine_id"])->only($keys);
-        // $locations = array();
-        // $visitables = array();
-        // $chemists = array();
+                                                             // if (($values['type_id'] != 3) && ($values['type_id'] != 10) && ($values['type_id'] != 8) && ($values['type_id'] != 9)) {
+                                                             // // TODO Remove Condition
+                                                             // } else if ($values['type_id'] == 3) {
+                                                             // // TODO remove condition
+                                                             // } else if ($values['type_id'] == 8) {
+                                                             // // TODO remove condition.
+                                                             // } else if ($values['type_id'] == 10) {
+                                                             // $visits = collect($values["visit_id"])->filter(function ($val, $key) {
+                                                             // return intval($val) > 1;
+                                                             // });
+                                                             // $keys = $visits->keys()->toArray();
+                                                             // $visitableIds = collect($values["visitable_id"])->only($keys)->filter(function ($val, $key) {
+                                                             // return $val != null;
+                                                             // });
+                                                             // $chemistIds = collect($values["chemist_id"])->only($keys)->filter(function ($val, $key) {
+                                                             // return $val != null;
+                                                             // });
+                                                             // $visitableRemarks = collect($values["remark_visitables"])->only($keys);
+                                                             // $medicines = collect($values["medicine_id"])->only($keys);
+                                                             // $locations = array();
+                                                             // $visitables = array();
+                                                             // $chemists = array();
 
         // foreach ($visitableIds as $key => $visitableId) {
         // $arr = explode("_", $visitableId);
@@ -371,9 +371,9 @@ class ReportController extends Controller
         }
         foreach ($visitables as $visitable) {
             $visitableModel = null;
-            if ($visitable["visitable"] == null && $visitable["chemist"] != null) {
+            if (isset($visitable["visitable"]) && ! isset($visitable["chemist"])) {
                 $visitableModel = Chemist::find($visitable["chemist"]);
-            } elseif ($visitable["chemist"] == null && $visitable["visitable"] != null) {
+            } elseif (isset($visitable["chemist"]) && ! isset($visitable["visitable"])) {
                 $visitableModel = Visitable::find($visitable["visitable"]);
             } else {
                 continue;
@@ -673,8 +673,8 @@ class ReportController extends Controller
         // $reportLocationIds = $report->locationReports;
 
         // dd($locationIds, $reportLocationIds);
-//         dd($visitables, $locationIds);
-        
+        // dd($visitables, $locationIds);
+
         if (isset($values["geo_location"])) {
             $this->storeLocationReports($report, $locationIds, $visitables, $values["geo_location"]);
         } else {
@@ -686,7 +686,6 @@ class ReportController extends Controller
             $this->storeLocationReports($report, $locationIds, $visitables);
         }
         // TODO
-
 
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
