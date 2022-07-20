@@ -4,6 +4,7 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Model;
 
 class Utility
 {
@@ -230,7 +231,7 @@ class Utility
         ]);
     }
 
-    public static function getFieldWorkDetails(Collection $fieldworks, $user, $type, $geoLocation, Report $report=null): array
+    public static function getFieldWorkDetails(Collection $fieldworks, $user, $type, $geoLocation, Model $report=null): array
     {
         $responseArray = Utility::getCommonFieldsForWork($type, $user);
 //         dd($fieldworks, $geoLocation);

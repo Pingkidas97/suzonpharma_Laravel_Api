@@ -9,7 +9,7 @@ class Fieldwork extends Model
 {
     use HasFactory;
 
-    public function getDataForField(Employee $user/* , array $geoLocation = null */):array
+    public function getDataForField(Employee $user, array $geoLocation = null, Model $report):array
     {
 
         switch ($this->field) {
@@ -28,7 +28,16 @@ class Fieldwork extends Model
                 return ["value" => $user->getAllPlanLocation(),"name"=>"allPlanLocation"];
                 break;
             case 10:
-                return ["value" => $user->headQuarter->first()->getLocationDoctors($user),"name"=>"allDoctor"];
+                if($report != null){
+                    if(get_class($report) == Report::class){
+                        $locaction = $report->locationReports->first()->Location;
+                    }elseif(get_class($report) == Plan::class){
+                        $locaction = $report->locationPlans->first()->Location;
+                    }                    
+                }else{
+                    $locaction = $user->headQuarter->first();
+                }
+                return ["value" => $locaction->getLocationDoctors($user),"name"=>"allDoctor"];
                 break;
             case 11:
                 return ["value" => $user->getAllPlanDoctorLocation(),"name"=>"allDoctorLocation"];
