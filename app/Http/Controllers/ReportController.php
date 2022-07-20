@@ -263,94 +263,94 @@ class ReportController extends Controller
         $values = $request->validate($rules);
         $this->checkForSubmitPermissionReport($values);
         $this->checkForDoubleReport($values, $report);
-//         $report = $this->storeReportModel($values, $report); // TODO bring the function here.
-//         if (($values['type_id'] != 3) && ($values['type_id'] != 10) && ($values['type_id'] != 8) && ($values['type_id'] != 9)) {
-//             // TODO Remove Condition
-//         } else if ($values['type_id'] == 3) {
-//             // TODO remove condition
-//         } else if ($values['type_id'] == 8) {
-//             // TODO remove condition.
-//         } else if ($values['type_id'] == 10) {
-//             $visits = collect($values["visit_id"])->filter(function ($val, $key) {
-//                 return intval($val) > 1;
-//             });
-//             $keys = $visits->keys()->toArray();
-//             $visitableIds = collect($values["visitable_id"])->only($keys)->filter(function ($val, $key) {
-//                 return $val != null;
-//             });
-//             $chemistIds = collect($values["chemist_id"])->only($keys)->filter(function ($val, $key) {
-//                 return $val != null;
-//             });
-//             $visitableRemarks = collect($values["remark_visitables"])->only($keys);
-//             $medicines = collect($values["medicine_id"])->only($keys);
-//             $locations = array();
-//             $visitables = array();
-//             $chemists = array();
+        // $report = $this->storeReportModel($values, $report); // TODO bring the function here.
+        // if (($values['type_id'] != 3) && ($values['type_id'] != 10) && ($values['type_id'] != 8) && ($values['type_id'] != 9)) {
+        // // TODO Remove Condition
+        // } else if ($values['type_id'] == 3) {
+        // // TODO remove condition
+        // } else if ($values['type_id'] == 8) {
+        // // TODO remove condition.
+        // } else if ($values['type_id'] == 10) {
+        // $visits = collect($values["visit_id"])->filter(function ($val, $key) {
+        // return intval($val) > 1;
+        // });
+        // $keys = $visits->keys()->toArray();
+        // $visitableIds = collect($values["visitable_id"])->only($keys)->filter(function ($val, $key) {
+        // return $val != null;
+        // });
+        // $chemistIds = collect($values["chemist_id"])->only($keys)->filter(function ($val, $key) {
+        // return $val != null;
+        // });
+        // $visitableRemarks = collect($values["remark_visitables"])->only($keys);
+        // $medicines = collect($values["medicine_id"])->only($keys);
+        // $locations = array();
+        // $visitables = array();
+        // $chemists = array();
 
-//             foreach ($visitableIds as $key => $visitableId) {
-//                 $arr = explode("_", $visitableId);
-//                 // $locations[$key] = Location::find($arr[0]);
-//                 // $visitables[$key] = Visitable::find($arr[1]);
+        // foreach ($visitableIds as $key => $visitableId) {
+        // $arr = explode("_", $visitableId);
+        // // $locations[$key] = Location::find($arr[0]);
+        // // $visitables[$key] = Visitable::find($arr[1]);
 
-//                 // $visitables[$arr[0]][] = $arr[1];
-//                 $locations[$key] = $arr[0];
-//                 $visitables[$key] = $arr[1];
-//             }
-//             foreach ($chemistIds as $key => $chemistId) {
-//                 $arr = explode("_", $chemistId);
-//                 // $locations[$key] = Location::find($arr[0]);
-//                 // $chemists[$key] = Chemist::find($arr[1]);
-//                 // $chemists[$arr[0]][] = $arr[1];
+        // // $visitables[$arr[0]][] = $arr[1];
+        // $locations[$key] = $arr[0];
+        // $visitables[$key] = $arr[1];
+        // }
+        // foreach ($chemistIds as $key => $chemistId) {
+        // $arr = explode("_", $chemistId);
+        // // $locations[$key] = Location::find($arr[0]);
+        // // $chemists[$key] = Chemist::find($arr[1]);
+        // // $chemists[$arr[0]][] = $arr[1];
 
-//                 $locations[$key] = $arr[0];
-//                 $chemists[$key] = $arr[1];
-//             }
+        // $locations[$key] = $arr[0];
+        // $chemists[$key] = $arr[1];
+        // }
 
-//             $uniqueLocations = collect($locations)->unique();
-//             // dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
-//             // $locationReports = $report->locationReports;
-//             $count = ($uniqueLocations->count() > $report->locationReports->count()) ? ($uniqueLocations->count()) : ($report->locationReports->count());
-//             for (; $count >= 0; $count --) {
-//                 if (empty($uniqueLocations[$count]) && isset($report->locationReports[$count])) {
-//                     $report->locationReports[$count]->delete();
-//                 } else if (empty($report->locationReports[$count]) && isset($uniqueLocations[$count])) {
-//                     $keys = collect($locations)->filter(function ($val, $k) {
-//                         return $val == $uniqueLocations[$count];
-//                     })->keys();
-//                     $this->storeLocationReportVisitable();
-//                 }
-//             }
-            // if ($count== 0) {
-            // $locationReport = new LocationReport();
-            // $this->storeLocationReport($locationReport, $report, $arr[0]);
-            // } else {
+        // $uniqueLocations = collect($locations)->unique();
+        // // dd($keys, $locations, $visitables, $chemists, $visitableRemarks, $medicines);
+        // // $locationReports = $report->locationReports;
+        // $count = ($uniqueLocations->count() > $report->locationReports->count()) ? ($uniqueLocations->count()) : ($report->locationReports->count());
+        // for (; $count >= 0; $count --) {
+        // if (empty($uniqueLocations[$count]) && isset($report->locationReports[$count])) {
+        // $report->locationReports[$count]->delete();
+        // } else if (empty($report->locationReports[$count]) && isset($uniqueLocations[$count])) {
+        // $keys = collect($locations)->filter(function ($val, $k) {
+        // return $val == $uniqueLocations[$count];
+        // })->keys();
+        // $this->storeLocationReportVisitable();
+        // }
+        // }
+        // if ($count== 0) {
+        // $locationReport = new LocationReport();
+        // $this->storeLocationReport($locationReport, $report, $arr[0]);
+        // } else {
 
-            // foreach ($locationReports as $i => $locationReport) {
-            // if ($i != 0) {
-            // $locationReport->delete();
-            // } else {
-            // $locationReport->deleteTransits();
-            // $locationReport->deleteVisitables();
-            // $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
-            // }
-            // }
-            // }
+        // foreach ($locationReports as $i => $locationReport) {
+        // if ($i != 0) {
+        // $locationReport->delete();
+        // } else {
+        // $locationReport->deleteTransits();
+        // $locationReport->deleteVisitables();
+        // $this->storeLocationReport($locationReport, $report, $valueslocation_id["location_id"]);
+        // }
+        // }
+        // }
 
-            // $count = ($locationIds->count() > $plan->locationPlans->count())?($locationIds->count()-1):($plan->locationPlans->count()-1);
-            // // dd($locationIds, $chemistIds, $visiableIds, $count,$plan->locationPlans->count());
-            // for(;$count>=0;$count--){
-            // if(empty($locationIds[$count]) && isset($plan->locationPlans[$count])){
-            // $plan->locationPlans[$count]->delete();
-            // }else if(empty($plan->locationPlans[$count]) && isset($locationIds[$count])){
-            // $this->storeLocationPlanWithVisitables(new LocationPlan(), $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
-            // }else{
-            // $locationPlan = $plan->locationPlans[$count];
-            // $locationPlan->deleteTransits();
-            // $locationPlan->deleteVisitables();
-            // $this->storeLocationPlanWithVisitables($locationPlan, $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
-            // }
-            // }
-//         }
+        // $count = ($locationIds->count() > $plan->locationPlans->count())?($locationIds->count()-1):($plan->locationPlans->count()-1);
+        // // dd($locationIds, $chemistIds, $visiableIds, $count,$plan->locationPlans->count());
+        // for(;$count>=0;$count--){
+        // if(empty($locationIds[$count]) && isset($plan->locationPlans[$count])){
+        // $plan->locationPlans[$count]->delete();
+        // }else if(empty($plan->locationPlans[$count]) && isset($locationIds[$count])){
+        // $this->storeLocationPlanWithVisitables(new LocationPlan(), $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
+        // }else{
+        // $locationPlan = $plan->locationPlans[$count];
+        // $locationPlan->deleteTransits();
+        // $locationPlan->deleteVisitables();
+        // $this->storeLocationPlanWithVisitables($locationPlan, $plan, $locationIds[$count], isset($visiableIds[$locationIds[$count]])?$visiableIds[$locationIds[$count]]:[], isset($chemistIds[$locationIds[$count]])?$chemistIds[$locationIds[$count]]:[]);
+        // }
+        // }
+        // }
         $returnValue = new \stdClass();
         $returnValue->report = $report;
         $returnValue->values = $values;
@@ -599,7 +599,7 @@ class ReportController extends Controller
         }
 
         $retVal = $this->StoreCommonReportData($request, $report, $rules);
-//         $report = $retVal->report;
+        // $report = $retVal->report;
         $values = $retVal->values;
         $visitables = array();
         foreach ($values["visit_id"] as $i => $visit) {
@@ -619,23 +619,35 @@ class ReportController extends Controller
                 }
                 if ($locationId > 0) {
                     $visitables[$locationId][$count]["remarks"] = $values["remark_visitables"][$i];
-                    $visitables[$locationId][$count]["medicines"] = collect($values["medicine_id"][$i])->filter(function($value, $key){
+                    $visitables[$locationId][$count]["medicines"] = collect($values["medicine_id"][$i])->filter(function ($value, $key) {
                         return $value != null;
                     })->all();
-                    $visitables[$locationId][$count]["employees"] = collect($values["employee_id"][$i])->filter(function($value, $key){
-                        return $value != null;
-                    })->all();
+                    if (isset($values["employee_id"][$i])) {
+                        $visitables[$locationId][$count]["employees"] = collect($values["employee_id"][$i])->filter(function ($value, $key) {
+                            return $value != null;
+                        })->all();
+                    }
                 }
             }
         }
-        
-        if(isset($request->lat)){
-            $values["geo_location"]["lat"]= $request->lat;
+
+        if (isset($request->lat)) {
+            $values["geo_location"]["lat"] = $request->lat;
             $values["geo_location"]["long"] = $request->long;
         }
         
-//         TODO
+        $locationIds = collect($visitables)->keys();
+        $reportLocationIds = $report->locationReports->pluck("Location")->flatten()->pluck("id");
         
+        dd($locationIds, $reportLocationIds);
+
+        if (isset($values["geo_location"])) {
+            // TODO when location is present
+        } else {
+            
+        }
+        // TODO
+
         dd($visitables);
 
         $msg = 'Great! Report Successfully Stored ';
