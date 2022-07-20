@@ -12,6 +12,7 @@
         <link rel="stylesheet" href="css/style.css">
         <link rel="stylesheet" href="css/table.css">
         <link rel="stylesheet" href="css/media450.css">
+        <link rel="stylesheet" href="css/media850.css">
         <link rel="stylesheet" href="css/status.css">
         <link rel="stylesheet" href="css/loader.css">
     </head>
