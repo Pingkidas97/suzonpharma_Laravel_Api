@@ -673,7 +673,7 @@ class ReportController extends Controller
         // $reportLocationIds = $report->locationReports;
 
         // dd($locationIds, $reportLocationIds);
-        dd($visitables, $locationIds);
+//         dd($visitables, $locationIds);
         
         if (isset($values["geo_location"])) {
             $this->storeLocationReports($report, $locationIds, $visitables, $values["geo_location"]);
