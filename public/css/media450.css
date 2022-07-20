@@ -140,7 +140,7 @@
     }
 
     .left_section{
-        margin:50px 20px;
+        margin:50px auto;
     }
     #calenderTable td,th {
         cursor: pointer;

@@ -1,0 +1,75 @@
+@media screen and (max-width: 950px){
+    #calenderTable td, #calenderTable .calenderevent {
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+    }
+
+    .table thead {
+        display: none;
+    }
+    .table tbody td:first-child {
+        display: none;
+    }
+    .table tbody tr {
+        display: table;
+        width: 100%;
+        text-align: left;
+        margin: 2px;
+    }
+    .table tbody td {
+        padding: 2px 0 4px 20px;
+        display: table-row;
+    }
+    .table tbody td:nth-child(2) {
+        padding-top: 10px;
+    }
+    #calenderTable {
+        max-width: fit-content;
+    }
+    /* .responsive_pegination {
+        padding: 5px;
+        background: #f2f2f2;
+        color: #1d2c59;
+        margin: 10px;
+        text-align: center;
+        font-size: .8em;
+        border-radius: .25rem;
+        font-weight: 800;
+        cursor: default;
+        display: inline;
+    }
+    .pagination_button {
+        display: none;
+    }
+    .formDiv.grid {
+        display: block;
+    }
+    .formDiv {
+        margin-top: 3.8em;
+    }
+
+    .listheadinglist {
+        font-weight: bold;
+    } */
+    #EmployeeLocationTableId td {
+        display: table-row;
+    }
+    .tableSearchArea.gridreport {
+        display: block;
+        /* padding: 3px; */
+        font-size: 0.8em;
+    }
+    .tableSearchArea.gridreport {
+        display: block;
+        font-size: 0.8em;
+      }
+      .tableSelectHeading.grid {
+        display: block;
+        padding: 2px;
+      }
+      .tableSelectHeading.grid>* {
+        display: inline-block;
+        width: 50%;
+      }
+}
