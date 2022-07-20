@@ -1,4 +1,10 @@
 @media screen and (max-width: 950px){
+    .sidebar{
+        width: 22vw;
+    }
+    #mainSection{
+        width: 78vw;
+    }
     #calenderTable td, #calenderTable .calenderevent {
         width: 30px;
         height: 30px;
@@ -41,6 +47,11 @@
     }
     .pagination_button {
         display: none;
+    }
+    .responsive_table_heading {
+        display: table-cell;
+        width: 40%;
+        padding: 3px 10px;
     }
     /* .formDiv.grid {
         display: block;
