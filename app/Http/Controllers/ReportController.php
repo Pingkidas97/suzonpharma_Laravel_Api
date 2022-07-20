@@ -694,7 +694,7 @@ class ReportController extends Controller
         ], 201);
     }
 
-    private function storeLocationReports(Report $report, array $locationIds, array $visitables, array $geoLocation = null)
+    private function storeLocationReports(Report $report, int $locationIds, array $visitables, array $geoLocation = null)
     {
         foreach ($locationIds as $locationId) {
             $locationReport = $report->locationReports->filter(function ($item, $key) use ($locationId) {
