@@ -20,7 +20,7 @@
         display: table-column;
     }
     #tableSearchBox {
-        width: calc(100vw - 4em);
+        width: calc(100vw - 20em);
     }
     .table thead {
         display: none;
