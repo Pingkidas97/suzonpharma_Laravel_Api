@@ -402,7 +402,8 @@ function fieldDetailsContent(mainContent) {
 						break;
 					case "allDoctor":
 						for (let index = 0; index < element.count; index++) {
-							div.appendChild(createFieldSet({ tag: "select", value: '', id: "visitable_id", name: "visitable_id", innerText: "Doctor", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+                            var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[index].visitables[0].id : '');
+							div.appendChild(createFieldSet({ tag: "select", value: value, id: "visitable_id", name: "visitable_id", innerText: "Doctor", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						break;
 					default:
