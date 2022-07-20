@@ -263,7 +263,7 @@ class ReportController extends Controller
         $values = $request->validate($rules);
         $this->checkForSubmitPermissionReport($values);
         $this->checkForDoubleReport($values, $report);
-        // $report = $this->storeReportModel($values, $report); // TODO bring the function here.
+//         $report = $this->storeReportModel($values, $report); // TODO bring the function here.
         // if (($values['type_id'] != 3) && ($values['type_id'] != 10) && ($values['type_id'] != 8) && ($values['type_id'] != 9)) {
         // // TODO Remove Condition
         // } else if ($values['type_id'] == 3) {
@@ -357,18 +357,29 @@ class ReportController extends Controller
         return $returnValue;
     }
 
-    private function storeLocationReportWithVisitable(LocationReport $locationReport, Report $report, int $locationId, array $visitableIds, array $chemistIds, array $medicineIds, array $remarks)
+    private function storeLocationReportWithVisitable(LocationReport $locationReport, Report $report, int $locationId, array $visitables)
     {
         $this->storeLocationReport($locationReport, $report, $locationId);
-        foreach ($visitableIds as $visitableId) {
-            $this->storeLocationReportVisitable($locationReport, Visitable::find($visitableId));
+        foreach ($visitables[$locationId] as $visitable){
+            $visitableModel = null;
+            if($visitable["visitable"] == null && $visitable["chemist"] != null){
+                $visitableModel = Chemist::find($visitable["chemist"]);
+            }elseif ($visitable["chemist"] == null && $visitable["visitable"] != null){
+                $visitableModel = Visitable::find($visitable["visitable"]);
+            }else {
+                continue;
+            }
+            $this->storeLocationNewReportVisitable($locationReport, $visitableModel, $remarks);
         }
-        foreach ($chemistIds as $chemistId) {
-            $this->storeLocationReportVisitable($locationReport, Chemist::find($chemistId));
-        }
+//         foreach ($visitableIds as $visitableId) {
+//             $this->storeLocationReportVisitable($locationReport, Visitable::find($visitableId));
+//         }
+//         foreach ($chemistIds as $chemistId) {
+//             $this->storeLocationReportVisitable($locationReport, Chemist::find($chemistId));
+//         }
     }
 
-    private function storeLocationReportVisitable(LocationReport $locationReport, Model $visitable, string $remarks
+    private function storeLocationNewReportVisitable(LocationReport $locationReport, Model $visitable, string $remarks
     /*, array $medicines*/)
     {
         $locationReportVisitable = new LocationReportVisitable();
@@ -599,7 +610,7 @@ class ReportController extends Controller
         }
 
         $retVal = $this->StoreCommonReportData($request, $report, $rules);
-        // $report = $retVal->report;
+        $report = $retVal->report;
         $values = $retVal->values;
         $visitables = array();
         foreach ($values["visit_id"] as $i => $visit) {
@@ -637,18 +648,29 @@ class ReportController extends Controller
         }
         
         $locationIds = collect($visitables)->keys();
-        $reportLocationIds = $report->locationReports->pluck("Location")->flatten()->pluck("id");
+        $reportLocationIds = $report->locationReports;
         
-        dd($locationIds, $reportLocationIds);
+//         dd($locationIds, $reportLocationIds);
 
-        if (isset($values["geo_location"])) {
-            // TODO when location is present
-        } else {
-            
-        }
+//         if (isset($values["geo_location"])) {
+//             // TODO when location is present
+//         } else {
+//                 foreach ($report->locationReports as $locationReport){
+//                     if(!in_array($locationReport->Location->id, $locationIds)){
+//                          $locationReport->delete();
+//                     }
+//                 }
+//                 foreach ($locationIds as $locationId){
+//                     if(!in_array($locationId, $report->locationReports->pluck("Location")->flatten()->pluck("id")->all())){
+//                         $this->storeLocationReportWithVisitable(new LocationReport(), $report, $locationId, $visitables);
+//                     }else{
+//                         //TODO update the existing locationReport with visitables
+//                     }
+//                 }
+//         }
         // TODO
 
-        dd($visitables);
+//         dd($visitables);
 
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
