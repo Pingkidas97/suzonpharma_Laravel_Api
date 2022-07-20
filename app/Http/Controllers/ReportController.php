@@ -357,7 +357,7 @@ class ReportController extends Controller
         return $returnValue;
     }
 
-    private function storeLocationReportWithVisitable(LocationReport $locationReport, Report $report, int $locationId, array $visitables, array $geoLocation)
+    private function storeLocationReportWithVisitable(LocationReport $locationReport, Report $report, int $locationId, array $visitables, $geoLocation)
     {
         $this->storeLocationReport($locationReport, $report, $locationId);
         foreach ($locationReport->locationReportVisitables as $locationReportVisitable) {
@@ -394,7 +394,7 @@ class ReportController extends Controller
         // }
     }
 
-    private function storeLocationReportVisitable(LocationReport $locationReport, LocationReportVisitable $locationReportVisitable, Model $visitable, array $visitableDetails, array $geoLocation)
+    private function storeLocationReportVisitable(LocationReport $locationReport, LocationReportVisitable $locationReportVisitable, Model $visitable, array $visitableDetails, $geoLocation)
     {
         // $locationReportVisitable = new LocationReportVisitable();
         $locationReportVisitable->LocationReports()->associate($locationReport);
