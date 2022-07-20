@@ -24,6 +24,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Medicine;
 use Illuminate\Support\Collection;
+
 class ReportController extends Controller
 {
 
@@ -356,15 +357,15 @@ class ReportController extends Controller
         return $returnValue;
     }
 
-    private function storeLocationReportWithVisitable(LocationReport $locationReport, Report $report, int $locationId, array $visitables)
+    private function storeLocationReportWithVisitable(LocationReport $locationReport, Report $report, int $locationId, array $visitables, array $geoLocation)
     {
         $this->storeLocationReport($locationReport, $report, $locationId);
-        foreach($locationReport->locationReportVisitables as $locationReportVisitable){
+        foreach ($locationReport->locationReportVisitables as $locationReportVisitable) {
             $reportVisitable = $locationReportVisitable->visitable;
-            if(get_class($reportVisitable) == Chemist::class && !collect($visitables)->contains("chemist", $reportVisitable->id)){
+            if (get_class($reportVisitable) == Chemist::class && ! collect($visitables)->contains("chemist", $reportVisitable->id)) {
                 $locationReportVisitable->delete();
             }
-            if(get_class($reportVisitable) == Visitable::class && !collect($visitables)->contains("visitable", $reportVisitable->id)){
+            if (get_class($reportVisitable) == Visitable::class && ! collect($visitables)->contains("visitable", $reportVisitable->id)) {
                 $locationReportVisitable->delete();
             }
         }
@@ -377,13 +378,13 @@ class ReportController extends Controller
             } else {
                 continue;
             }
-            $locationReportVisitable = $locationReport->locationReportVisitables->filter(function($item, $key) use ($visitableModel){
-                return $item == $visitableModel;
+            $locationReportVisitable = $locationReport->locationReportVisitables->filter(function ($item, $key) use ($visitableModel) {
+                return $item->visitable == $visitableModel;
             })->first();
-            if($locationReportVisitable == null){
+            if ($locationReportVisitable == null) {
                 $locationReportVisitable = new LocationReportVisitable();
             }
-            $this->storeLocationNewReportVisitable($locationReport, $locationReportVisitable, $visitableModel, $visitable);
+            $this->storeLocationReportVisitable($locationReport, $locationReportVisitable, $visitableModel, $visitable, $geoLocation);
         }
         // foreach ($visitableIds as $visitableId) {
         // $this->storeLocationReportVisitable($locationReport, Visitable::find($visitableId));
@@ -393,13 +394,17 @@ class ReportController extends Controller
         // }
     }
 
-    private function storeLocationNewReportVisitable(LocationReport $locationReport, LocationReportVisitable $locationReportVisitable, Model $visitable, array $visitableDetails)
+    private function storeLocationReportVisitable(LocationReport $locationReport, LocationReportVisitable $locationReportVisitable, Model $visitable, array $visitableDetails, array $geoLocation)
     {
-//         $locationReportVisitable = new LocationReportVisitable();
+        // $locationReportVisitable = new LocationReportVisitable();
         $locationReportVisitable->LocationReports()->associate($locationReport);
         $locationReportVisitable->visitable()->associate($visitable);
         $locationReportVisitable->medicines()->sync($visitableDetails["medicines"]);
         $locationReportVisitable->visitWith()->sync($visitableDetails["employees"]);
+        if ($geoLocation != null) {
+            $locationReportVisitable->lat = $geoLocation["lat"];
+            $locationReportVisitable->long = $geoLocation["long"];
+        }
         $locationReportVisitable->remarks = $visitableDetails["remarks"];
         $locationReportVisitable->save();
     }
@@ -665,28 +670,19 @@ class ReportController extends Controller
         }
 
         $locationIds = collect($visitables)->keys();
-        $reportLocationIds = $report->locationReports;
+        // $reportLocationIds = $report->locationReports;
 
         // dd($locationIds, $reportLocationIds);
 
         if (isset($values["geo_location"])) {
-        // TODO when location is present
+            $this->storeLocationReports($report, $locationIds, $visitables, $values["geo_location"]);
         } else {
-            foreach ($report->locationReports as $locationReport){
-                if(!in_array($locationReport->Location->id, $locationIds)){
+            foreach ($report->locationReports as $locationReport) {
+                if (! in_array($locationReport->Location->id, $locationIds)) {
                     $locationReport->delete();
                 }
             }
-            foreach ($locationIds as $locationId) {
-                if (! in_array($locationId, $report->locationReports->pluck("Location")
-                    ->flatten()
-                    ->pluck("id")
-                    ->all())) {
-                    $this->storeLocationReportWithVisitable(new LocationReport(), $report, $locationId, $visitables[$locationId]);
-                } else {
-                    // TODO update the existing locationReport with visitables
-                }
-            }
+            $this->storeLocationReports($report, $locationIds, $visitables);
         }
         // TODO
 
@@ -696,6 +692,19 @@ class ReportController extends Controller
         return response()->json([
             'message' => $msg
         ], 201);
+    }
+
+    private function storeLocationReports(Report $report, array $locationIds, array $visitables, array $geoLocation = null)
+    {
+        foreach ($locationIds as $locationId) {
+            $locationReport = $report->locationReports->filter(function ($item, $key) use ($locationId) {
+                return $item->Location->id == $locationId;
+            })->first();
+            if ($locationReport == null) {
+                $locationReport = new LocationReport();
+            }
+            $this->storeLocationReportWithVisitable(new LocationReport(), $report, $locationId, $visitables[$locationId], $geoLocation);
+        }
     }
 
     /**
