@@ -371,11 +371,11 @@ class ReportController extends Controller
         }
         foreach ($visitables as $visitable) {
             $visitableModel = null;
-            dd($visitables,isset($visitable["visitable"]) && ! isset($visitable["chemist"]),isset($visitable["chemist"]) && ! isset($visitable["visitable"]));
+//             dd($visitables,isset($visitable["visitable"]) && ! isset($visitable["chemist"]),isset($visitable["chemist"]) && ! isset($visitable["visitable"]));
             if (isset($visitable["visitable"]) && ! isset($visitable["chemist"])) {
-                $visitableModel = Chemist::find($visitable["visitable"]);
+                $visitableModel = Visitable::find($visitable["visitable"]);
             } elseif (isset($visitable["chemist"]) && ! isset($visitable["visitable"])) {
-                $visitableModel = Visitable::find($visitable["chemist"]);
+                $visitableModel = Chemist::find($visitable["chemist"]);
             } else {
                 continue;
             }
