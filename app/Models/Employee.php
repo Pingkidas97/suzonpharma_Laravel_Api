@@ -112,7 +112,7 @@ class Employee extends Model
     public function getAllSeniorAndJunior(): array
     {
         $returnArray = collect();
-        dd($this->getManagers(), $this->subordinates);
+        dd($this->getManagers(), $this->subordinates, $this->manager);
         foreach($this->getManagers() as $emp){
             $returnArray = $returnArray->concat([$this->getEmployeeDetails($emp)]);
         }
@@ -153,9 +153,9 @@ class Employee extends Model
 
     public function getAllManagers(): Collection
     {
-        $manegers = User::all();
-        $manegers = $manegers->concat($this->getManagers());
-        return $manegers;
+        $managers = User::all();
+        $managers = $managers->concat($this->getManagers());
+        return $managers;
     }
     
     public function getAllLocations(): Collection
