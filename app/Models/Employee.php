@@ -148,7 +148,7 @@ class Employee extends Model
         if ($this->manager == null) {
             return collect();
         }
-        return $this->manager->getManagers()->concat($this->manager);
+        return $this->manager->getManagers()->concat([$this->manager]);
     }
 
     public function getAllManagers(): Collection
