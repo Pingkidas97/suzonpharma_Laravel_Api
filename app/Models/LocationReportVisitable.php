@@ -30,7 +30,7 @@ class LocationReportVisitable extends Model
     }
     
     public function medicines() {
-        return $this->belongsToMany(Medicine::class, "visitable_medicines", "medicine_id","location_report_visitables_id");
+        return $this->belongsToMany(Medicine::class, "visitable_medicines","location_report_visitables_id", "medicine_id");
     }
     
     public function visitWith() {
