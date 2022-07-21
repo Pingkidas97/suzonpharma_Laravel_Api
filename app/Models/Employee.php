@@ -112,6 +112,7 @@ class Employee extends Model
     public function getAllSeniorAndJunior(): array
     {
         $returnArray = collect();
+        dd($this->getManagers(), $this->subordinates);
         foreach($this->getManagers() as $emp){
             $returnArray = $returnArray->concat([$this->getEmployeeDetails($emp)]);
         }
