@@ -401,14 +401,14 @@ class ReportController extends Controller
         // $locationReportVisitable = new LocationReportVisitable();
         $locationReportVisitable->LocationReports()->associate($locationReport);
         $locationReportVisitable->visitable()->associate($visitable);
-        $locationReportVisitable->medicines()->sync($visitableDetails["medicines"]);
-        $locationReportVisitable->visitWith()->sync($visitableDetails["employees"]);
         if ($geoLocation != null) {
             $locationReportVisitable->lat = $geoLocation["lat"];
             $locationReportVisitable->long = $geoLocation["long"];
         }
         $locationReportVisitable->remarks = $visitableDetails["remarks"];
         $locationReportVisitable->save();
+        $locationReportVisitable->medicines()->sync($visitableDetails["medicines"]);
+        $locationReportVisitable->visitWith()->sync($visitableDetails["employees"]);
     }
 
     public function StoreReportAdminData(Request $request, Report $report)
