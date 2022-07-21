@@ -369,6 +369,7 @@ class ReportController extends Controller
                 $locationReportVisitable->delete();
             }
         }
+        dd($visitables);
         foreach ($visitables as $visitable) {
             $visitableModel = null;
             if (isset($visitable["visitable"]) && ! isset($visitable["chemist"])) {
