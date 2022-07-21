@@ -397,7 +397,7 @@ class ReportController extends Controller
 
     private function storeLocationReportVisitable(LocationReport $locationReport, LocationReportVisitable $locationReportVisitable, Model $visitable, array $visitableDetails, $geoLocation)
     {
-        dd($visitableDetails);
+//         dd($visitableDetails);
         // $locationReportVisitable = new LocationReportVisitable();
         $locationReportVisitable->LocationReports()->associate($locationReport);
         $locationReportVisitable->visitable()->associate($visitable);
