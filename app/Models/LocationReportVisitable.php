@@ -43,9 +43,7 @@ class LocationReportVisitable extends Model
         $visitable->class = get_class($this->visitable);
         $visitable->remarks = $this->remarks;
         $visitable->medicines = $this->medicines->pluck("id")->all();
-        if($this->visitWith->count() > 0){
-            $visitable->visited_with = $this->visitWith->pluck("id")->all();
-        }
+        $visitable->visited_with = $this->visitWith->pluck("id")->all();
         return $visitable;
     }
 }
