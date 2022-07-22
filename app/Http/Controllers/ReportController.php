@@ -114,13 +114,13 @@ class ReportController extends Controller
         }
         // $emps = collect();
         foreach ($employees as $employee) {
-            $employeeArray[$employee->id] = $employee->getRequiredDataForViewReport($url);
+            $employeeArr[$employee->id] = $employee->getRequiredDataForViewReport($url);
             // $emps = $emps->concat([
             // $emp->getRequiredData($editUrl, $statusUrl, $lastno)
             // ]);
         }
         // $employeeArray[$employee->id]
-        $employeesArray["employees"] = $employeeArray;
+        $employeesArray["employees"] = $employeeArr;
         // return response()->json(["employees"=>$employeeArray]);
         return $employeesArray;
     }
