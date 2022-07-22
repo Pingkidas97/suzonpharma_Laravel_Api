@@ -768,7 +768,7 @@ function createTableSelection(multilocation) {
 			for (const i in locObj.visitables) {
 				if (Object.hasOwnProperty.call(locObj.visitables, i)) {
 					const visitable = locObj.visitables[i];
-                    let visitable_id=visitable.visitable_id;
+                    let visitable_id=visitable.id;
                     value=locId + "_" + visitable_id;
                     var className='';
                     if(visitable.class.indexOf('Visitable')!=-1){
