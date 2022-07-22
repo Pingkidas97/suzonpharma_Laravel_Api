@@ -551,7 +551,7 @@ function fieldDetailsContentReport(mainContent) {
 						table.appendChild(createHtmlElement({ tag: "tfoot", style: "position: sticky;top: 0;" }));
 						tableSection.appendChild(table);
 						div.appendChild(tableSection);
-                        createTableSelection(multilocation, table);
+                        // createTableSelection(multilocation, table);
                         casefield='multilocation';
 						break;
 					case "adminHQ":
@@ -774,7 +774,7 @@ function checkCheked(multilocation,className,value) {
 	}
     return false;
 }
-function createTableSelection(multilocation, table) {
+function createTableSelection(multilocation) {
 	// let checked = false;
 	for (const key in multilocation) {
 		if (Object.hasOwnProperty.call(multilocation, key)) {
@@ -789,7 +789,7 @@ function createTableSelection(multilocation, table) {
                     if(visitable.class.indexOf('Visitable')!=-1){
                         className='visitable_id';
                     }
-                    let tr = table.querySelector("tr[data-name='"+className+"'][data-value='"+ value+"]");
+                    let tr = document.querySelector("tr[data-name='"+className+"'][data-value='"+ value+"]");
                     tr.style = 'display:table-row';
                     }
 					// return (locId + "_" + visitable.visitable_id == value && visitable.class.indexOf(className) != -1);
