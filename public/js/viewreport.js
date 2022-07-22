@@ -507,7 +507,7 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.doc.length > 0) {
 									for (const ii in locationData.doc) {
 										let doc = locationData.doc[ii];
-										var value = locationData['visitable_id'] + '_' + doc['visitable_id'];
+										var value = locationData['id'] + '_' + doc['id'];
 										var name = 'Doctor : ' + doc['name'] + ' - ' + locationData['name'];
                                         // if(mainContent.reports!=undefined && locationData['visitable_id']==multilocation.)
 										tr = CreateRow(value, name, mainContent.content, sr++, "visitable_id", false /* checkCheked(multilocation, "Visitable", value) */);
@@ -518,7 +518,7 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.cip.length > 0) {
 									for (const ii in locationData.cip) {
 										let cip = locationData.cip[ii];
-										var value = locationData['visitable_id'] + '_' + cip['visitable_id'];
+										var value = locationData['id'] + '_' + cip['id'];
 										var name = 'Cip : ' + cip['name'] + ' - ' + locationData['name'];
 										tr = CreateRow(value, name, mainContent.content, sr++, "visitable_id",false /* checkCheked(multilocation, "Visitable", value) */);
 										tbody.appendChild(tr);
@@ -529,7 +529,7 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.chemist.length > 0) {
 									for (const ii in locationData.chemist) {
 										let chemist = locationData.chemist[ii];
-										var value = locationData['visitable_id'] + '_' + chemist['visitable_id'];
+										var value = locationData['id'] + '_' + chemist['id'];
 										var name = 'Chemist : ' + chemist['name'] + ' - ' + locationData['name'];
 										tr = CreateRow(value, name, mainContent.content, sr++, "chemist_id",false /* checkCheked(multilocation, "Chemist", value) */);
 										tbody.appendChild(tr);
