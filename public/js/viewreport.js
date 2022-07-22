@@ -669,7 +669,7 @@ function fieldDetailsContentReport(mainContent) {
     //     }
 
     //     createTableSelection(multilocation);
-    }
+    // }
 	if (casefield == "allDoctorLocation") {
 		document.querySelector("#location_id").addEventListener('change', function(evt) {
 			CallForshowTable(evt.target.selectedOptions[0]);
