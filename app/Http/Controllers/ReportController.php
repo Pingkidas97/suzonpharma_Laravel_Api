@@ -590,7 +590,7 @@ class ReportController extends Controller
             $locationReport = $report->locationReports->filter(function ($item, $key) use ($locationId) {
                 return $item->Location->id == $locationId;
             })->first();
-            dd($locationReport);
+//             dd($locationReport);
             if ($locationReport == null) {
                 $locationReport = new LocationReport();
             }
