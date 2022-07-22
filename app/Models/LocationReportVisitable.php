@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -9,41 +8,50 @@ use stdClass;
 class LocationReportVisitable extends Model
 {
     use HasFactory;
-    public $timestamps=false;
+
+    public $timestamps = false;
+
     // protected function setKeysForSaveQuery($query)
     // {
-    //     $query
-    //         ->where("visitable_id", '=', $this->getAttribute("visitable_id"))
-    //         ->where("location_report_id", '=', $this->getAttribute("location_report_id"))
-    //         ->where("visitable_type", "=", $this->getAttribute("visitable_type"));
+    // $query
+    // ->where("visitable_id", '=', $this->getAttribute("visitable_id"))
+    // ->where("location_report_id", '=', $this->getAttribute("location_report_id"))
+    // ->where("visitable_type", "=", $this->getAttribute("visitable_type"));
 
-    //     return $query;
+    // return $query;
     // }
-
     public function LocationReports()
     {
         return $this->belongsTo(LocationReport::class, "location_report_id");
     }
+
     public function visitable()
     {
         return $this->morphTo();
     }
-    
-    public function medicines() {
-        return $this->belongsToMany(Medicine::class, "visitable_medicines","location_report_visitables_id", "medicine_id");
+
+    public function medicines()
+    {
+        return $this->belongsToMany(Medicine::class, "visitable_medicines", "location_report_visitables_id", "medicine_id");
     }
-    
-    public function visitWith() {
+
+    public function visitWith()
+    {
         return $this->belongsToMany(Employee::class, "visitable_with_employees", "employee_id", "location_report_visitables_id");
     }
-    
-    public function getRequiredData(){
+
+    public function getRequiredData()
+    {
         $visitable = new stdClass();
         $visitable->id = $this->visitable->id;
         $visitable->class = get_class($this->visitable);
         $visitable->remarks = $this->remarks;
         $visitable->medicines = $this->medicines->pluck("id")->all();
         $visitable->visited_with = $this->visitWith->pluck("id")->all();
+        $visitable->location = [
+            "lat" => $this->lat,
+            "long" => $this->long
+        ];
         return $visitable;
     }
 }
