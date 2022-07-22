@@ -774,7 +774,8 @@ function createTableSelection(multilocation) {
                     if(visitable.class.indexOf('Visitable')!=-1){
                         className='visitable_id';
                     }
-                    document.querySelectorAll("tr[data-name='visitable_id'][data-value='"+ value+"]").style = 'display:table-row';
+                    let tr = document.querySelectorAll("tr[data-name='"+className+"'][data-value='"+ value+"]");
+                    tr.style = 'display:table-row';
                     }
 					// return (locId + "_" + visitable.visitable_id == value && visitable.class.indexOf(className) != -1);
 					// break;
