@@ -222,7 +222,7 @@ function reportContent(mainContent) {
 	var tr = createTableHeader(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']);
 	thead.appendChild(tr);
 	calenderTable.appendChild(thead);
-	var tbody = createHtmlElement({ tag: "tbody", visitable_id: "calender" });
+	var tbody = createHtmlElement({ tag: "tbody", id: "calender" });
 	calenderTable.appendChild(tbody);
 
 
