@@ -532,13 +532,13 @@ class ReportController extends Controller
         foreach ($values["visit_id"] as $i => $visit) {
             $locationId = - 1;
             if ($visit == 2) {
-                if ($values["visitable_id"][$i] !== null) {
+                if (isset($values["visitable_id"]) && $values["visitable_id"][$i] !== null) {
                     $ids = explode("_", $values["visitable_id"][$i]);
                     $locationId = $ids[0];
                     $count = isset($visitables[$locationId]) ? count($visitables[$locationId]) : 0;
                     $visitables[$locationId][$count]["visitable"] = $ids[1];
                 }
-                if ($values["chemist_id"][$i] !== null) {
+                if (isset($values["chemist_id"]) && $values["chemist_id"][$i] !== null) {
                     $ids = explode("_", $values["chemist_id"][$i]);
                     $locationId = $ids[0];
                     $count = isset($visitables[$locationId]) ? count($visitables[$locationId]) : 0;
@@ -665,7 +665,7 @@ class ReportController extends Controller
     private function getReportValidationRule(array $rules): array
     {
         $rules['type_id'] = 'required';
-        $rules['duration'] = 'required';
+        $rules['duration'] = 'required|in:1,2';
         $rules['report_date'] = 'required';
         $rules["remarks"] = "required";
         return $rules;
