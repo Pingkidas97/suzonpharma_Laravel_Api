@@ -552,7 +552,7 @@ function fieldDetailsContentReport(mainContent) {
 						tableSection.appendChild(table);
 						div.appendChild(tableSection);
                         // createTableSelection(multilocation, table);
-                        casefield='multilocation';
+                        casefield="multilocation";
 						break;
 					case "adminHQ":
 						for (let index = 0; index < element.count; index++) {
@@ -656,7 +656,7 @@ function fieldDetailsContentReport(mainContent) {
 	document.getElementById('FieldDetails').innerHTML = '';
 
 	document.getElementById('FieldDetails').appendChild(div);
-    if(casefield =='multilocation')
+    if(casefield =="multilocation")
     {
         let multilocation = '';
         if(mainContent.plans!=undefined)
