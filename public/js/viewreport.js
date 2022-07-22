@@ -250,7 +250,7 @@ function showReportFormData(mainContent) {
 	header.appendChild(img);
 	div.appendChild(header);
 
-	var fieldDetails = createHtmlElement({ tag: "div", visitable_id: 'FieldDetails', style: "grid-column: 1 / 3;" });
+	var fieldDetails = createHtmlElement({ tag: "div", id: 'FieldDetails', style: "grid-column: 1 / 3;" });
 	if (mainContent.adminHQ != undefined) {
 		fieldDetails.appendChild(createFieldSet({ tag: "select", value: '', visitable_id: "location_id", name: "location_id", innerText: "Location", list: [mainContent.adminHQ] , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 
