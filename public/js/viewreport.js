@@ -765,8 +765,8 @@ function createTableSelection(multilocation) {
 			// }
 		}
 	}
-	return false;
-}
+// 	return false;
+// }
 function findDistance()
 {
     locationData=document.querySelectorAll(".distancefind");
