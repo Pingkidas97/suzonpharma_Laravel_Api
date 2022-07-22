@@ -27,7 +27,7 @@ function showReportTable(mainContent) {
 	for (const key in employee) {
 		if (key != "selected") {
 			let optionData = { tag: "option", value: key, innerText: employee[key].name };
-			if (employee.selected != null && key == employee.selected.id) {
+			if (employee.selected != null && key == employee.selected.visitable_id) {
 				optionData.selected = "selected";
 			}
 			var option = createHtmlElement(optionData);
@@ -102,7 +102,7 @@ function showReportTable(mainContent) {
 	document.querySelector("#mainSection").appendChild(div);
 	var table = createHtmlElement({
 		tag: "table",
-		id: "ViewReportTable",
+		visitable_id: "ViewReportTable",
 		className: 'table',
 	});
 	var thead = createHtmlElement({ tag: "thead" });
@@ -233,18 +233,18 @@ function reportContent(mainContent) {
 
 }
 function showReportFormData(mainContent) {
-	var form = createHtmlElement({ tag: "form", id: "reportForm", className: 'formDiv grid', style: 'text-align:center;' });
+	var form = createHtmlElement({ tag: "form", visitable_id: "reportForm", className: 'formDiv grid', style: 'text-align:center;' });
 	form.appendChild(createHtmlElement({ tag: "label", innerText: 'Date : ' + ((mainContent.plans != undefined) ? mainContent.plans.showdate : (mainContent.reports != undefined) ? mainContent.reports.showdate : mainContent.showdate), style: 'grid-column: 1 / 3;' }));
-	form.appendChild(createHtmlElement({ tag: "input", value: ((mainContent.plans != undefined) ? mainContent.plans.date : (mainContent.reports != undefined) ? mainContent.reports.date : mainContent.date), id: "report_date", name: "report_date", type: "hidden", disabled: (mainContent.view=='admin')? 'true' :'false' }));
+	form.appendChild(createHtmlElement({ tag: "input", value: ((mainContent.plans != undefined) ? mainContent.plans.date : (mainContent.reports != undefined) ? mainContent.reports.date : mainContent.date), visitable_id: "report_date", name: "report_date", type: "hidden", disabled: (mainContent.view=='admin')? 'true' :'false' }));
 	form.appendChild(createHtmlElement({ tag: "input", disabled: '', name: "checked", type: "hidden" , disabled: (mainContent.view=='admin')? 'true' :'false' }));
-	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.field : (mainContent.reports != undefined) ? mainContent.reports.field : ''), id: "type", name: "type_id", innerText: "Work Type", list: mainContent.works, disabled: (mainContent.view=='admin')? 'true' :'false' }));
-	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.duration : (mainContent.reports != undefined) ? mainContent.reports.duration : ''), id: "duration", name: "duration", innerText: "Duration", list: mainContent.durations , disabled: (mainContent.view=='admin')? 'true' :'false' }));
+	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.field : (mainContent.reports != undefined) ? mainContent.reports.field : ''), visitable_id: "type", name: "type_id", innerText: "Work Type", list: mainContent.works, disabled: (mainContent.view=='admin')? 'true' :'false' }));
+	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.duration : (mainContent.reports != undefined) ? mainContent.reports.duration : ''), visitable_id: "duration", name: "duration", innerText: "Duration", list: mainContent.durations , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 
 
-	var div = createHtmlElement({ tag: "div", id: 'PopUpForm' });
+	var div = createHtmlElement({ tag: "div", visitable_id: 'PopUpForm' });
 
-	var header = createHtmlElement({ tag: "header", id: "FormHeader", className: "grid" });
-	var img = createHtmlElement({ tag: "img", src: 'image/close.svg', id: 'PopUpClose' });
+	var header = createHtmlElement({ tag: "header", visitable_id: "FormHeader", className: "grid" });
+	var img = createHtmlElement({ tag: "img", src: 'image/close.svg', visitable_id: 'PopUpClose' });
 	var header1 = createHtmlElement({ tag: "h3", innerText: ((mainContent.reports == undefined) ? "Add New Report Details" : 'Edit Report Details') });
 	header.appendChild(header1);
 	header.appendChild(img);
@@ -252,7 +252,7 @@ function showReportFormData(mainContent) {
 
 	var fieldDetails = createHtmlElement({ tag: "div", id: 'FieldDetails', style: "grid-column: 1 / 3;" });
 	if (mainContent.adminHQ != undefined) {
-		fieldDetails.appendChild(createFieldSet({ tag: "select", value: '', id: "location_id", name: "location_id", innerText: "Location", list: [mainContent.adminHQ] , disabled: (mainContent.view=='admin')? 'true' :'false' }));
+		fieldDetails.appendChild(createFieldSet({ tag: "select", value: '', visitable_id: "location_id", name: "location_id", innerText: "Location", list: [mainContent.adminHQ] , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 
 	}
 	form.appendChild(fieldDetails);
@@ -276,13 +276,13 @@ function showReportFormData(mainContent) {
             if(mainContent.reports.status==1)
             {
                 var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
-                    divInner.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+                    divInner.appendChild(createFieldSet({ tag: "input", value: 'Approved', visitable_id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false'}));
                 form.appendChild(divInner);
             }
             if(mainContent.reports.status==0)
             {
                 var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
-                    divInner.appendChild(createFieldSet({ tag: "input", value: 'Rejected', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+                    divInner.appendChild(createFieldSet({ tag: "input", value: 'Rejected', visitable_id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='admin')? 'true' :'false'}));
                 form.appendChild(divInner);
             }
         }else{
@@ -407,9 +407,9 @@ function fieldDetailsContentReport(mainContent) {
 								let locationLi = createHtmlElement({ tag: "li", className: "locationLi list", style: "background-color:#e6e0e0;" });
 								let gridDiv = createHtmlElement({ tag: "div", className: "grid" });
 								var firstdiv = createHtmlElement({ tag: "div", });
-								var checkbox = createHtmlElement({ tag: "input", value: locationData['id'], name: "location_id[" + i + "]", type: "checkbox", id: "location" + locationData['id'], className: "location" });
+								var checkbox = createHtmlElement({ tag: "input", value: locationData['visitable_id'], name: "location_id[" + i + "]", type: "checkbox", visitable_id: "location" + locationData['visitable_id'], className: "location" });
 								firstdiv.appendChild(checkbox);
-								var label = createHtmlElement({ tag: "label", for: "location" + locationData['id'], innerText: locationData['name'] });
+								var label = createHtmlElement({ tag: "label", for: "location" + locationData['visitable_id'], innerText: locationData['name'] });
 								firstdiv.appendChild(label);
 								gridDiv.appendChild(firstdiv);
 								var img = createHtmlElement({ tag: "span", className: 'downArrow' });
@@ -420,19 +420,19 @@ function fieldDetailsContentReport(mainContent) {
 
 								if (locationData.doc.length > 0) {
 									let docLi = createHtmlElement({ tag: "li", className: "VisibleHeaderLi doctorli list" });
-									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", id: 'doctor' + locationData['id'] });
+									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", visitable_id: 'doctor' + locationData['visitable_id'] });
 									docLi.appendChild(checkbox);
-									var label = createHtmlElement({ tag: "label", innerText: 'Doctor', className: "visitabletypename", for: ('doctor' + locationData['id']) });
+									var label = createHtmlElement({ tag: "label", innerText: 'Doctor', className: "visitabletypename", for: ('doctor' + locationData['visitable_id']) });
 									docLi.appendChild(label);
 									visitableUL.appendChild(docLi);
 									let visitabledocUL = createHtmlElement({ tag: "ul" });
 									for (const ii in locationData.doc) {
 										let doc = locationData.doc[ii];
-										var value = locationData['id'] + '_' + doc['id'];
+										var value = locationData['visitable_id'] + '_' + doc['visitable_id'];
 										var name = 'visitable_id';
-										var id = "doc" + doc['id'];
+										var visitable_id = "doc" + doc['visitable_id'];
 										var innerText = doc['name'] + ' ( ' + doc.speciality + ' Specialities ) - ' + doc.phone;
-										subLi = CreateCheckboxRow(value, name, id, innerText, checkCheked(multilocation, "Visitable", value));
+										subLi = CreateCheckboxRow(value, name, visitable_id, innerText, checkCheked(multilocation, "Visitable", value));
 										visitabledocUL.appendChild(subLi);
 									}
 									docLi.appendChild(visitabledocUL);
@@ -441,19 +441,19 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.cip.length > 0) {
 
 									let cipLi = createHtmlElement({ tag: "li", className: "VisibleHeaderLi cipLi list" });
-									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", id: 'cipheading' + locationData['id'] });
+									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", visitable_id: 'cipheading' + locationData['visitable_id'] });
 									cipLi.appendChild(checkbox);
-									var label = createHtmlElement({ tag: "label", innerText: 'Cip', className: "visitabletypename", for: 'cipheading' + locationData['id'] });
+									var label = createHtmlElement({ tag: "label", innerText: 'Cip', className: "visitabletypename", for: 'cipheading' + locationData['visitable_id'] });
 									cipLi.appendChild(label);
 									visitableUL.appendChild(cipLi);
 									let visitablecipUL = createHtmlElement({ tag: "ul" });
 									for (const iii in locationData.cip) {
 										let cip = locationData.cip[iii];
-										var value = locationData['id'] + '_' + cip['id'];
+										var value = locationData['visitable_id'] + '_' + cip['visitable_id'];
 										var name = 'visitable_id';
-										var id = "cip" + cip['id'];
+										var visitable_id = "cip" + cip['visitable_id'];
 										var innerText = cip['name'] + ' ( ' + cip.associated_hospital + ' Hospital ) - ' + cip.phone;
-										subLicip = CreateCheckboxRow(value, name, id, innerText, checkCheked(multilocation, "Visitable", value));
+										subLicip = CreateCheckboxRow(value, name, visitable_id, innerText, checkCheked(multilocation, "Visitable", value));
 										visitablecipUL.appendChild(subLicip);
 									}
 									cipLi.appendChild(visitablecipUL);
@@ -462,19 +462,19 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.chemist.length > 0) {
 									// let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
 									let chemistLi = createHtmlElement({ tag: "li", className: "VisibleHeaderLi cipLi list" });
-									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", id: 'cipheading' + locationData['id'] });
+									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", visitable_id: 'cipheading' + locationData['visitable_id'] });
 									chemistLi.appendChild(checkbox);
-									var label = createHtmlElement({ tag: "label", innerText: 'Chemist', className: "visitabletypename", for: 'cipheading' + locationData['id'] });
+									var label = createHtmlElement({ tag: "label", innerText: 'Chemist', className: "visitabletypename", for: 'cipheading' + locationData['visitable_id'] });
 									chemistLi.appendChild(label);
 									visitableUL.appendChild(chemistLi);
 									let visitablecipUL = createHtmlElement({ tag: "ul" });
 									for (const iii in locationData.chemist) {
 										let chemist = locationData.chemist[iii];
-										var value = locationData['id'] + '_' + chemist['id'];
+										var value = locationData['visitable_id'] + '_' + chemist['visitable_id'];
 										var name = 'chemist_id';
-										var id = "chemist" + chemist['id'];
+										var visitable_id = "chemist" + chemist['visitable_id'];
 										var innerText = chemist['name'] + ' ( ' + chemist.contact_person + ' ) - ' + chemist.phone;
-										subLi = CreateCheckboxRow(value, name, id, innerText, checkCheked(multilocation, "Chemist", value));
+										subLi = CreateCheckboxRow(value, name, visitable_id, innerText, checkCheked(multilocation, "Chemist", value));
 										visitablecipUL.appendChild(subLi);
 									}
 									chemistLi.appendChild(visitablecipUL);
@@ -507,9 +507,10 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.doc.length > 0) {
 									for (const ii in locationData.doc) {
 										let doc = locationData.doc[ii];
-										var value = locationData['id'] + '_' + doc['id'];
+										var value = locationData['visitable_id'] + '_' + doc['visitable_id'];
 										var name = 'Doctor : ' + doc['name'] + ' - ' + locationData['name'];
-										tr = CreateRow(value, name, mainContent.content, sr++, "visitable_id", checkCheked(multilocation, "Visitable", value));
+                                        // if(mainContent.reports!=undefined && locationData['visitable_id']==multilocation.)
+										tr = CreateRow(value, name, mainContent.content, sr++, "visitable_id", false /* checkCheked(multilocation, "Visitable", value) */);
 										tbody.appendChild(tr);
 									}
 
@@ -517,9 +518,9 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.cip.length > 0) {
 									for (const ii in locationData.cip) {
 										let cip = locationData.cip[ii];
-										var value = locationData['id'] + '_' + cip['id'];
+										var value = locationData['visitable_id'] + '_' + cip['visitable_id'];
 										var name = 'Cip : ' + cip['name'] + ' - ' + locationData['name'];
-										tr = CreateRow(value, name, mainContent.content, sr++, "visitable_id", checkCheked(multilocation, "Visitable", value));
+										tr = CreateRow(value, name, mainContent.content, sr++, "visitable_id",false /* checkCheked(multilocation, "Visitable", value) */);
 										tbody.appendChild(tr);
 
 									}
@@ -528,9 +529,9 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.chemist.length > 0) {
 									for (const ii in locationData.chemist) {
 										let chemist = locationData.chemist[ii];
-										var value = locationData['id'] + '_' + chemist['id'];
+										var value = locationData['visitable_id'] + '_' + chemist['visitable_id'];
 										var name = 'Chemist : ' + chemist['name'] + ' - ' + locationData['name'];
-										tr = CreateRow(value, name, mainContent.content, sr++, "chemist_id", checkCheked(multilocation, "Chemist", value));
+										tr = CreateRow(value, name, mainContent.content, sr++, "chemist_id",false /* checkCheked(multilocation, "Chemist", value) */);
 										tbody.appendChild(tr);
 
 									}
@@ -543,13 +544,14 @@ function fieldDetailsContentReport(mainContent) {
 						}
 						var td = createHtmlElement({ tag: "td", className: 'nullTd', innerText: "No Data Found" });
 						td.setAttribute("colspan", 4);
-						var tr = createHtmlElement({ tag: "tr", id: "noFoundId", style: "display:none" });
+						var tr = createHtmlElement({ tag: "tr", visitable_id: "noFoundId", style: "display:none" });
 						tr.appendChild(td);
 						tbody.appendChild(tr);
 						table.appendChild(tbody);
 						table.appendChild(createHtmlElement({ tag: "tfoot", style: "position: sticky;top: 0;" }));
 						tableSection.appendChild(table);
 						div.appendChild(tableSection);
+                        createTableSelection(multilocation);
 						break;
 					case "adminHQ":
 						for (let index = 0; index < element.count; index++) {
@@ -662,7 +664,7 @@ function fieldDetailsContentReport(mainContent) {
 			CallForshowTable(document.querySelector("#location_id").selectedOptions[0]);
 		}
 		document.querySelector("#visitable_id").dataset.selectedOptions =((mainContent.plans != undefined) ? mainContent.plans.locplan[0].visitables[0].id : (mainContent.reports != undefined) ? mainContent.reports.locplan[0].visitables[0].id : '')
-        //  mainContent.plans.locplan[0].visitables[0].id;
+        //  mainContent.plans.locplan[0].visitables[0].visitable_id;
 
 	}
 
@@ -678,12 +680,12 @@ function CreateRow(value, name, element1, i, dataname, checked) {
 	for (const ii in element1.medicine) {
 		let medicine = element1.medicine[ii];
 		var fieldsetdiv = createHtmlElement({ tag: "div" });
-		var checkbox = createHtmlElement({ tag: "input", value: medicine['id'], name: "medicine_id[" + i + "][" + ii + "]", type: "checkbox", id: "medicine" + medicine['id'] })
-		// if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(medicine['id']) !== -1)){
+		var checkbox = createHtmlElement({ tag: "input", value: medicine['visitable_id'], name: "medicine_id[" + i + "][" + ii + "]", type: "checkbox", visitable_id: "medicine" + medicine['visitable_id'] })
+		// if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(medicine['visitable_id']) !== -1)){
 		//     checkbox.checked=true;
 		// }
 		fieldsetdiv.appendChild(checkbox);
-		var label = createHtmlElement({ tag: "label", for: "medicine" + medicine['id'], innerText: medicine['name'] })
+		var label = createHtmlElement({ tag: "label", for: "medicine" + medicine['visitable_id'], innerText: medicine['name'] })
 		fieldsetdiv.appendChild(label);
 		div.appendChild(fieldsetdiv);
 
@@ -692,12 +694,12 @@ function CreateRow(value, name, element1, i, dataname, checked) {
     for (const ii in element1.employee) {
 		let employee = element1.employee[ii];
 		var fieldsetdiv = createHtmlElement({ tag: "div" });
-		var checkbox = createHtmlElement({ tag: "input", value: employee['id'], name: "employee_id[" + i + "][" + ii + "]", type: "checkbox", id: "employee" + employee['id'] })
-		// if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(medicine['id']) !== -1)){
+		var checkbox = createHtmlElement({ tag: "input", value: employee['visitable_id'], name: "employee_id[" + i + "][" + ii + "]", type: "checkbox", visitable_id: "employee" + employee['visitable_id'] })
+		// if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(medicine['visitable_id']) !== -1)){
 		//     checkbox.checked=true;
 		// }
 		fieldsetdiv.appendChild(checkbox);
-		var label = createHtmlElement({ tag: "label", for: "employee" + employee['id'], innerText: employee['name'] })
+		var label = createHtmlElement({ tag: "label", for: "employee" + employee['visitable_id'], innerText: employee['name'] })
 		fieldsetdiv.appendChild(label);
 		employeeDiv.appendChild(fieldsetdiv);
 
@@ -711,13 +713,13 @@ function CreateRow(value, name, element1, i, dataname, checked) {
 	var divsection = createHtmlElement({ tag: "div" });
 	var vid = createHtmlElement({ tag: "label", type: "text", innerText: name });
 	divsection.appendChild(vid);
-	var id = createHtmlElement({ tag: "input", type: "hidden", value: value, name: dataname + "[" + i + "]" });
-	divsection.appendChild(id);
+	var visitable_id = createHtmlElement({ tag: "input", type: "hidden", value: value, name: dataname + "[" + i + "]" });
+	divsection.appendChild(visitable_id);
 	var tr = createTableBody([
 		divsection,
-		createFieldSet({ tag: "select", value: '', name: "visit_id[" + i + "]", list: element1.visit }),
+		createFieldSet({ tag: "select", value: '', name: "visit_id[" + i + "]",visitable_id: "visit_id[" + i + "]", list: element1.visit }),
 		employeeDiv,div,
-		// createFieldSet({tag:"select",value:'',id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
+		// createFieldSet({tag:"select",value:'',visitable_id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
 		createFieldSet({ tag: "input", value: '', name: "remark_visitables[" + i + "]" }),
 	]);
 	tr.dataset.value = value;
@@ -725,20 +727,19 @@ function CreateRow(value, name, element1, i, dataname, checked) {
 	tr.style = checked ? "display:table-row" : 'display:none;';
 	return tr;
 }
-function CreateCheckboxRow(value1, name1, id, innerText, checked) {
+function CreateCheckboxRow(value1, name1, visitable_id, innerText, checked) {
 	let subLi = createHtmlElement({ tag: "li", className: "VisibleNameLi list" });
-	var checkbox = createHtmlElement({ tag: "input", value: value1, type: "checkbox", id: id, className: "visitable" });
+	var checkbox = createHtmlElement({ tag: "input", value: value1, type: "checkbox", visitable_id: visitable_id, className: "visitable" });
 	checkbox.dataset.name = name1;
 	checkbox.checked = checked;
 	subLi.appendChild(checkbox);
 
-	var label = createHtmlElement({ tag: "label", className: "VisibleName", for: id, innerText: innerText })
+	var label = createHtmlElement({ tag: "label", className: "VisibleName", for: visitable_id, innerText: innerText })
 	subLi.appendChild(label);
 	return subLi;
 }
-
-function checkCheked(multilocation, className, value) {
-	let checked = false;
+function checkCheked(multilocation,className,value) {
+	// let checked = false;
 	for (const key in multilocation) {
 		if (Object.hasOwnProperty.call(multilocation, key)) {
 			const locObj = multilocation[key];
@@ -746,17 +747,46 @@ function checkCheked(multilocation, className, value) {
 			for (const i in locObj.visitables) {
 				if (Object.hasOwnProperty.call(locObj.visitables, i)) {
 					const visitable = locObj.visitables[i];
-					checked = (locId + "_" + visitable.id == value && visitable.class.indexOf(className) != -1);
-					break;
+
+					return (locId + "_" + visitable.visitable_id == value && visitable.class.indexOf(className) != -1);
+					// break;
 				}
 			}
-			if (checked) {
-				break;
-			}
+			// if (checked) {
+			// 	break;
+			// }
 		}
 	}
-	return checked;
+    return false;
 }
+function createTableSelection(multilocation) {
+	// let checked = false;
+	for (const key in multilocation) {
+		if (Object.hasOwnProperty.call(multilocation, key)) {
+			const locObj = multilocation[key];
+			let locId = locObj.location_id;
+			for (const i in locObj.visitables) {
+				if (Object.hasOwnProperty.call(locObj.visitables, i)) {
+					const visitable = locObj.visitables[i];
+                    let visitable_id=visitable.visitable_id;
+                    value=locId + "_" + visitable_id;
+                    var className='';
+                    if(visitable.class.indexOf('Visitable')!=-1){
+                        className='visitable_id';
+                    }
+                    document.querySelectorAll("tr[data-name='visitable_id'][data-value='"+ value+"]").style = 'display:table-row';
+                    }
+					// return (locId + "_" + visitable.visitable_id == value && visitable.class.indexOf(className) != -1);
+					// break;
+				}
+			}
+			// if (checked) {
+			// 	break;
+			// }
+		}
+	}
+// 	return false;
+// }
 function findDistance()
 {
     locationData=document.querySelectorAll(".distancefind");
