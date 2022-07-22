@@ -739,7 +739,7 @@ function CreateRow(value, name, element1, i, dataname, checked) {
 	]);
 	tr.dataset.value = value;
 	tr.dataset.name = dataname;
-	// tr.style = checked ? "display:table-row" : 'display:none;';
+	tr.style = checked ? "display:table-row" : 'display:none;';
 	return tr;
 }
 function CreateCheckboxRow(value1, name1, visitable_id, innerText, checked) {
@@ -789,7 +789,7 @@ function createTableSelection(multilocation) {
                     if(visitable.class.indexOf('Visitable')!=-1){
                         className='visitable_id';
                     }
-                    let tr = document.querySelector("tr[data-name='"+className+"'][data-value='"+ value+"]");
+                    let tr = document.querySelector('tr[data-name="'+className+'"][data-value="'+ value+'"]');
                     tr.style = 'display:table-row';
                     }
 					// return (locId + "_" + visitable.visitable_id == value && visitable.class.indexOf(className) != -1);
