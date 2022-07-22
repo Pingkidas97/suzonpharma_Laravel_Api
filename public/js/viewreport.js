@@ -551,7 +551,7 @@ function fieldDetailsContentReport(mainContent) {
 						table.appendChild(createHtmlElement({ tag: "tfoot", style: "position: sticky;top: 0;" }));
 						tableSection.appendChild(table);
 						div.appendChild(tableSection);
-                        casefield=multilocation;
+                        casefield='multilocation';
 						break;
 					case "adminHQ":
 						for (let index = 0; index < element.count; index++) {
