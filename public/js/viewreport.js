@@ -290,19 +290,19 @@ function showReportFormData(mainContent) {
                 if(mainContent.reports.status==1)
                 {
                     var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
-                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Approved', visitable_id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
+                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Approved', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
                     form.appendChild(divInner);
                 }
                 if(mainContent.reports.status==0)
                 {
                     var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
-                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Rejected', visitable_id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
+                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Rejected', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
                     form.appendChild(divInner);
                 }
                 if(mainContent.reports.status==null)
                 {
                     var divInner = createHtmlElement({ tag: "div",style:"grid-column: 1 / 3;" });
-                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Pending', visitable_id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
+                        divInner.appendChild(createFieldSet({ tag: "input", value: 'Pending', id: 'cost', name: 'cost', innerText: 'Report Status' , disabled: (mainContent.view=='emp')? 'true' :'false'}));
                     form.appendChild(divInner);
                 }
             }
@@ -371,7 +371,7 @@ changeWorkTableContent = () => {
 };
 showNoFoundRow = () => {
 	if (document.querySelector("#noFoundId") !== null) {
-		if (document.querySelectorAll("tr[data-name$='visitable_id'][style*='display: table-row']").length == 0) {
+		if (document.querySelectorAll("tr[data-name$='id'][style*='display: table-row']").length == 0) {
 			document.querySelector('#noFoundId').style = 'display:table-row';
 		} else {
 			document.querySelector('#noFoundId').style = 'display:none';
@@ -401,7 +401,7 @@ function fieldDetailsContentReport(mainContent) {
                             multilocation=mainContent.reports.locplan;
                         }
 						for (let index = 0; index < element.count; index++) {
-							let outerUL = createHtmlElement({ tag: "ul", className: "scrollbar", visitable_id:"FieldWorkList" });
+							let outerUL = createHtmlElement({ tag: "ul", className: "scrollbar", id:"FieldWorkList" });
 							for (const i in element.value) {
 								let locationData = element.value[i];
 								let locationLi = createHtmlElement({ tag: "li", className: "locationLi list", style: "background-color:#e6e0e0;" });
@@ -485,12 +485,12 @@ function fieldDetailsContentReport(mainContent) {
 							div.appendChild(outerUL);
 						}
 
-                        div.appendChild(createFieldSet({ tag: "input", value:'',type:'hidden', visitable_id: 'location_id0', name: 'location_id0'}));
+                        div.appendChild(createFieldSet({ tag: "input", value:'',type:'hidden', id: 'location_id0', name: 'location_id0'}));
 
 						var tableSection = createHtmlElement({ tag: "div", className: "scrollbar" });
 						var table = createHtmlElement({
 							tag: "table",
-							visitable_id: "ReportTable",
+							id: "ReportTable",
 							className: 'table ',
 							style: "width: 100%;padding-bottom:15px;position:stricy;"
 						});
@@ -498,7 +498,7 @@ function fieldDetailsContentReport(mainContent) {
 						var tr = createTableHeader(['Name', 'Visit / Not Visit','Visit with', 'Medicine', 'Remarks']);
 						thead.appendChild(tr);
 						table.appendChild(thead);
-						var tbody = createHtmlElement({ tag: "tbody", visitable_id: 'ReportTableTbody' });
+						var tbody = createHtmlElement({ tag: "tbody", id: 'ReportTableTbody' });
 						sr = 0;
 						for (let index = 0; index < element.count; index++) {
 
@@ -555,13 +555,13 @@ function fieldDetailsContentReport(mainContent) {
 						break;
 					case "adminHQ":
 						for (let index = 0; index < element.count; index++) {
-							div.appendChild(createFieldSet({ tag: "select", value: '', visitable_id: "location_id", name: "location_id", innerText: "Location", list: [element.value], disabled: (mainContent.view=='admin')? 'true' :'false' }));
+							div.appendChild(createFieldSet({ tag: "select", value: '', id: "location_id", name: "location_id", innerText: "Location", list: [element.value], disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 
 						break;
 					case "allPlanLocation":
 						for (let index = 0; index < element.count; index++) {
-							var visitable_id = "location_id";
+							var id = "location_id";
 							var name = "location_id";
 							var innerText = "Location";
                             var url='';
@@ -570,25 +570,25 @@ function fieldDetailsContentReport(mainContent) {
                                 casefield='distancefind';
 								div.className = 'grid';
 								if (index == 0) {
-									visitable_id = "location_idTo";
+									id = "location_idTo";
 									name = "location_idTo";
 									innerText = "To Location";
 									var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[0].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[0].location_id : '');
                                     url=mainContent.content.url;
 								}
 								else if (index == 1) {
-									visitable_id = "location_idFrom";
+									id = "location_idFrom";
 									name = "location_idFrom";
 									innerText = "From Location";
 									var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[1].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[1].location_id : '');
                                     url=mainContent.content.url;
 								}
 							}
-                            hiddenele=createHtmlElement({ tag: "input", type: "hidden",visitable_id:'distanceUrl' })
+                            hiddenele=createHtmlElement({ tag: "input", type: "hidden",id:'distanceUrl' })
 
                             hiddenele.dataset.url=url
                             div.appendChild(hiddenele);
-                            select=createFieldSet({ tag: "select", className: "distancefind", value: value, visitable_id: visitable_id, name: name, innerText: innerText, disabled: (mainContent.view=='admin')? 'true' :'false', list: element.value});
+                            select=createFieldSet({ tag: "select", className: "distancefind", value: value, id: id, name: name, innerText: innerText, disabled: (mainContent.view=='admin')? 'true' :'false', list: element.value});
 
 							div.appendChild(select);
 						}
@@ -597,25 +597,25 @@ function fieldDetailsContentReport(mainContent) {
 					case "remarks":
 						for (let index = 0; index < element.count; index++) {
 							var value = ((mainContent.reports != undefined) ? mainContent.reports.remarks : '');
-							div.appendChild(createFieldSet({ tag: "textarea", value: value, visitable_id: 'remarks', name: 'remarks', innerText: 'Remarks' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
+							div.appendChild(createFieldSet({ tag: "textarea", value: value, id: 'remarks', name: 'remarks', innerText: 'Remarks' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
 					case "purpose":
 						for (let index = 0; index < element.count; index++) {
 							var value = ((mainContent.reports != undefined) ? mainContent.reports.purpose.purpose : '');
-							div.appendChild(createFieldSet({ tag: "textarea", value: value, visitable_id: 'purpose', name: 'purpose', innerText: 'Purpose'  , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+							div.appendChild(createFieldSet({ tag: "textarea", value: value, id: 'purpose', name: 'purpose', innerText: 'Purpose'  , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						break;
 					case "noOf":
 						for (let index = 0; index < element.count; index++) {
 							var value = ((mainContent.reports != undefined) ? mainContent.reports.cme.visit_count : '');
-							div.appendChild(createFieldSet({ tag: "input", value: value, visitable_id: 'noOf', name: 'noOf', innerText: 'Total no. Of Dr / CIP visited' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
+							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'noOf', name: 'noOf', innerText: 'Total no. Of Dr / CIP visited' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
 					case "cost":
 						for (let index = 0; index < element.count; index++) {
 							var value = ((mainContent.reports != undefined) ? mainContent.reports.cme.cost : '');
-							div.appendChild(createFieldSet({ tag: "input", value: value, visitable_id: 'cost', name: 'cost', innerText: 'Cost ( Tentative )' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
+							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'cost', name: 'cost', innerText: 'Cost ( Tentative )' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
 					case "km":
@@ -623,26 +623,26 @@ function fieldDetailsContentReport(mainContent) {
 							var value =
                             // (mainContent.reports != undefined) ? mainContent.reports.transit.distance : '';
                             ((mainContent.plans != undefined) ? mainContent.plans.distance : (mainContent.reports != undefined) ? mainContent.reports.transit.distance : '');
-							div.appendChild(createFieldSet({ tag: "input", value: value, visitable_id: 'km', name: 'km', innerText: 'Km Travellled'  , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'km', name: 'km', innerText: 'Km Travellled'  , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						break;
 					case "mode":
 						for (let index = 0; index < element.count; index++) {
 							var value = (mainContent.reports != undefined) ? mainContent.reports.transit.transport_mode : '';
-							div.appendChild(createFieldSet({ tag: "input", value: value, visitable_id: 'mode', name: 'mode', innerText: 'Mode of Transportation' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
+							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'mode', name: 'mode', innerText: 'Mode of Transportation' , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
 					case "allDoctorLocation":
 						for (let index = 0; index < element.count; index++) {
-							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[index].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[index].location_id : mainContent.content.selected_location.visitable_id);
-							div.appendChild(createFieldSet({ tag: "select", value: value, visitable_id: "location_id", name: "location_id", innerText: "Location", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false' }));
+							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[index].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[index].location_id : mainContent.content.selected_location.id);
+							div.appendChild(createFieldSet({ tag: "select", value: value, id: "location_id", name: "location_id", innerText: "Location", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						casefield = "allDoctorLocation";
 						break;
 					case "allDoctor":
 						for (let index = 0; index < element.count; index++) {
-							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[index].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[index].visitables[0].visitable_id : '');
-							div.appendChild(createFieldSet({ tag: "select", value: value, visitable_id: "visitable_id", name: "visitable_id", innerText: "Doctor", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false' }));
+							var value = ((mainContent.plans != undefined) ? mainContent.plans.locplan[index].location_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[index].visitables[0].id : '');
+							div.appendChild(createFieldSet({ tag: "select", value: value, id: "visitable_id", name: "visitable_id", innerText: "Doctor", list: element.value , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 						}
 						break;
 					default:
@@ -663,7 +663,7 @@ function fieldDetailsContentReport(mainContent) {
 		if (mainContent.plans != undefined) {
 			CallForshowTable(document.querySelector("#location_id").selectedOptions[0]);
 		}
-		document.querySelector("#visitable_id").dataset.selectedOptions =((mainContent.plans != undefined) ? mainContent.plans.locplan[0].visitables[0].visitable_id : (mainContent.reports != undefined) ? mainContent.reports.locplan[0].visitables[0].visitable_id : '')
+		document.querySelector("#visitable_id").dataset.selectedOptions =((mainContent.plans != undefined) ? mainContent.plans.locplan[0].visitables[0].id : (mainContent.reports != undefined) ? mainContent.reports.locplan[0].visitables[0].id : '')
         //  mainContent.plans.locplan[0].visitables[0].visitable_id;
 
 	}
