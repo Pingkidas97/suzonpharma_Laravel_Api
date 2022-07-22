@@ -233,18 +233,18 @@ function reportContent(mainContent) {
 
 }
 function showReportFormData(mainContent) {
-	var form = createHtmlElement({ tag: "form", visitable_id: "reportForm", className: 'formDiv grid', style: 'text-align:center;' });
+	var form = createHtmlElement({ tag: "form", id: "reportForm", className: 'formDiv grid', style: 'text-align:center;' });
 	form.appendChild(createHtmlElement({ tag: "label", innerText: 'Date : ' + ((mainContent.plans != undefined) ? mainContent.plans.showdate : (mainContent.reports != undefined) ? mainContent.reports.showdate : mainContent.showdate), style: 'grid-column: 1 / 3;' }));
-	form.appendChild(createHtmlElement({ tag: "input", value: ((mainContent.plans != undefined) ? mainContent.plans.date : (mainContent.reports != undefined) ? mainContent.reports.date : mainContent.date), visitable_id: "report_date", name: "report_date", type: "hidden", disabled: (mainContent.view=='admin')? 'true' :'false' }));
+	form.appendChild(createHtmlElement({ tag: "input", value: ((mainContent.plans != undefined) ? mainContent.plans.date : (mainContent.reports != undefined) ? mainContent.reports.date : mainContent.date), id: "report_date", name: "report_date", type: "hidden", disabled: (mainContent.view=='admin')? 'true' :'false' }));
 	form.appendChild(createHtmlElement({ tag: "input", disabled: '', name: "checked", type: "hidden" , disabled: (mainContent.view=='admin')? 'true' :'false' }));
-	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.field : (mainContent.reports != undefined) ? mainContent.reports.field : ''), visitable_id: "type", name: "type_id", innerText: "Work Type", list: mainContent.works, disabled: (mainContent.view=='admin')? 'true' :'false' }));
-	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.duration : (mainContent.reports != undefined) ? mainContent.reports.duration : ''), visitable_id: "duration", name: "duration", innerText: "Duration", list: mainContent.durations , disabled: (mainContent.view=='admin')? 'true' :'false' }));
+	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.field : (mainContent.reports != undefined) ? mainContent.reports.field : ''), id: "type", name: "type_id", innerText: "Work Type", list: mainContent.works, disabled: (mainContent.view=='admin')? 'true' :'false' }));
+	form.appendChild(createFieldSet({ tag: "select", value: ((mainContent.plans != undefined) ? mainContent.plans.duration : (mainContent.reports != undefined) ? mainContent.reports.duration : ''), id: "duration", name: "duration", innerText: "Duration", list: mainContent.durations , disabled: (mainContent.view=='admin')? 'true' :'false' }));
 
 
-	var div = createHtmlElement({ tag: "div", visitable_id: 'PopUpForm' });
+	var div = createHtmlElement({ tag: "div", id: 'PopUpForm' });
 
-	var header = createHtmlElement({ tag: "header", visitable_id: "FormHeader", className: "grid" });
-	var img = createHtmlElement({ tag: "img", src: 'image/close.svg', visitable_id: 'PopUpClose' });
+	var header = createHtmlElement({ tag: "header", id: "FormHeader", className: "grid" });
+	var img = createHtmlElement({ tag: "img", src: 'image/close.svg', id: 'PopUpClose' });
 	var header1 = createHtmlElement({ tag: "h3", innerText: ((mainContent.reports == undefined) ? "Add New Report Details" : 'Edit Report Details') });
 	header.appendChild(header1);
 	header.appendChild(img);
@@ -507,7 +507,7 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.doc.length > 0) {
 									for (const ii in locationData.doc) {
 										let doc = locationData.doc[ii];
-										var value = locationData['visitable_id'] + '_' + doc['visitable_id'];
+										var value = locationData['id'] + '_' + doc['id'];
 										var name = 'Doctor : ' + doc['name'] + ' - ' + locationData['name'];
                                         // if(mainContent.reports!=undefined && locationData['visitable_id']==multilocation.)
 										tr = CreateRow(value, name, mainContent.content, sr++, "visitable_id", false /* checkCheked(multilocation, "Visitable", value) */);
@@ -518,7 +518,7 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.cip.length > 0) {
 									for (const ii in locationData.cip) {
 										let cip = locationData.cip[ii];
-										var value = locationData['visitable_id'] + '_' + cip['visitable_id'];
+										var value = locationData['id'] + '_' + cip['id'];
 										var name = 'Cip : ' + cip['name'] + ' - ' + locationData['name'];
 										tr = CreateRow(value, name, mainContent.content, sr++, "visitable_id",false /* checkCheked(multilocation, "Visitable", value) */);
 										tbody.appendChild(tr);
@@ -529,7 +529,7 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.chemist.length > 0) {
 									for (const ii in locationData.chemist) {
 										let chemist = locationData.chemist[ii];
-										var value = locationData['visitable_id'] + '_' + chemist['visitable_id'];
+										var value = locationData['id'] + '_' + chemist['id'];
 										var name = 'Chemist : ' + chemist['name'] + ' - ' + locationData['name'];
 										tr = CreateRow(value, name, mainContent.content, sr++, "chemist_id",false /* checkCheked(multilocation, "Chemist", value) */);
 										tbody.appendChild(tr);
@@ -551,7 +551,8 @@ function fieldDetailsContentReport(mainContent) {
 						table.appendChild(createHtmlElement({ tag: "tfoot", style: "position: sticky;top: 0;" }));
 						tableSection.appendChild(table);
 						div.appendChild(tableSection);
-                        createTableSelection(multilocation);
+                        // createTableSelection(multilocation, table);
+                        casefield="multilocation";
 						break;
 					case "adminHQ":
 						for (let index = 0; index < element.count; index++) {
@@ -655,6 +656,20 @@ function fieldDetailsContentReport(mainContent) {
 	document.getElementById('FieldDetails').innerHTML = '';
 
 	document.getElementById('FieldDetails').appendChild(div);
+    if(casefield =="multilocation")
+    {
+        let multilocation = '';
+        if(mainContent.plans!=undefined)
+        {
+            multilocation=mainContent.plans.locplan;
+        }
+        if(mainContent.reports!=undefined)
+        {
+            multilocation=mainContent.reports.locplan;
+        }
+
+        createTableSelection(multilocation);
+    }
 	if (casefield == "allDoctorLocation") {
 		document.querySelector("#location_id").addEventListener('change', function(evt) {
 			CallForshowTable(evt.target.selectedOptions[0]);
@@ -768,13 +783,16 @@ function createTableSelection(multilocation) {
 			for (const i in locObj.visitables) {
 				if (Object.hasOwnProperty.call(locObj.visitables, i)) {
 					const visitable = locObj.visitables[i];
-                    let visitable_id=visitable.visitable_id;
+                    let visitable_id=visitable.id;
                     value=locId + "_" + visitable_id;
                     var className='';
                     if(visitable.class.indexOf('Visitable')!=-1){
                         className='visitable_id';
                     }
-                    document.querySelectorAll("tr[data-name='visitable_id'][data-value='"+ value+"]").style = 'display:table-row';
+                    let tr = document.querySelector('tr[data-name="'+className+'"][data-value="'+ value+'"]');
+                    tr.style = 'display:table-row';
+                    tr.querySelector('select[name*="visit_id"]').value=visitable.visit;
+                    tr.querySelector('input[name*="remark_visitables"]').value=visitable.remarks;
                     }
 					// return (locId + "_" + visitable.visitable_id == value && visitable.class.indexOf(className) != -1);
 					// break;
