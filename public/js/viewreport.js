@@ -551,7 +551,8 @@ function fieldDetailsContentReport(mainContent) {
 						table.appendChild(createHtmlElement({ tag: "tfoot", style: "position: sticky;top: 0;" }));
 						tableSection.appendChild(table);
 						div.appendChild(tableSection);
-                        casefield='multilocation';
+                        createTableSelection(multilocation, table);
+                        // casefield='multilocation';
 						break;
 					case "adminHQ":
 						for (let index = 0; index < element.count; index++) {
@@ -655,19 +656,19 @@ function fieldDetailsContentReport(mainContent) {
 	document.getElementById('FieldDetails').innerHTML = '';
 
 	document.getElementById('FieldDetails').appendChild(div);
-    if(casefield=='multilocation')
-    {
-        let multilocation = '';
-        if(mainContent.plans!=undefined)
-        {
-            multilocation=mainContent.plans.locplan;
-        }
-        if(mainContent.reports!=undefined)
-        {
-            multilocation=mainContent.reports.locplan;
-        }
+    // if(casefield=='multilocation')
+    // {
+    //     let multilocation = '';
+    //     if(mainContent.plans!=undefined)
+    //     {
+    //         multilocation=mainContent.plans.locplan;
+    //     }
+    //     if(mainContent.reports!=undefined)
+    //     {
+    //         multilocation=mainContent.reports.locplan;
+    //     }
 
-        createTableSelection(multilocation);
+    //     createTableSelection(multilocation);
     }
 	if (casefield == "allDoctorLocation") {
 		document.querySelector("#location_id").addEventListener('change', function(evt) {
@@ -773,7 +774,7 @@ function checkCheked(multilocation,className,value) {
 	}
     return false;
 }
-function createTableSelection(multilocation) {
+function createTableSelection(multilocation, table) {
 	// let checked = false;
 	for (const key in multilocation) {
 		if (Object.hasOwnProperty.call(multilocation, key)) {
@@ -788,7 +789,7 @@ function createTableSelection(multilocation) {
                     if(visitable.class.indexOf('Visitable')!=-1){
                         className='visitable_id';
                     }
-                    let tr = document.querySelector("tr[data-name='"+className+"'][data-value='"+ value+"]");
+                    let tr = table.querySelector("tr[data-name='"+className+"'][data-value='"+ value+"]");
                     tr.style = 'display:table-row';
                     }
 					// return (locId + "_" + visitable.visitable_id == value && visitable.class.indexOf(className) != -1);
