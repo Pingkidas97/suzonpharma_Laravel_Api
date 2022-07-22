@@ -9,8 +9,6 @@ class LocationReportVisitable extends Model
 {
     use HasFactory;
 
-    public $timestamps = false;
-
     // protected function setKeysForSaveQuery($query)
     // {
     // $query
