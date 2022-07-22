@@ -37,7 +37,7 @@ class LocationReportVisitable extends Model
 
     public function visitWith()
     {
-        return $this->belongsToMany(Employee::class, "visitable_with_employees", "employee_id", "location_report_visitables_id");
+        return $this->belongsToMany(Employee::class, "visitable_with_employees", "location_report_visitables_id", "employee_id");
     }
 
     public function getRequiredData()
