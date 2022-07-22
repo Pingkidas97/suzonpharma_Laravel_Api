@@ -396,7 +396,10 @@ function fieldDetailsContentReport(mainContent) {
                         {
                             multilocation=mainContent.plans.locplan;
                         }
-
+                        if(mainContent.reports!=undefined)
+                        {
+                            multilocation=mainContent.reports.locplan;
+                        }
 						for (let index = 0; index < element.count; index++) {
 							let outerUL = createHtmlElement({ tag: "ul", className: "scrollbar", id:"FieldWorkList" });
 							for (const i in element.value) {
