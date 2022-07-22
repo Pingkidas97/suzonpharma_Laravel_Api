@@ -206,7 +206,7 @@ function reportContent(mainContent) {
 
 
 	var left_section = createHtmlElement({ tag: "section", className: "left_section" });
-	var calenderTable = createHtmlElement({ tag: "table", visitable_id: "calenderTable" });
+	var calenderTable = createHtmlElement({ tag: "table", id: "calenderTable" });
 	var thead = createHtmlElement({ tag: "thead" });
 	var tr = createHtmlElement({ tag: "tr" });
 	var th = createHtmlElement({ tag: "th", className: "preCalenderIcon calenderevent" });
