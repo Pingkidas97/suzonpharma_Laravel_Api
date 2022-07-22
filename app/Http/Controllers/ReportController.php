@@ -594,7 +594,7 @@ class ReportController extends Controller
             if ($locationReport == null) {
                 $locationReport = new LocationReport();
             }
-            $this->storeLocationReportWithVisitable(new LocationReport(), $report, $locationId, $visitables[$locationId], $geoLocation);
+            $this->storeLocationReportWithVisitable($locationReport, $report, $locationId, $visitables[$locationId], $geoLocation);
         }
     }
 
