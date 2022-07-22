@@ -738,7 +738,27 @@ function CreateCheckboxRow(value1, name1, visitable_id, innerText, checked) {
 	subLi.appendChild(label);
 	return subLi;
 }
+function checkCheked(multilocation,className,value) {
+	// let checked = false;
+	for (const key in multilocation) {
+		if (Object.hasOwnProperty.call(multilocation, key)) {
+			const locObj = multilocation[key];
+			let locId = locObj.location_id;
+			for (const i in locObj.visitables) {
+				if (Object.hasOwnProperty.call(locObj.visitables, i)) {
+					const visitable = locObj.visitables[i];
 
+					return (locId + "_" + visitable.visitable_id == value && visitable.class.indexOf(className) != -1);
+					// break;
+				}
+			}
+			// if (checked) {
+			// 	break;
+			// }
+		}
+	}
+    return false;
+}
 function createTableSelection(multilocation) {
 	// let checked = false;
 	for (const key in multilocation) {
