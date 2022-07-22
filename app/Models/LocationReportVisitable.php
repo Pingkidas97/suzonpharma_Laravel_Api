@@ -37,7 +37,7 @@ class LocationReportVisitable extends Model
 
     public function visitWith()
     {
-        return $this->belongsToMany(Employee::class, "visitable_with_employees", "employee_id", "location_report_visitables_id");
+        return $this->belongsToMany(Employee::class, "visitable_with_employees", "location_report_visitables_id", "employee_id");
     }
 
     public function getRequiredData()
@@ -45,6 +45,7 @@ class LocationReportVisitable extends Model
         $visitable = new stdClass();
         $visitable->id = $this->visitable->id;
         $visitable->class = get_class($this->visitable);
+        $visitable->visit = 2;
         $visitable->remarks = $this->remarks;
         $visitable->medicines = $this->medicines->pluck("id")->all();
         $visitable->visited_with = $this->visitWith->pluck("id")->all();
