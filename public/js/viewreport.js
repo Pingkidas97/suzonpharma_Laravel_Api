@@ -428,9 +428,9 @@ function fieldDetailsContentReport(mainContent) {
 									let visitabledocUL = createHtmlElement({ tag: "ul" });
 									for (const ii in locationData.doc) {
 										let doc = locationData.doc[ii];
-										var value = locationData['visitable_id'] + '_' + doc['visitable_id'];
+										var value = locationData['id'] + '_' + doc['id'];
 										var name = 'visitable_id';
-										var visitable_id = "doc" + doc['visitable_id'];
+										var visitable_id = "doc" + doc['id'];
 										var innerText = doc['name'] + ' ( ' + doc.speciality + ' Specialities ) - ' + doc.phone;
 										subLi = CreateCheckboxRow(value, name, visitable_id, innerText, checkCheked(multilocation, "Visitable", value));
 										visitabledocUL.appendChild(subLi);
@@ -449,9 +449,9 @@ function fieldDetailsContentReport(mainContent) {
 									let visitablecipUL = createHtmlElement({ tag: "ul" });
 									for (const iii in locationData.cip) {
 										let cip = locationData.cip[iii];
-										var value = locationData['visitable_id'] + '_' + cip['visitable_id'];
+										var value = locationData['id'] + '_' + cip['id'];
 										var name = 'visitable_id';
-										var visitable_id = "cip" + cip['visitable_id'];
+										var visitable_id = "cip" + cip['id'];
 										var innerText = cip['name'] + ' ( ' + cip.associated_hospital + ' Hospital ) - ' + cip.phone;
 										subLicip = CreateCheckboxRow(value, name, visitable_id, innerText, checkCheked(multilocation, "Visitable", value));
 										visitablecipUL.appendChild(subLicip);
@@ -470,9 +470,9 @@ function fieldDetailsContentReport(mainContent) {
 									let visitablecipUL = createHtmlElement({ tag: "ul" });
 									for (const iii in locationData.chemist) {
 										let chemist = locationData.chemist[iii];
-										var value = locationData['visitable_id'] + '_' + chemist['visitable_id'];
+										var value = locationData['id'] + '_' + chemist['id'];
 										var name = 'chemist_id';
-										var visitable_id = "chemist" + chemist['visitable_id'];
+										var visitable_id = "chemist" + chemist['id'];
 										var innerText = chemist['name'] + ' ( ' + chemist.contact_person + ' ) - ' + chemist.phone;
 										subLi = CreateCheckboxRow(value, name, visitable_id, innerText, checkCheked(multilocation, "Chemist", value));
 										visitablecipUL.appendChild(subLi);
