@@ -341,5 +341,6 @@ class CipController extends Controller
         foreach ($locationIds as $id) {
             $visitable->location()->attach($id);
         }
+        //TODO Change code for employee visitable location change
     }
 }
