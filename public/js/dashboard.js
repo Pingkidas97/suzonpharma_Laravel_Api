@@ -66,7 +66,7 @@ function sidebarContainer(mainContent)
                     });
                 dropdown_content.appendChild(Change_Password);
 
-                var logout=createHtmlElement({tag:"a",className:"sidebar_item_sub",id:"logout"});
+                var logout=createHtmlElement({tag:"a",className:"logout",id:"logout"});
                     var LogoutIcon=createHtmlElement({tag:"span",className:"sidebar_icon",id:"LogoutIcon"});
                     logout.dataset.url=mainContent.logoutUrl;
                     logout.appendChild(LogoutIcon);
