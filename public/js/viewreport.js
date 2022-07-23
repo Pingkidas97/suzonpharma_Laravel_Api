@@ -795,8 +795,8 @@ function createTableSelection(multilocation) {
                     let tr = document.querySelector('tr[data-name="'+className+'"][data-value="'+ value+'"]');
                     tr.style = 'display:table-row';
 
-                    tr.querySelector('input[name*="remark_visitables"]').value=visitable.remarks;
                     if(visitable.visit!=undefined){
+                        tr.querySelector('input[name*="remark_visitables"]').value=visitable.remarks;
                         tr.querySelector('select[name*="visit_id"]').value=visitable.visit;
                         for (const key in visitable.visited_with) {
                             if (Object.hasOwnProperty.call(object, key)) {
