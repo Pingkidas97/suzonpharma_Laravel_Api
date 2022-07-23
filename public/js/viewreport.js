@@ -420,7 +420,7 @@ function fieldDetailsContentReport(mainContent) {
 
 								if (locationData.doc.length > 0) {
 									let docLi = createHtmlElement({ tag: "li", className: "VisibleHeaderLi doctorli list" });
-									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", visitable_id: 'doctor' + locationData['visitable_id'] });
+									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", id: 'doctor' + locationData['visitable_id'] });
 									docLi.appendChild(checkbox);
 									var label = createHtmlElement({ tag: "label", innerText: 'Doctor', className: "visitabletypename", for: ('doctor' + locationData['visitable_id']) });
 									docLi.appendChild(label);
@@ -441,7 +441,7 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.cip.length > 0) {
 
 									let cipLi = createHtmlElement({ tag: "li", className: "VisibleHeaderLi cipLi list" });
-									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", visitable_id: 'cipheading' + locationData['visitable_id'] });
+									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", id: 'cipheading' + locationData['visitable_id'] });
 									cipLi.appendChild(checkbox);
 									var label = createHtmlElement({ tag: "label", innerText: 'Cip', className: "visitabletypename", for: 'cipheading' + locationData['visitable_id'] });
 									cipLi.appendChild(label);
@@ -462,7 +462,7 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.chemist.length > 0) {
 									// let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
 									let chemistLi = createHtmlElement({ tag: "li", className: "VisibleHeaderLi cipLi list" });
-									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", visitable_id: 'cipheading' + locationData['visitable_id'] });
+									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", id: 'cipheading' + locationData['visitable_id'] });
 									chemistLi.appendChild(checkbox);
 									var label = createHtmlElement({ tag: "label", innerText: 'Chemist', className: "visitabletypename", for: 'cipheading' + locationData['visitable_id'] });
 									chemistLi.appendChild(label);
@@ -790,6 +790,9 @@ function createTableSelection(multilocation) {
                         className='visitable_id';
                     }
                     if(visitable.class.indexOf('Doctor')!=-1){
+                        className='visitable_id';
+                    }
+                    if(visitable.class.indexOf('Cip')!=-1){
                         className='visitable_id';
                     }
                     if(visitable.class.indexOf('Chemist')!=-1){
