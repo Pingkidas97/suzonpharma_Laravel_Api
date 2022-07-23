@@ -789,6 +789,9 @@ function createTableSelection(multilocation) {
                     if(visitable.class.indexOf('Visitable')!=-1){
                         className='visitable_id';
                     }
+                    if(visitable.class.indexOf('Chemist')!=-1){
+                        className='chemist_id';
+                    }
                     let tr = document.querySelector('tr[data-name="'+className+'"][data-value="'+ value+'"]');
                     tr.style = 'display:table-row';
                     tr.querySelector('select[name*="visit_id"]').value=visitable.visit;
