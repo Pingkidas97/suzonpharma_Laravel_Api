@@ -695,12 +695,12 @@ function CreateRow(value, name, element1, i, dataname, checked) {
 	for (const ii in element1.medicine) {
 		let medicine = element1.medicine[ii];
 		var fieldsetdiv = createHtmlElement({ tag: "div" });
-		var checkbox = createHtmlElement({ tag: "input", value: medicine['visitable_id'], name: "medicine_id[" + i + "][" + ii + "]", type: "checkbox", visitable_id: "medicine" + medicine['visitable_id'] })
+		var checkbox = createHtmlElement({ tag: "input", value: medicine['id'], name: "medicine_id[" + i + "][" + ii + "]", type: "checkbox", visitable_id: "medicine" + medicine['visitable_id'] })
 		// if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(medicine['visitable_id']) !== -1)){
 		//     checkbox.checked=true;
 		// }
 		fieldsetdiv.appendChild(checkbox);
-		var label = createHtmlElement({ tag: "label", for: "medicine" + medicine['visitable_id'], innerText: medicine['name'] })
+		var label = createHtmlElement({ tag: "label", for: "medicine" + medicine['id'], innerText: medicine['name'] })
 		fieldsetdiv.appendChild(label);
 		div.appendChild(fieldsetdiv);
 
@@ -709,12 +709,12 @@ function CreateRow(value, name, element1, i, dataname, checked) {
     for (const ii in element1.employee) {
 		let employee = element1.employee[ii];
 		var fieldsetdiv = createHtmlElement({ tag: "div" });
-		var checkbox = createHtmlElement({ tag: "input", value: employee['visitable_id'], name: "employee_id[" + i + "][" + ii + "]", type: "checkbox", visitable_id: "employee" + employee['visitable_id'] })
+		var checkbox = createHtmlElement({ tag: "input", value: employee['id'], name: "employee_id[" + i + "][" + ii + "]", type: "checkbox", visitable_id: "employee" + employee['visitable_id'] })
 		// if((mainContent.selectLocation!=undefined) && (mainContent.selectLocation.indexOf(medicine['visitable_id']) !== -1)){
 		//     checkbox.checked=true;
 		// }
 		fieldsetdiv.appendChild(checkbox);
-		var label = createHtmlElement({ tag: "label", for: "employee" + employee['visitable_id'], innerText: employee['name'] })
+		var label = createHtmlElement({ tag: "label", for: "employee" + employee['id'], innerText: employee['name'] })
 		fieldsetdiv.appendChild(label);
 		employeeDiv.appendChild(fieldsetdiv);
 
