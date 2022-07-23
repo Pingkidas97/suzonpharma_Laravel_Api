@@ -810,7 +810,12 @@ function createTableSelection(multilocation) {
                                 tr.querySelector('input[name*="employee_id"][value="'+element+'"]').checked=true;
                             }
                         }
-
+                        for (const key in visitable.medicines) {
+                            if (Object.hasOwnProperty.call(object, key)) {
+                                const element = visitable.medicines[key];
+                                tr.querySelector('input[name*="medicine_id"][value="'+element+'"]').checked=true;
+                            }
+                        }
                     }
 
                     }
