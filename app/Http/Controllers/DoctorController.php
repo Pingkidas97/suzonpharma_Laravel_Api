@@ -177,7 +177,7 @@ class DoctorController extends Controller
 
         if ($search != null) {
             $doctors = $doctors->filter(function ($doc, $i) use ($search) {
-                return strpos(strtolower($doc->name), $search) !== false || strpos(strtolower($doc->email), $search) !== false || strpos(strtolower($doc->phone), $search) !== false || strpos(strtolower($doc->doctor->speciality), $search) !== false|| strpos(strtolower($doc->doctor->qualification), $search) !== false || strpos(strtolower($doc->doctor->category), $search) !== false || strpos(strtolower(implode(' ,', $doc->location->pluck("name")
+                return strpos(strtolower($doc->name), $search) !== false || strpos(strtolower($doc->email), $search) !== false || strpos(strtolower($doc->phone), $search) !== false || strpos(strtolower($doc->doctor->speciality), $search) !== false || strpos(strtolower($doc->doctor->qualification), $search) !== false || strpos(strtolower($doc->doctor->category), $search) !== false || strpos(strtolower(implode(' ,', $doc->location->pluck("name")
                     ->all())), $search) !== false;
             });
         }
@@ -349,14 +349,21 @@ class DoctorController extends Controller
                 "category_id" => $categoryId
             ]);
         }
-//         $visitable->location()->detach($user->locations->all());
-//         foreach ($visitable->location->pluck("id")){
+        foreach ($user->locations as $id) {
+            $visitable->location()->detach($id);
+        }
+        foreach ($locationIds as $id) {
+            $visitable->location()->attach($id);
+        }
+        //TODO Change code for employee visitable location change
+        // $visitable->location()->detach($user->locations->all());
+        // foreach ($visitable->location->pluck("id")){
 
-//         }
+        // }
 
-//         foreach ($locationIds as $id) {
-//             if($)
-//             $visitable->location()->attach($id);
-//         }
+        // foreach ($locationIds as $id) {
+        // if($)
+        // $visitable->location()->attach($id);
+        // }
     }
 }
