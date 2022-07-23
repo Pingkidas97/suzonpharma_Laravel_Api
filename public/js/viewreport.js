@@ -796,7 +796,7 @@ function createTableSelection(multilocation) {
 					for (const key in visitable.visited_with) {
 						if (Object.hasOwnProperty.call(object, key)) {
 							const element = visitable.visited_with[key];
-							tr.querySelector('input[name*="employee_id"][value="'+element+'"]').checked=checked;
+							tr.querySelector('input[name*="employee_id"][value="'+element+'"]').checked=true;
 						}
 					}
 
