@@ -794,14 +794,18 @@ function createTableSelection(multilocation) {
                     }
                     let tr = document.querySelector('tr[data-name="'+className+'"][data-value="'+ value+'"]');
                     tr.style = 'display:table-row';
-                    tr.querySelector('select[name*="visit_id"]').value=visitable.visit;
+
                     tr.querySelector('input[name*="remark_visitables"]').value=visitable.remarks;
-					for (const key in visitable.visited_with) {
-						if (Object.hasOwnProperty.call(object, key)) {
-							const element = visitable.visited_with[key];
-							tr.querySelector('input[name*="employee_id"][value="'+element+'"]').checked=true;
-						}
-					}
+                    if(visitable.visit!=undefined){
+                        tr.querySelector('select[name*="visit_id"]').value=visitable.visit;
+                        for (const key in visitable.visited_with) {
+                            if (Object.hasOwnProperty.call(object, key)) {
+                                const element = visitable.visited_with[key];
+                                tr.querySelector('input[name*="employee_id"][value="'+element+'"]').checked=true;
+                            }
+                        }
+
+                    }
 
                     }
 					// return (locId + "_" + visitable.visitable_id == value && visitable.class.indexOf(className) != -1);
