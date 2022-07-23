@@ -420,7 +420,7 @@ function fieldDetailsContentReport(mainContent) {
 
 								if (locationData.doc.length > 0) {
 									let docLi = createHtmlElement({ tag: "li", className: "VisibleHeaderLi doctorli list" });
-									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", visitable_id: 'doctor' + locationData['visitable_id'] });
+									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", id: 'doctor' + locationData['visitable_id'] });
 									docLi.appendChild(checkbox);
 									var label = createHtmlElement({ tag: "label", innerText: 'Doctor', className: "visitabletypename", for: ('doctor' + locationData['visitable_id']) });
 									docLi.appendChild(label);
@@ -428,9 +428,9 @@ function fieldDetailsContentReport(mainContent) {
 									let visitabledocUL = createHtmlElement({ tag: "ul" });
 									for (const ii in locationData.doc) {
 										let doc = locationData.doc[ii];
-										var value = locationData['visitable_id'] + '_' + doc['visitable_id'];
+										var value = locationData['id'] + '_' + doc['id'];
 										var name = 'visitable_id';
-										var visitable_id = "doc" + doc['visitable_id'];
+										var visitable_id = "doc" + doc['id'];
 										var innerText = doc['name'] + ' ( ' + doc.speciality + ' Specialities ) - ' + doc.phone;
 										subLi = CreateCheckboxRow(value, name, visitable_id, innerText, checkCheked(multilocation, "Visitable", value));
 										visitabledocUL.appendChild(subLi);
@@ -441,7 +441,7 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.cip.length > 0) {
 
 									let cipLi = createHtmlElement({ tag: "li", className: "VisibleHeaderLi cipLi list" });
-									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", visitable_id: 'cipheading' + locationData['visitable_id'] });
+									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", id: 'cipheading' + locationData['visitable_id'] });
 									cipLi.appendChild(checkbox);
 									var label = createHtmlElement({ tag: "label", innerText: 'Cip', className: "visitabletypename", for: 'cipheading' + locationData['visitable_id'] });
 									cipLi.appendChild(label);
@@ -449,9 +449,9 @@ function fieldDetailsContentReport(mainContent) {
 									let visitablecipUL = createHtmlElement({ tag: "ul" });
 									for (const iii in locationData.cip) {
 										let cip = locationData.cip[iii];
-										var value = locationData['visitable_id'] + '_' + cip['visitable_id'];
+										var value = locationData['id'] + '_' + cip['id'];
 										var name = 'visitable_id';
-										var visitable_id = "cip" + cip['visitable_id'];
+										var visitable_id = "cip" + cip['id'];
 										var innerText = cip['name'] + ' ( ' + cip.associated_hospital + ' Hospital ) - ' + cip.phone;
 										subLicip = CreateCheckboxRow(value, name, visitable_id, innerText, checkCheked(multilocation, "Visitable", value));
 										visitablecipUL.appendChild(subLicip);
@@ -462,7 +462,7 @@ function fieldDetailsContentReport(mainContent) {
 								if (locationData.chemist.length > 0) {
 									// let cipUL =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
 									let chemistLi = createHtmlElement({ tag: "li", className: "VisibleHeaderLi cipLi list" });
-									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", visitable_id: 'cipheading' + locationData['visitable_id'] });
+									var checkbox = createHtmlElement({ tag: "input", type: "checkbox", className: "visitabletype", id: 'cipheading' + locationData['visitable_id'] });
 									chemistLi.appendChild(checkbox);
 									var label = createHtmlElement({ tag: "label", innerText: 'Chemist', className: "visitabletypename", for: 'cipheading' + locationData['visitable_id'] });
 									chemistLi.appendChild(label);
@@ -470,9 +470,9 @@ function fieldDetailsContentReport(mainContent) {
 									let visitablecipUL = createHtmlElement({ tag: "ul" });
 									for (const iii in locationData.chemist) {
 										let chemist = locationData.chemist[iii];
-										var value = locationData['visitable_id'] + '_' + chemist['visitable_id'];
+										var value = locationData['id'] + '_' + chemist['id'];
 										var name = 'chemist_id';
-										var visitable_id = "chemist" + chemist['visitable_id'];
+										var visitable_id = "chemist" + chemist['id'];
 										var innerText = chemist['name'] + ' ( ' + chemist.contact_person + ' ) - ' + chemist.phone;
 										subLi = CreateCheckboxRow(value, name, visitable_id, innerText, checkCheked(multilocation, "Chemist", value));
 										visitablecipUL.appendChild(subLi);
@@ -739,7 +739,7 @@ function CreateRow(value, name, element1, i, dataname, checked) {
 	]);
 	tr.dataset.value = value;
 	tr.dataset.name = dataname;
-	// tr.style = checked ? "display:table-row" : 'display:none;';
+	tr.style = checked ? "display:table-row" : 'display:none;';
 	return tr;
 }
 function CreateCheckboxRow(value1, name1, visitable_id, innerText, checked) {
@@ -789,16 +789,29 @@ function createTableSelection(multilocation) {
                     if(visitable.class.indexOf('Visitable')!=-1){
                         className='visitable_id';
                     }
+                    if(visitable.class.indexOf('Doctor')!=-1){
+                        className='visitable_id';
+                    }
+                    if(visitable.class.indexOf('Cip')!=-1){
+                        className='visitable_id';
+                    }
+                    if(visitable.class.indexOf('Chemist')!=-1){
+                        className='chemist_id';
+                    }
                     let tr = document.querySelector('tr[data-name="'+className+'"][data-value="'+ value+'"]');
                     tr.style = 'display:table-row';
-                    tr.querySelector('select[name*="visit_id"]').value=visitable.visit;
-                    tr.querySelector('input[name*="remark_visitables"]').value=visitable.remarks;
-					for (const key in visitable.visited_with) {
-						if (Object.hasOwnProperty.call(object, key)) {
-							const element = visitable.visited_with[key];
-							tr.querySelector('input[name*="employee_id"][value="'+element+'"]').checked=true;
-						}
-					}
+
+                    if(visitable.visit!=undefined){
+                        tr.querySelector('input[name*="remark_visitables"]').value=visitable.remarks;
+                        tr.querySelector('select[name*="visit_id"]').value=visitable.visit;
+                        for (const key in visitable.visited_with) {
+                            if (Object.hasOwnProperty.call(object, key)) {
+                                const element = visitable.visited_with[key];
+                                tr.querySelector('input[name*="employee_id"][value="'+element+'"]').checked=true;
+                            }
+                        }
+
+                    }
 
                     }
 					// return (locId + "_" + visitable.visitable_id == value && visitable.class.indexOf(className) != -1);
