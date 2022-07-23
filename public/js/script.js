@@ -686,6 +686,7 @@ function callForLogout(element)
     // xhr.setRequestHeader("Content-Type","application/json");
     xhr.setRequestHeader("X-CSRF-TOKEN",window.sessionStorage.getItem("csrf"));
     xhr.send();
+    loader();
 }
 
 initialiseTableSearchBox =()=>{
