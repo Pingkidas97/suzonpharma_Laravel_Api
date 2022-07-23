@@ -304,9 +304,9 @@ class ReportController extends Controller
     {
         $locationReportVisitable->LocationReports()->associate($locationReport);
         $locationReportVisitable->visitable()->associate($visitable);
-        if ($geoLocation != null) {
-            $locationReportVisitable->lat = $geoLocation["lat"];
-            $locationReportVisitable->long = $geoLocation["long"];
+        if ($geoLocation != null || $locationReportVisitable->lat == null) {
+            $locationReportVisitable->lat = ($geoLocation == null) ? 0.0:$geoLocation["lat"];
+            $locationReportVisitable->long = ($geoLocation == null) ? 0.0:$geoLocation["long"];
         }
         $locationReportVisitable->remarks = $visitableDetails["remarks"];
         $locationReportVisitable->save();
