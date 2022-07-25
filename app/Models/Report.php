@@ -114,6 +114,7 @@ class Report extends Model
         foreach($this->locationReports as $locationReport){
             $locationReport->delete();
         }
+        $this->adminPurpose->delete();
         parent::delete();
     }
 

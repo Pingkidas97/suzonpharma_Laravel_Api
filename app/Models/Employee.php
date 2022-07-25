@@ -311,13 +311,13 @@ class Employee extends Model
 
     public function getMonthReport(string $storeUrl, Carbon $startDate): Collection
     {
-        // $startDate = Carbon::now()->addMonth()->setDay(1)->format("Y-m-d");
+        $start = $startDate->clone()->format("Y-m-d");
         $endDate = $startDate->clone()
             ->addMonth()
             ->subDay()
             ->format("Y-m-d");
         $reports = $this->reports->whereBetween("report_date", [
-            $startDate,
+            $start,
             $endDate
         ]);
         $retPlan = collect();
