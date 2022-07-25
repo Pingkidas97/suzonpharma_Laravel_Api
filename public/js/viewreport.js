@@ -739,7 +739,7 @@ function CreateRow(value, name, element1, i, dataname, checked) {
 	]);
 	tr.dataset.value = value;
 	tr.dataset.name = dataname;
-	// tr.style = checked ? "display:table-row" : 'display:none;';
+	tr.style = checked ? "display:table-row" : 'display:none;';
 	return tr;
 }
 function CreateCheckboxRow(value1, name1, visitable_id, innerText, checked) {
