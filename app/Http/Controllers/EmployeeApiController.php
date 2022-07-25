@@ -563,7 +563,8 @@ class EmployeeApiController extends Controller
         $month = $carbon->englishMonth;
         $year = $carbon->year;
         $day = 0;
-        $firstday = $carbon->/* subDays($day - 1)-> */dayOfWeekIso;
+        $firstday = $carbon->englishDayOfWeek/* subDays($day - 1)-> *//* dayOfWeekIso */;
+        return $carbon;
         $totalDay = $carbon->daysInMonth;
         $startDate=Carbon::now();
         if($monthnumber==$startDate->month)
