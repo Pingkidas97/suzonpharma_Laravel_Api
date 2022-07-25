@@ -301,16 +301,16 @@ class Utility
     public static function checkDisallowedDate(Carbon $firstDate): bool
     {
         $currentDate = Carbon::now();
-        dd($currentDate->day < 26, $firstDate->greaterThanOrEqualTo($currentDate->clone()
+//         dd($currentDate->day < 26, $firstDate->greaterThanOrEqualTo($currentDate->clone()
+//             ->addMonth()
+//             ->firstOfMonth()), $firstDate->greaterThanOrEqualTo($currentDate->clone()
+//             ->addMonths(2)
+//             ->firstOfMonth()));
+        return ! ($currentDate->day < 26 && $firstDate->greaterThanOrEqualTo($currentDate->clone()
             ->addMonth()
-            ->firstOfMonth()), $firstDate->greaterThanOrEqualTo($currentDate->clone()
+            ->firstOfMonth()) ||  $firstDate->greaterThanOrEqualTo($currentDate->clone()
             ->addMonths(2)
             ->firstOfMonth()));
-        return (! ($currentDate->day < 26 && $firstDate->greaterThanOrEqualTo($currentDate->clone()
-            ->addMonth()
-            ->firstOfMonth()))) || ! $firstDate->greaterThanOrEqualTo($currentDate->clone()
-            ->addMonths(2)
-            ->firstOfMonth());
     }
 
     public static function checkDisallowedDateReport(Carbon $reportDate): bool
