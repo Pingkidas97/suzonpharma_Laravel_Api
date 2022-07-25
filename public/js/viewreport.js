@@ -553,7 +553,18 @@ function fieldDetailsContentReport(mainContent) {
 						tableSection.appendChild(table);
 						div.appendChild(tableSection);
                         // createTableSelection(multilocation, table);
-                        casefield="multilocation";
+                        if(multilocation=="")
+                        {
+                            var tr = document.querySelectorAll('tr[style="display: table-row;"]');
+                            if(tr.length==0)
+                            {
+                                document.querySelector('#noFoundId').style = 'display:none';
+                             }
+                        }
+                        else{
+                            casefield="multilocation";
+                        }
+
 						break;
 					case "adminHQ":
 						for (let index = 0; index < element.count; index++) {
@@ -828,11 +839,7 @@ function createTableSelection(multilocation) {
 			// 	break;
 			// }
 		}
-        if(multilocation=="")
-        {
-            var tr = document.querySelectorAll('tr[style="display: none;"]');
-    alert(tr.length);
-        }
+
 	}
 // 	return false;
 // }
