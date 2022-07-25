@@ -85,4 +85,7 @@
         display: inline-block;
         width: 50%;
       }
+      .table tbody td.nullTd{
+        display: table-row
+    }
 }
