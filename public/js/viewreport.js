@@ -407,9 +407,9 @@ function fieldDetailsContentReport(mainContent) {
 								let locationLi = createHtmlElement({ tag: "li", className: "locationLi list", style: "background-color:#e6e0e0;" });
 								let gridDiv = createHtmlElement({ tag: "div", className: "grid" });
 								var firstdiv = createHtmlElement({ tag: "div", });
-								var checkbox = createHtmlElement({ tag: "input", value: locationData['visitable_id'], name: "location_id[" + i + "]", type: "checkbox", visitable_id: "location" + locationData['visitable_id'], className: "location" });
+								var checkbox = createHtmlElement({ tag: "input", value: locationData['id'], name: "location_id[" + i + "]", type: "checkbox", visitable_id: "location" + locationData['id'], className: "location" });
 								firstdiv.appendChild(checkbox);
-								var label = createHtmlElement({ tag: "label", for: "location" + locationData['visitable_id'], innerText: locationData['name'] });
+								var label = createHtmlElement({ tag: "label", for: "location" + locationData['id'], innerText: locationData['name'] });
 								firstdiv.appendChild(label);
 								gridDiv.appendChild(firstdiv);
 								var img = createHtmlElement({ tag: "span", className: 'downArrow' });
