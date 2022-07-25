@@ -553,17 +553,7 @@ function fieldDetailsContentReport(mainContent) {
 						tableSection.appendChild(table);
 						div.appendChild(tableSection);
                         // createTableSelection(multilocation, table);
-                        // if(multilocation=="")
-                        // {
-                        //     var tr = document.querySelectorAll('tr[style="display: table-row;"]');
-                        //     if(tr.length==0)
-                        //     {
-                        //         // document.querySelector('#noFoundId').style = 'display:table-row';
-                        //      }
-                        // }
-                        // else{
-                        //     casefield="multilocation";
-                        // }
+
 
 						break;
 					case "adminHQ":
