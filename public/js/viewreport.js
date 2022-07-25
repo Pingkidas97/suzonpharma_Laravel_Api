@@ -545,7 +545,7 @@ function fieldDetailsContentReport(mainContent) {
 						}
 						var td = createHtmlElement({ tag: "td", className: 'nullTd', innerText: "No Data Found" });
 						td.setAttribute("colspan", 4);
-						var tr = createHtmlElement({ tag: "tr", visitable_id: "noFoundId", style: "display:none" });
+						var tr = createHtmlElement({ tag: "tr", visitable_id: "noFoundId", style: "display:table-row" });
 						tr.appendChild(td);
 						tbody.appendChild(tr);
 						table.appendChild(tbody);
@@ -558,7 +558,7 @@ function fieldDetailsContentReport(mainContent) {
                             var tr = document.querySelectorAll('tr[style="display: table-row;"]');
                             if(tr.length==0)
                             {
-                                document.querySelector('#noFoundId').style = 'display:none';
+                                document.querySelector('#noFoundId').style = 'display:table-row';
                              }
                         }
                         else{
