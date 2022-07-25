@@ -231,42 +231,43 @@ class Utility
         ]);
     }
 
-    public static function getFieldWorkDetails(Collection $fieldworks, $user, $type, $geoLocation, Model $report=null): array
+    public static function getFieldWorkDetails(Collection $fieldworks, $user, $type, $geoLocation, Model $report = null): array
     {
         $responseArray = Utility::getCommonFieldsForWork($type, $user);
-//         dd($fieldworks, $geoLocation);
+        // dd($fieldworks, $geoLocation);
         foreach ($fieldworks as $fieldwork) {
             $data = $fieldwork->getDataForField($user, $geoLocation, $report);
             $responseArray["form_items"][$data["name"]]["value"] = $data["value"];
             $responseArray["form_items"][$data["name"]]["count"] = $fieldwork->count;
         }
-//         $responseArray["field"] = $
-//             $field = $data["name"];
-            // $responseArray[$field]= $data["value"];
-            // $responseArray['count']= $fieldwork->count;
-            // $responseArray['field']= $fieldwork->work_id;
-//             $responseArray[$i][$field] = $data["value"];
-//             $responseArray[$i]['count'] = $fieldwork->count;
-//             $responseArray[$i]['field'] = $fieldwork->work_id;
-//             if ($responseArray[$i]['field'] == '8') {
-//                 $responseArray[$i]['location'] = $user->location_id;
-//             }
-//             if ($responseArray[$i]['field'] == '10') {
-//                 $responseArray[$i]['medicine'] = Medicine::all();
-//                 $responseArray[$i]['visit'] = Utility::getVisitOption();
-//                 $responseArray[$i]["employee"] = $user->getAllSeniorAndJunior();
-//             }
-//             if ($responseArray[$i]['field'] == '3') {
-//                 $responseArray[$i]['url'] = route("employee.sfc.distance");
-//             }
-//         }
+        // $responseArray["field"] = $
+        // $field = $data["name"];
+        // $responseArray[$field]= $data["value"];
+        // $responseArray['count']= $fieldwork->count;
+        // $responseArray['field']= $fieldwork->work_id;
+        // $responseArray[$i][$field] = $data["value"];
+        // $responseArray[$i]['count'] = $fieldwork->count;
+        // $responseArray[$i]['field'] = $fieldwork->work_id;
+        // if ($responseArray[$i]['field'] == '8') {
+        // $responseArray[$i]['location'] = $user->location_id;
+        // }
+        // if ($responseArray[$i]['field'] == '10') {
+        // $responseArray[$i]['medicine'] = Medicine::all();
+        // $responseArray[$i]['visit'] = Utility::getVisitOption();
+        // $responseArray[$i]["employee"] = $user->getAllSeniorAndJunior();
+        // }
+        // if ($responseArray[$i]['field'] == '3') {
+        // $responseArray[$i]['url'] = route("employee.sfc.distance");
+        // }
+        // }
 
         return $responseArray;
     }
-    
-    public static function getCommonFieldsForWork(int $type, Employee $user):array{
+
+    public static function getCommonFieldsForWork(int $type, Employee $user): array
+    {
         $content["field"] = $type;
-        switch ($type){
+        switch ($type) {
             case 3:
                 $content['url'] = route("employee.sfc.distance");
                 break;
@@ -284,26 +285,27 @@ class Utility
         return $content;
     }
 
-//     public static function getFieldWorkReportDetails(Collection $fieldworks, $user): array
-//     {
-//         $responseArray = array();
-//         // dd($fieldworks);
-//         foreach ($fieldworks as $i => $fieldwork) {
-//             $data = $fieldwork->getDataForField($user);
-//             $field = $data["name"];
-//             $responseArray[$i][$field] = $data["value"];
-//             $responseArray[$i]['count'] = $fieldwork->count;
-//             $responseArray[$i]['field'] = $fieldwork->work_id;
-//         }
-//         return $responseArray;
-//     }
-
+    // public static function getFieldWorkReportDetails(Collection $fieldworks, $user): array
+    // {
+    // $responseArray = array();
+    // // dd($fieldworks);
+    // foreach ($fieldworks as $i => $fieldwork) {
+    // $data = $fieldwork->getDataForField($user);
+    // $field = $data["name"];
+    // $responseArray[$i][$field] = $data["value"];
+    // $responseArray[$i]['count'] = $fieldwork->count;
+    // $responseArray[$i]['field'] = $fieldwork->work_id;
+    // }
+    // return $responseArray;
+    // }
     public static function checkDisallowedDate(Carbon $firstDate): bool
     {
         $currentDate = Carbon::now();
-        return ! ($currentDate->day < 25 && $firstDate->greaterThanOrEqualTo($currentDate->clone()
+        return (! ($currentDate->day < 25 && $firstDate->greaterThanOrEqualTo($currentDate->clone()
             ->addMonth()
-            ->firstOfMonth()))/* ||$firstDate->lessThanOrEqualTo($currentDate) */;
+            ->firstOfMonth()))) || $firstDate->greaterThanOrEqualTo($$currentDate->clone()
+            ->addMonths(2)
+            ->firstOfMonth());
     }
 
     public static function checkDisallowedDateReport(Carbon $reportDate): bool
