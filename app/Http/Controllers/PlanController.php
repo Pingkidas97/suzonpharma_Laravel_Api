@@ -695,6 +695,7 @@ class PlanController extends Controller
 
     private function getPermissions(Carbon $firstDate): array
     {
+        dd("inside get permission");
         $endDate = $firstDate->clone();
         $endDate->addMonth()->subDay();
         $currentDate = Carbon::now();
