@@ -830,7 +830,7 @@ function createTableSelection(multilocation) {
 		}
         if(multilocation=="")
         {
-            var tr = document.querySelector("tr[style='display:none;']");
+            var tr = document.querySelector('tr[style="display: none;"]');
     alert(tr.length);
         }
 	}
