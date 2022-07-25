@@ -368,6 +368,8 @@ changeWorkTableContent = () => {
 		});
 	});
 	showNoFoundRow();
+    tr = document.querySelector("tr[style='display:none;']");
+    alert(tr.length);
 };
 showNoFoundRow = () => {
 	if (document.querySelector("#noFoundId") !== null) {
