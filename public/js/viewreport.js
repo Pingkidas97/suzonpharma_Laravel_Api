@@ -558,7 +558,7 @@ function fieldDetailsContentReport(mainContent) {
                             var tr = document.querySelectorAll('tr[style="display: table-row;"]');
                             if(tr.length==0)
                             {
-                                document.querySelector('#noFoundId').style = 'display:table-row';
+                                // document.querySelector('#noFoundId').style = 'display:table-row';
                              }
                         }
                         else{
