@@ -368,8 +368,7 @@ changeWorkTableContent = () => {
 		});
 	});
 	showNoFoundRow();
-    // var tr = document.querySelector("tr[style='display:none;']");
-    // alert(tr.length);
+
 };
 showNoFoundRow = () => {
 	if (document.querySelector("#noFoundId") !== null) {
@@ -829,6 +828,11 @@ function createTableSelection(multilocation) {
 			// 	break;
 			// }
 		}
+        if(multilocation='')
+        {
+            var tr = document.querySelector("tr[style='display:none;']");
+    alert(tr.length);
+        }
 	}
 // 	return false;
 // }
