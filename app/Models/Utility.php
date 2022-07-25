@@ -308,7 +308,7 @@ class Utility
 //             ->firstOfMonth()));
         return (! ($currentDate->day < 26 && $firstDate->greaterThanOrEqualTo($currentDate->clone()
             ->addMonth()
-            ->firstOfMonth()))) || ! $firstDate->greaterThanOrEqualTo($$currentDate->clone()
+            ->firstOfMonth()))) || ! $firstDate->greaterThanOrEqualTo($currentDate->clone()
             ->addMonths(2)
             ->firstOfMonth());
     }
