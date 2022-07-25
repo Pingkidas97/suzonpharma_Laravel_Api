@@ -368,7 +368,7 @@ changeWorkTableContent = () => {
 		});
 	});
 	showNoFoundRow();
-    tr = document.querySelector("tr[style='display:none;']");
+    var tr = document.querySelector("tr[style='display:none;']");
     alert(tr.length);
 };
 showNoFoundRow = () => {
