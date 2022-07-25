@@ -301,7 +301,7 @@ class Utility
     public static function checkDisallowedDate(Carbon $firstDate): bool
     {
         $currentDate = Carbon::now();
-        return (! ($currentDate->day < 25 && $firstDate->greaterThanOrEqualTo($currentDate->clone()
+        return (! ($currentDate->day < 26 && $firstDate->greaterThanOrEqualTo($currentDate->clone()
             ->addMonth()
             ->firstOfMonth()))) || ! $firstDate->greaterThanOrEqualTo($$currentDate->clone()
             ->addMonths(2)
