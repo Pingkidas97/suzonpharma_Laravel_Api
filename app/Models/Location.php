@@ -166,6 +166,7 @@ class Location extends Model
         }else {
             $visitableIds = $user->visitables->pluck("id")->all();
         }
+        dump($visitableIds, $visitables);
         foreach ($this->vistables->whereIn("id", $visitableIds) as $visitable) {
             $vis = new \stdClass();
             $vis->id = $visitable->id;
@@ -196,7 +197,7 @@ class Location extends Model
                 $che
             ]);
         }
-        dump($loc);
+//         dump($loc);
         return $loc;
     }
 
