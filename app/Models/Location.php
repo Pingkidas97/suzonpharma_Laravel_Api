@@ -160,13 +160,13 @@ class Location extends Model
         if(isset($geoLocation)){
             $visitables = Utility::getNearDoctors($geoLocation["lat"], $geoLocation["long"])/* ->pluck("visitable_id") */->all();
         }
+        dump($visitableIds, $visitables??"No visitables", $geoLocation);
 //         dd($geoLocation,$visitables??"not set");
         if(isset($visitables)){
-            $visitableIds = $user->visitables->whereIn("id", $visitables)->pluck("id")->all();
+            $visitableIds = $user->visitables->whereIn("id", $visitables->pluck("visitable_id"))->pluck("id")->all();
         }else {
             $visitableIds = $user->visitables->pluck("id")->all();
         }
-        dump($visitableIds, $visitables??"No visitables", $geoLocation);
         foreach ($this->vistables->whereIn("id", $visitableIds) as $visitable) {
             $vis = new \stdClass();
             $vis->id = $visitable->id;
