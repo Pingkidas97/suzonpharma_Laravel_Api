@@ -95,3 +95,5 @@
         font-weight: 400;
       }
 }
+/* select employee_visitable.visitable_id from employee_visitable LEFT JOIN doctors
+on employee_visitable.visitable_id=doctors.id where employee_visitable.employee_id=2 ; */
