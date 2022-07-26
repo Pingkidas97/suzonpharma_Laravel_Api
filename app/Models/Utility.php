@@ -342,10 +342,10 @@ class Utility
             $long,
             $lat
         ])
-            ->where("distance", "<", 200.0)
-            ->orderBy("distance", 'asc')
-            ->offset(0)
+//             ->where("distance", "<", 200.0)
+//             ->orderBy("distance", 'asc')
+//             ->offset(0)
             ->distinct()
-            ->get();
+            ->get()->where("distance","<=",200.0);
     }
 }
