@@ -162,7 +162,7 @@ class Location extends Model
         }
 //         dd($geoLocation,$visitables??"not set");
         if(isset($visitables)){
-            $visitableIds = $user->visitables->whereIn("id", $visitables->pluck("visitable_id"))->pluck("id")->all();
+            $visitableIds = $user->visitables->whereIn("id", collect($visitables)->pluck("visitable_id"))->pluck("id")->all();
         }else {
             $visitableIds = $user->visitables->pluck("id")->all();
         }
