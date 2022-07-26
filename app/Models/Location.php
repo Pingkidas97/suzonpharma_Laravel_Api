@@ -166,7 +166,7 @@ class Location extends Model
         }else {
             $visitableIds = $user->visitables->pluck("id")->all();
         }
-        dump($visitableIds, $visitables);
+        dump($visitableIds, $visitables??"No visitables", $geoLocation);
         foreach ($this->vistables->whereIn("id", $visitableIds) as $visitable) {
             $vis = new \stdClass();
             $vis->id = $visitable->id;
