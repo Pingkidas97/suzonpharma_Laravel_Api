@@ -274,7 +274,7 @@ class PlanController extends Controller
         // $disabled = true;
         // }
         // }
-
+$geoLocation = array();
         if (isset($request->lat)) {
             $geoLocation["lat"] = $request->lat;
             $geoLocation["long"] = $request->long;
