@@ -460,7 +460,7 @@ class ReportController extends Controller
         if ($locationReports->count() == 0) {
             $locationReport = new LocationReport();
             $this->storeLocationReport($locationReport, $report, $values["location_id"]);
-            $this->storeLocationReportVisitable($locationReport, new LocationReportVisitable(), Visitable::find($values['visitable_id']), $values['remarks']);
+            $this->storeLocationReportVisitable($locationReport, new LocationReportVisitable(), Visitable::find($values['visitable_id']), ["remarks"=>$values['remarks']]);
         } else {
             foreach ($locationReports as $i => $locationReport) {
                 if ($i != 0) {
@@ -469,7 +469,7 @@ class ReportController extends Controller
                     $this->storeLocationReport($locationReport, $report, $values["location_id"]);
                     $locationReport->deleteTransits();
                     $locationReport->deleteVisitables();
-                    $this->storeLocationReportVisitable($locationReport, new LocationReportVisitable(), Visitable::find($values['visitable_id']), $values['remarks']);
+                    $this->storeLocationReportVisitable($locationReport, new LocationReportVisitable(), Visitable::find($values['visitable_id']), ["remarks"=>$values['remarks']]);
                 }
             }
         }
