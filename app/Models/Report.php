@@ -1,14 +1,17 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+
 class Report extends Model
 {
     use HasFactory;
 
-    protected $with =["reportlocations","reportcallnotes"];
+    protected $with = [
+        "reportlocations",
+        "reportcallnotes"
+    ];
 
     public function employee()
     {
@@ -19,20 +22,25 @@ class Report extends Model
     {
         return $this->belongsTo(Visitable::class, "visitable_id");
     }
+
     public function reportlocations()
     {
-        return $this->hasOne(Reportlocations::class,'id');
+        return $this->hasOne(Reportlocations::class, 'id');
     }
+
     public function locationReports()
     {
         return $this->hasMany(LocationReport::class, "report_id");
     }
+
     public function adminPurpose()
     {
         return $this->hasOne(ReportAdminDetails::class, "report_id");
     }
-    public function deleteAdminPurpose(){
-        if($this->adminPurpose!=null){
+
+    public function deleteAdminPurpose()
+    {
+        if ($this->adminPurpose != null) {
             $this->adminPurpose->delete();
         }
     }
@@ -41,81 +49,93 @@ class Report extends Model
     {
         return $this->hasOne(ReportCmeDetails::class, "report_id");
     }
-    public function deleteReportCme(){
-        if($this->reportCme!=null){
+
+    public function deleteReportCme()
+    {
+        if ($this->reportCme != null) {
             $this->reportCme->delete();
         }
     }
+
     public function reportTransit()
     {
         return $this->hasOne(ReportTransitDetails::class, "report_id");
     }
-    public function deleteReportTransit(){
-        if($this->reportTransit!=null){
+
+    public function deleteReportTransit()
+    {
+        if ($this->reportTransit != null) {
             $this->reportTransit->delete();
         }
     }
+
     public function work()
     {
         return $this->belongsTo(Work::class, "type_id");
     }
+
     public function reportcallnotes()
     {
-        return $this->hasOne(Reportcallnotes::class,'id');
+        return $this->hasOne(Reportcallnotes::class, 'id');
     }
-//     public function medicines()
-//     {
-//         return $this->belongsToMany(Medicine::class, "visitable_medicines");
-//     }
-    public function getRequiredData(string $srNo,string $statusUrl,string $showUrl):\stdClass{
+
+    // public function medicines()
+    // {
+    // return $this->belongsToMany(Medicine::class, "visitable_medicines");
+    // }
+    public function getRequiredData(string $srNo, string $statusUrl, string $showUrl): \stdClass
+    {
         $rep = new \stdClass();
         $rep->id = $this->id;
         $rep->duration = $this->duration /*$this->visitable->name*/;
         $rep->field = $this->work->name /*$this->reportcallnotes->callnotes*/;
-        $rep->remarks =  $this->remarks;
-        $rep->status =  $this->status/*$this->medicines->pluck('name')*/;
-        $rep->statusUrl = route($statusUrl,$this->id);
-        $rep->showUrl = route($showUrl,$this->id);
-        $rep->srNo=$srNo;
+        $rep->remarks = $this->remarks;
+        $rep->status = $this->status/*$this->medicines->pluck('name')*/;
+        $rep->statusUrl = route($statusUrl, $this->id);
+        $rep->showUrl = route($showUrl, $this->id);
+        $rep->srNo = $srNo;
         return $rep;
     }
-    public function getRequiredDataCAlenderReport(string $editUrl):\stdClass{
+
+    public function getRequiredDataCAlenderReport(string $editUrl): \stdClass
+    {
         $pl = new \stdClass();
         $pl->id = $this->id;
         $pl->date = $this->report_date;
         $pl->field = $this->type_id;
-        $pl->duration =Utility::getDurationId($this->duration) ;
-        $pl->showdate=date("d-M-Y", strtotime($this->report_date));
+        $pl->duration = Utility::getDurationId($this->duration);
+        $pl->showdate = date("d-M-Y", strtotime($this->report_date));
         $pl->remarks = $this->remarks;
-        $pl->status =  $this->status;
-        $pl->url = route($editUrl,$this->id);
+        $pl->status = $this->status;
+        $pl->url = route($editUrl, $this->id);
         $pl->locplan = collect();
-        if( $this->type_id==1)
-        {
-            $pl->purpose=$this->adminPurpose->getPurposeDetails();
+        if ($this->type_id == 1) {
+            $pl->purpose = $this->adminPurpose->getPurposeDetails();
         }
-        if( $this->type_id==2)
-        {
-            $pl->cme=$this->reportCme;
+        if ($this->type_id == 2) {
+            $pl->cme = $this->reportCme;
         }
-        if( $this->type_id==3)
-        {
-            $pl->transit=$this->reportTransit;
+        if ($this->type_id == 3) {
+            $pl->transit = $this->reportTransit;
         }
         // $pl->cip = collect();
-        foreach($this->locationReports as $locationReport){
-            $pl->locplan = $pl->locplan->concat([$locationReport->getRequiredData()]);
+        foreach ($this->locationReports as $locationReport) {
+            $pl->locplan = $pl->locplan->concat([
+                $locationReport->getRequiredData()
+            ]);
         }
 
         return $pl;
     }
+
     public function delete()
     {
-        foreach($this->locationReports as $locationReport){
+        foreach ($this->locationReports as $locationReport) {
             $locationReport->delete();
         }
-        $this->adminPurpose->delete();
+        if (isset($this->adminPurpose)) {
+            $this->adminPurpose->delete();
+        }
         parent::delete();
     }
-
 }
