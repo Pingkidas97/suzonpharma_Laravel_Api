@@ -471,7 +471,7 @@ let createMultiLocations = (element,view) => {
 			gridDiv.appendChild(img);
 			locationLi.appendChild(gridDiv);
 			outerUL.appendChild(locationLi);
-			let visitableUL = createHtmlElement({ tag: "ul", style: "background-color:#e6e0e0;" });
+			let visitableUL = createHtmlElement({ tag: "ul",className:"ulbackground"});
 
 			if (locationData.doc.length > 0) {
 				let docLi = createHtmlElement({ tag: "li", className: "VisibleHeaderLi doctorli list" });
