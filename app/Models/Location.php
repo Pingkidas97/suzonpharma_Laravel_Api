@@ -158,11 +158,11 @@ class Location extends Model
         $loc->cip = collect();
         $loc->chemist = collect();
         if(isset($geoLocation)){
-            $visitables = Utility::getNearDoctors($geoLocation["lat"], $geoLocation["long"])/* ->pluck("visitable_id") */->all();
+            $visitables = Utility::getNearDoctors($geoLocation["lat"], $geoLocation["long"])->pluck("visitable_id")->all();
         }
 //         dd($geoLocation,$visitables??"not set");
         if(isset($visitables)){
-            $visitableIds = $user->visitables->whereIn("id", collect($visitables)->pluck("visitable_id"))->pluck("id")->all();
+            $visitableIds = $user->visitables->whereIn("id", $visitables)->pluck("id")->all();
         }else {
             $visitableIds = $user->visitables->pluck("id")->all();
         }
