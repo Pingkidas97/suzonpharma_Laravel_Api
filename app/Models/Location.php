@@ -197,7 +197,7 @@ class Location extends Model
                 $che
             ]);
         }
-        dump($loc);
+//         dump($loc);
         return $loc;
     }
 

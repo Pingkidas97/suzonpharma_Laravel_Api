@@ -19,7 +19,7 @@ class ReportFieldwork extends Model
                         $location->getRequiredDataForPlan($user, $geoLocation)
                     ]);
                 }
-                dd("end of locations");
+//                 dd("end of locations");
                 return [
                     "value" => $locs,
                     "name" => "multilocation"
