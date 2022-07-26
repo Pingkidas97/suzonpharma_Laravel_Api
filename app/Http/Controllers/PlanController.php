@@ -279,7 +279,7 @@ class PlanController extends Controller
             $geoLocation["lat"] = $request->lat;
             $geoLocation["long"] = $request->long;
         }
-        dd($geoLocation, $request);
+//         dd($geoLocation, $request);
         $fieldworks = ReportFieldwork::where('work_id', '=', $plan->type_id)->get();
         return response()->json([
             'plans' => $plan->getRequiredDataForReport("employee.report.store"),
