@@ -346,6 +346,6 @@ class Utility
 //             ->orderBy("distance", 'asc')
 //             ->offset(0)
             ->distinct()
-            ->get()->where("distance","<=",200.0);
+            ->get()->where("distance","<=",200.0)->whereNotNull("distance");
     }
 }
