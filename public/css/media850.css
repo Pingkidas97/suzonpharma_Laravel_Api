@@ -91,4 +91,7 @@
     .ulbackground {
         background-color: #eae6e6a3;
     }
+    .VisibleNameLi {
+        font-weight: 600;
+      }
 }
