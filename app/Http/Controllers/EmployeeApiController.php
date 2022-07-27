@@ -583,7 +583,7 @@ class EmployeeApiController extends Controller
         }
 
         $endDate=Carbon::now()->addDays(7);
-        return $endDate;
+        return $endDate->day;
         $visitableDob=DB::table('dashboard_informations')
         ->select('visitable_name','type','dob')
         ->whereBetween('dob_daymonth',[$startDate->month.$startDate->day,$endDate->month.$endDate->day])
