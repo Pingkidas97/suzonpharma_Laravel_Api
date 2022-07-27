@@ -606,8 +606,6 @@ class EmployeeApiController extends Controller
         ->where('ev.employee_id','=', $user->id)
         ->get();
 
-        dd($visitableVisit);
-
         $plan_details=Plan::where('plan_date',$plan_date)
         ->where('employee_id','=', $user->id)
         ->get();
