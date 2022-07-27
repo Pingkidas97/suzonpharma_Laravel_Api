@@ -598,7 +598,8 @@ class EmployeeApiController extends Controller
         ->orderBy('ann_daymonth')
         ->get();
         $month_year=$startDate->format("F").' - '.$startDate->format("Y");
-        $visitableVisit=DB::table('visit_target')
+        $visitableVisit=DB::table("visitables as v")->join("employee_visitable as ev", "v.id", "=", "ev.visitable_id")
+        ->leftJoin('visit_target as vt',"ev.employee_id", "=", "vt.employee_id")
         ->select('name','visit_count','visit_target','visitable_type')
         ->where('month_year',$month_year)
         ->where('employee_id','=', $user->id)
