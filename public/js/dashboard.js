@@ -435,7 +435,7 @@ function dashboardContent(mainContent){
              let dobLiVisit =createHtmlElement({tag:"li",className:"dobLi list dashboardList",style:'color:#f2f2f2'});
              let gridDivVisit =createHtmlElement({tag:"div",className:"grid"});
              var firstdivVisit=createHtmlElement({tag:"div",});
-             var labelVisit=createHtmlElement({tag:"label",innerText:'Upcoming Birthday'});
+             var labelVisit=createHtmlElement({tag:"label",innerText:'Visit Details'});
              firstdivVisit.appendChild(labelVisit);
              gridDivVisit.appendChild(firstdivVisit);
              var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
@@ -451,8 +451,8 @@ function dashboardContent(mainContent){
                  docLiVisit.appendChild(labelVisit);
                  visitableULVisit.appendChild(docLiVisit);
                  let visitabledocULVisit =createHtmlElement({tag:"ul"});
-                 for (const ii in mainContent.doctor){
-                     let docVisit=mainContent.doctor[ii];
+                 for (const ii in mainContent.doctorVisit){
+                     let docVisit=mainContent.doctorVisit[ii];
                      let docLiVisit =createHtmlElement({tag:"li",className:"listheadinglist"});
                      var labelVisit=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:docVisit.name })
                      docLiVisit.appendChild(labelVisit);
@@ -467,9 +467,9 @@ function dashboardContent(mainContent){
                  docLiVisit.appendChild(labelVisit);
                  visitableULVisit.appendChild(docLiVisit);
                  let visitabledocULVisit =createHtmlElement({tag:"ul"});
-                     for (const ii in mainContent.cip)
+                     for (const ii in mainContent.cipVisit)
                      {
-                         let cipVisit=mainContent.cip[ii];
+                         let cipVisit=mainContent.cipVisit[ii];
                          let docLiVisit =createHtmlElement({tag:"li",className:"listheadinglist"});
                              var labelVisit=createHtmlElement({tag:"label",className:"VisibleName",innerText:cipVisit.name});
                              docLiVisit.appendChild(labelVisit);
