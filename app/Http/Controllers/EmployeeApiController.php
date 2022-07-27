@@ -630,8 +630,8 @@ class EmployeeApiController extends Controller
             'date'=>$showDate,
             'sd'=>$startDate,
             "url" => route("employee.dashboard"),
-            "doctorVisit"=>$visitableVisit->where('visitable_type','=','doctor')->values()->toArray(),
-            "cipVisit"=>$visitableVisit->where('visitable_type','=','cip')->values()->toArray(),
+            "doctorVisit"=>$visitableVisit->where('visitable_type','=','DOCTOR')->values()->toArray(),
+            "cipVisit"=>$visitableVisit->where('visitable_type','=','CIP')->values()->toArray(),
             'monthnumber'=>str_pad($monthnumber, 2, '0', STR_PAD_LEFT)
         ]);
     }
