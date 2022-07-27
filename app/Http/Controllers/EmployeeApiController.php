@@ -598,6 +598,12 @@ class EmployeeApiController extends Controller
         ->orderBy('ann_daymonth')
         ->get();
 
+        $visitableVisit=DB::table('visit_target')
+        ->select('name','visit_count','visit_target','visitable_type','')
+        ->where('month_year',[$startDate->format("m").' - '.$startDate->format("Y")])
+        ->where('user_id','=', $user->id)
+        ->get();
+
         $plan_details=Plan::where('plan_date',$plan_date)
         ->where('employee_id','=', $user->id)
         ->get();
@@ -624,6 +630,7 @@ class EmployeeApiController extends Controller
             'date'=>$showDate,
             'sd'=>$startDate,
             "url" => route("employee.dashboard"),
+            "visitableVisit"=>$visitableVisit,
             'monthnumber'=>str_pad($monthnumber, 2, '0', STR_PAD_LEFT)
         ]);
     }
