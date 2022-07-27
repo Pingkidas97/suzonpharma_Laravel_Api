@@ -586,14 +586,14 @@ class EmployeeApiController extends Controller
         // return $endDate->month;
         $visitableDob=DB::table('dashboard_informations')
         ->select('visitable_name','type','dob')
-        ->whereBetween('dob_daymonth',[$startDate->month.$startDate->day,$endDate->month.$endDate->day])
+        ->whereBetween('dob_daymonth',[$startDate->month.$startDate->day,$endDate->month.$endDate->format("d")])
         ->where('user_id','=', $user->id)
         ->orderBy('dob_daymonth')
         ->get();
 
         $visitableAnni=DB::table('dashboard_informations')
         ->select('visitable_name','type','anniversary')
-        ->whereBetween('ann_daymonth',[$startDate->month.$startDate->day,$endDate->month.$endDate->day])
+        ->whereBetween('ann_daymonth',[$startDate->month.$startDate->day,$endDate->month.$endDate->format("d")])
         ->where('user_id','=', $user->id)
         ->orderBy('ann_daymonth')
         ->get();
