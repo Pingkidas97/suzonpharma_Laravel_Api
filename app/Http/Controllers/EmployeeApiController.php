@@ -600,7 +600,7 @@ class EmployeeApiController extends Controller
         $month_year=$startDate->format("F").' - '.$startDate->format("Y");
         $visitableVisit=DB::table("visitables as v")->join("employee_visitable as ev", "v.id", "=", "ev.visitable_id")
         ->leftJoin('visit_target as vt',"ev.employee_id", "=", "vt.employee_id")
-        ->select('name','visit_count','visit_target','visitable_type')
+        ->select('v.name','vt.visit_count','vt.visit_target','vt.visitable_type')
         ->where('month_year',$month_year)
         ->where('employee_id','=', $user->id)
         ->get();
