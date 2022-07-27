@@ -601,7 +601,7 @@ class EmployeeApiController extends Controller
         $visitableVisit=DB::table('visit_target')
         ->select('name','visit_count','visit_target','visitable_type')
         ->where('month_year',[$startDate->format("m").' - '.$startDate->format("Y")])
-        ->where('user_id','=', $user->id)
+        ->where('employee_id','=', $user->id)
         ->get();
 
         $plan_details=Plan::where('plan_date',$plan_date)
