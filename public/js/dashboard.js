@@ -429,6 +429,61 @@ function dashboardContent(mainContent){
             outerULplan.appendChild(planLi);
             right_section.appendChild(outerULplan);
 
+
+             //VISIT
+             let outerULVisit =createHtmlElement({tag:"ul"});
+             let dobLiVisit =createHtmlElement({tag:"li",className:"dobLi list dashboardList",style:'color:#f2f2f2'});
+             let gridDivVisit =createHtmlElement({tag:"div",className:"grid"});
+             var firstdivVisit=createHtmlElement({tag:"div",});
+             var labelVisit=createHtmlElement({tag:"label",innerText:'Upcoming Birthday'});
+             firstdivVisit.appendChild(labelVisit);
+             gridDivVisit.appendChild(firstdivVisit);
+             var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
+             gridDivVisit.appendChild(img);
+             dobLiVisit.appendChild(gridDivVisit);
+
+             initialiseHideShowDashboard(gridDivVisit);
+
+             let visitableULVisit =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+             if(mainContent.doctorVisit.length>0){
+                 let docLiVisit =createHtmlElement({tag:"li",className:"headingLi"});
+                 var labelVisit=createHtmlElement({tag:"label",innerText:'Doctor(s) : ',className:"visitabletypename"});
+                 docLiVisit.appendChild(labelVisit);
+                 visitableULVisit.appendChild(docLiVisit);
+                 let visitabledocULVisit =createHtmlElement({tag:"ul"});
+                 for (const ii in mainContent.doctor){
+                     let docVisit=mainContent.doctor[ii];
+                     let docLiVisit =createHtmlElement({tag:"li",className:"listheadinglist"});
+                     var labelVisit=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:docVisit.name })
+                     docLiVisit.appendChild(labelVisit);
+                     visitabledocULVisit.appendChild(docLiVisit);
+                 }
+                 docLiVisit.appendChild(visitabledocULVisit);
+                 dobLiVisit.appendChild(visitableULVisit);
+             }
+             if(mainContent.cipVisit.length>0){
+                 let docLiVisit =createHtmlElement({tag:"li",className:"headingLi"});
+                 var labelVisit=createHtmlElement({tag:"label",innerText:'Cip(s) : ',className:"visitabletypename"});
+                 docLiVisit.appendChild(labelVisit);
+                 visitableULVisit.appendChild(docLiVisit);
+                 let visitabledocULVisit =createHtmlElement({tag:"ul"});
+                     for (const ii in mainContent.cip)
+                     {
+                         let cipVisit=mainContent.cip[ii];
+                         let docLiVisit =createHtmlElement({tag:"li",className:"listheadinglist"});
+                             var labelVisit=createHtmlElement({tag:"label",className:"VisibleName",innerText:cipVisit.name});
+                             docLiVisit.appendChild(labelVisit);
+                         visitabledocULVisit.appendChild(docLiVisit);
+                     }
+                 docLiVisit.appendChild(visitabledocULVisit);
+                 dobLiVisit.appendChild(visitableULVisit);
+             }
+
+
+             outerULVisit.appendChild(dobLiVisit);
+             right_section.appendChild(outerULVisit);
+
+
         maindiv.appendChild(right_section);
 
     document.querySelector("#mainSection").appendChild(maindiv);
