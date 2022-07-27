@@ -453,15 +453,12 @@ function dashboardContent(mainContent){
                  let visitabledocULVisit =createHtmlElement({tag:"ul"});
                  for (const ii in mainContent.doctorVisit){
                      let docVisit=mainContent.doctorVisit[ii];
-                     var docLiVisit =createHtmlElement({tag:"li",className:"listheadinglist"});
+                     let docLiVisit =createHtmlElement({tag:"li",className:"listheadinglist"});
                      var labelVisit=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:docVisit.name })
                      docLiVisit.appendChild(labelVisit);
                      visitabledocULVisit.appendChild(docLiVisit);
 
-                     var docLiVisit =createHtmlElement({tag:"li",className:"listheadinglist"});
-                     var labelVisit=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:docVisit.name })
-                     docLiVisit.appendChild(labelVisit);
-                     visitabledocULVisit.appendChild(docLiVisit);
+
                  }
                  docLiVisit.appendChild(visitabledocULVisit);
                  dobLiVisit.appendChild(visitableULVisit);
