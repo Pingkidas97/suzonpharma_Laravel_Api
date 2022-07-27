@@ -599,7 +599,7 @@ class EmployeeApiController extends Controller
         ->get();
 
         $visitableVisit=DB::table('visit_target')
-        ->select('name','visit_count','visit_target','visitable_type','')
+        ->select('name','visit_count','visit_target','visitable_type')
         ->where('month_year',[$startDate->format("m").' - '.$startDate->format("Y")])
         ->where('user_id','=', $user->id)
         ->get();
