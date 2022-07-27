@@ -459,12 +459,17 @@ function dashboardContent(mainContent){
 
 
 
-                     var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
-                     var labelVisitli=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:docVisit.visit_target })
-                     docLiVisitli.appendChild(labelVisitli);
-                     visitabledocULVisit.appendChild(docLiVisitli);
+                            var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
+                            var labelVisitli=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Target Visit : '+docVisit.visit_target })
+                            docLiVisitli.appendChild(labelVisitli);
+                            visitabledocULVisit.appendChild(docLiVisitli);
 
- docLiVisit.appendChild(visitabledocULVisit);
+                            var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
+                            var labelVisitli=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Visit Done: '+docVisit.visit_count })
+                            docLiVisitli.appendChild(labelVisitli);
+                            visitabledocULVisit.appendChild(docLiVisitli);
+
+                    docLiVisit.appendChild(visitabledocULVisit);
                  }
 
                  dobLiVisit.appendChild(visitableULVisit);
