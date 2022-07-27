@@ -460,7 +460,7 @@ function dashboardContent(mainContent){
 
 
                      var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
-                     var labelVisitli=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:docVisit.name })
+                     var labelVisitli=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:docVisit.visit_target })
                      docLiVisitli.appendChild(labelVisitli);
                      visitabledocULVisit.appendChild(docLiVisitli);
 
