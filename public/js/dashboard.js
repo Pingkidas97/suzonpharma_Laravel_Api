@@ -464,9 +464,9 @@ function dashboardContent(mainContent){
                      docLiVisit.appendChild(labelVisit);
                      visitabledocULVisit.appendChild(docLiVisit);
 
-
+ docLiVisit.appendChild(visitabledocULVisit);
                  }
-                 docLiVisit.appendChild(visitabledocULVisit);
+
                  dobLiVisit.appendChild(visitableULVisit);
              }
             //  if(mainContent.cipVisit.length>0){
