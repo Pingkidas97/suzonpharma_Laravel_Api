@@ -597,10 +597,10 @@ class EmployeeApiController extends Controller
         ->where('user_id','=', $user->id)
         ->orderBy('ann_daymonth')
         ->get();
-
+        $month_year=$startDate->format("F").' - '.$startDate->format("Y");
         $visitableVisit=DB::table('visit_target')
         ->select('name','visit_count','visit_target','visitable_type')
-        ->where('month_year','\"'.$startDate->format("F").' - '.$startDate->format("Y").'\"')
+        ->where('month_year',$month_year)
         ->where('employee_id','=', $user->id)
         ->get();
 
