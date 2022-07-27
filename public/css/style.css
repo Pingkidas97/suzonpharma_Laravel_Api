@@ -673,3 +673,12 @@ fieldset > label
 .ulbackground{
     background-color:#e6e0e0;
 }
+.visitLi {
+	list-style: none;
+	text-align: left;
+	padding: 5px;
+	font-weight: bold;
+	border-bottom: 2px solid #1D2C59;
+	/* .breadcrumbs, .dashboardList { background: #051851; */
+	font-size: 0.9em;
+}
