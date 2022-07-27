@@ -464,7 +464,7 @@ function dashboardContent(mainContent){
                      docLiVisitli.appendChild(labelVisitli);
                      visitabledocULVisit.appendChild(docLiVisitli);
 
-//  docLiVisit.appendChild(visitabledocULVisit);
+ docLiVisit.appendChild(visitabledocULVisit);
                  }
 
                  dobLiVisit.appendChild(visitableULVisit);
