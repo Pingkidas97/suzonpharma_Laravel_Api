@@ -619,7 +619,7 @@ class EmployeeApiController extends Controller
         ])
         ->unionAll(
             DB::table("visit_target")
-            ->selectRaw('name','visit_target','visitable_type','visit_count')
+            ->selectRaw('name,visit_target,visitable_type,visit_count')
             ->where('employee_id','=', $user->id)
             ->where('month_year','=', $month_year)
             ->get()
