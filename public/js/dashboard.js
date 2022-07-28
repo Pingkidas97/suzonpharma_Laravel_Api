@@ -438,7 +438,7 @@ function dashboardContent(mainContent){
              var labelVisit=createHtmlElement({tag:"label",innerText:'Doctor Visit Details'});
              firstdivVisit.appendChild(labelVisit);
              gridDivVisit.appendChild(firstdivVisit);
-             var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;overflow-y: scroll;'});
+             var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;overflow-y: scroll;height:20em'});
              gridDivVisit.appendChild(img);
              dobLiVisit.appendChild(gridDivVisit);
 
