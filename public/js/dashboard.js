@@ -469,7 +469,7 @@ function dashboardContent(mainContent){
                             docLiVisitli.appendChild(labelVisitli2);
                             visitabledocULVisit.appendChild(docLiVisitli);
 
-                            var $dayPerTarget=round(mainContent.totalDay/docVisit.visit_target);
+                            var $dayPerTarget=(round)(mainContent.totalDay/docVisit.visit_target);
                             var $systemicVisitTerget=int(mainContent.day/$dayPerTarget);
                             if(docVisit.visit_count==$systemicVisitTerget )
                             {
