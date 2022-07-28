@@ -621,7 +621,7 @@ class EmployeeApiController extends Controller
             ->where('month_year','=', $month_year)
             ->get()
         ])
-        ->unionAll($visit_target_table);
+        ->unionAll($visit_target_table)
         ->get();
 
         $plan_details=Plan::where('plan_date',$plan_date)
