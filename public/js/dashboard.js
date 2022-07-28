@@ -444,7 +444,7 @@ function dashboardContent(mainContent){
 
              initialiseHideShowDashboard(gridDivVisit);
 
-             var visitableULVisit =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;overflow-y: scroll;height:15em;"});
+             var visitableULVisit =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;overflow-y: scroll;height:12em;"});
              if(mainContent.doctorVisit.length>0){
 
                  for (const ii in mainContent.doctorVisit){
@@ -494,7 +494,7 @@ function dashboardContent(mainContent){
 
              initialiseHideShowDashboard(gridDivVisit);
 
-             var visitableULVisit =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;overflow-y: scroll;height:15em;"});
+             var visitableULVisit =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;overflow-y: scroll;height:12em;"});
              if(mainContent.cipVisit.length>0){
 
                  for (const ii in mainContent.cipVisit){
