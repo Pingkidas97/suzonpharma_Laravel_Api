@@ -533,6 +533,10 @@ function dashboardContent(mainContent){
                             {
                                 labelVisitli1.style='color:green';
                                 labelVisitli2.style='color:green';
+                            }elseif(docVisit.visit_count<$systemicVisitTerget )
+                            {
+                                labelVisitli1.style='color:red';
+                                labelVisitli2.style='color:red';
                             }
 
                     docLiVisit.appendChild(visitabledocULVisit);
