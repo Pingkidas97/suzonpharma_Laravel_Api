@@ -606,7 +606,7 @@ class EmployeeApiController extends Controller
         // ->where('ev.employee_id','=', $user->id)
         // ->get();
         $visit_target_table=DB::table("visit_target")
-        ->selectRaw('name,visit_target,visitable_type,visit_count')
+        ->select(["name","visit_target","visit_count","visitable_type"])
         ->where('employee_id','=', $user->id)
         ->where('month_year',$month_year);
 
