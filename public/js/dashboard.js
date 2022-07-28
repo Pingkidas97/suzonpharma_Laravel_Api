@@ -481,9 +481,9 @@ function dashboardContent(mainContent){
 
 
              //cip VISIT
-             let outerULVisit =createHtmlElement({tag:"ul"});
-             let dobLiVisit =createHtmlElement({tag:"li",className:"visitLi dobLi list dashboardList",style:'color:#f2f2f2'});
-             let gridDivVisit =createHtmlElement({tag:"div",className:"grid"});
+             var outerULVisit =createHtmlElement({tag:"ul"});
+             var dobLiVisit =createHtmlElement({tag:"li",className:"visitLi dobLi list dashboardList",style:'color:#f2f2f2'});
+             var gridDivVisit =createHtmlElement({tag:"div",className:"grid"});
              var firstdivVisit=createHtmlElement({tag:"div",});
              var labelVisit=createHtmlElement({tag:"label",innerText:'Cip Visit Details'});
              firstdivVisit.appendChild(labelVisit);
