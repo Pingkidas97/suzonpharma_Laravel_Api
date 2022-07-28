@@ -468,7 +468,7 @@ function dashboardContent(mainContent){
                             var labelVisitli2=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Visit Done: '+docVisit.visit_count })
                             docLiVisitli.appendChild(labelVisitli2);
                             visitabledocULVisit.appendChild(docLiVisitli);
-                            if(visit_count==0)
+                            if(docVisit.visit_count==0)
                             {
                                 labelVisitli1.style='color:red';
                                 labelVisitli2.style='color:red';
