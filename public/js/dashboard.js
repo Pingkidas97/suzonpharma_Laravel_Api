@@ -535,8 +535,8 @@ function dashboardContent(mainContent){
                                 labelVisitli2.style='color:green';
                             }else if(docVisit.visit_count<$systemicVisitTerget )
                             {
-                                labelVisitli1.style='color:red';
-                                labelVisitli2.style='color:red';
+                                labelVisitli1.style='color:orange';
+                                labelVisitli2.style='color:orange';
                             }
 
                     docLiVisit.appendChild(visitabledocULVisit);
