@@ -518,14 +518,21 @@ function dashboardContent(mainContent){
 
 
                             var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var labelVisitli=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Target Visit : '+docVisit.visit_target })
-                            docLiVisitli.appendChild(labelVisitli);
+                            var labelVisitli1=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Target Visit : '+docVisit.visit_target })
+                            docLiVisitli.appendChild(labelVisitli1);
                             visitabledocULVisit.appendChild(docLiVisitli);
 
                             var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var labelVisitli=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Visit Done: '+docVisit.visit_count })
-                            docLiVisitli.appendChild(labelVisitli);
+                            var labelVisitli2=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Visit Done: '+docVisit.visit_count })
+                            docLiVisitli.appendChild(labelVisitli2);
                             visitabledocULVisit.appendChild(docLiVisitli);
+                            var $dayPerTarget=Math.round(mainContent.totalDay/docVisit.visit_target);
+                            var $systemicVisitTerget=(mainContent.day/$dayPerTarget);
+                            if(docVisit.visit_count==$systemicVisitTerget )
+                            {
+                                labelVisitli1.style='color:green';
+                                labelVisitli2.style='color:green';
+                            }
 
                     docLiVisit.appendChild(visitabledocULVisit);
                  }
