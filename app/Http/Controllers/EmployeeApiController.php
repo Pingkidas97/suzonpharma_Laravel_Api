@@ -606,6 +606,7 @@ class EmployeeApiController extends Controller
         // ->where('ev.employee_id','=', $user->id)
         // ->get();
 
+
         $visitableVisit=DB::table("visitable_visit_terget as vvt")
         ->selectRaw('name,visit_target ,\'0\' as visit_count , visitable_type')
         ->where('employee_id','=', $user->id)
@@ -614,12 +615,14 @@ class EmployeeApiController extends Controller
             ->selectRaw('visitable_id')
             ->where('employee_id','=', $user->id)
             ->where('month_year','=', $month_year)
+            ->get();
         ])
         ->unionAll(
             DB::table("visit_target")
             ->selectRaw('name','visit_target','visitable_type','visit_count')
             ->where('employee_id','=', $user->id)
             ->where('month_year','=', $month_year)
+            ->get();
         )
         ->get();
 
