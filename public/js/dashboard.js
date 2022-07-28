@@ -468,10 +468,13 @@ function dashboardContent(mainContent){
                             var labelVisitli2=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Visit Done: '+docVisit.visit_count })
                             docLiVisitli.appendChild(labelVisitli2);
                             visitabledocULVisit.appendChild(docLiVisitli);
-                            if(docVisit.visit_count==0)
+
+                            var $dayPerTarget=round(mainContent.totalDay/docVisit.visit_target);
+                            var $systemicVisitTerget=int(mainContent.day/$dayPerTarget);
+                            if(docVisit.visit_count==systemicVisitTerget )
                             {
-                                labelVisitli1.style='color:red';
-                                labelVisitli2.style='color:red';
+                                labelVisitli1.style='color:green';
+                                labelVisitli2.style='color:green';
                             }
 
                     docLiVisit.appendChild(visitabledocULVisit);
