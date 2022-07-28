@@ -598,12 +598,29 @@ class EmployeeApiController extends Controller
         ->orderBy('ann_daymonth')
         ->get();
         $month_year=$startDate->format("F").' - '.$startDate->format("Y");
-        $subQuery = DB::table("visit_target")->where('month_year',$month_year);
-        $visitableVisit=DB::table("visitables as v")->join("employee_visitable as ev", "v.id", "=", "ev.visitable_id")
-        ->leftJoin("cips","cips.id","=","v.id")
-        ->leftJoinSub($subQuery, 'vt',["ev.employee_id"=>"vt.employee_id","ev.visitable_id"=>"vt.visitable_id"])
-        ->selectRaw('v.name,vt.visit_count,vt.visit_target,case when cips.id IS NULL THEN \'DOCTOR\' ELSE \'CIP\' END as visitable_type')
-        ->where('ev.employee_id','=', $user->id)
+        // $subQuery = DB::table("visit_target")->where('month_year',$month_year);
+        // $visitableVisit=DB::table("visitables as v")->join("employee_visitable as ev", "v.id", "=", "ev.visitable_id")
+        // ->leftJoin("cips","cips.id","=","v.id")
+        // ->leftJoinSub($subQuery, 'vt',["ev.employee_id"=>"vt.employee_id","ev.visitable_id"=>"vt.visitable_id"])
+        // ->selectRaw('v.name,vt.visit_count,vt.visit_target,case when cips.id IS NULL THEN \'DOCTOR\' ELSE \'CIP\' END as visitable_type')
+        // ->where('ev.employee_id','=', $user->id)
+        // ->get();
+
+        $visitableVisit=DB::table("visitable_visit_terget as vvt")
+        ->selectRaw('name,visit_target ,\'0\' as visit_count , visitable_type')
+        ->where('employee_id','=', $user->id)
+        ->whereNotIn('visitable_id',[
+            DB::table("visit_target")
+            ->selectRaw('visitable_id')
+            ->where('employee_id','=', $user->id)
+            ->where('month_year','=', $month_year)
+        ])
+        ->unionAll(
+            DB::table("visit_target")
+            ->selectRaw('name','visit_target','visitable_type','visit_count')
+            ->where('employee_id','=', $user->id)
+            ->where('month_year','=', $month_year)
+        )
         ->get();
 
         $plan_details=Plan::where('plan_date',$plan_date)
