@@ -438,13 +438,13 @@ function dashboardContent(mainContent){
              var labelVisit=createHtmlElement({tag:"label",innerText:'Doctor Visit Details'});
              firstdivVisit.appendChild(labelVisit);
              gridDivVisit.appendChild(firstdivVisit);
-             var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;overflow-y: scroll;height:20em'});
+             var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
              gridDivVisit.appendChild(img);
              dobLiVisit.appendChild(gridDivVisit);
 
              initialiseHideShowDashboard(gridDivVisit);
 
-             let visitableULVisit =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+             let visitableULVisit =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;overflow-y: scroll;height:20em;"});
              if(mainContent.doctorVisit.length>0){
 
                  for (const ii in mainContent.doctorVisit){
