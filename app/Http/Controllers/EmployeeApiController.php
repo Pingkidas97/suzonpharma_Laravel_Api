@@ -618,7 +618,7 @@ class EmployeeApiController extends Controller
             ->selectRaw('visitable_id')
             ->where('employee_id','=', $user->id)
             ->where('month_year','=', $month_year)
-            ->get()
+            // ->get()
         ])
         ->unionAll($visit_target_table)
         ->get();
