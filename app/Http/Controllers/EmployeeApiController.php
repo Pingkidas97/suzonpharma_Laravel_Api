@@ -605,7 +605,11 @@ class EmployeeApiController extends Controller
         // ->selectRaw('v.name,vt.visit_count,vt.visit_target,case when cips.id IS NULL THEN \'DOCTOR\' ELSE \'CIP\' END as visitable_type')
         // ->where('ev.employee_id','=', $user->id)
         // ->get();
-
+        $visit_target_table=DB::table("visit_target")
+        ->selectRaw('name,visit_target,visitable_type,visit_count')
+        ->where('employee_id','=', $user->id)
+        ->where('month_year','=', $month_year)
+        ->get();
 
         $visitableVisit=DB::table("visitable_visit_terget as vvt")
         ->selectRaw('name,visit_target ,\'0\' as visit_count , visitable_type')
@@ -617,13 +621,7 @@ class EmployeeApiController extends Controller
             ->where('month_year','=', $month_year)
             ->get()
         ])
-        ->unionAll(
-            DB::table("visit_target")
-            ->selectRaw('name,visit_target,visitable_type,visit_count')
-            ->where('employee_id','=', $user->id)
-            ->where('month_year','=', $month_year)
-            ->get()
-        )
+        ->unionAll($visit_target_table);
         ->get();
 
         $plan_details=Plan::where('plan_date',$plan_date)
