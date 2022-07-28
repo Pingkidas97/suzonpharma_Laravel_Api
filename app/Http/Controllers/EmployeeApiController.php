@@ -616,7 +616,7 @@ class EmployeeApiController extends Controller
         ->whereNotIn("visitable_id",function($query){
             // DB::table("visit_target")
             $query->select('visitable_id')->from("visit_target")
-            ->whereColumn('visit_target.employee_id','vtt.employee_id');
+            ->whereColumn('visit_target.employee_id','visitable_visit_terget.employee_id');
         })
         ->unionAll($visit_target_table)
         ->get();
