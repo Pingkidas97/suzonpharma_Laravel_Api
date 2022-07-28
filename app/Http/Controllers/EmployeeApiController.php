@@ -613,13 +613,13 @@ class EmployeeApiController extends Controller
         $visitableVisit=DB::table("visitable_visit_terget as vvt")
         ->selectRaw('name,visit_target ,\'0\' as visit_count , visitable_type')
         ->where('employee_id','=', $user->id)
-        ->whereNotIn('visitable_id',[
-            DB::table("visit_target")
-            ->selectRaw('visitable_id')
-            ->where('employee_id','=', $user->id)
-            ->where('month_year',$month_year)
-            // ->get()
-        ])
+        ->whereNotIn(function($query){
+            // DB::table("visit_target")
+            $query->select('visitable_id')->from("visit_target")
+            ->whereColumn('visit_target.employee_id','vtt.employee_id');
+        }
+            ,'visitable_id'
+        )
         ->unionAll($visit_target_table)
         ->get();
 
