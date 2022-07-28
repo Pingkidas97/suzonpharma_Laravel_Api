@@ -526,9 +526,10 @@ function dashboardContent(mainContent){
                             var labelVisitli2=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Visit Done: '+docVisit.visit_count })
                             docLiVisitli.appendChild(labelVisitli2);
                             visitabledocULVisit.appendChild(docLiVisitli);
+
                             var $dayPerTarget=Math.round(mainContent.totalDay/docVisit.visit_target);
                             var $systemicVisitTerget=(mainContent.day/$dayPerTarget);
-                            if(docVisit.visit_count==$systemicVisitTerget )
+                            if(docVisit.visit_count==$systemicVisitTerget || docVisit.visit_count==docVisit.visit_target)
                             {
                                 labelVisitli1.style='color:green';
                                 labelVisitli2.style='color:green';
@@ -539,23 +540,7 @@ function dashboardContent(mainContent){
 
                  dobLiVisit.appendChild(visitableULVisit);
              }
-            //  if(mainContent.cipVisit.length>0){
-            //      let docLiVisit =createHtmlElement({tag:"li",className:"headingLi"});
-            //      var labelVisit=createHtmlElement({tag:"label",innerText:'Cip(s) : ',className:"visitabletypename"});
-            //      docLiVisit.appendChild(labelVisit);
-            //      visitableULVisit.appendChild(docLiVisit);
-            //      let visitabledocULVisit =createHtmlElement({tag:"ul"});
-            //          for (const ii in mainContent.cipVisit)
-            //          {
-            //              let cipVisit=mainContent.cipVisit[ii];
-            //              let docLiVisit =createHtmlElement({tag:"li",className:"listheadinglist"});
-            //                  var labelVisit=createHtmlElement({tag:"label",className:"VisibleName",innerText:cipVisit.name});
-            //                  docLiVisit.appendChild(labelVisit);
-            //              visitabledocULVisit.appendChild(docLiVisit);
-            //          }
-            //      docLiVisit.appendChild(visitabledocULVisit);
-            //      dobLiVisit.appendChild(visitableULVisit);
-            //  }
+
 
 
              outerULVisit.appendChild(dobLiVisit);
