@@ -432,14 +432,14 @@ function dashboardContent(mainContent){
 
              //VISIT
              let outerULVisit =createHtmlElement({tag:"ul"});
-             let dobLiVisit =createHtmlElement({tag:"li",className:"visitLi",style:'color:#f2f2f2'});
+             let dobLiVisit =createHtmlElement({tag:"li",className:"visitLi dobLi list dashboardList",style:'color:#f2f2f2'});
              let gridDivVisit =createHtmlElement({tag:"div",className:"grid"});
              var firstdivVisit=createHtmlElement({tag:"div",});
              var labelVisit=createHtmlElement({tag:"label",innerText:'Doctor Visit Details'});
              firstdivVisit.appendChild(labelVisit);
              gridDivVisit.appendChild(firstdivVisit);
-            //  var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
-            //  gridDivVisit.appendChild(img);
+             var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
+             gridDivVisit.appendChild(img);
              dobLiVisit.appendChild(gridDivVisit);
 
              initialiseHideShowDashboard(gridDivVisit);
