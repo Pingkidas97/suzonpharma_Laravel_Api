@@ -430,10 +430,10 @@ function dashboardContent(mainContent){
             right_section.appendChild(outerULplan);
 
 
-             //VISIT
-             let outerULVisit =createHtmlElement({tag:"ul"});
-             let dobLiVisit =createHtmlElement({tag:"li",className:"visitLi dobLi list dashboardList",style:'color:#f2f2f2'});
-             let gridDivVisit =createHtmlElement({tag:"div",className:"grid"});
+             //doctorVISIT
+             var outerULVisit =createHtmlElement({tag:"ul"});
+             var dobLiVisit =createHtmlElement({tag:"li",className:"visitLi dobLi list dashboardList",style:'color:#f2f2f2'});
+             var gridDivVisit =createHtmlElement({tag:"div",className:"grid"});
              var firstdivVisit=createHtmlElement({tag:"div",});
              var labelVisit=createHtmlElement({tag:"label",innerText:'Doctor Visit Details'});
              firstdivVisit.appendChild(labelVisit);
@@ -444,11 +444,61 @@ function dashboardContent(mainContent){
 
              initialiseHideShowDashboard(gridDivVisit);
 
-             let visitableULVisit =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;overflow-y: scroll;height:20em;"});
+             var visitableULVisit =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;overflow-y: scroll;height:15em;"});
              if(mainContent.doctorVisit.length>0){
 
                  for (const ii in mainContent.doctorVisit){
                     let docVisit=mainContent.doctorVisit[ii];
+
+
+                    var docLiVisit =createHtmlElement({tag:"li",className:"headingLi"});
+                    var labelVisit=createHtmlElement({tag:"label",innerText:docVisit.name,className:"visitabletypename"});
+                    docLiVisit.appendChild(labelVisit);
+                    visitableULVisit.appendChild(docLiVisit);
+                    let visitabledocULVisit =createHtmlElement({tag:"ul"});
+
+
+
+                            var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
+                            var labelVisitli=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Target Visit : '+docVisit.visit_target })
+                            docLiVisitli.appendChild(labelVisitli);
+                            visitabledocULVisit.appendChild(docLiVisitli);
+
+                            var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
+                            var labelVisitli=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Visit Done: '+docVisit.visit_count })
+                            docLiVisitli.appendChild(labelVisitli);
+                            visitabledocULVisit.appendChild(docLiVisitli);
+
+                    docLiVisit.appendChild(visitabledocULVisit);
+                 }
+
+                 dobLiVisit.appendChild(visitableULVisit);
+             }
+             outerULVisit.appendChild(dobLiVisit);
+             right_section.appendChild(outerULVisit);
+
+
+
+
+             //cip VISIT
+             let outerULVisit =createHtmlElement({tag:"ul"});
+             let dobLiVisit =createHtmlElement({tag:"li",className:"visitLi dobLi list dashboardList",style:'color:#f2f2f2'});
+             let gridDivVisit =createHtmlElement({tag:"div",className:"grid"});
+             var firstdivVisit=createHtmlElement({tag:"div",});
+             var labelVisit=createHtmlElement({tag:"label",innerText:'Cip Visit Details'});
+             firstdivVisit.appendChild(labelVisit);
+             gridDivVisit.appendChild(firstdivVisit);
+             var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
+             gridDivVisit.appendChild(img);
+             dobLiVisit.appendChild(gridDivVisit);
+
+             initialiseHideShowDashboard(gridDivVisit);
+
+             let visitableULVisit =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;overflow-y: scroll;height:15em;"});
+             if(mainContent.cipVisit.length>0){
+
+                 for (const ii in mainContent.cipVisit){
+                    let docVisit=mainContent.cipVisit[ii];
 
 
                     var docLiVisit =createHtmlElement({tag:"li",className:"headingLi"});
