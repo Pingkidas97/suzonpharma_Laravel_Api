@@ -438,8 +438,8 @@ function dashboardContent(mainContent){
              var labelVisit=createHtmlElement({tag:"label",innerText:'Doctor Visit Details'});
              firstdivVisit.appendChild(labelVisit);
              gridDivVisit.appendChild(firstdivVisit);
-             var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
-             gridDivVisit.appendChild(img);
+            //  var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
+            //  gridDivVisit.appendChild(img);
              dobLiVisit.appendChild(gridDivVisit);
 
              initialiseHideShowDashboard(gridDivVisit);
@@ -488,8 +488,8 @@ function dashboardContent(mainContent){
              var labelVisit=createHtmlElement({tag:"label",innerText:'Cip Visit Details'});
              firstdivVisit.appendChild(labelVisit);
              gridDivVisit.appendChild(firstdivVisit);
-             var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
-             gridDivVisit.appendChild(img);
+            //  var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
+            //  gridDivVisit.appendChild(img);
              dobLiVisit.appendChild(gridDivVisit);
 
              initialiseHideShowDashboard(gridDivVisit);
