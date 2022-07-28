@@ -470,7 +470,7 @@ function dashboardContent(mainContent){
                             visitabledocULVisit.appendChild(docLiVisitli);
 
                             var $dayPerTarget=Math.round(mainContent.totalDay/docVisit.visit_target);
-                            var $systemicVisitTerget=int(mainContent.day/$dayPerTarget);
+                            var $systemicVisitTerget=Math.int(mainContent.day/$dayPerTarget);
                             if(docVisit.visit_count==$systemicVisitTerget )
                             {
                                 labelVisitli1.style='color:green';
