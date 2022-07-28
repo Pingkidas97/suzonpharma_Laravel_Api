@@ -471,7 +471,7 @@ function dashboardContent(mainContent){
 
                             var $dayPerTarget=round(mainContent.totalDay/docVisit.visit_target);
                             var $systemicVisitTerget=int(mainContent.day/$dayPerTarget);
-                            if(docVisit.visit_count==systemicVisitTerget )
+                            if(docVisit.visit_count==$systemicVisitTerget )
                             {
                                 labelVisitli1.style='color:green';
                                 labelVisitli2.style='color:green';
