@@ -246,4 +246,7 @@
     .VisibleNameLi {
         font-weight: 400;
       }
+      #ReportTableTbody td:first-child {
+        display: table-row;
+      }
 }
