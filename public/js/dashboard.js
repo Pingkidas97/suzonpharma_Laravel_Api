@@ -430,10 +430,10 @@ function dashboardContent(mainContent){
             right_section.appendChild(outerULplan);
 
 
-             //VISIT
-             let outerULVisit =createHtmlElement({tag:"ul"});
-             let dobLiVisit =createHtmlElement({tag:"li",className:"visitLi",style:'color:#f2f2f2'});
-             let gridDivVisit =createHtmlElement({tag:"div",className:"grid"});
+             //doctorVISIT
+             var outerULVisit =createHtmlElement({tag:"ul"});
+             var dobLiVisit =createHtmlElement({tag:"li",className:"visitLi",style:'color:#f2f2f2'});
+             var gridDivVisit =createHtmlElement({tag:"div",className:"grid"});
              var firstdivVisit=createHtmlElement({tag:"div",});
              var labelVisit=createHtmlElement({tag:"label",innerText:'Doctor Visit Details'});
              firstdivVisit.appendChild(labelVisit);
@@ -444,53 +444,111 @@ function dashboardContent(mainContent){
 
              initialiseHideShowDashboard(gridDivVisit);
 
-             let visitableULVisit =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;"});
+             var visitableULVisit =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;overflow-y: scroll;height:12em;"});
              if(mainContent.doctorVisit.length>0){
 
                  for (const ii in mainContent.doctorVisit){
-                    let docVisit=mainContent.doctorVisit[ii];
+                    var docVisit=mainContent.doctorVisit[ii];
 
 
                     var docLiVisit =createHtmlElement({tag:"li",className:"headingLi"});
                     var labelVisit=createHtmlElement({tag:"label",innerText:docVisit.name,className:"visitabletypename"});
                     docLiVisit.appendChild(labelVisit);
                     visitableULVisit.appendChild(docLiVisit);
-                    let visitabledocULVisit =createHtmlElement({tag:"ul"});
+                    var visitabledocULVisit =createHtmlElement({tag:"ul"});
 
 
 
                             var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var labelVisitli=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Target Visit : '+docVisit.visit_target })
-                            docLiVisitli.appendChild(labelVisitli);
+                            var labelVisitli1=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Target Visit : '+docVisit.visit_target })
+                            docLiVisitli.appendChild(labelVisitli1);
                             visitabledocULVisit.appendChild(docLiVisitli);
 
                             var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var labelVisitli=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Visit Done: '+docVisit.visit_count })
-                            docLiVisitli.appendChild(labelVisitli);
+                            var labelVisitli2=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Visit Done: '+docVisit.visit_count })
+                            docLiVisitli.appendChild(labelVisitli2);
                             visitabledocULVisit.appendChild(docLiVisitli);
+
+                            var $dayPerTarget=Math.round(mainContent.totalDay/docVisit.visit_target);
+                            var $systemicVisitTerget=Math.round(mainContent.day/$dayPerTarget);
+                            if(docVisit.visit_count==$systemicVisitTerget || docVisit.visit_count==docVisit.visit_target)
+                            {
+                                labelVisitli1.style='color:green';
+                                labelVisitli2.style='color:green';
+                            }else if(docVisit.visit_count<$systemicVisitTerget )
+                            {
+                                labelVisitli1.style='color:red';
+                                labelVisitli2.style='color:red';
+                            }
 
                     docLiVisit.appendChild(visitabledocULVisit);
                  }
 
                  dobLiVisit.appendChild(visitableULVisit);
              }
-            //  if(mainContent.cipVisit.length>0){
-            //      let docLiVisit =createHtmlElement({tag:"li",className:"headingLi"});
-            //      var labelVisit=createHtmlElement({tag:"label",innerText:'Cip(s) : ',className:"visitabletypename"});
-            //      docLiVisit.appendChild(labelVisit);
-            //      visitableULVisit.appendChild(docLiVisit);
-            //      let visitabledocULVisit =createHtmlElement({tag:"ul"});
-            //          for (const ii in mainContent.cipVisit)
-            //          {
-            //              let cipVisit=mainContent.cipVisit[ii];
-            //              let docLiVisit =createHtmlElement({tag:"li",className:"listheadinglist"});
-            //                  var labelVisit=createHtmlElement({tag:"label",className:"VisibleName",innerText:cipVisit.name});
-            //                  docLiVisit.appendChild(labelVisit);
-            //              visitabledocULVisit.appendChild(docLiVisit);
-            //          }
-            //      docLiVisit.appendChild(visitabledocULVisit);
-            //      dobLiVisit.appendChild(visitableULVisit);
-            //  }
+             outerULVisit.appendChild(dobLiVisit);
+             right_section.appendChild(outerULVisit);
+
+
+
+
+             //cip VISIT
+             var outerULVisit =createHtmlElement({tag:"ul"});
+             var dobLiVisit =createHtmlElement({tag:"li",className:"visitLi",style:'color:#f2f2f2'});
+             var gridDivVisit =createHtmlElement({tag:"div",className:"grid"});
+             var firstdivVisit=createHtmlElement({tag:"div",});
+             var labelVisit=createHtmlElement({tag:"label",innerText:'Cip Visit Details'});
+             firstdivVisit.appendChild(labelVisit);
+             gridDivVisit.appendChild(firstdivVisit);
+            //  var img=createHtmlElement({tag:"span",className:'downArrow',style:'background-color: #f2f2f2;margin: 2px;'});
+            //  gridDivVisit.appendChild(img);
+             dobLiVisit.appendChild(gridDivVisit);
+
+             initialiseHideShowDashboard(gridDivVisit);
+
+             var visitableULVisit =createHtmlElement({tag:"ul",style:"background-color:#e6e0e0;overflow-y: scroll;height:12em;"});
+             if(mainContent.cipVisit.length>0){
+
+                 for (const ii in mainContent.cipVisit){
+                    var docVisit=mainContent.cipVisit[ii];
+
+
+                    var docLiVisit =createHtmlElement({tag:"li",className:"headingLi"});
+                    var labelVisit=createHtmlElement({tag:"label",innerText:docVisit.name,className:"visitabletypename"});
+                    docLiVisit.appendChild(labelVisit);
+                    visitableULVisit.appendChild(docLiVisit);
+                    var visitabledocULVisit =createHtmlElement({tag:"ul"});
+
+
+
+                            var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
+                            var labelVisitli1=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Target Visit : '+docVisit.visit_target })
+                            docLiVisitli.appendChild(labelVisitli1);
+                            visitabledocULVisit.appendChild(docLiVisitli);
+
+                            var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
+                            var labelVisitli2=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Visit Done: '+docVisit.visit_count })
+                            docLiVisitli.appendChild(labelVisitli2);
+                            visitabledocULVisit.appendChild(docLiVisitli);
+
+                            var $dayPerTarget=Math.round(mainContent.totalDay/docVisit.visit_target);
+                            var $systemicVisitTerget=Math.round(mainContent.day/$dayPerTarget);
+                            if(docVisit.visit_count==$systemicVisitTerget || docVisit.visit_count==docVisit.visit_target)
+                            {
+                                labelVisitli1.style='color:green';
+                                labelVisitli2.style='color:green';
+                            }else if(docVisit.visit_count<$systemicVisitTerget )
+                            {
+                                labelVisitli1.style='color:red';
+                                labelVisitli2.style='color:red';
+                            }
+
+                    docLiVisit.appendChild(visitabledocULVisit);
+                 }
+
+                 dobLiVisit.appendChild(visitableULVisit);
+             }
+
 
 
              outerULVisit.appendChild(dobLiVisit);
