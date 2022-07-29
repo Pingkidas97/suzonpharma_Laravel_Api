@@ -209,14 +209,20 @@ class Employee extends Model
 
     public function getAllVisitables(): Collection
     {
-        $allVisitables = collect();
-        foreach ($this->getAllLocations() as $location) {
-            if($location->visitables!=null){
-                $allVisitables = $allVisitables->concat($location->visitables);
-            }
-
+        $allVisitables = $this->visitables;
+        foreach ($this->subordinates as $subordinates) {
+            $allVisitables = $allVisitables->concat($subordinates->getAllVisitables());
         }
         return $allVisitables->unique('id');
+
+        // $allVisitables = collect();
+        // foreach ($this->getAllLocations() as $location) {
+        //     if($location->visitables!=null){
+        //         $allVisitables = $allVisitables->concat($location->visitables);
+        //     }
+
+        // }
+        // return $allVisitables->unique('id');
     }
 
     public function reports()
