@@ -106,8 +106,8 @@ class EmployeeApiController extends Controller
             ], 201);
         }
         $valuation = $employee->designation->valuation;
-        return $valuation;
         $availablevaluations = Deesignation::where('valuation', '<', $valuation)->get();
+        dd($availablevaluations);
         $dee = collect();
         $emp = collect();
         foreach ($availablevaluations as $availablevaluation) {
