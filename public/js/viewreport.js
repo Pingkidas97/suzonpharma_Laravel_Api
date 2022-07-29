@@ -553,7 +553,7 @@ function fieldDetailsContentReport(mainContent) {
 						tableSection.appendChild(table);
 						div.appendChild(tableSection);
                         // createTableSelection(multilocation, table);
-
+                        casefield ="multilocation";
 
 						break;
 					case "adminHQ":
