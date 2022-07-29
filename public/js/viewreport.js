@@ -732,13 +732,25 @@ function CreateRow(value, name, element1, i, dataname, checked) {
 	divsection.appendChild(vid);
 	var visitable_id = createHtmlElement({ tag: "input", type: "hidden", value: value, name: dataname + "[" + i + "]" });
 	divsection.appendChild(visitable_id);
-	var tr = createTableBody([
-		divsection,
-		createFieldSet({ tag: "select", value: '', name: "visit_id[" + i + "]",id: "visit_id[" + i + "]", list: element1.visit }),
-		employeeDiv,div,
-		// createFieldSet({tag:"select",value:'',visitable_id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
-		createFieldSet({ tag: "input", value: '', name: "remark_visitables[" + i + "]" }),
-	]);
+
+
+    let showTableData={};
+    showTableData.Name=divsection;
+    showTableData.Visit=createFieldSet({ tag: "select", value: '', name: "visit_id[" + i + "]",id: "visit_id[" + i + "]", list: element1.visit });
+    showTableData.With=employeeDiv;
+    showTableData.Medicine=div;
+    showTableData.Remarks=report.remarks;
+
+    var tr = createTableBody(showTableData
+    //     [
+	// 	divsection,
+	// 	createFieldSet({ tag: "select", value: '', name: "visit_id[" + i + "]",id: "visit_id[" + i + "]", list: element1.visit }),
+	// 	employeeDiv,div,
+	// 	// createFieldSet({tag:"select",value:'',visitable_id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
+	// 	createFieldSet({ tag: "input", value: '', name: "remark_visitables[" + i + "]" }),
+	// ]
+    );
+
 	tr.dataset.value = value;
 	tr.dataset.name = dataname;
 	tr.style = checked ? "display:table-row" : 'display:none;';
