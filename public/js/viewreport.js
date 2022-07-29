@@ -739,7 +739,7 @@ function CreateRow(value, name, element1, i, dataname, checked) {
     showTableData.Visit=createFieldSet({ tag: "select", value: '', name: "visit_id[" + i + "]",id: "visit_id[" + i + "]", list: element1.visit });
     showTableData.With=employeeDiv;
     showTableData.Medicine=div;
-    showTableData.Remarks=report.remarks;
+    showTableData.Remarks=	createFieldSet({ tag: "input", value: '', name: "remark_visitables[" + i + "]" });
 
     var tr = createTableBody(showTableData
     //     [
