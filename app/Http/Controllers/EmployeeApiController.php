@@ -67,7 +67,7 @@ class EmployeeApiController extends Controller
             // $man=$man->concat([$manager->getManagerDetails()]);
             // }
             $valuation = Deesignation::all()->pluck('valuation')->first();
-            $availablevaluations = Deesignation::where('valuation', '<', $valuation)->get();
+            $availablevaluations = Deesignation::where('valuation', '>', $valuation)->get();
             $dees = collect();
             $emp = collect();
             foreach ($availablevaluations as $availablevaluation) {
@@ -106,8 +106,8 @@ class EmployeeApiController extends Controller
             ], 201);
         }
         $valuation = $employee->designation->valuation;
-        $availablevaluations = Deesignation::where('valuation', '<', $valuation)->get();
-        dd($availablevaluations);
+        $availablevaluations = Deesignation::where('valuation', '>', $valuation)->get();
+        // dd($availablevaluations);
         $dee = collect();
         $emp = collect();
         foreach ($availablevaluations as $availablevaluation) {
@@ -417,7 +417,7 @@ class EmployeeApiController extends Controller
             $employee_type = Deesignation::all()->pluck('id')->first();
 
             $valuation = Deesignation::all()->pluck('valuation')->first();
-            $availablevaluations = Deesignation::where('valuation', '<', $valuation)->get();
+            $availablevaluations = Deesignation::where('valuation', '>', $valuation)->get();
             $dees = collect();
             $emp = collect();
             foreach ($availablevaluations as $availablevaluation) {
