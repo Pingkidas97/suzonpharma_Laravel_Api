@@ -161,7 +161,7 @@ class Employee extends Model
     {
         $allLocations = $this->locations;
         foreach ($this->subordinates as $subordinate) {
-            $allLocations = $allLocations->concat($subordinate->locations);
+            $allLocations = $allLocations->concat($subordinate->getAllLocations());
         }
         return $allLocations->unique("id");
     }
