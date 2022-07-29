@@ -27,7 +27,7 @@ function showReportTable(mainContent) {
 	for (const key in employee) {
 		if (key != "selected") {
 			let optionData = { tag: "option", value: key, innerText: employee[key].name };
-			if (employee.selected != null && key == employee.selected.id) {
+			if (mainContent.employees.selected != null && key == mainContent.employees.selected) {
 				optionData.selected = "selected";
 			}
 			var option = createHtmlElement(optionData);
