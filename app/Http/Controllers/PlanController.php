@@ -404,7 +404,7 @@ class PlanController extends Controller
             ->unique();
 
         $count = ($locationIds->count() > $plan->locationPlans->count()) ? ($locationIds->count() - 1) : ($plan->locationPlans->count() - 1);
-        // dd($locationIds, $chemistIds, $visiableIds, $count,$plan->locationPlans->count());
+        dd($locationIds, $chemistIds, $visiableIds, $count,$plan->locationPlans->count());
         for (; $count >= 0; $count --) {
             if (empty($locationIds[$count]) && isset($plan->locationPlans[$count])) {
                 $plan->locationPlans[$count]->delete();
