@@ -120,7 +120,7 @@ class Employee extends Model
         }
         return $returnArray->all();
     }
-    
+
     private function getEmployeeDetails(Employee $emp){
         $employee = new \stdClass();
         $employee->name = $emp->name;
@@ -156,12 +156,12 @@ class Employee extends Model
         $managers = $managers->concat($this->getManagers());
         return $managers;
     }
-    
+
     public function getAllLocations(): Collection
     {
         $allLocations = $this->locations;
         foreach ($this->subordinates as $subordinate) {
-            $allLocations = $allLocations->concat($subordinate->locations);
+            $allLocations = $allLocations->concat($subordinate->getAllLocations());
         }
         return $allLocations->unique("id");
     }
@@ -209,11 +209,20 @@ class Employee extends Model
 
     public function getAllVisitables(): Collection
     {
-        $allVisitables = collect();
-        foreach ($this->getAllLocations() as $location) {
-            $allVisitables = $allVisitables->concat($location->visitables);
+        $allVisitables = $this->visitables;
+        foreach ($this->subordinates as $subordinates) {
+            $allVisitables = $allVisitables->concat($subordinates->getAllVisitables());
         }
         return $allVisitables->unique('id');
+
+        // $allVisitables = collect();
+        // foreach ($this->getAllLocations() as $location) {
+        //     if($location->visitables!=null){
+        //         $allVisitables = $allVisitables->concat($location->visitables);
+        //     }
+
+        // }
+        // return $allVisitables->unique('id');
     }
 
     public function reports()

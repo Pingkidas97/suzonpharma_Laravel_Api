@@ -116,7 +116,7 @@ class Location extends Model
     {
         return $this->morphMany(Plan::class, 'planable');
     }
-    
+
     public function getLocationRequiredData():\stdClass{
         $loc = new \stdClass();
         $loc->id = $this->id;
@@ -162,9 +162,9 @@ class Location extends Model
         }
 //         dd($geoLocation,$visitables??"not set");
         if(isset($visitables)){
-            $visitableIds = $user->visitables->whereIn("id", $visitables)->pluck("id")->all();
+            $visitableIds = $user->getAllVisitables()->whereIn("id", $visitables)->pluck("id")->all();
         }else {
-            $visitableIds = $user->visitables->pluck("id")->all();
+            $visitableIds = $user->getAllVisitables()->pluck("id")->all();
         }
 //         dump($visitableIds, $visitables??"No visitables", $geoLocation);
         foreach ($this->vistables->whereIn("id", $visitableIds) as $visitable) {

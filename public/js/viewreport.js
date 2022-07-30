@@ -27,7 +27,7 @@ function showReportTable(mainContent) {
 	for (const key in employee) {
 		if (key != "selected") {
 			let optionData = { tag: "option", value: key, innerText: employee[key].name };
-			if (employee.selected != null && key == employee.selected.visitable_id) {
+			if (mainContent.employees.selected != null && key == mainContent.employees.selected) {
 				optionData.selected = "selected";
 			}
 			var option = createHtmlElement(optionData);
@@ -553,7 +553,7 @@ function fieldDetailsContentReport(mainContent) {
 						tableSection.appendChild(table);
 						div.appendChild(tableSection);
                         // createTableSelection(multilocation, table);
-
+                        casefield ="multilocation";
 
 						break;
 					case "adminHQ":
@@ -732,13 +732,25 @@ function CreateRow(value, name, element1, i, dataname, checked) {
 	divsection.appendChild(vid);
 	var visitable_id = createHtmlElement({ tag: "input", type: "hidden", value: value, name: dataname + "[" + i + "]" });
 	divsection.appendChild(visitable_id);
-	var tr = createTableBody([
-		divsection,
-		createFieldSet({ tag: "select", value: '', name: "visit_id[" + i + "]",id: "visit_id[" + i + "]", list: element1.visit }),
-		employeeDiv,div,
-		// createFieldSet({tag:"select",value:'',visitable_id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
-		createFieldSet({ tag: "input", value: '', name: "remark_visitables[" + i + "]" }),
-	]);
+
+
+    let showTableData={};
+    showTableData.Name=divsection;
+    showTableData.Visit=createFieldSet({ tag: "select", value: '', name: "visit_id[" + i + "]",id: "visit_id[" + i + "]", list: element1.visit });
+    showTableData.With=employeeDiv;
+    showTableData.Medicine=div;
+    showTableData.Remarks=	createFieldSet({ tag: "input", value: '', name: "remark_visitables[" + i + "]" });
+
+    var tr = createTableBody(showTableData
+    //     [
+	// 	divsection,
+	// 	createFieldSet({ tag: "select", value: '', name: "visit_id[" + i + "]",id: "visit_id[" + i + "]", list: element1.visit }),
+	// 	employeeDiv,div,
+	// 	// createFieldSet({tag:"select",value:'',visitable_id:"medicine_id",name:"medicine_id["+i+"]",list:element1.medicine}),
+	// 	createFieldSet({ tag: "input", value: '', name: "remark_visitables[" + i + "]" }),
+	// ]
+    );
+
 	tr.dataset.value = value;
 	tr.dataset.name = dataname;
 	tr.style = checked ? "display:table-row" : 'display:none;';
