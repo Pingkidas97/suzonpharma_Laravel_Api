@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -21,7 +20,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
-        'password',
+        'password'
     ];
 
     /**
@@ -31,7 +30,7 @@ class User extends Authenticatable
      */
     protected $hidden = [
         'password',
-        'remember_token',
+        'remember_token'
     ];
 
     /**
@@ -40,12 +39,14 @@ class User extends Authenticatable
      * @var array<string, string>
      */
     protected $casts = [
-        'email_verified_at' => 'datetime',
+        'email_verified_at' => 'datetime'
     ];
+
     public function roles_created()
     {
         return $this->hasMany(Role::class);
     }
+
     public function permission()
     {
         return $this->hasMany(Permission::class);
@@ -55,32 +56,37 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Adminrole::class);
     }
+
     public function creator()
     {
         return $this->belongsTo(User::class, "created_by");
     }
+
     public function adminrole()
     {
         return $this->belongsTo(Adminrole::class, "role_id");
     }
+
     // public function getJWTIdentifier()
     // {
-    //     return $this->getKey();
+    // return $this->getKey();
     // }
     // public function getJWTCustomClaims()
     // {
-    //     return [];
+    // return [];
     // }
-    public function getRequiredData(string $editUrl,string $statusUrl,string $srNo):\stdClass{
-    $emps = new \stdClass();
-    $emps->id = $this->id;
-    $emps->name = $this->name;
-    $emps->email = $this->email;
-    $emps->adminrole = $this->adminrole->name;
-    $emps->editUrl = route($editUrl,$this);
-    $emps->statusUrl = route($statusUrl,$this);
-    $emps->srNo=$srNo;
-    return $emps;
-}
+    public function getRequiredData(string $editUrl, string $statusUrl, string $srNo): \stdClass
+    {
+        $adminUser = new \stdClass();
+        $adminUser->id = $this->id;
+        $adminUser->name = $this->name;
+        $adminUser->email = $this->email;
+        $adminUser->adminrole = $this->adminrole->name;
+        $adminUser->editUrl = route($editUrl, $this);
+        $adminUser->statusUrl = route($statusUrl, $this);
+        $adminUser->status = $this->status;
+        $adminUser->srNo = $srNo;
+        return $adminUser;
+    }
 }
 
