@@ -377,6 +377,7 @@ class Employee extends Model
         $emps->manager = $this->manager ? $this->manager->name : "";
         $emps->designation = $this->designation->name;
         $emps->role = $this->role->name;
+        $emps->status = $this->status;
         $emps->editUrl = route($editUrl, $this);
         $emps->statusUrl = route($statusUrl, $this);
         $emps->srNo = $srNo;
