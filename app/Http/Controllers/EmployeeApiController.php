@@ -191,7 +191,6 @@ class EmployeeApiController extends Controller
         // ];
         // $values = $request->validate($rules, $employeemsg);
 
-
         // $user = Auth::user();
         if (get_class($user) == User::class) {
 
@@ -298,6 +297,11 @@ class EmployeeApiController extends Controller
     {
         $employee->status = ($employee->status == 1) ? 0 : 1;
         $employee->save();
+        if ($employee->status == 0) {
+            DB::table("personal_access_tokens")->where("tokenable_id", "=", $employee->id)
+                ->where("tokenable_type", "=", Employee::class)
+                ->delete();
+        }
         return response()->json([
             'message' => 'Status Update Succesfully'
         ], 201);
@@ -360,6 +364,13 @@ class EmployeeApiController extends Controller
         ]);
 
         $employee = Employee::where('email', $request->email)->first();
+        if($employee->staus == 0){
+            throw ValidationException::withMessages([
+                'email' => [
+                    'You are not allowed to login'
+                ]
+            ]);
+        }
         if (! $employee || ! Hash::check($request->password, $employee->password)) {
             throw ValidationException::withMessages([
                 'email' => [
@@ -438,18 +449,17 @@ class EmployeeApiController extends Controller
             }
 
             $location_type = Deesignation::all()->pluck('location_type')->first();
-            $type2='';
+            $type2 = '';
             if (get_class($user) == Employee::class) {
-                $type2='team';
-                $dashboardUrl= route("employee.dashboard");
-                $searchUrl= route("employee.subordinate");
-                $storeUrl= '';
+                $type2 = 'team';
+                $dashboardUrl = route("employee.dashboard");
+                $searchUrl = route("employee.subordinate");
+                $storeUrl = '';
                 // route("employee.subordinate.store");
-            }
-            else{
-                $dashboardUrl= route("admin.dashboard");
-                $searchUrl= route("admin.employee.show");
-                $storeUrl= route("admin.employee.store");
+            } else {
+                $dashboardUrl = route("admin.dashboard");
+                $searchUrl = route("admin.employee.show");
+                $storeUrl = route("admin.employee.store");
             }
             return response()->json([
                 "employees" => $emps,
@@ -464,7 +474,7 @@ class EmployeeApiController extends Controller
                 "managers" => $emp,
                 "search" => $request->search,
                 "csrf" => csrf_token(),
-                "type2"=>$type2
+                "type2" => $type2
             ], 201);
         }
 
@@ -544,7 +554,6 @@ class EmployeeApiController extends Controller
             'iconId' => 'ReportIcon'
         );
 
-
         return response()->json([
             'sidebar' => $employeeDashboard,
             "type" => "sidebar",
@@ -557,48 +566,49 @@ class EmployeeApiController extends Controller
         ]);
     }
 
-    private function getcalenderDetails($carbon,$date)
+    private function getcalenderDetails($carbon, $date)
     {
         $user = Auth::user();
         $monthnumber = $carbon->month;
         $month = $carbon->englishMonth;
         $year = $carbon->year;
         $day = 0;
-        $firstday = $carbon-> subDays($carbon->day - 1)->dayOfWeekIso;
+        $firstday = $carbon->subDays($carbon->day - 1)->dayOfWeekIso;
         // return $firstday;
         $totalDay = $carbon->daysInMonth;
-        $startDate=Carbon::now();
-        if($monthnumber==$startDate->month)
-        {
+        $startDate = Carbon::now();
+        if ($monthnumber == $startDate->month) {
             $day = $startDate->day;
         }
-        $showDate='';
-        if($date==null)
-        {
-            $showDate=date_format(Carbon::now(),"d-M,Y");
-            $plan_date=$startDate->toDateString();
-        }
-        else{
-            $showDate=Carbon::createFromFormat("Y-m-d",$date)->format("d-M, Y");
-            $plan_date=$date;
+        $showDate = '';
+        if ($date == null) {
+            $showDate = date_format(Carbon::now(), "d-M,Y");
+            $plan_date = $startDate->toDateString();
+        } else {
+            $showDate = Carbon::createFromFormat("Y-m-d", $date)->format("d-M, Y");
+            $plan_date = $date;
         }
 
-        $endDate=Carbon::now()->addDays(7);
+        $endDate = Carbon::now()->addDays(7);
         // return $endDate->month;
-        $visitableDob=DB::table('dashboard_informations')
-        ->select('visitable_name','type','dob')
-        ->whereBetween('dob_daymonth',[$startDate->month.$startDate->day,$endDate->month.$endDate->format("d")])
-        ->where('user_id','=', $user->id)
-        ->orderBy('dob_daymonth')
-        ->get();
+        $visitableDob = DB::table('dashboard_informations')->select('visitable_name', 'type', 'dob')
+            ->whereBetween('dob_daymonth', [
+            $startDate->month . $startDate->day,
+            $endDate->month . $endDate->format("d")
+        ])
+            ->where('user_id', '=', $user->id)
+            ->orderBy('dob_daymonth')
+            ->get();
 
-        $visitableAnni=DB::table('dashboard_informations')
-        ->select('visitable_name','type','anniversary')
-        ->whereBetween('ann_daymonth',[$startDate->month.$startDate->day,$endDate->month.$endDate->format("d")])
-        ->where('user_id','=', $user->id)
-        ->orderBy('ann_daymonth')
-        ->get();
-        $month_year=$startDate->format("F").' - '.$startDate->format("Y");
+        $visitableAnni = DB::table('dashboard_informations')->select('visitable_name', 'type', 'anniversary')
+            ->whereBetween('ann_daymonth', [
+            $startDate->month . $startDate->day,
+            $endDate->month . $endDate->format("d")
+        ])
+            ->where('user_id', '=', $user->id)
+            ->orderBy('ann_daymonth')
+            ->get();
+        $month_year = $startDate->format("F") . ' - ' . $startDate->format("Y");
         // $subQuery = DB::table("visit_target")->where('month_year',$month_year);
         // $visitableVisit=DB::table("visitables as v")->join("employee_visitable as ev", "v.id", "=", "ev.visitable_id")
         // ->leftJoin("cips","cips.id","=","v.id")
@@ -606,29 +616,31 @@ class EmployeeApiController extends Controller
         // ->selectRaw('v.name,vt.visit_count,vt.visit_target,case when cips.id IS NULL THEN \'DOCTOR\' ELSE \'CIP\' END as visitable_type')
         // ->where('ev.employee_id','=', $user->id)
         // ->get();
-        $visit_target_table=DB::table("visit_target")
-        ->select(["name","visit_target","visit_count","visitable_type"])
-        ->where('employee_id','=', $user->id)
-        ->where('month_year',$month_year);
+        $visit_target_table = DB::table("visit_target")->select([
+            "name",
+            "visit_target",
+            "visit_count",
+            "visitable_type"
+        ])
+            ->where('employee_id', '=', $user->id)
+            ->where('month_year', $month_year);
 
-        $visitableVisit=DB::table("visitable_visit_terget as vvt")
-        ->selectRaw('name,visit_target ,\'0\' as visit_count , visitable_type')
-        ->where('employee_id','=', $user->id)
-        ->whereNotIn("visitable_id",function($query) use ($user, $month_year){
+        $visitableVisit = DB::table("visitable_visit_terget as vvt")->selectRaw('name,visit_target ,\'0\' as visit_count , visitable_type')
+            ->where('employee_id', '=', $user->id)
+            ->whereNotIn("visitable_id", function ($query) use ($user, $month_year) {
             // DB::table("visit_target")
-            $query->select('visitable_id')->from("visit_target as vt")
-            ->where('vt.employee_id',$user->id)
-            ->where('month_year',$month_year);
+            $query->select('visitable_id')
+                ->from("visit_target as vt")
+                ->where('vt.employee_id', $user->id)
+                ->where('month_year', $month_year);
         })
-        ->unionAll($visit_target_table)
-        ->get();
+            ->unionAll($visit_target_table)
+            ->get();
 
-        $plan_details=Plan::where('plan_date',$plan_date)
-        ->where('employee_id','=', $user->id)
-        ->get();
-        $planDashboard=[];
-        foreach($plan_details as $planDetail){
-            $planDashboard[]=$planDetail->getRequiredDataForDashboard("employee.plan.store");
+        $plan_details = Plan::where('plan_date', $plan_date)->where('employee_id', '=', $user->id)->get();
+        $planDashboard = [];
+        foreach ($plan_details as $planDetail) {
+            $planDashboard[] = $planDetail->getRequiredDataForDashboard("employee.plan.store");
         }
         return response()->json([
             "type" => "dashboard",
@@ -641,34 +653,46 @@ class EmployeeApiController extends Controller
             "nextMnUrl" => route("employee.dashboard.showNextCalender", $carbon),
             "totalDay" => $totalDay,
             // 'plan' => $plan,
-            'doctor'=>$visitableDob->where('type','=','doctor')->values()->toArray(),
-            'cip'=>$visitableDob->where('type','=','cip')->values()->toArray(),
-            'doctorAnn'=>$visitableAnni->where('type','=','doctor')->values()->toArray(),
-            'cipAnn'=>$visitableAnni->where('type','=','cip')->values()->toArray(),
-            'planDashboard'=>$planDashboard,
-            'date'=>$showDate,
-            'sd'=>$startDate,
+            'doctor' => $visitableDob->where('type', '=', 'doctor')
+                ->values()
+                ->toArray(),
+            'cip' => $visitableDob->where('type', '=', 'cip')
+                ->values()
+                ->toArray(),
+            'doctorAnn' => $visitableAnni->where('type', '=', 'doctor')
+                ->values()
+                ->toArray(),
+            'cipAnn' => $visitableAnni->where('type', '=', 'cip')
+                ->values()
+                ->toArray(),
+            'planDashboard' => $planDashboard,
+            'date' => $showDate,
+            'sd' => $startDate,
             "url" => route("employee.dashboard"),
-            "doctorVisit"=>$visitableVisit->where('visitable_type','=','DOCTOR')->values()->toArray(),
-            "cipVisit"=>$visitableVisit->where('visitable_type','=','CIP')->values()->toArray(),
-            'monthnumber'=>str_pad($monthnumber, 2, '0', STR_PAD_LEFT)
+            "doctorVisit" => $visitableVisit->where('visitable_type', '=', 'DOCTOR')
+                ->values()
+                ->toArray(),
+            "cipVisit" => $visitableVisit->where('visitable_type', '=', 'CIP')
+                ->values()
+                ->toArray(),
+            'monthnumber' => str_pad($monthnumber, 2, '0', STR_PAD_LEFT)
         ]);
     }
 
     public function showPreviousCalender($monthYear)
     {
-        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->subMonth(),null);
+        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->subMonth(), null);
     }
 
     public function showNextCalender($monthYear)
     {
-        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->addMonth(),null);
+        return $this->getcalenderDetails(Carbon::createFromFormat('Y-m-d H:i:s', $monthYear)->addMonth(), null);
     }
 
-    public function dashboard(Request $request,$date=null)
+    public function dashboard(Request $request, $date = null)
     {
-       $carbon = new Carbon();
-        return $this->getcalenderDetails($carbon,$date);
+        $carbon = new Carbon();
+        return $this->getcalenderDetails($carbon, $date);
     }
 
     public function logout()
