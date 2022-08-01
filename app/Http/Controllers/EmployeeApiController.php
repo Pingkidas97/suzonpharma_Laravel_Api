@@ -296,7 +296,7 @@ class EmployeeApiController extends Controller
 
     public function statusEmployee(Employee $employee)
     {
-        $employee->status = ($employee->status == '1') ? '0' : '1';
+        $employee->status = ($employee->status == 1) ? 0 : 1;
         $employee->save();
         return response()->json([
             'message' => 'Status Update Succesfully'
