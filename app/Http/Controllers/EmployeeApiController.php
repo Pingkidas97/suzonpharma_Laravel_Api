@@ -364,7 +364,7 @@ class EmployeeApiController extends Controller
         ]);
 
         $employee = Employee::where('email', $request->email)->first();
-        if($employee->staus == 0){
+        if($employee->status == 0){
             throw ValidationException::withMessages([
                 'email' => [
                     'You are not allowed to login'
