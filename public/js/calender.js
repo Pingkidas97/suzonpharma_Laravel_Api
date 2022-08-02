@@ -108,29 +108,37 @@ function initialiseCalender(mainContent)
                         }
                         break;
                     case 3:
-                        td.style="color:#b09f9f;";
-                        td.classList.add("editHalfPlan");
-                        td.dataset.FirstUrl=planVisits[0].storeUrl;
-                        td.dataset.FirstClass='editPlan';
-                        if(!mainContent.disabled.find(day => day==showDate)){
-                            td.dataset.SecondUrl=mainContent.storeUrl;
-                            td.dataset.csrf=mainContent.csrf;
-                            td.dataset.date = mainContent.year+'-'+mainContent.monthNo+'-'+showDate;
-                            td.dataset.showdate = showDate+' '+mainContent.month+','+mainContent.year;
-                            td.dataset.works = JSON.stringify(mainContent.works) ;
-                            td.dataset.durations = JSON.stringify(mainContent.durations) ;
-                            td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
-                            td.dataset.SecondClass='new_plan';
+                        if((mainContent.type=='plan')||((!mainContent.disabled.find(day => day==showDate)) && (mainContent.type=='reportCalender'))){
+                            td.style="color:#b09f9f;";
+                            td.classList.add("editHalfPlan");
+                            td.dataset.FirstUrl=planVisits[0].storeUrl;
+                            td.dataset.FirstClass='editPlan';
+                            if(!mainContent.disabled.find(day => day==showDate)){
+                                td.dataset.SecondUrl=mainContent.storeUrl;
+                                td.dataset.csrf=mainContent.csrf;
+                                td.dataset.date = mainContent.year+'-'+mainContent.monthNo+'-'+showDate;
+                                td.dataset.showdate = showDate+' '+mainContent.month+','+mainContent.year;
+                                td.dataset.works = JSON.stringify(mainContent.works) ;
+                                td.dataset.durations = JSON.stringify(mainContent.durations) ;
+                                td.dataset.adminHQ = JSON.stringify(mainContent.adminHQ) ;
+                                td.dataset.SecondClass='new_plan';
+                            }
+                        }else if((mainContent.disabled.find(day => day==showDate)) && (mainContent.type=='reportCalender')){
+                            td.style="color:#b09f9f;";
                         }
                         break;
                     case 4:
-                        td.style="color:#a8f0a8;";
-                        td.classList.add("editHalfPlan");
-                        td.dataset.FirstUrl=planVisits[0].storeUrl;
-                        td.dataset.SecondUrl=planVisits[1].storeUrl;
-                        td.dataset.FirstClass='editPlan';
-                        td.dataset.SecondClass='editPlan';
-                        td.dataset.csrf=mainContent.csrf;
+                        if((mainContent.type=='plan')||((!mainContent.disabled.find(day => day==showDate)) && (mainContent.type=='reportCalender'))){
+                            td.style="color:#a8f0a8;";
+                            td.classList.add("editHalfPlan");
+                            td.dataset.FirstUrl=planVisits[0].storeUrl;
+                            td.dataset.SecondUrl=planVisits[1].storeUrl;
+                            td.dataset.FirstClass='editPlan';
+                            td.dataset.SecondClass='editPlan';
+                            td.dataset.csrf=mainContent.csrf;
+                        }else if((mainContent.disabled.find(day => day==showDate)) && (mainContent.type=='reportCalender')){
+                            td.style="color:#a8f0a8;";
+                        }
                         break;
                     case 5:
                         td.style="color:yellow;";
