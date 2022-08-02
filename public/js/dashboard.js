@@ -542,15 +542,25 @@ function dashboardContent(mainContent){
                             visitabledocULVisit.appendChild(docLiVisitli);
 
                             var $dayPerTarget=Math.round(mainContent.totalDay/docVisit.visit_target);
-                            var $systemicVisitTerget=Math.round(mainContent.day/$dayPerTarget);
-                            if(docVisit.visit_count==$systemicVisitTerget || docVisit.visit_count==docVisit.visit_target)
+                            var $systemicVisitTerget=Math.round(mainContent.day/$dayPerTarget)+1;
+                            if(docVisit.visit_count>=$systemicVisitTerget || docVisit.visit_count>=docVisit.visit_target )
                             {
                                 labelVisitli1.style='color:green';
                                 labelVisitli2.style='color:green';
-                            }else if(docVisit.visit_count<$systemicVisitTerget )
+                            }else if(docVisit.visit_count==0)
                             {
                                 labelVisitli1.style='color:red';
                                 labelVisitli2.style='color:red';
+                            }
+                            // else if(docVisit.visit_count<$systemicVisitTerget )
+                            // {
+                            //     labelVisitli1.style='color:orange';
+                            //     labelVisitli2.style='color:orange';
+                            // }
+                            else if(docVisit.visit_count>$systemicVisitTerget && docVisit.visit_count!=0)
+                            {
+                                labelVisitli1.style='color:orange';
+                                labelVisitli2.style='color:orange';
                             }
 
                     docLiVisit.appendChild(visitabledocULVisit);
