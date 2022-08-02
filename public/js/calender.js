@@ -103,6 +103,8 @@ function initialiseCalender(mainContent)
                             td.style="color:#a8f0a8;";
                             td.dataset.url=planVisits[0].storeUrl;
                             td.classList.add("editPlan");
+                        }else if(!mainContent.disabled.find(day => day==showDate)) && (mainContent.type=='reportCalender'){
+                            td.style="color:#a8f0a8;";
                         }
                         break;
                     case 3:
