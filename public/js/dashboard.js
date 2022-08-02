@@ -475,16 +475,17 @@ function dashboardContent(mainContent){
                             {
                                 labelVisitli1.style='color:green';
                                 labelVisitli2.style='color:green';
-                            }else if(docVisit.visit_count<$systemicVisitTerget )
-                            {
-                                labelVisitli1.style='color:orange';
-                                labelVisitli2.style='color:orange';
-                            }
-                            else if(docVisit.visit_count==0)
+                            }else if(docVisit.visit_count==0)
                             {
                                 labelVisitli1.style='color:red';
                                 labelVisitli2.style='color:red';
                             }
+                            else if(docVisit.visit_count<$systemicVisitTerget )
+                            {
+                                labelVisitli1.style='color:orange';
+                                labelVisitli2.style='color:orange';
+                            }
+
 
                     docLiVisit.appendChild(visitabledocULVisit);
                  }
