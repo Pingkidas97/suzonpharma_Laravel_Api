@@ -471,14 +471,14 @@ function dashboardContent(mainContent){
 
                             var $dayPerTarget=Math.round(mainContent.totalDay/docVisit.visit_target);
                             var $systemicVisitTerget=Math.round(mainContent.day/$dayPerTarget)+1;
-                            if(docVisit.visit_count==$systemicVisitTerget || docVisit.visit_count==docVisit.visit_target)
+                            if(docVisit.visit_count==$systemicVisitTerget || docVisit.visit_count>=docVisit.visit_target)
                             {
                                 labelVisitli1.style='color:green';
                                 labelVisitli2.style='color:green';
                             }else if(docVisit.visit_count<$systemicVisitTerget )
                             {
-                                labelVisitli1.style='color:yellow';
-                                labelVisitli2.style='color:yellow';
+                                labelVisitli1.style='color:orange';
+                                labelVisitli2.style='color:orange';
                             }
                             else if(docVisit.visit_count==0)
                             {
