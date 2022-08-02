@@ -99,9 +99,11 @@ function initialiseCalender(mainContent)
                         }
                         break;
                     case 2:
-                        td.style="color:#a8f0a8;";
-                        td.dataset.url=planVisits[0].storeUrl;
-                        td.classList.add("editPlan");
+                        if((mainContent.type=='plan')||((!mainContent.disabled.find(day => day==showDate)) && (mainContent.type=='reportCalender'))){
+                            td.style="color:#a8f0a8;";
+                            td.dataset.url=planVisits[0].storeUrl;
+                            td.classList.add("editPlan");
+                        }
                         break;
                     case 3:
                         td.style="color:#b09f9f;";
