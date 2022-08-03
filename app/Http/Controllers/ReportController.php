@@ -542,6 +542,15 @@ class ReportController extends Controller
                     ]
                 ], 422);
             }
+            if($val == 2 && ($request->remark_visitables == null || $request->remark_visitables[$i] == null)){
+                return response()->json([
+                    'message' => "The given data was invalid.",
+                    "errors" => [
+                        "location_id0" => "At least Some remarks should be given for each person visited"
+                    ]
+                ], 422);
+            }
+
         }
 
         $retVal = $this->StoreCommonReportData($request, $report, $rules);
