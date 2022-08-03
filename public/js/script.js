@@ -290,6 +290,9 @@ function displayMainSection(mainContent){
     if(mainContent.csrf != undefined){
         window.sessionStorage.setItem("csrf", mainContent.csrf);
     }
+    if(response.url!=undefined){
+        window.sessionStorage.setItem("url", response.url);
+    }
 
     switch(mainContent.type){
         case 'doctorList':
