@@ -12,19 +12,19 @@ function showWorkTable(mainContent){
     var tbody = createHtmlElement({tag:"tbody"});
     for (const i in mainContent.works) {
         let work = mainContent.works[i];
-        //start action
-        var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
-        img.dataset.url=mainContent.editUrl;
-        //end action
+        // //start action
+        // var img =createHtmlElement({tag:"img",src:'image/edit.svg',style:'width:1em',className:'editimg'});
+        // img.dataset.url=mainContent.editUrl;
+        // //end action
 
-        var tr=createTableBody([work.srNo,work['name'],img]) ;
+        var tr=createTableBody([work.srNo,work['name']/* ,img */]) ;
 
         tbody.appendChild(tr);
     }
     if(tbody.children.length == 0)
     {
         var td=createHtmlElement({tag:"td",className:'nullTd',innerText:"No Data Found"});
-        td.setAttribute("colspan", 9);
+        td.setAttribute("colspan", 2);
         var tr=createHtmlElement({tag:"tr"});
         tr.appendChild(td);
         tbody.appendChild(tr);
@@ -48,16 +48,16 @@ function showWorkTable(mainContent){
     document.getElementById("mainSection").innerHTML='';
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
-    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add work'});
-    input.dataset.url=mainContent.storeUrl;
-    input.dataset.csrf=mainContent.csrf;
-    input.addEventListener("click", (evt)=>{
-        showWorkFormData({
-            url:evt.currentTarget.dataset.url,
-            csrf:evt.currentTarget.dataset.csrf});
-        closePopUpForm();
-        storePopUpForm();
-    });
+    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add work',style:'display:none'});
+    // input.dataset.url=mainContent.storeUrl;
+    // input.dataset.csrf=mainContent.csrf;
+    // input.addEventListener("click", (evt)=>{
+    //     showWorkFormData({
+    //         url:evt.currentTarget.dataset.url,
+    //         csrf:evt.currentTarget.dataset.csrf});
+    //     closePopUpForm();
+    //     storePopUpForm();
+    // });
     div.appendChild(input);
     var searchdiv = createHtmlElement({tag:"div",className:'searchdiv'});
         var searchBox = createHtmlElement({tag:"input",id:'tableSearchBox',type:'text',placeholder:'Search Text ...',value:mainContent.search});

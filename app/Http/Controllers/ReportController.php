@@ -71,7 +71,7 @@ class ReportController extends Controller
                 "locations" => $user->getAllLocations(),
                 "type" => "report",
                 "dashboardUrl" => route("employee.dashboard"),
-                "url" => route("employee.report.show")
+                "url" => route("employee.report.show",["employee"=>$request->employee,"month_year" =>$request->month_year, "selected_date"=> $request->selected_date])
             ], 200);
         }
         throw new AuthorizationException("You are not authorised to view this report");
@@ -106,11 +106,11 @@ class ReportController extends Controller
         if (get_class($user) == User::class) {
             $employees = Employee::all();
             $employeesArray["selected"] = $selectedEmployee;
-            $url = "admin.report.show";
+            $url = '("admin.report.show",["employee"=>$request->employee,"month_year" =>$request->month_year, "selected_date"=> $request->selected_date])';
         } else {
             $employees = $user->getAllEmployees();
             $employeesArray["selected"] = $selectedEmployee->id ?? $user->id;
-            $url = "employee.report.show";
+            $url = '("employee.report.show",["employee"=>$request->employee,"month_year" =>$request->month_year, "selected_date"=> $request->selected_date])';
         }
         // $emps = collect();
         foreach ($employees as $employee) {
