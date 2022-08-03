@@ -534,7 +534,7 @@ class ReportController extends Controller
         }
 
         foreach($request->visit_id as $i => $val){
-            if($val == 2 && ($request->medicine_id[$i] == null || collect($request->medicine_id[$i])->filter()->count() == 0)){
+            if($val == 2 && ($request->medicine_id == null || $request->medicine_id[$i] == null || collect($request->medicine_id[$i])->filter()->count() == 0)){
                 return response()->json([
                     'message' => "The given data was invalid.",
                     "errors" => [
