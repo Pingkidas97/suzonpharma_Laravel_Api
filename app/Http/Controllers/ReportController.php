@@ -533,6 +533,17 @@ class ReportController extends Controller
             ], 422);
         }
 
+        foreach($request->visit_id as $i => $val){
+            if($val == 2 && ($request->medicine_id[$i] == null || collect($request->medicine_id[$i])->filter()->count() == 0)){
+                return response()->json([
+                    'message' => "The given data was invalid.",
+                    "errors" => [
+                        "location_id0" => "At least One Medicine should be selected for each person visited"
+                    ]
+                ], 422);
+            }
+        }
+
         $retVal = $this->StoreCommonReportData($request, $report, $rules);
         $report = $retVal->report;
         $values = $retVal->values;
