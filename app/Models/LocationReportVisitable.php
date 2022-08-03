@@ -38,6 +38,25 @@ class LocationReportVisitable extends Model
         return $this->belongsToMany(Employee::class, "visitable_with_employees", "location_report_visitables_id", "employee_id");
     }
 
+    public function delete()
+    {
+        $this->deleteMecicines();
+        $this->deleteVisitWith();
+        parent::delete();
+    }
+
+    private function deleteMecicines(){
+        foreach($this->medicines as $medicine){
+            $this->medicines()->detach($medicine);
+        }
+    }
+
+    private function deleteVisitWith(){
+        foreach($this->visitWith as $emp ){
+            $this->visitWith()->detach($emp);
+        }
+    }
+
     public function getRequiredData()
     {
         $visitable = new stdClass();
