@@ -6,7 +6,7 @@ function showWorkTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Name','Action'])
+    var tr=createTableHeader(['#','Name'/* ,'Action' */])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
