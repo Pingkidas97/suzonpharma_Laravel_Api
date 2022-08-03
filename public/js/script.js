@@ -290,8 +290,8 @@ function displayMainSection(mainContent){
     if(mainContent.csrf != undefined){
         window.sessionStorage.setItem("csrf", mainContent.csrf);
     }
-    if(response.url!=undefined){
-        window.sessionStorage.setItem("url", response.url);
+    if(mainContent.url!=undefined){
+        window.sessionStorage.setItem("url", mainContent.url);
     }
 
     switch(mainContent.type){
