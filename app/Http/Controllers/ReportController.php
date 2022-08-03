@@ -560,13 +560,13 @@ class ReportController extends Controller
         foreach ($values["visit_id"] as $i => $visit) {
             $locationId = - 1;
             if ($visit == 2) {
-                if (isset($values["visitable_id"]) && $values["visitable_id"][$i] !== null) {
+                if (isset($values["visitable_id"]) && isset($values["visitable_id"][$i])) {
                     $ids = explode("_", $values["visitable_id"][$i]);
                     $locationId = $ids[0];
                     $count = isset($visitables[$locationId]) ? count($visitables[$locationId]) : 0;
                     $visitables[$locationId][$count]["visitable"] = $ids[1];
                 }
-                if (isset($values["chemist_id"]) && $values["chemist_id"][$i] !== null) {
+                if (isset($values["chemist_id"]) && isset($values["chemist_id"][$i])) {
                     $ids = explode("_", $values["chemist_id"][$i]);
                     $locationId = $ids[0];
                     $count = isset($visitables[$locationId]) ? count($visitables[$locationId]) : 0;
