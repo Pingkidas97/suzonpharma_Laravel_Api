@@ -51,11 +51,15 @@ class ReportController extends Controller
 
         $responseArray["type"] = "reportList";
         if (get_class($user) == User::class) {
-            $responseArray["url"] = route("admin.report.show",["employee"=>$request->employee,"month_year" =>$request->month_year, "selected_date"=> $request->selected_date]);
+            $responseArray["previousurl"] = route("admin.report.show",["employee"=>$request->employee,"month_year" =>$request->month_year, "selected_date"=> $request->selected_date]);
             $responseArray["dashboardUrl"] = route("admin.dashboard");
+            $responseArray["url"] = route("admin.report.show");
+
         } else {
-            $responseArray["url"] = route("employee.report.show",["employee"=>$request->employee,"month_year" =>$request->month_year, "selected_date"=> $request->selected_date]);
+            $responseArray["previousurl"] = route("employee.report.show",["employee"=>$request->employee,"month_year" =>$request->month_year, "selected_date"=> $request->selected_date]);
             $responseArray["dashboardUrl"] = route("employee.dashboard");
+            $responseArray["url"] = route("employee.report.show");
+
         }
         // $responseArray["url"] =route("employee.report.show",["employee"=>$selectedEmployee, "month_year"=>$responseArray["reportMonthYears"]["selected"], "selected_date"=> $responseArray["reportDates"]["selected"]]);
 
