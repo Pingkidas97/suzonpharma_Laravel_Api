@@ -108,6 +108,13 @@ class Employee extends Model
     {
         return $this->visitables->whereNotNull("doctor");
     }
+    private function getSubordinates(): Collection
+    {
+        if ($this->subordinates == null) {
+            return collect();
+        }
+        return $this->subordinates->getSubordinates()->concat([$this->subordinates]);
+    }
 
 
     public function getAllSeniorAndJunior(): array
@@ -116,7 +123,7 @@ class Employee extends Model
         foreach($this->getManagers() as $emp){
             $returnArray = $returnArray->concat([$this->getEmployeeDetails($emp)]);
         }
-        foreach ($this->subordinates as $emp){
+        foreach ($this->getSubordinates() as $emp){
             $returnArray = $returnArray->concat([$this->getEmployeeDetails($emp)]);
         }
         return $returnArray->all();
