@@ -113,7 +113,11 @@ class Employee extends Model
         if ($this->subordinates == null) {
             return collect();
         }
-        return $this->subordinates->getSubordinates()->concat([$this->subordinates]);
+        $subordinates = collect();
+        foreach($this->subordinate as $subordinate) {
+            $subordinates = $subordinates->concat($subordinate->getSubordinates()->concat([$subordinate]));
+        }
+        return $subordinates;
     }
 
 
