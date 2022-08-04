@@ -114,7 +114,7 @@ class Employee extends Model
             return collect();
         }
         $subordinates = collect();
-        foreach($this->subordinate as $subordinate) {
+        foreach($this->subordinates as $subordinate) {
             $subordinates = $subordinates->concat($subordinate->getSubordinates()->concat([$subordinate]));
         }
         return $subordinates;
