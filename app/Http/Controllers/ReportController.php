@@ -554,7 +554,14 @@ class ReportController extends Controller
                     ]
                 ], 422);
             }
-
+            if($val == 2 &&( (!isset($values["visitable_id"]) || !isset($values["visitable_id"][$i])) && (!isset($values["chemist_id"]) || !isset($values["chemist_id"][$i])) )){
+                return response()->json([
+                    'message' => "The given data was invalid.",
+                    "errors" => [
+                        "visitable_id.".$i => "Doctor / Cip / Chemist not present"
+                    ]
+                ], 422);
+            }
         }
 
         $retVal = $this->StoreCommonReportData($request, $report, $rules);
