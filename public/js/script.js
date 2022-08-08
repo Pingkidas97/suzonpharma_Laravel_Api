@@ -3,6 +3,9 @@
 var csrf='';
 var report_data_url='';
 let showError = (element, error)=>{
+    document.querySelectorAll('.error').forEach((ele,i,arr)=>{
+        ele.remove();
+    });
     let span = document.createElement("SPAN");
     span.className = "error";
     span.innerText = error;
