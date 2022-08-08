@@ -538,7 +538,7 @@ class ReportController extends Controller
         }
 
         foreach($request->visit_id as $i => $val){
-            if($val == 2 && (isset($request->medicine_id) || isset( $request->medicine_id[$i]) || collect($request->medicine_id[$i])->filter()->count() == 0)){
+            if($val == 2 && !(isset($request->medicine_id) || !isset( $request->medicine_id[$i]) || collect($request->medicine_id[$i])->filter()->count() == 0)){
                 return response()->json([
                     'message' => "The given data was invalid.",
                     "errors" => [
@@ -546,7 +546,7 @@ class ReportController extends Controller
                     ]
                 ], 422);
             }
-            if($val == 2 && (isset($request->remark_visitables) || isset($request->remark_visitables[$i]))){
+            if($val == 2 && (!isset($request->remark_visitables) || !isset($request->remark_visitables[$i]))){
                 return response()->json([
                     'message' => "The given data was invalid.",
                     "errors" => [
