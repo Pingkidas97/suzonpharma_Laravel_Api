@@ -42,11 +42,11 @@ class ReportController extends Controller
         if (isset($selectedEmployee)) {
             $responseArray["reportMonthYears"] = $this->getReportMonthYears($selectedEmployee, empty($request->month_year) ? null : $request->month_year);
         }
+        // if (isset($selectedEmployee)) {
+        //     $responseArray["reportDates"] = $this->getReportDates($selectedEmployee, $responseArray["reportMonthYears"]["selected"], $request->selected_date);
+        // }
         if (isset($selectedEmployee)) {
-            $responseArray["reportDates"] = $this->getReportDates($selectedEmployee, $responseArray["reportMonthYears"]["selected"], $request->selected_date);
-        }
-        if (isset($selectedEmployee)) {
-            $responseArray["reports"] = $this->getReports($selectedEmployee, $responseArray["reportMonthYears"]["selected"], $responseArray["reportDates"]["selected"], $request->page);
+            $responseArray["reports"] = $this->getReports($selectedEmployee, $responseArray["reportMonthYears"]["selected"], /* $responseArray["reportDates"]["selected"], */ $request->page);
         }
 
         $responseArray["type"] = "reportList";
@@ -179,13 +179,28 @@ class ReportController extends Controller
         return $report_dates;
     }
 
-    private function getReports(Employee $employee, $selectedMonth, $selectedDate, $page)
+    private function getReports(Employee $employee, $selectedMonth, /* $selectedDate, */ $page)
     {
+        if ($selectedMonth == null) {
+            $selectedMonth = Carbon::now()->format("M-Y");
+        }
+
+
+        $month = Carbon::createFromFormat("M-Y", $selectedMonth);
+        $startDate = $month->clone()->firstOfMonth();
+        $endDate = $month->clone()->addMonth()->firstOfMonth();
+        // dd($month, $startDate, $endDate);
+
+
+
+
+
+
         if ($page == null)
             $page = 1;
-        $count = 7;
-        $date = date('Y-m-d', strtotime($selectedDate . '-' . $selectedMonth));
-        $reports = $employee->reports/*->load(["visitable"])*/->where("report_date", $date);
+        $count = 10;
+        // $date = date('Y-m-d', strtotime($selectedDate . '-' . $selectedMonth));
+        $reports = $employee->reports/*->load(["visitable"])*/->whereBetween("report_date", [$startDate, $endDate]);
 
         $lastPage = ($reports->count() % $count == 0 && $reports->count() > 0) ? intdiv($reports->count(), $count) : intdiv($reports->count(), $count) + 1;
 
@@ -210,10 +225,13 @@ class ReportController extends Controller
             ]);
         }
         // dd($rep, $reports);
+
         $parameters = array();
-        if (! empty($search)) {
-            $parameters["search"] = $search;
-        }
+        // if (! empty($search)) {
+            $parameters["employee"] = $employee;
+
+            $parameters["month_year"] = $selectedMonth;
+        // }
         if (get_class(Auth::user()) == User::class) {
             $routeName = "admin.report.show";
         } else {

@@ -87,6 +87,7 @@ class Report extends Model
     {
         $rep = new \stdClass();
         $rep->id = $this->id;
+        $rep->date = $this->report_date;
         $rep->duration = $this->duration /*$this->visitable->name*/;
         $rep->field = $this->work->name /*$this->reportcallnotes->callnotes*/;
         $rep->remarks = $this->remarks;

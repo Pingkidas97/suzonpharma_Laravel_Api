@@ -27,7 +27,7 @@ function showReportTable(mainContent) {
 	for (const key in employee) {
 		if (key != "selected") {
 			let optionData = { tag: "option", value: key, innerText: employee[key].name };
-			if (mainContent.employees.selected != null && key == mainContent.employees.selected.id) {
+			if (mainContent.employees.selected != null && key == mainContent.employees.selected) {
 				optionData.selected = "selected";
 			}
 			var option = createHtmlElement(optionData);
@@ -67,38 +67,38 @@ function showReportTable(mainContent) {
 	div.appendChild(fieldset);
 
 
-	var fieldset = createHtmlElement({ tag: "fieldset", className: "tableSelectHeading grid" });
-	var h3 = createHtmlElement({ tag: "h4", innerText: "Day : " });
-	fieldset.appendChild(h3)
-	var daySelect = createHtmlElement({ tag: "select", name: "selected_date", value: ((mainContent.reportDates == undefined) ? "" : mainContent.reportDates.selected), className: "tableSelectBox" });
-	if (mainContent.reportDates != undefined) {
-		let day = mainContent.reportDates.dates;
-		var flag = 0;
-		for (const key in day) {
-			if (Object.hasOwnProperty.call(day, key)) {
-				let optionData = { tag: "option", value: day[key], innerText: day[key] };
-				if (day[key] == mainContent.reportDates.selected) {
-					optionData.selected = true;
-					flag = 1;
-				}
-				var option = createHtmlElement(optionData);
-				daySelect.appendChild(option);
-			}
-		}
-		if (flag == 0) {
-			let optionData = { tag: "option", value: mainContent.reportDates.selected, innerText: mainContent.reportDates.selected };
-			optionData.selected = true;
-			optionData.disabled = true;
-			var option = createHtmlElement(optionData);
-			daySelect.appendChild(option);
-		}
-		daySelect.dataset.url = mainContent.url;
-	}
-	else {
-		daySelect.appendChild(createHtmlElement({ tag: "option", innerText: 'Choose Employee First' }));
-	}
-	fieldset.appendChild(daySelect);
-	div.appendChild(fieldset);
+	// var fieldset = createHtmlElement({ tag: "fieldset", className: "tableSelectHeading grid" });
+	// var h3 = createHtmlElement({ tag: "h4", innerText: "Day : " });
+	// fieldset.appendChild(h3)
+	// var daySelect = createHtmlElement({ tag: "select", name: "selected_date", value: ((mainContent.reportDates == undefined) ? "" : mainContent.reportDates.selected), className: "tableSelectBox" });
+	// if (mainContent.reportDates != undefined) {
+	// 	let day = mainContent.reportDates.dates;
+	// 	var flag = 0;
+	// 	for (const key in day) {
+	// 		if (Object.hasOwnProperty.call(day, key)) {
+	// 			let optionData = { tag: "option", value: day[key], innerText: day[key] };
+	// 			if (day[key] == mainContent.reportDates.selected) {
+	// 				optionData.selected = true;
+	// 				flag = 1;
+	// 			}
+	// 			var option = createHtmlElement(optionData);
+	// 			daySelect.appendChild(option);
+	// 		}
+	// 	}
+	// 	if (flag == 0) {
+	// 		let optionData = { tag: "option", value: mainContent.reportDates.selected, innerText: mainContent.reportDates.selected };
+	// 		optionData.selected = true;
+	// 		optionData.disabled = true;
+	// 		var option = createHtmlElement(optionData);
+	// 		daySelect.appendChild(option);
+	// 	}
+	// 	daySelect.dataset.url = mainContent.url;
+	// }
+	// else {
+	// 	daySelect.appendChild(createHtmlElement({ tag: "option", innerText: 'Choose Employee First' }));
+	// }
+	// fieldset.appendChild(daySelect);
+	// div.appendChild(fieldset);
 	document.querySelector("#mainSection").appendChild(div);
 	var table = createHtmlElement({
 		tag: "table",
@@ -106,7 +106,7 @@ function showReportTable(mainContent) {
 		className: 'table',
 	});
 	var thead = createHtmlElement({ tag: "thead" });
-	var tr = createTableHeader(['#', 'Work Type', 'Duration', 'Remarks','status','view'])
+	var tr = createTableHeader(['#','Date', 'Work Type', 'Duration', 'Remarks','status','view'])
 	thead.appendChild(tr);
 	table.appendChild(thead);
 	var tbody = createHtmlElement({ tag: "tbody" });
@@ -141,6 +141,7 @@ function showReportTable(mainContent) {
             //end action
             let showTableData={};
             showTableData.sno=report.srNo;
+            showTableData.Date=report.date;
             showTableData.Work=report.field;
             showTableData.Duration=report.duration + ' Day';
 			showTableData.Remarks=report.remarks;
@@ -173,7 +174,7 @@ function showReportTable(mainContent) {
 function callForReportUrl(evt) {
 	var employee = document.getElementsByName('employee')[0].value;
 	var month_year = document.getElementsByName('month_year')[0].value;
-	var selected_date = document.getElementsByName('selected_date')[0].value;
+	var selected_date = ''/* document.getElementsByName('selected_date')[0].value */;
 	var url = report_data_url + '?employee=' + employee + '&month_year=' + month_year + '&selected_date=' + selected_date;
 	const myHeaders = new Headers();
 	// myHeaders.append('Content-Type', 'application/json');

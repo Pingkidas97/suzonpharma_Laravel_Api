@@ -612,38 +612,38 @@ function showPlanTable(mainContent) {
 	div.appendChild(fieldset);
 
 
-	var fieldset = createHtmlElement({ tag: "fieldset", className: "tableSelectHeading grid" });
-	var h3 = createHtmlElement({ tag: "h4", innerText: "Day : " });
-	fieldset.appendChild(h3)
-	var daySelect = createHtmlElement({ tag: "select", name: "selected_date", value: ((mainContent.planDates == undefined) ? "" : mainContent.planDates.selected), className: "tableSelectBox" });
-	if (mainContent.planDates != undefined) {
-		let day = mainContent.planDates.dates;
-		var flag = 0;
-		for (const key in day) {
-			if (Object.hasOwnProperty.call(day, key)) {
-				let optionData = { tag: "option", value: day[key], innerText: day[key] };
-				if (day[key] == mainContent.planDates.selected) {
-					optionData.selected = true;
-					flag = 1;
-				}
-				var option = createHtmlElement(optionData);
-				daySelect.appendChild(option);
-			}
-		}
-		if (flag == 0) {
-			let optionData = { tag: "option", value: mainContent.planDates.selected, innerText: mainContent.planDates.selected };
-			optionData.selected = true;
-			optionData.disabled = true;
-			var option = createHtmlElement(optionData);
-			daySelect.appendChild(option);
-		}
-		daySelect.dataset.url = mainContent.url;
-	}
-	else {
-		daySelect.appendChild(createHtmlElement({ tag: "option", innerText: 'Choose Employee First' }));
-	}
-	fieldset.appendChild(daySelect);
-	div.appendChild(fieldset);
+	// var fieldset = createHtmlElement({ tag: "fieldset", className: "tableSelectHeading grid" });
+	// var h3 = createHtmlElement({ tag: "h4", innerText: "Day : " });
+	// fieldset.appendChild(h3)
+	// var daySelect = createHtmlElement({ tag: "select", name: "selected_date", value: ((mainContent.planDates == undefined) ? "" : mainContent.planDates.selected), className: "tableSelectBox" });
+	// if (mainContent.planDates != undefined) {
+	// 	let day = mainContent.planDates.dates;
+	// 	var flag = 0;
+	// 	for (const key in day) {
+	// 		if (Object.hasOwnProperty.call(day, key)) {
+	// 			let optionData = { tag: "option", value: day[key], innerText: day[key] };
+	// 			if (day[key] == mainContent.planDates.selected) {
+	// 				optionData.selected = true;
+	// 				flag = 1;
+	// 			}
+	// 			var option = createHtmlElement(optionData);
+	// 			daySelect.appendChild(option);
+	// 		}
+	// 	}
+	// 	if (flag == 0) {
+	// 		let optionData = { tag: "option", value: mainContent.planDates.selected, innerText: mainContent.planDates.selected };
+	// 		optionData.selected = true;
+	// 		optionData.disabled = true;
+	// 		var option = createHtmlElement(optionData);
+	// 		daySelect.appendChild(option);
+	// 	}
+	// 	daySelect.dataset.url = mainContent.url;
+	// }
+	// else {
+	// 	daySelect.appendChild(createHtmlElement({ tag: "option", innerText: 'Choose Employee First' }));
+	// }
+	// fieldset.appendChild(daySelect);
+	// div.appendChild(fieldset);
 	document.querySelector("#mainSection").appendChild(div);
 	var table = createHtmlElement({
 		tag: "table",
@@ -651,7 +651,7 @@ function showPlanTable(mainContent) {
 		className: 'table',
 	});
 	var thead = createHtmlElement({ tag: "thead" });
-	var tr = createTableHeader(['#', 'Work Type', 'Duration','status','view'])
+	var tr = createTableHeader(['#','Date', 'Work Type', 'Duration','status','view'])
 	thead.appendChild(tr);
 	table.appendChild(thead);
 	var tbody = createHtmlElement({ tag: "tbody" });
@@ -695,6 +695,7 @@ function showPlanTable(mainContent) {
             //end action
             let showTableData={};
             showTableData.sno=plan.srNo;
+            showTableData.Date=plan.date;
             showTableData.Work=plan.field;
             showTableData.Duration=plan.duration + ' Day';
             showTableData.status=div;
