@@ -629,7 +629,7 @@ function fieldDetailsContentReport(mainContent) {
 							var value =
                             // (mainContent.reports != undefined) ? mainContent.reports.transit.distance : '';
                             ((mainContent.plans != undefined) ? mainContent.plans.distance : (mainContent.reports != undefined) ? mainContent.reports.transit.distance : '');
-							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'km', name: 'km', innerText: 'Km Travellled'  , disabled: (mainContent.view=='admin')? 'true' :'false'}));
+							div.appendChild(createFieldSet({ tag: "input", value: value, id: 'km', name: 'km', innerText: 'Km Travelled'  , disabled: (mainContent.view=='admin')? 'true' :'false'}));
 						}
 						break;
 					case "mode":
