@@ -173,7 +173,8 @@ class PlanController extends Controller
             $page = 1;
         $count = 10;
         // $date = date('Y-m-d', strtotime($selectedDate . '-' . $selectedMonth));
-        $plans = $employee->plans/*->load(["visitable"])*/->whereBetween("plan_date",[$startDate, $endDate]);
+        $plans = $employee->plans/*->load(["visitable"])*/->whereBetween("plan_date",[$startDate, $endDate])
+        ->orderBy('plan_date');
         $lastPage = ($plans->count() % $count == 0 && $plans->count() > 0) ? intdiv($plans->count(), $count) : intdiv($plans->count(), $count) + 1;
 
         $plans = $plans->values()

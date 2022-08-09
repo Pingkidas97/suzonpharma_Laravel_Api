@@ -200,7 +200,7 @@ class ReportController extends Controller
             $page = 1;
         $count = 10;
         // $date = date('Y-m-d', strtotime($selectedDate . '-' . $selectedMonth));
-        $reports = $employee->reports/*->load(["visitable"])*/->whereBetween("report_date", [$startDate, $endDate]);
+        $reports = $employee->reports/*->load(["visitable"])*/->whereBetween("report_date", [$startDate, $endDate])->orderBy('report_date');
 
         $lastPage = ($reports->count() % $count == 0 && $reports->count() > 0) ? intdiv($reports->count(), $count) : intdiv($reports->count(), $count) + 1;
 
