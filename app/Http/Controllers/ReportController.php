@@ -109,7 +109,7 @@ class ReportController extends Controller
         $employeesArray = [];
         if (get_class($user) == User::class) {
             $employees = Employee::all();
-            $employeesArray["selected"] = $selectedEmployee;
+            $employeesArray["selected"] = $selectedEmployee->id ?? 0;
             $url = "admin.report.show";
         } else {
             $employees = $user->getAllEmployees();
