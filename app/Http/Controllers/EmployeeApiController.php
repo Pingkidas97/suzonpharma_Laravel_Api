@@ -383,6 +383,7 @@ class EmployeeApiController extends Controller
             'url' => route("employee.dashboard"),
             'sidebarUrl' => route("employee.sidebar"),
             'csrf' => csrf_token(),
+            "type"=>"loginSuccess",
             'token' => $employee->createToken('mobile', [
                 'role:employee'
             ])->plainTextToken

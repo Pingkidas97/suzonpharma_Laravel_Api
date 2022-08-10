@@ -54,7 +54,10 @@ function formload(evt){
     document.getElementById("Loader").remove();
     if(evt.target.status == 200){
         response = JSON.parse(evt.target.response);
-        window.sessionStorage.setItem("api-token", response.token);
+        if(response.token!=undefined){
+             window.sessionStorage.setItem("api-token", response.token);
+        }
+
         window.sessionStorage.setItem("url", response.url);
         window.sessionStorage.setItem("sidebarUrl", response.sidebarUrl);
         location.reload();
