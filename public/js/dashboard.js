@@ -485,7 +485,7 @@ function dashboardContent(mainContent){
                             //     labelVisitli1.style='color:orange';
                             //     labelVisitli2.style='color:orange';
                             // }
-                            else if(docVisit.visit_count>$systemicVisitTerget && docVisit.visit_count!=0)
+                            else if(docVisit.visit_count<$systemicVisitTerget && docVisit.visit_count!=0)
                             {
                                 labelVisitli1.style='color:orange';
                                 labelVisitli2.style='color:orange';
