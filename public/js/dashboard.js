@@ -487,8 +487,8 @@ function dashboardContent(mainContent){
                             // }
                             else if(docVisit.visit_count<$systemicVisitTerget && docVisit.visit_count!=0)
                             {
-                                labelVisitli1.style='color:orange;font-weight:400;';
-                                labelVisitli2.style='color:orange';
+                                labelVisitli1.style='color:#ec6533;font-weight:800;';
+                                labelVisitli2.style='color:#ec6533';
                             }
 
                     docLiVisit.appendChild(visitabledocULVisit);
