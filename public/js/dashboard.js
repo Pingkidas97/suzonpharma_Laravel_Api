@@ -460,12 +460,12 @@ function dashboardContent(mainContent){
 
 
                             var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var labelVisitli1=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Target Visit : '+docVisit.visit_target })
+                            var labelVisitli1=createHtmlElement({tag:"label",style:'font-weight:800;',className:"listheading listheadinglist",innerText:'Target Visit : '+docVisit.visit_target })
                             docLiVisitli.appendChild(labelVisitli1);
                             visitabledocULVisit.appendChild(docLiVisitli);
 
                             var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var labelVisitli2=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Visit Done: '+docVisit.visit_count })
+                            var labelVisitli2=createHtmlElement({tag:"label",style:'font-weight:800;',className:"listheading listheadinglist",innerText:'Visit Done: '+docVisit.visit_count })
                             docLiVisitli.appendChild(labelVisitli2);
                             visitabledocULVisit.appendChild(docLiVisitli);
 
@@ -487,7 +487,7 @@ function dashboardContent(mainContent){
                             // }
                             else if(docVisit.visit_count<$systemicVisitTerget && docVisit.visit_count!=0)
                             {
-                                labelVisitli1.style='color:#ec6533;font-weight:800;';
+                                labelVisitli1.style='color:#ec6533;';
                                 labelVisitli2.style='color:#ec6533';
                             }
 
@@ -532,12 +532,12 @@ function dashboardContent(mainContent){
 
 
                             var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var labelVisitli1=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Target Visit : '+docVisit.visit_target })
+                            var labelVisitli1=createHtmlElement({tag:"label",style:'font-weight:800;',className:"listheading listheadinglist",innerText:'Target Visit : '+docVisit.visit_target })
                             docLiVisitli.appendChild(labelVisitli1);
                             visitabledocULVisit.appendChild(docLiVisitli);
 
                             var docLiVisitli =createHtmlElement({tag:"li",className:"listheadinglist"});
-                            var labelVisitli2=createHtmlElement({tag:"label",className:"listheading listheadinglist",innerText:'Visit Done: '+docVisit.visit_count })
+                            var labelVisitli2=createHtmlElement({tag:"label",style:'font-weight:800;',className:"listheading listheadinglist",innerText:'Visit Done: '+docVisit.visit_count })
                             docLiVisitli.appendChild(labelVisitli2);
                             visitabledocULVisit.appendChild(docLiVisitli);
 
@@ -559,8 +559,8 @@ function dashboardContent(mainContent){
                             // }
                             else if(docVisit.visit_count>$systemicVisitTerget && docVisit.visit_count!=0)
                             {
-                                labelVisitli1.style='color:orange';
-                                labelVisitli2.style='color:orange';
+                                labelVisitli1.style='color:#ec6533';
+                                labelVisitli2.style='color:#ec6533';
                             }
 
                     docLiVisit.appendChild(visitabledocULVisit);
