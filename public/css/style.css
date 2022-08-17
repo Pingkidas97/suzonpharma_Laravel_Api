@@ -373,7 +373,7 @@ fieldset > label
 	scrollbar-width: thin;
     overflow-y: scroll;
 }
-.formDiv input , .formDiv select,.formDiv textarea
+.formDiv input , .formDiv select,.formDiv textarea,.allowanceForm input
 {
     border-bottom: 1px solid #1D2C59;
 }
@@ -687,7 +687,4 @@ fieldset > label
 	color: #1D2C59;
 	margin: 10px;
 }
-.allowanceForm input{
-    color: #1D2C59;
-    border-bottom: #1D2C59;
-}
+
