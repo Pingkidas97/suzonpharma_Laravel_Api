@@ -101,7 +101,7 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
 
         });
          //ALLOWENCE ROLE ROUTES
-         Route::prefix("designation")->group(function(){
+         Route::prefix("allowence")->group(function(){
             Route::get('/{allowence?}',[AllowenceController::class,'showAllowence'])->name("admin.allowence.show");
 
             //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
