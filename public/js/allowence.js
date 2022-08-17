@@ -78,10 +78,10 @@ function showAllowenceFormData(mainContent){
     // document.querySelector("#mainSection").appendChild(table);
     // document.querySelector("#mainSection").appendChild(cretePagination(mainContent));
     var form = createHtmlElement({tag:"form",id:"deesignationForm",className:'allowanceForm'});
-    form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowance==undefined)?"":mainContent.allowence.hq_allowence),id:"hq_allowence",name:"hq_allowence",type:"text",innerText:"Head Queater allowance"}));
-    form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowance==undefined)?"":mainContent.allowence.ex_st_allowence),id:"ex_st_allowence",name:"ex_st_allowence",type:"text",innerText:"Ex-Station allowance"}));
-    form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowance==undefined)?"":mainContent.allowence.out_st_allowence),id:"out_st_allowence",name:"out_st_allowence",type:"text",innerText:"Out-Station allowance"}));
-    form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowance==undefined)?"":mainContent.allowence.tr_allowence),id:"tr_allowence",name:"tr_allowence",type:"text",innerText:"Travelling allowance"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowence==undefined)?"":mainContent.allowence.hq_allowence),id:"hq_allowence",name:"hq_allowence",type:"text",innerText:"Head Queater allowance"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowence==undefined)?"":mainContent.allowence.ex_st_allowence),id:"ex_st_allowence",name:"ex_st_allowence",type:"text",innerText:"Ex-Station allowance"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowence==undefined)?"":mainContent.allowence.out_st_allowence),id:"out_st_allowence",name:"out_st_allowence",type:"text",innerText:"Out-Station allowance"}));
+    form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowence==undefined)?"":mainContent.allowence.tr_allowence),id:"tr_allowence",name:"tr_allowence",type:"text",innerText:"Travelling allowance"}));
     var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:((mainContent.allowence==undefined)?"Save":'Update'),});
     input.dataset.url=((mainContent.allowence==undefined)?mainContent.url:mainContent.url+"/store/"+mainContent.allowence.id);
     input.dataset.csrf = mainContent.csrf;
