@@ -336,6 +336,13 @@ function displayMainSection(mainContent){
             initialiseTableSearchBox();
             selectSidebar(document.querySelector("#Chemist"));
             break;
+        case 'allowenceList':
+            showAllowenceTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#Allowence"));
+            break;
         case 'permissionList':
             showPermissionTable(mainContent);
             addEventTotoggle_button();
@@ -466,6 +473,12 @@ function displayMainSection(mainContent){
             editForm();
             initialiseTableSearchBox();
             selectSidebar(document.querySelector("#Sfc"));
+            break;
+        case 'allowence':
+            showAllowenceFormData(mainContent);
+            closePopUpForm();
+            storePopUpForm();
+            selectSidebar(document.querySelector("#Allowences"));
             break;
         case 'deesignation':
             showDesignationFormData(mainContent);

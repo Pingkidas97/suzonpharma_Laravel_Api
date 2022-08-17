@@ -39,7 +39,7 @@ class AllowenceController extends Controller
             }
             $editUrl = "admin.allowence.show";
 
-            return response()->json(["allowences"=>$dees,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"deesignationList",'Locatuiontype'=>Utility::getLocationTypeArray(),"dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.allowence.show"),"storeUrl"=>route("admin.allowence.store"),"search"=>$request->search,"csrf"=>csrf_token()],201);
+            return response()->json(["allowences"=>$dees,"pagination"=>Utility::getPagination($page,$lastPage,$parameters,$editUrl),"type"=>"allowenceList",'Locatuiontype'=>Utility::getLocationTypeArray(),"dashboardUrl"=>route("admin.dashboard"),"searchUrl"=>route("admin.allowence.show"),"storeUrl"=>route("admin.allowence.store"),"search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
         return response()->json(['allowence'=>$allowence,"type"=>"allowence","dashboardUrl"=>route("admin.dashboard"),'Locatuiontype'=>Utility::getLocationTypeArray(),"url"=>route("admin.allowence.show"),"csrf"=>csrf_token()],201);

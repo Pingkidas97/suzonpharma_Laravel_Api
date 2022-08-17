@@ -43,9 +43,9 @@ function showAllowenceTable(mainContent){
     var span = createHtmlElement({tag:"span",innerText:'Dashboard',className:'sidebar_item'});
     span.dataset.url=mainContent.dashboardUrl;
     div.appendChild(span);
-    var span = createHtmlElement({tag:"span",innerText:' > allowence',});
+    var span = createHtmlElement({tag:"span",innerText:' > Allowence',});
     div.appendChild(span);
-    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Designation List'});
+    var h1 = createHtmlElement({tag:"h1",className:'main_table_header',innerText:'Allowence List'});
     header.appendChild(div);
     header.appendChild(h1);
 
@@ -54,7 +54,7 @@ function showAllowenceTable(mainContent){
     document.getElementById("mainSection").innerHTML='';
     document.querySelector("#mainSection").appendChild(header);
     var div = createHtmlElement({tag:"div",className:'tableSearchArea grid'});
-    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Designation'});
+    var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add Allowence'});
     input.dataset.url=mainContent.storeUrl;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
