@@ -58,7 +58,7 @@ function showAllowenceTable(mainContent){
     input.dataset.url=mainContent.storeUrl;
     input.dataset.csrf=mainContent.csrf;
     input.addEventListener("click", (evt)=>{
-        showDesignationFormData({
+        showAllowenceFormData({
             url:evt.currentTarget.dataset.url,
             csrf:evt.currentTarget.dataset.csrf});
         closePopUpForm();
@@ -81,7 +81,7 @@ function showAllowenceTable(mainContent){
 
 
 
-function showDesignationFormData(mainContent)
+function showAllowenceFormData(mainContent)
 {
     var form = createHtmlElement({tag:"form",id:"deesignationForm",className:'formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowence==undefined)?"":mainContent.allowence.hq_allowence),id:"hq_allowence",name:"hq_allowence",type:"text",innerText:"Head Queater Allowence"}));
@@ -100,7 +100,7 @@ function showDesignationFormData(mainContent)
 
     var header = createHtmlElement({tag:"header",id:"FormHeader",className:"grid"});
     var img =createHtmlElement({tag:"img",src:'image/close.svg',id:'PopUpClose'});
-    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.allowence==undefined)?"Add New Designation Details":'Edit Designation Details')});
+    var header1=createHtmlElement({tag:"h3",innerText:((mainContent.allowence==undefined)?"Add New Allowence Details":'Edit Allowence Details')});
     header.appendChild(header1);
     header.appendChild(img);
     div.appendChild(header);
