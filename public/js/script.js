@@ -341,7 +341,7 @@ function displayMainSection(mainContent){
             addEventTotoggle_button();
             editForm();
             initialiseTableSearchBox();
-            selectSidebar(document.querySelector("#Allowences"));
+            selectSidebar(document.querySelector("#SetAllowances"));
             break;
         case 'permissionList':
             showPermissionTable(mainContent);
@@ -478,7 +478,7 @@ function displayMainSection(mainContent){
             showAllowenceFormData(mainContent);
             closePopUpForm();
             storePopUpForm();
-            selectSidebar(document.querySelector("#Allowences"));
+            selectSidebar(document.querySelector("#SetAllowances"));
             break;
         case 'deesignation':
             showDesignationFormData(mainContent);
