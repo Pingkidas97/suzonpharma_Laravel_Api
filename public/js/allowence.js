@@ -36,7 +36,7 @@ function showAllowenceFormData(mainContent){
     //     tbody.appendChild(tr);
     // }
 
-    table.appendChild(tbody);
+    // table.appendChild(tbody);
 
     var header = createHtmlElement({tag:"header",className:'mainHeader'});
     var div = createHtmlElement({tag:"div",className:'breadcrumbs'});
