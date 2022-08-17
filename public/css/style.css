@@ -687,3 +687,6 @@ fieldset > label
 	color: #1D2C59;
 	margin: 10px;
 }
+.allowanceForm input{
+    color: #1D2C59;
+}
