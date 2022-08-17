@@ -341,7 +341,7 @@ function displayMainSection(mainContent){
             addEventTotoggle_button();
             editForm();
             initialiseTableSearchBox();
-            selectSidebar(document.querySelector("#Allowence"));
+            selectSidebar(document.querySelector("#Allowences"));
             break;
         case 'permissionList':
             showPermissionTable(mainContent);
