@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Medicine;
+use App\Models\ReportAllowence;
 use Illuminate\Support\Collection;
 
 class ReportController extends Controller
@@ -649,9 +650,16 @@ class ReportController extends Controller
         // dd($allowances);
         if($values['type_id']!=3 && $values['type_id']!=9 && $values['type_id']!=10)
         {
-            dd($user->locations->where("id", $values["location_id"])->first()->pivot->location_type);
+            $location_type=$user->locations->where("id", $values["location_id"])->first()->pivot->location_type;
+            if($location_type==3){
+                $reportAllowence=new ReportAllowence;
+                $reportAllowence->report()->associate($report);
+                $reportAllowence->daily_allowence=$allowances['hq_allowence'];
+                $reportAllowence->tr_allowence=0;
+                $reportAllowence->save();
+            }
         }
-        dd($report,$values,$designation_id);
+
     }
 
 
