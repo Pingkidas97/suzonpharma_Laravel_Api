@@ -649,7 +649,7 @@ class ReportController extends Controller
         // dd($allowances);
         if($values['type_id']!=3 && $values['type_id']!=9 && $values['type_id']!=10)
         {
-            dd($user->locations->where("id", $values["location_id"])->first());
+            dd($user->locations->where("id", $values["location_id"])->first()->pivot->location_type);
         }
         dd($report,$values,$designation_id);
     }
