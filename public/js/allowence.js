@@ -96,7 +96,7 @@ function showAllowenceTable(mainContent){
 function showAllowenceFormData(mainContent)
 {
     var form = createHtmlElement({tag:"form",id:"deesignationForm",className:'formDiv'});
-    form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.designation_id),id:"designation_id",name:"designation_id",innerText:"Designation",list:mainContent.designations}));
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.allowence==undefined)?"":mainContent.allowence.designation_id),id:"designation_id",name:"designation_id",innerText:"Designation",list:mainContent.designations}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowence==undefined)?"":mainContent.allowence.hq_allowence),id:"hq_allowence",name:"hq_allowence",type:"text",innerText:"Head Queater allowance"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowence==undefined)?"":mainContent.allowence.ex_st_allowence),id:"ex_st_allowence",name:"ex_st_allowence",type:"text",innerText:"Ex-Station allowance"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowence==undefined)?"":mainContent.allowence.out_st_allowence),id:"out_st_allowence",name:"out_st_allowence",type:"text",innerText:"Out-Station allowance"}));
