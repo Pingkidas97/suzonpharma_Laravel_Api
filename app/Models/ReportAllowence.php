@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class ReportAllowence extends Model
 {
     use HasFactory;
+    public $primaryKey ="report_id";
     public function report()
     {
         return $this->belongsTo(Report::class,"id");
