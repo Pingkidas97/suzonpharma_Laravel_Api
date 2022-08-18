@@ -11,6 +11,7 @@ class Allowence extends Model
     public function getRequiredData(string $editUrl,string $srNo):\stdClass{
         $dees = new \stdClass();
         $dees->id = $this->id;
+        $dees->designation = $this->designation->name;
         $dees->hq_allowence = $this->hq_allowence;
         $dees->ex_st_allowence =$this->ex_st_allowence;
         $dees->out_st_allowence=$this->out_st_allowence;

@@ -6,7 +6,7 @@ function showAllowenceTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Head Queater allowance','Ex-Station allowance','Out-Station allowance','Travelling allowance','Action'])
+    var tr=createTableHeader(['#','Designation','Head Queater allowance','Ex-Station allowance','Out-Station allowance','Travelling allowance','Action'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
@@ -18,6 +18,7 @@ function showAllowenceTable(mainContent){
         img.dataset.url=allowance.editUrl;
         //end action
         allowenceTabledata.srNo=allowance.srNo;
+        allowenceTabledata.designation=allowance.designation;
         allowenceTabledata.HeadQueater=allowance.hq_allowence;
         allowenceTabledata.ExStation=allowance.ex_st_allowence;
         allowenceTabledata.OutStation=allowance.out_st_allowence;
@@ -95,6 +96,7 @@ function showAllowenceTable(mainContent){
 function showAllowenceFormData(mainContent)
 {
     var form = createHtmlElement({tag:"form",id:"deesignationForm",className:'formDiv'});
+    form.appendChild(createFieldSet({tag:"select",value:((mainContent.employee==undefined)?"":mainContent.employee.designation_id),id:"designation_id",name:"designation_id",innerText:"Designation",list:mainContent.designations}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowence==undefined)?"":mainContent.allowence.hq_allowence),id:"hq_allowence",name:"hq_allowence",type:"text",innerText:"Head Queater allowance"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowence==undefined)?"":mainContent.allowence.ex_st_allowence),id:"ex_st_allowence",name:"ex_st_allowence",type:"text",innerText:"Ex-Station allowance"}));
     form.appendChild(createFieldSet({tag:"input",value:((mainContent.allowence==undefined)?"":mainContent.allowence.out_st_allowence),id:"out_st_allowence",name:"out_st_allowence",type:"text",innerText:"Out-Station allowance"}));
