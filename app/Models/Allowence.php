@@ -8,6 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class Allowence extends Model
 {
     use HasFactory;
+    public function designation()
+    {
+        return $this->belongsTo(Deesignation::class, "designation_id");
+    }
     public function getRequiredData(string $editUrl,string $srNo):\stdClass{
         $dees = new \stdClass();
         $dees->id = $this->id;

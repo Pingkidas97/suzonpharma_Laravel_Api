@@ -71,6 +71,7 @@ class AllowenceController extends Controller
                 "ex_st_allowence" => "required|numeric",
                 "out_st_allowence" => "required|numeric",
                 "tr_allowence" => "required|numeric",
+                'designation_id' => 'required|exists:deesignations,id|integer|unique:allowences,designation_id' . (isset($allowence) ? "," . $allowence->id : ""),
                 ];
 
             $values = $request->validate($rules);
@@ -84,6 +85,7 @@ class AllowenceController extends Controller
             $allowence->ex_st_allowence = $values["ex_st_allowence"];
             $allowence->out_st_allowence = $values["out_st_allowence"];
             $allowence->tr_allowence = $values["tr_allowence"];
+            $allowence->designation()->associate(Deesignation::find($values["designation_id"]));
             $allowence->save();
             $msg='Great! Allowence Successfully Stored ';
             return response()->json(['message'=>$msg],201);
