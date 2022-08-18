@@ -58,9 +58,11 @@ function showAllowenceTable(mainContent){
     var input =createHtmlElement({tag:"button",type:'button',id:'TableAddButton',innerText:'+ Add allowance'});
     input.dataset.url=mainContent.storeUrl;
     input.dataset.csrf=mainContent.csrf;
+    input.dataset.designations = JSON.stringify(mainContent.designations) ;
     input.addEventListener("click", (evt)=>{
         showAllowenceFormData({
             url:evt.currentTarget.dataset.url,
+            designations:JSON.parse(evt.currentTarget.dataset.designations),
             csrf:evt.currentTarget.dataset.csrf});
         closePopUpForm();
         storePopUpForm();
