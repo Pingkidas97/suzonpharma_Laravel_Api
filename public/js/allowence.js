@@ -6,7 +6,7 @@ function showAllowenceTable(mainContent){
         className:'table',
     });
     var thead = createHtmlElement({tag:"thead"});
-    var tr=createTableHeader(['#','Designation','Head Queater allowance','Ex-Station allowance','Out-Station allowance','Travelling allowance','Action'])
+    var tr=createTableHeader(['#','Designation','Head Quarter allowance','Ex-Station allowance','Out-Station allowance','Travelling allowance','Action'])
     thead.appendChild(tr);
     table.appendChild(thead);
     var tbody = createHtmlElement({tag:"tbody"});
