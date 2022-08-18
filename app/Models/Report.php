@@ -78,7 +78,10 @@ class Report extends Model
     {
         return $this->hasOne(Reportcallnotes::class, 'id');
     }
-
+    public function reportAllowance()
+    {
+        return $this->hasOne(Reportcallnotes::class, 'report_id');
+    }
     // public function medicines()
     // {
     // return $this->belongsToMany(Medicine::class, "visitable_medicines");
@@ -90,7 +93,8 @@ class Report extends Model
         $rep->date = $this->report_date;
         $rep->duration = $this->duration /*$this->visitable->name*/;
         $rep->field = $this->work->name /*$this->reportcallnotes->callnotes*/;
-        $rep->remarks = $this->remarks;
+        $rep->daily_allowance = $this->reportAllowance->daily_allowence;
+        $rep->tr_allowence = $this->reportAllowance->tr_allowence;
         $rep->status = $this->status/*$this->medicines->pluck('name')*/;
         $rep->statusUrl = route($statusUrl, $this->id);
         $rep->showUrl = route($showUrl, $this->id);

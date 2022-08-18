@@ -25,6 +25,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Medicine;
 use App\Models\ReportAllowence;
+use App\Models\Sfc;
 use Illuminate\Support\Collection;
 
 class ReportController extends Controller
@@ -389,6 +390,7 @@ class ReportController extends Controller
         } else {
             $this->storeReportCme($report->reportCme, $report, $values["cost"], $values["noOf"]);
         }
+        $this->saveReportAllowance($report, $values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
             'message' => $msg
@@ -446,6 +448,7 @@ class ReportController extends Controller
         ];
         $returnValue = $this->StoreCommonReportData($request, $report, $rules);
         $this->storeSingleLocation($returnValue->report, $returnValue->values["location_id"]);
+        $this->saveReportAllowance($report, $values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
             'message' => $msg
@@ -506,7 +509,7 @@ class ReportController extends Controller
                 }
             }
         }
-
+        $this->saveReportAllowance($report, $values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
             'message' => $msg
@@ -654,10 +657,55 @@ class ReportController extends Controller
             if($location_type==3){
                 $reportAllowence=new ReportAllowence;
                 $reportAllowence->report()->associate($report);
-                $reportAllowence->daily_allowence=$allowances['hq_allowence'];
+                $reportAllowence->daily_allowence=$allowances->hq_allowence;
                 $reportAllowence->tr_allowence=0;
                 $reportAllowence->save();
+            }else{
+                $distance = Sfc::where([
+                    [
+                        "location_id1",
+                        "=",
+                        $user->headQuarter->first()
+                    ],
+                    [
+                        "location_id2",
+                        "=",
+                        $values['location_id']
+                    ]
+                ])->orWhere([
+                    [
+                        "location_id1",
+                        "=",
+                        $values['location_id']
+                    ],
+                    [
+                        "location_id2",
+                        "=",
+                        $user->headQuarter->first()
+                    ]
+                ])->get('distance')->first();
+                if($distance==null){
+                    $distance=0;
+                }else{
+                    $distance = $distance->distance;
+                }
+                if($location_type==4){
+                    $reportAllowence=new ReportAllowence;
+                    $reportAllowence->report()->associate($report);
+                    $reportAllowence->daily_allowence=$allowances->ex_st_allowence;
+                    $reportAllowence->tr_allowence=$distance*2*$allowances->tr_allowence;
+                    $reportAllowence->save();
+                }
+                if($location_type==5){
+                    $reportAllowence=new ReportAllowence;
+                    $reportAllowence->report()->associate($report);
+                    $reportAllowence->daily_allowence=$allowances->out_st_allowence;
+                    $reportAllowence->tr_allowence=$distance*2*$allowances->tr_allowence;
+                    $reportAllowence->save();
+                }
+
             }
+
         }
 
     }
