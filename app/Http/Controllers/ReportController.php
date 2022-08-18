@@ -654,8 +654,8 @@ class ReportController extends Controller
         if($values['type_id']!=3 && $values['type_id']!=9 && $values['type_id']!=10)
         {
             $location_type=$user->locations->where("id", $values["location_id"])->first()->pivot->location_type;
+            $reportAllowence=$report->reportAllowance??new ReportAllowence();
             if($location_type==3){
-                $reportAllowence=new ReportAllowence;
                 $reportAllowence->report()->associate($report);
                 $reportAllowence->daily_allowence=$allowances->hq_allowence;
                 $reportAllowence->tr_allowence=0;
@@ -690,14 +690,14 @@ class ReportController extends Controller
                     $distance = $distance->distance;
                 }
                 if($location_type==4){
-                    $reportAllowence=new ReportAllowence;
+                    // $reportAllowence=new ReportAllowence;
                     $reportAllowence->report()->associate($report);
                     $reportAllowence->daily_allowence=$allowances->ex_st_allowence;
                     $reportAllowence->tr_allowence=$distance*2*$allowances->tr_allowence;
                     $reportAllowence->save();
                 }
                 if($location_type==5){
-                    $reportAllowence=new ReportAllowence;
+                    // $reportAllowence=new ReportAllowence;
                     $reportAllowence->report()->associate($report);
                     $reportAllowence->daily_allowence=$allowances->out_st_allowence;
                     $reportAllowence->tr_allowence=$distance*2*$allowances->tr_allowence;
