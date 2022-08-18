@@ -643,7 +643,9 @@ class ReportController extends Controller
     }
 
     public function reportAllowance(Report $report, array $values){
-        dd($report,$values);
+        $user=Auth::user();
+        $designation_id=$user->designation_id;
+        dd($report,$values,$designation_id);
     }
 
 
