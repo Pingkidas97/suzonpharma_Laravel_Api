@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Models\Allowence;
 use App\Models\Chemist;
 use App\Models\Employee;
 use App\Models\Location;
@@ -352,7 +353,6 @@ class ReportController extends Controller
         $retVal = $this->StoreCommonReportData($request, $report, $rules);
         $report = $retVal->report;
         $values = $retVal->values;
-        $this->reportAllowance($report, $values);
         $this->storeSingleLocation($report, $values["location_id"]);
         $purpose = $report->adminPurpose;
         if ($purpose == null) {
@@ -361,6 +361,7 @@ class ReportController extends Controller
         } else {
             $this->storeReportAdmin($report->adminPurpose, $report, $values["purpose"]);
         }
+        $this->saveReportAllowance($report, $values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
             'message' => $msg
@@ -642,9 +643,14 @@ class ReportController extends Controller
         ], 201);
     }
 
-    public function reportAllowance(Report $report, array $values){
+    public function saveReportAllowance(Report $report, array $values){
         $user=Auth::user();
-        $designation_id=$user->designation_id;
+        $setAllowances=Allowence::where("designation_id", $user->designation->id)->first();
+        dd($setAllowances);
+        if($values['type_id']!=3 && $values['type_id']!=9 && $values['type_id']!=10)
+        {
+
+        }
         dd($report,$values,$designation_id);
     }
 
