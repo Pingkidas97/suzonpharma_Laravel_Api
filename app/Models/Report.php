@@ -80,7 +80,7 @@ class Report extends Model
     }
     public function reportAllowance()
     {
-        return $this->hasOne(Reportcallnotes::class, 'report_id');
+        return $this->hasOne(ReportAllowence::class, 'report_id');
     }
     // public function medicines()
     // {
