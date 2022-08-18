@@ -93,8 +93,13 @@ class Report extends Model
         $rep->date = $this->report_date;
         $rep->duration = $this->duration /*$this->visitable->name*/;
         $rep->field = $this->work->name /*$this->reportcallnotes->callnotes*/;
-        $rep->daily_allowance = $this->reportAllowance->daily_allowence;
-        $rep->tr_allowence = $this->reportAllowance->tr_allowence;
+        if($this->reportAllowance == null){
+            $rep->daily_allowance = "0.0";
+            $rep->tr_allowence = "0.0";
+        }else{
+            $rep->daily_allowance = $this->reportAllowance->daily_allowence;
+            $rep->tr_allowence = $this->reportAllowance->tr_allowence;
+        }
         $rep->status = $this->status/*$this->medicines->pluck('name')*/;
         $rep->statusUrl = route($statusUrl, $this->id);
         $rep->showUrl = route($showUrl, $this->id);
