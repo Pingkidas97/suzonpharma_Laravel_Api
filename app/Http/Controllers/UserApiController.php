@@ -337,7 +337,7 @@ class UserApiController extends Controller
         );
         $adminDashboard[] = array(
             'name' => 'Set Allowances',
-            'url' => route("admin.allowence.show",1),
+            'url' => route("admin.allowence.show"),
             'iconId' => 'RoleIcon'
         );
         $adminDashboard[] = array(
