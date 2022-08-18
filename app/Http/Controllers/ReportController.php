@@ -352,6 +352,7 @@ class ReportController extends Controller
         $retVal = $this->StoreCommonReportData($request, $report, $rules);
         $report = $retVal->report;
         $values = $retVal->values;
+        $this->reportAllowance($report, $values);
         $this->storeSingleLocation($report, $values["location_id"]);
         $purpose = $report->adminPurpose;
         if ($purpose == null) {
@@ -640,6 +641,11 @@ class ReportController extends Controller
             'message' => $msg
         ], 201);
     }
+
+    public function reportAllowance(Report $report, array $values){
+        dd($report,$values);
+    }
+
 
     private function storeLocationReports(Report $report, array $locationIds, array $visitables, array $geoLocation = null)
     {
