@@ -448,7 +448,7 @@ class ReportController extends Controller
         ];
         $returnValue = $this->StoreCommonReportData($request, $report, $rules);
         $this->storeSingleLocation($returnValue->report, $returnValue->values["location_id"]);
-        $this->saveReportAllowance($report, $values);
+        $this->saveReportAllowance($report, $returnValue->values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
             'message' => $msg
