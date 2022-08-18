@@ -15,7 +15,7 @@ class AlterAllowencesTable extends Migration
     {
         Schema::table('allowences', function (Blueprint $table) {
             $table->bigInteger('designation_id')->unsigned();
-            $table->foreign('designation_id','designation_allowance')->references('id')->on('designations');
+            $table->foreign('designation_id','designation_allowance')->references('id')->on('deesignations');
         });
     }
 
