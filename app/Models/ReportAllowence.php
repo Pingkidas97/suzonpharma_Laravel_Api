@@ -11,6 +11,6 @@ class ReportAllowence extends Model
     public $primaryKey ="report_id";
     public function report()
     {
-        return $this->belongsTo(Report::class,"id");
+        return $this->belongsTo(Report::class,"report_id");
     }
 }
