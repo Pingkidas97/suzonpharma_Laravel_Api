@@ -106,7 +106,7 @@ function showReportTable(mainContent) {
 		className: 'table',
 	});
 	var thead = createHtmlElement({ tag: "thead" });
-	var tr = createTableHeader(['#','Date', 'Work Type', 'Duration', 'Remarks','status','view'])
+	var tr = createTableHeader(['#','Date', 'Work Type', 'Duration', 'Daily Allowance','Travel Allowance','status','view'])
 	thead.appendChild(tr);
 	table.appendChild(thead);
 	var tbody = createHtmlElement({ tag: "tbody" });
@@ -144,7 +144,8 @@ function showReportTable(mainContent) {
             showTableData.Date=report.date;
             showTableData.Work=report.field;
             showTableData.Duration=report.duration + ' Day';
-			showTableData.Remarks=report.remarks;
+			showTableData.DailyAllowance=report.daily_allowance;
+			showTableData.TravelAllowance=report.tr_allowence;
             showTableData.status=div;
             showTableData.view=img;
 			// var tr = createTableBody([plan.srNo, plan.field, plan.duration + ' Day',div,img]);
