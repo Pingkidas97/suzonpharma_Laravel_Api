@@ -662,34 +662,19 @@ class ReportController extends Controller
                 $reportAllowence->save();
             }else{
 // dd($this->getDistance($user->headQuarter->first(),$values['location_id']));
- $query = Sfc::whereIn(
-        "location_id1",[
-            $user->headQuarter->first()->id,
-            $values["location_id"]
-        ])->whereIn(
-        "location_id2",[
-        $values['location_id'],
-        $user->headQuarter->first()->id,
-    ]);
-$distance = $query->get('distance')->first();
-dd($query->toSql(),$user->headQuarter->first(), $values["location_id"],$distance);
-if($distance==null){
-    $distance =  0;
-}else{
-    $distance =  $distance->distance;
-}
+
                 if($location_type==4){
                     // $reportAllowence=new ReportAllowence;
                     $reportAllowence->report()->associate($report);
                     $reportAllowence->daily_allowence=$allowances->ex_st_allowence;
-                    $reportAllowence->tr_allowence=$this->getDistance($user->headQuarter->first(),$values['location_id'])*2*$allowances->tr_allowence;
+                    $reportAllowence->tr_allowence=$this->getDistance($user->headQuarter->first()->id,$values['location_id'])*2*$allowances->tr_allowence;
                     $reportAllowence->save();
                 }
                 if($location_type==5){
                     // $reportAllowence=new ReportAllowence;
                     $reportAllowence->report()->associate($report);
                     $reportAllowence->daily_allowence=$allowances->out_st_allowence;
-                    $reportAllowence->tr_allowence=$this->getDistance($user->headQuarter->first(),$values['location_id'])*2*$allowances->tr_allowence;
+                    $reportAllowence->tr_allowence=$this->getDistance($user->headQuarter->first()->id,$values['location_id'])*2*$allowances->tr_allowence;
                     $reportAllowence->save();
                 }
 
@@ -710,33 +695,19 @@ if($distance==null){
     }
     private function getDistance($location_id1,$location_id2){
 
-            $distance = Sfc::where([
-                [
-                    "location_id1",
-                    "=",
-                    $location_id1
-                ],
-                [
-                    "location_id2",
-                    "=",
+            $sfc = Sfc::whereIn(
+                "location_id1",[
+                    $location_id1,
                     $location_id2
-                ]
-            ])->orWhere([
-                [
-                    "location_id1",
-                    "=",
-                    $location_id2
-                ],
-                [
-                    "location_id2",
-                    "=",
-                    $location_id1
-                ]
-            ])->get('distance')->first();
-            if($distance==null){
+                ])->whereIn(
+                "location_id2",[
+                $location_id1,
+                $location_id2,
+            ])->get()->first();
+            if($sfc==null){
                 return 0;
             }else{
-               return $distance->distance;
+               return $sfc->distance;
             }
     }
 
