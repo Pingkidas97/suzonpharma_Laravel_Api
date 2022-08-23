@@ -650,7 +650,7 @@ class ReportController extends Controller
     public function saveReportAllowance(Report $report, array $values){
         $user=Auth::user();
         $allowances=Allowence::where("designation_id", $user->designation->id)->first();
-        // dd($allowances);
+        dd($allowances);
         if($values['type_id']!=3 && $values['type_id']!=9 && $values['type_id']!=10)
         {
             $location_type=$user->locations->where("id", $values["location_id"])->first()->pivot->location_type;
