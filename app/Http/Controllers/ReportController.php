@@ -704,11 +704,18 @@ class ReportController extends Controller
             }
         }
         if($values['type_id']==10 ){
-// dd(max(array($allowances->out_st_allowence,$allowances->ex_st_allowence,$allowances->hq_allowence)),$allowances->out_st_allowence,$allowances->ex_st_allowence,$allowances->hq_allowence);
-           dd($values['fieldLocation']);
+        $distance=0;
+           foreach ($values['fieldLocation'] as $locationId) {
+            if($distance<$this->getDistance($user->headQuarter->first()->id,$locationId))
+            {
+                $distance=$this->getDistance($user->headQuarter->first()->id,$locationId);
+            }
+           }
+
+
 $reportAllowence->report()->associate($report);
             $reportAllowence->daily_allowence=max(array($allowances->out_st_allowence,$allowances->ex_st_allowence,$allowances->hq_allowence));
-            $reportAllowence->tr_allowence=$this->getDistance($user->headQuarter->first()->id,$values['location_id'])*2*$allowances->tr_allowence;
+            $reportAllowence->tr_allowence=$distance*2*$allowances->tr_allowence;
             $reportAllowence->save();
         }
 
