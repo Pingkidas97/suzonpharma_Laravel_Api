@@ -662,28 +662,14 @@ class ReportController extends Controller
                 $reportAllowence->save();
             }else{
 // dd($this->getDistance($user->headQuarter->first(),$values['location_id']));
- $query = Sfc::where([
-    [
-        "location_id1",
-        "=",
+ $query = Sfc::whereIn(
+        "location_id1",[
+            $user->headQuarter->first(),
+            $values["location_id"]
+        ])->whereIn(
+        "location_id2",[
+        $values['location_id'],
         $user->headQuarter->first()
-    ],
-    [
-        "location_id2",
-        "=",
-        $values['location_id']
-    ]
-])->orWhere([
-    [
-        "location_id1",
-        "=",
-        $values['location_id']
-    ],
-    [
-        "location_id2",
-        "=",
-        $user->headQuarter->first()
-    ]
     ]);
 $distance = $query->get('distance')->first();
 dd($query->toSql(),$user->headQuarter->first(), $values["location_id"],$distance);
