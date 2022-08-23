@@ -640,6 +640,7 @@ class ReportController extends Controller
             }
             $this->storeLocationReports($report, $locationIds, $visitables);
         }
+        $value['fieldLocation']= $locationIds;
         $this->saveReportAllowance($report, $values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
@@ -703,7 +704,12 @@ class ReportController extends Controller
             }
         }
         if($values['type_id']==10 ){
-dd(max(array($allowances->out_st_allowence,$allowances->ex_st_allowence,$allowances->hq_allowence)),$allowances->out_st_allowence,$allowances->ex_st_allowence,$allowances->hq_allowence);
+// dd(max(array($allowances->out_st_allowence,$allowances->ex_st_allowence,$allowances->hq_allowence)),$allowances->out_st_allowence,$allowances->ex_st_allowence,$allowances->hq_allowence);
+           dd($values['fieldLocation']);
+$reportAllowence->report()->associate($report);
+            $reportAllowence->daily_allowence=max(array($allowances->out_st_allowence,$allowances->ex_st_allowence,$allowances->hq_allowence));
+            $reportAllowence->tr_allowence=$this->getDistance($user->headQuarter->first()->id,$values['location_id'])*2*$allowances->tr_allowence;
+            $reportAllowence->save();
         }
 
     }
