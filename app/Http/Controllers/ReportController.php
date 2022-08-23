@@ -432,6 +432,7 @@ class ReportController extends Controller
         } else {
             $this->storeReportTransit($report->reportTransit, $report, $values["km"], $values["mode"]);
         }
+        $this->saveReportAllowance($report, $values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
             'message' => $msg
