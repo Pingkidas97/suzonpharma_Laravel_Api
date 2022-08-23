@@ -684,12 +684,26 @@ class ReportController extends Controller
         if($values['type_id']==3 ){
             $location_typeTo=$user->locations->where("id", $values["location_idTo"])->first()->pivot->location_type;
             $location_typeFrom=$user->locations->where("id", $values["location_idFrom"])->first()->pivot->location_type;
-            if($location_typeTo==3){
+            if($location_typeFrom==5){
                 $reportAllowence->report()->associate($report);
-                $reportAllowence->daily_allowence=$allowances->hq_allowence;
+                if($location_typeTo==3){
+                    $reportAllowence->daily_allowence=$allowances->hq_allowence;
+                }
+                if($location_typeTo==4){
+                    $reportAllowence->daily_allowence=$allowances->ex_st_allowence;
+                }
                 $reportAllowence->tr_allowence=$this->getDistance($user->headQuarter->first(),$values['location_idFrom'])*$allowances->tr_allowence;
                 $reportAllowence->save();
             }
+            if($location_typeTo==5){
+                $reportAllowence->report()->associate($report);
+                $reportAllowence->daily_allowence=$allowances->out_st_allowence;
+                $reportAllowence->tr_allowence=$this->getDistance($user->headQuarter->first(),$values['location_idTo'])*$allowances->tr_allowence;
+                $reportAllowence->save();
+            }
+        }
+        if($values['type_id']==10 ){
+dd($allowances->out_st_allowence>$allowances->ex_st_allowence>$allowances->hq_allowence,$allowances->out_st_allowence,$allowances->ex_st_allowence,$allowances->hq_allowence);
         }
 
     }
