@@ -686,7 +686,7 @@ class ReportController extends Controller
     ]
     ]);
 $distance = $query->get('distance')->first();
-dd($query->toSql(),$distance);
+dd($query->toSql(),$user->headQuarter->first(), $values["location_id"],$distance);
 if($distance==null){
     $distance =  0;
 }else{
