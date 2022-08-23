@@ -661,7 +661,7 @@ class ReportController extends Controller
                 $reportAllowence->tr_allowence=0;
                 $reportAllowence->save();
             }else{
-
+dd($this->getDistance($user->headQuarter->first(),$values['location_id']));
                 if($location_type==4){
                     // $reportAllowence=new ReportAllowence;
                     $reportAllowence->report()->associate($report);
