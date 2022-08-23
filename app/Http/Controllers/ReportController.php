@@ -664,12 +664,12 @@ class ReportController extends Controller
 // dd($this->getDistance($user->headQuarter->first(),$values['location_id']));
  $query = Sfc::whereIn(
         "location_id1",[
-            $user->headQuarter->first(),
+            $user->headQuarter->first()->id,
             $values["location_id"]
         ])->whereIn(
         "location_id2",[
         $values['location_id'],
-        $user->headQuarter->first()
+        $user->headQuarter->first()->id,
     ]);
 $distance = $query->get('distance')->first();
 dd($query->toSql(),$user->headQuarter->first(), $values["location_id"],$distance);
