@@ -640,7 +640,7 @@ class ReportController extends Controller
             }
             $this->storeLocationReports($report, $locationIds, $visitables);
         }
-        $value['fieldLocation']= $locationIds;
+        $values['fieldLocation']= $locationIds;
         $this->saveReportAllowance($report, $values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
