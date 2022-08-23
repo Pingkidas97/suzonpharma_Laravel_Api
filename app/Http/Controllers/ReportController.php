@@ -685,12 +685,12 @@ $distance = Sfc::where([
         $user->headQuarter->first()
     ]
 ])->get('distance')->first();
+dd($distance);
 if($distance==null){
     $distance =  0;
 }else{
     $distance =  $distance->distance;
 }
-dd($distance);
                 if($location_type==4){
                     // $reportAllowence=new ReportAllowence;
                     $reportAllowence->report()->associate($report);
