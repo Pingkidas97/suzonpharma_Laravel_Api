@@ -693,7 +693,7 @@ class ReportController extends Controller
                     // $reportAllowence=new ReportAllowence;
                     $reportAllowence->report()->associate($report);
                     $reportAllowence->daily_allowence=$allowances->ex_st_allowence;
-                    $reportAllowence->tr_allowence=$distance*2*$allowances->tr_allowence;
+                    $reportAllowence->tr_allowence=$this->getDistance($user->headQuarter->first(),$values['location_id'])*2*$allowances->tr_allowence;
                     $reportAllowence->save();
                 }
                 if($location_type==5){
@@ -707,9 +707,49 @@ class ReportController extends Controller
             }
 
         }
+        if($values['type_id']==3 ){
+            $location_typeTo=$user->locations->where("id", $values["location_idTo"])->first()->pivot->location_type;
+            $location_typeFrom=$user->locations->where("id", $values["location_idFrom"])->first()->pivot->location_type;
+            if($location_typeTo==3){
+                $reportAllowence->report()->associate($report);
+                $reportAllowence->daily_allowence=$allowances->hq_allowence;
+                $reportAllowence->tr_allowence=$this->getDistance($user->headQuarter->first(),$values['location_idFrom'])*$allowances->tr_allowence;
+                $reportAllowence->save();
+            }
+        }
 
     }
+    private function getDistance($location_id1,$location_id2){
 
+            $distance = Sfc::where([
+                [
+                    "location_id1",
+                    "=",
+                    $location_id1
+                ],
+                [
+                    "location_id2",
+                    "=",
+                    $location_id2
+                ]
+            ])->orWhere([
+                [
+                    "location_id1",
+                    "=",
+                    $location_id2
+                ],
+                [
+                    "location_id2",
+                    "=",
+                    $location_id1
+                ]
+            ])->get('distance')->first();
+            if($distance==null){
+                return 0;
+            }else{
+               return $distance->distance;
+            }
+    }
 
     private function storeLocationReports(Report $report, array $locationIds, array $visitables, array $geoLocation = null)
     {
