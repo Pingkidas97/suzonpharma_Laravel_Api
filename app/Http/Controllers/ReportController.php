@@ -703,7 +703,7 @@ class ReportController extends Controller
             }
         }
         if($values['type_id']==10 ){
-dd($allowances->out_st_allowence>$allowances->ex_st_allowence>$allowances->hq_allowence,$allowances->out_st_allowence,$allowances->ex_st_allowence,$allowances->hq_allowence);
+dd($allowances->out_st_allowence,$allowances->ex_st_allowence,$allowances->hq_allowence);
         }
 
     }
