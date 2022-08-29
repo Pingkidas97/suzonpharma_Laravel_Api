@@ -156,10 +156,14 @@ class Visitable extends Model
             $loc = new \stdClass();
             $loc->id = $location->id;
             $routeName = ($location->pivot->lat == null || $location->pivot->lat == 0.00) ? null : (($this->cip != null) ? "employee.cip.tagLocation" : "employee.doctor.tagLocation");
-            $loc->tagUrl = route($routeName, [
-                $this,
-                $location
-            ]);
+            if ($routeName == null) {
+                $loc->tagUrl = null;
+            } else {
+                $loc->tagUrl = route($routeName, [
+                    $this,
+                    $location
+                ]);
+            }
             $locs[] = $loc;
         }
         return $locs;
