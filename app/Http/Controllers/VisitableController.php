@@ -101,27 +101,29 @@ class VisitableController extends Controller
         ]);
         $responseArray = array();
         $responseArray["message"] = "Location tagged successfully";
-        $responseArray["categories"] = VisitableCategory::all([
-            "id",
-            "name"
-        ]);
-        $locations = $user->getAllLocations();
-        $locs = collect();
-        foreach ($locations as $locaction) {
-            $locs = $locs->concat([
-                $locaction->getRequiredDataForVisitable("")
-            ]);
-        }
-        $responseArray["locations"] = $locs;
-        $responseArray["dashboardUrl"] = route("employee.dashboard");
+//         $responseArray["categories"] = VisitableCategory::all([
+//             "id",
+//             "name"
+//         ]);
+//         $locations = $user->getAllLocations();
+//         $locs = collect();
+//         foreach ($locations as $locaction) {
+//             $locs = $locs->concat([
+//                 $locaction->getRequiredDataForVisitable("")
+//             ]);
+//         }
+//         $responseArray["locations"] = $locs;
+//         $responseArray["dashboardUrl"] = route("employee.dashboard");
         if ($visitable->cip == null) {
-            $responseArray["storeUrl"] = route("employee.doctor.store", $visitable->doctor);
-            $responseArray["type"] = "doctor";
-            $responseArray["doctor"] = $visitable->getDoctorDetails($user);
+//             $responseArray["storeUrl"] = route("employee.doctor.store", $visitable->doctor);
+            $responseArray["type"] = "doctorList";
+            $responseArray["url"] = route("employee.doctor.show");
+//             $responseArray["doctor"] = $visitable->getDoctorDetails($user);
         } else {
-            $responseArray["storeUrl"] = route("employee.cip.store", $visitable->cip);
-            $responseArray["type"] = "cip";
-            $responseArray["cip"] = $visitable->getCipDetails($user);
+//             $responseArray["storeUrl"] = route("employee.cip.store", $visitable->cip);
+            $responseArray["type"] = "cipList";
+            $responseArray["url"] = route("employee.cip.show");      
+//             $responseArray["cip"] = $visitable->getCipDetails($user);
         }
         return response()->json($responseArray, 201);
     }
