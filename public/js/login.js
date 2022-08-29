@@ -8,6 +8,9 @@ function chooseemployee(evt)
         document.getElementById("showEmail").innerText='Employee Id';
         document.getElementById("email").value='';
         document.getElementById("password").value='';
+        document.querySelectorAll('.error').forEach((ele,i,arr)=>{
+            ele.remove();
+        });
         // document.getElementById("loginBtn").dataset.url=button_area.dataset.url;
         if(document.getElementById("loginBtn").innerText=='SEND MAIL')
         {
@@ -30,6 +33,9 @@ function chooseadmin(evt)
         document.getElementById("showEmail").innerText='Admin Id';
         document.getElementById("email").value='';
         document.getElementById("password").value='';
+        document.querySelectorAll('.error').forEach((ele,i,arr)=>{
+            ele.remove();
+        });
         // console.log(document.getElementById("loginBtn").innerText);
         if(document.getElementById("loginBtn").innerText=='SEND MAIL')
         {

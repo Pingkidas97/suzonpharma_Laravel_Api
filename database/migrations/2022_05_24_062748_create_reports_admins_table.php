@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Report;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -13,7 +14,7 @@ class CreateReportsAdminsTable extends Migration
      */
     public function up()
     {
-        Schema::create('reports_admins', function (Blueprint $table) {
+        Schema::create('reports_admin', function (Blueprint $table) {
             $table->foreignIdFor(Report::class);
             $table->primary("report_id");
             $table->text("purpouse");
@@ -28,6 +29,6 @@ class CreateReportsAdminsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('reports_admins');
+        Schema::dropIfExists('reports_admin');
     }
 }

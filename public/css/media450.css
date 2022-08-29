@@ -154,9 +154,9 @@
     #loginForm {
         height: fit-content;
     }
-    .breadcrumbs{
+    /* .breadcrumbs{
         display: none;
-    }
+    } */
     .MainDashboardSection{
         flex-direction: column;
     }

@@ -1,11 +1,10 @@
 <?php
 
-use App\Models\Report;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateCreateReportsAdminTablesTable extends Migration
+class CreateReportAllowencesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -14,11 +13,12 @@ class CreateCreateReportsAdminTablesTable extends Migration
      */
     public function up()
     {
-        Schema::create('reports_admin1', function (Blueprint $table) {
-            $table->foreignIdFor(Report::class);
-            $table->primary("report_id");
-            $table->text("purpouse");
+        Schema::create('report_allowences', function (Blueprint $table) {
+            $table->foreignId('report_id')->constrained('reports');
+            $table->float("daily_allowence", 7, 2);
+            $table->float("tr_allowence", 9, 2);
             $table->timestamps();
+            $table->primary('report_id');
         });
     }
 
@@ -29,6 +29,6 @@ class CreateCreateReportsAdminTablesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('reports_admin1');
+        Schema::dropIfExists('report_allowences');
     }
 }

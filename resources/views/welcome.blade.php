@@ -22,6 +22,7 @@
             var url = "{{route("commonUrl")}}";
             var sidebarUrl='';
         </script>
+        <script src="js/allowence.js"></script>
         <script src="js/script.js"></script>
         <script src="js/login.js"></script>
         <script src="js/calender.js"></script>

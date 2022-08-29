@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Models\Allowence;
 use App\Models\Chemist;
 use App\Models\Employee;
 use App\Models\Location;
@@ -23,6 +24,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Medicine;
+use App\Models\ReportAllowence;
+use App\Models\Sfc;
 use Illuminate\Support\Collection;
 
 class ReportController extends Controller
@@ -42,20 +45,24 @@ class ReportController extends Controller
         if (isset($selectedEmployee)) {
             $responseArray["reportMonthYears"] = $this->getReportMonthYears($selectedEmployee, empty($request->month_year) ? null : $request->month_year);
         }
+        // if (isset($selectedEmployee)) {
+        //     $responseArray["reportDates"] = $this->getReportDates($selectedEmployee, $responseArray["reportMonthYears"]["selected"], $request->selected_date);
+        // }
         if (isset($selectedEmployee)) {
-            $responseArray["reportDates"] = $this->getReportDates($selectedEmployee, $responseArray["reportMonthYears"]["selected"], $request->selected_date);
-        }
-        if (isset($selectedEmployee)) {
-            $responseArray["reports"] = $this->getReports($selectedEmployee, $responseArray["reportMonthYears"]["selected"], $responseArray["reportDates"]["selected"], $request->page);
+            $responseArray["reports"] = $this->getReports($selectedEmployee, $responseArray["reportMonthYears"]["selected"], /* $responseArray["reportDates"]["selected"], */ $request->page);
         }
 
         $responseArray["type"] = "reportList";
         if (get_class($user) == User::class) {
-            $responseArray["url"] = route("admin.report.show",["employee"=>$request->employee,"month_year" =>$request->month_year, "selected_date"=> $request->selected_date]);
+            $responseArray["previousurl"] = route("admin.report.show",["employee"=>$request->employee,"month_year" =>$request->month_year, "selected_date"=> $request->selected_date]);
             $responseArray["dashboardUrl"] = route("admin.dashboard");
+            $responseArray["url"] = route("admin.report.show");
+
         } else {
-            $responseArray["url"] = route("employee.report.show",["employee"=>$request->employee,"month_year" =>$request->month_year, "selected_date"=> $request->selected_date]);
+            $responseArray["previousurl"] = route("employee.report.show",["employee"=>$request->employee,"month_year" =>$request->month_year, "selected_date"=> $request->selected_date]);
             $responseArray["dashboardUrl"] = route("employee.dashboard");
+            $responseArray["url"] = route("employee.report.show");
+
         }
         // $responseArray["url"] =route("employee.report.show",["employee"=>$selectedEmployee, "month_year"=>$responseArray["reportMonthYears"]["selected"], "selected_date"=> $responseArray["reportDates"]["selected"]]);
 
@@ -105,7 +112,7 @@ class ReportController extends Controller
         $employeesArray = [];
         if (get_class($user) == User::class) {
             $employees = Employee::all();
-            $employeesArray["selected"] = $selectedEmployee;
+            $employeesArray["selected"] = $selectedEmployee->id ?? 0;
             $url = "admin.report.show";
         } else {
             $employees = $user->getAllEmployees();
@@ -175,13 +182,28 @@ class ReportController extends Controller
         return $report_dates;
     }
 
-    private function getReports(Employee $employee, $selectedMonth, $selectedDate, $page)
+    private function getReports(Employee $employee, $selectedMonth, /* $selectedDate, */ $page)
     {
+        if ($selectedMonth == null) {
+            $selectedMonth = Carbon::now()->format("M-Y");
+        }
+
+
+        $month = Carbon::createFromFormat("M-Y", $selectedMonth);
+        $startDate = $month->clone()->firstOfMonth();
+        $endDate = $month->clone()->addMonth()->firstOfMonth();
+        // dd($month, $startDate, $endDate);
+
+
+
+
+
+
         if ($page == null)
             $page = 1;
-        $count = 7;
-        $date = date('Y-m-d', strtotime($selectedDate . '-' . $selectedMonth));
-        $reports = $employee->reports/*->load(["visitable"])*/->where("report_date", $date);
+        $count = 10;
+        // $date = date('Y-m-d', strtotime($selectedDate . '-' . $selectedMonth));
+        $reports = $employee->reports/*->load(["visitable"])*/->whereBetween("report_date", [$startDate, $endDate])->sortBy('report_date');
 
         $lastPage = ($reports->count() % $count == 0 && $reports->count() > 0) ? intdiv($reports->count(), $count) : intdiv($reports->count(), $count) + 1;
 
@@ -206,10 +228,13 @@ class ReportController extends Controller
             ]);
         }
         // dd($rep, $reports);
+
         $parameters = array();
-        if (! empty($search)) {
-            $parameters["search"] = $search;
-        }
+        // if (! empty($search)) {
+            $parameters["employee"] = $employee;
+
+            $parameters["month_year"] = $selectedMonth;
+        // }
         if (get_class(Auth::user()) == User::class) {
             $routeName = "admin.report.show";
         } else {
@@ -338,6 +363,7 @@ class ReportController extends Controller
         } else {
             $this->storeReportAdmin($report->adminPurpose, $report, $values["purpose"]);
         }
+        $this->saveReportAllowance($report, $values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
             'message' => $msg
@@ -364,6 +390,7 @@ class ReportController extends Controller
         } else {
             $this->storeReportCme($report->reportCme, $report, $values["cost"], $values["noOf"]);
         }
+        $this->saveReportAllowance($report, $values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
             'message' => $msg
@@ -405,6 +432,7 @@ class ReportController extends Controller
         } else {
             $this->storeReportTransit($report->reportTransit, $report, $values["km"], $values["mode"]);
         }
+        $this->saveReportAllowance($report, $values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
             'message' => $msg
@@ -421,6 +449,7 @@ class ReportController extends Controller
         ];
         $returnValue = $this->StoreCommonReportData($request, $report, $rules);
         $this->storeSingleLocation($returnValue->report, $returnValue->values["location_id"]);
+        $this->saveReportAllowance($report, $returnValue->values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
             'message' => $msg
@@ -481,7 +510,7 @@ class ReportController extends Controller
                 }
             }
         }
-
+        $this->saveReportAllowance($report, $values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
             'message' => $msg
@@ -534,7 +563,7 @@ class ReportController extends Controller
         }
 
         foreach($request->visit_id as $i => $val){
-            if($val == 2 && ($request->medicine_id == null || $request->medicine_id[$i] == null || collect($request->medicine_id[$i])->filter()->count() == 0)){
+            if($val == 2 && !(isset($request->medicine_id) || !isset( $request->medicine_id[$i]) || collect($request->medicine_id[$i])->filter()->count() == 0)){
                 return response()->json([
                     'message' => "The given data was invalid.",
                     "errors" => [
@@ -542,7 +571,7 @@ class ReportController extends Controller
                     ]
                 ], 422);
             }
-            if($val == 2 && ($request->remark_visitables == null || $request->remark_visitables[$i] == null)){
+            if($val == 2 && (!isset($request->remark_visitables) || !isset($request->remark_visitables[$i]))){
                 return response()->json([
                     'message' => "The given data was invalid.",
                     "errors" => [
@@ -550,7 +579,14 @@ class ReportController extends Controller
                     ]
                 ], 422);
             }
-
+            // if($val == 2 &&( (!isset($values["visitable_id"]) || !isset($values["visitable_id"][$i])) && (!isset($values["chemist_id"]) || !isset($values["chemist_id"][$i])) )){
+            //     return response()->json([
+            //         'message' => "The given data was invalid.",
+            //         "errors" => [
+            //             "visitable_id.".$i => "Doctor / Cip / Chemist not present"
+            //         ]
+            //     ], 422);
+            // }
         }
 
         $retVal = $this->StoreCommonReportData($request, $report, $rules);
@@ -605,11 +641,100 @@ class ReportController extends Controller
             }
             $this->storeLocationReports($report, $locationIds, $visitables);
         }
-
+        $values['fieldLocation']= $locationIds;
+        $this->saveReportAllowance($report, $values);
         $msg = 'Great! Report Successfully Stored ';
         return response()->json([
             'message' => $msg
         ], 201);
+    }
+
+    public function saveReportAllowance(Report $report, array $values){
+        $user=Auth::user();
+        $allowances=Allowence::where("designation_id", $user->designation->id)->first();
+        // dd($allowances);
+        if($values['type_id']!=3 && $values['type_id']!=9 && $values['type_id']!=10)
+        {
+            $location_type=$user->locations->where("id", $values["location_id"])->first()->pivot->location_type;
+            $reportAllowence=$report->reportAllowance??new ReportAllowence();
+            if($location_type==3){
+                $reportAllowence->report()->associate($report);
+                $reportAllowence->daily_allowence=$allowances->hq_allowence;
+                $reportAllowence->tr_allowence=0;
+                $reportAllowence->save();
+            }else{
+                if($location_type==4){
+                    // $reportAllowence=new ReportAllowence;
+                    $reportAllowence->report()->associate($report);
+                    $reportAllowence->daily_allowence=$allowances->ex_st_allowence;
+                    $reportAllowence->tr_allowence=$this->getDistance($user->headQuarter->first()->id,$values['location_id'])*2*$allowances->tr_allowence;
+                    $reportAllowence->save();
+                }
+                if($location_type==5){
+                    // $reportAllowence=new ReportAllowence;
+                    $reportAllowence->report()->associate($report);
+                    $reportAllowence->daily_allowence=$allowances->out_st_allowence;
+                    $reportAllowence->tr_allowence=$this->getDistance($user->headQuarter->first()->id,$values['location_id'])*2*$allowances->tr_allowence;
+                    $reportAllowence->save();
+                }
+
+            }
+
+        }
+        if($values['type_id']==3 ){
+            $reportAllowence=$report->reportAllowance??new ReportAllowence();
+            $location_typeTo=$user->locations->where("id", $values["location_idTo"])->first()->pivot->location_type;
+            $location_typeFrom=$user->locations->where("id", $values["location_idFrom"])->first()->pivot->location_type;
+            if($location_typeFrom==5){
+                $reportAllowence->report()->associate($report);
+                if($location_typeTo==3){
+                    $reportAllowence->daily_allowence=$allowances->hq_allowence;
+                }
+                if($location_typeTo==4){
+                    $reportAllowence->daily_allowence=$allowances->ex_st_allowence;
+                }
+                $reportAllowence->tr_allowence=$this->getDistance($user->headQuarter->first(),$values['location_idFrom'])*$allowances->tr_allowence;
+                $reportAllowence->save();
+            }
+            if($location_typeTo==5){
+                $reportAllowence->report()->associate($report);
+                $reportAllowence->daily_allowence=$allowances->out_st_allowence;
+                $reportAllowence->tr_allowence=$this->getDistance($user->headQuarter->first(),$values['location_idTo'])*$allowances->tr_allowence;
+                $reportAllowence->save();
+            }
+        }
+        if($values['type_id']==10 ){
+            $reportAllowence=$report->reportAllowance??new ReportAllowence();
+            $distance=0;
+           foreach ($values['fieldLocation'] as $locationId) {
+            if($distance<$this->getDistance($user->headQuarter->first()->id,$locationId))
+            {
+                $distance=$this->getDistance($user->headQuarter->first()->id,$locationId);
+            }
+           }
+            $reportAllowence->report()->associate($report);
+            $reportAllowence->daily_allowence=max(array($allowances->out_st_allowence,$allowances->ex_st_allowence,$allowances->hq_allowence));
+            $reportAllowence->tr_allowence=$distance*2*$allowances->tr_allowence;
+            $reportAllowence->save();
+        }
+
+    }
+    private function getDistance($location_id1,$location_id2){
+
+            $sfc = Sfc::whereIn(
+                "location_id1",[
+                    $location_id1,
+                    $location_id2
+                ])->whereIn(
+                "location_id2",[
+                $location_id1,
+                $location_id2,
+            ])->get()->first();
+            if($sfc==null){
+                return 0;
+            }else{
+               return $sfc->distance;
+            }
     }
 
     private function storeLocationReports(Report $report, array $locationIds, array $visitables, array $geoLocation = null)

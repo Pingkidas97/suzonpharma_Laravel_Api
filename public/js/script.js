@@ -3,6 +3,9 @@
 var csrf='';
 var report_data_url='';
 let showError = (element, error)=>{
+    document.querySelectorAll('.error').forEach((ele,i,arr)=>{
+        ele.remove();
+    });
     let span = document.createElement("SPAN");
     span.className = "error";
     span.innerText = error;
@@ -51,7 +54,10 @@ function formload(evt){
     document.getElementById("Loader").remove();
     if(evt.target.status == 200){
         response = JSON.parse(evt.target.response);
-        window.sessionStorage.setItem("api-token", response.token);
+        if(response.token!=undefined){
+             window.sessionStorage.setItem("api-token", response.token);
+        }
+
         window.sessionStorage.setItem("url", response.url);
         window.sessionStorage.setItem("sidebarUrl", response.sidebarUrl);
         location.reload();
@@ -290,8 +296,8 @@ function displayMainSection(mainContent){
     if(mainContent.csrf != undefined){
         window.sessionStorage.setItem("csrf", mainContent.csrf);
     }
-    if(mainContent.url!=undefined){
-        window.sessionStorage.setItem("url", mainContent.url);
+    if(mainContent.previousurl!=undefined){
+        window.sessionStorage.setItem("url", mainContent.previousurl);
     }
 
     switch(mainContent.type){
@@ -329,6 +335,13 @@ function displayMainSection(mainContent){
             editForm();
             initialiseTableSearchBox();
             selectSidebar(document.querySelector("#Chemist"));
+            break;
+        case 'allowenceList':
+            showAllowenceTable(mainContent);
+            addEventTotoggle_button();
+            editForm();
+            initialiseTableSearchBox();
+            selectSidebar(document.querySelector("#SetAllowances"));
             break;
         case 'permissionList':
             showPermissionTable(mainContent);
@@ -460,6 +473,12 @@ function displayMainSection(mainContent){
             editForm();
             initialiseTableSearchBox();
             selectSidebar(document.querySelector("#Sfc"));
+            break;
+        case 'allowence':
+            showAllowenceFormData(mainContent);
+            closePopUpForm();
+            storePopUpForm();
+            selectSidebar(document.querySelector("#SetAllowances"));
             break;
         case 'deesignation':
             showDesignationFormData(mainContent);

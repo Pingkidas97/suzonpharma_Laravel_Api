@@ -44,6 +44,7 @@ class Plan extends Model
     public function getRequiredDataForAllPlan(string $srNo/*,string $statusUrl,*/,string $showUrl):\stdClass{
         $pl = new \stdClass();
         $pl->id = $this->id;
+        $pl->date = $this->plan_date;
         $pl->duration = $this->duration /*$this->visitable->name*/;
         $pl->field = $this->work->name /*$this->reportcallnotes->callnotes*/;
         // $pl->remarks =  $this->remarks;

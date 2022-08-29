@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminroleController;
+use App\Http\Controllers\AllowenceController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ChemistController;
 use App\Http\Controllers\CipController;
@@ -97,6 +98,15 @@ Route ::group(['middleware'=>['auth:sanctum', 'type.user']],function(){
             Route::post('/store/{deesignation?}',[DeesignationApiController::class,'storeDesignation'])->name("admin.deesignation.store");
 
             Route::delete('/{deesignation}/delete',[DeesignationApiController::class,'destroyDesignation'])->name("admin.deesignation.destroy");
+
+        });
+         //ALLOWENCE ROLE ROUTES
+         Route::prefix("allowence")->group(function(){
+            Route::get('/{allowence?}',[AllowenceController::class,'showAllowence'])->name("admin.allowence.show");
+
+            //FOR STORING NEW EMPLOYEE ROLE AND UPDATING STORING EMPLOYEE ROLE
+            Route::post('/store/{allowence?}',[AllowenceController::class,'storeAllowence'])->name("admin.allowence.store");
+
 
         });
 

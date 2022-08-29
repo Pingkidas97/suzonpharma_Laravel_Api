@@ -39,18 +39,20 @@ class PlanController extends Controller
         if (isset($selectedEmployee)) {
             $responseArray["planMonthYears"] = $this->getReportMonthYears($selectedEmployee, empty($request->month_year) ? null : $request->month_year);
         }
+        // if (isset($selectedEmployee)) {
+        //     $responseArray["planDates"] = $this->getPlanDates($selectedEmployee, $responseArray["planMonthYears"]["selected"], $request->selected_date);
+        // }
         if (isset($selectedEmployee)) {
-            $responseArray["planDates"] = $this->getPlanDates($selectedEmployee, $responseArray["planMonthYears"]["selected"], $request->selected_date);
-        }
-        if (isset($selectedEmployee)) {
-            $responseArray["plans"] = $this->getPlans($selectedEmployee, $responseArray["planMonthYears"]["selected"], $responseArray["planDates"]["selected"], $request->page);
+            $responseArray["plans"] = $this->getPlans($selectedEmployee, $responseArray["planMonthYears"]["selected"], /* $responseArray["planDates"]["selected"],  */$request->page);
         }
 
         $responseArray["type"] = "planList";
         if (get_class($user) == User::class) {
+            $responseArray["previousurl"] = route("admin.plan.show",["employee"=>$request->employee,"month_year" =>$request->month_year, "selected_date"=> $request->selected_date]);
             $responseArray["url"] = route("admin.plan.show");
             $responseArray["dashboardUrl"] = route("admin.dashboard");
         } else {
+            $responseArray["previousurl"] = route("employee.plan.showAllPlan",["employee"=>$request->employee,"month_year" =>$request->month_year, "selected_date"=> $request->selected_date]);
             $responseArray["url"] = route("employee.plan.showAllPlan");
             $responseArray["dashboardUrl"] = route("employee.dashboard");
         }
@@ -79,7 +81,7 @@ class PlanController extends Controller
         $employeesArray = [];
         if (get_class($user) == User::class) {
             $employees = Employee::all();
-            $employeeArray["selected"] = $selectedEmployee;
+            $employeeArray["selected"] = $selectedEmployee ?? 0;
             $url = "admin.plan.show";
         } else {
             $employees = $user->getAllEmployees();
@@ -149,14 +151,30 @@ class PlanController extends Controller
         return $plan_dates;
     }
 
-    private function getPlans(Employee $employee, $selectedMonth, $selectedDate, $page)
+    private function getPlans(Employee $employee, $selectedMonth, /* $selectedDate, */ $page)
     {
+        if ($selectedMonth == null) {
+            $selectedMonth = Carbon::now()->format("M-Y");
+        }
+
+
+        $month = Carbon::createFromFormat("M-Y", $selectedMonth);
+        $startDate = $month->clone()->firstOfMonth();
+        $endDate = $month->clone()->addMonth()->firstOfMonth();
+        // dd($month, $startDate, $endDate);
+
+
+
+
+
+
+
         if ($page == null)
             $page = 1;
-        $count = 7;
-        $date = date('Y-m-d', strtotime($selectedDate . '-' . $selectedMonth));
-        $plans = $employee->plans/*->load(["visitable"])*/->where("plan_date", $date);
-
+        $count = 10;
+        // $date = date('Y-m-d', strtotime($selectedDate . '-' . $selectedMonth));
+        $plans = $employee->plans/*->load(["visitable"])*/->whereBetween("plan_date",[$startDate, $endDate])
+        ->sortBy('plan_date');
         $lastPage = ($plans->count() % $count == 0 && $plans->count() > 0) ? intdiv($plans->count(), $count) : intdiv($plans->count(), $count) + 1;
 
         $plans = $plans->values()
@@ -181,13 +199,15 @@ class PlanController extends Controller
         }
         // dd($rep, $plans);
         $parameters = array();
-        if (! empty($search)) {
-            $parameters["search"] = $search;
-        }
+        // if (! empty($search)) {
+        //     $parameters["search"] = $search;
+        // }
+        $parameters["employee"] = $employee;
+        $parameters["month_year"] = $selectedMonth;
         if (get_class(Auth::user()) == User::class) {
             $routeName = "admin.plan.show";
         } else {
-            $routeName = "employee.plan.show";
+            $routeName = "employee.plan.showAllPlan";
         }
 
         return [
