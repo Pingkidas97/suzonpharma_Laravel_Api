@@ -140,8 +140,12 @@ class DoctorController extends Controller
 
         $visitable->name = $values["name"];
         $visitable->phone = $values["phone"];
-        $visitable->dob = $values["dob"];
-        $visitable->anniversary = $values["anniversary"];
+        if (isset($values["dob"])) {
+            $visitable->dob = $values["dob"];
+        }
+        if (isset($values["anniversary"])) {
+            $visitable->anniversary = $values["anniversary"];
+        }
         $visitable->email = $values["email"];
         $visitable->save();
 
@@ -355,7 +359,7 @@ class DoctorController extends Controller
         foreach ($locationIds as $id) {
             $visitable->location()->attach($id);
         }
-        //TODO Change code for employee visitable location change
+        // TODO Change code for employee visitable location change
         // $visitable->location()->detach($user->locations->all());
         // foreach ($visitable->location->pluck("id")){
 
