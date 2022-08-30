@@ -215,8 +215,8 @@ function showMyProfile(mainContent)
     var form = createHtmlElement({tag:"form",id:"employeeMyProfileForm",className:'grid formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.name,id:"Name",name:"name",type:"text",innerText:"Name",disabled:"true"}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.email,id:"Email",name:"email",type:"email",innerText:"Email Id",disabled:"true"}));
-    if(mainContent.type2=="team"){disabled='true';}
-    if(mainContent.type2==undefined){disabled='false';}
+    if(mainContent.type=="teamMember"){disabled='true';}
+    if(mainContent.type=="myProfile"){disabled='false';}
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.phone,id:"Phone",name:"phone",type:"tel",innerText:"Phone Number",disabled:disabled}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.doj,id:"Doj",name:"doj",type:"date",innerText:"Date Of Join",disabled:"true"}));
     if(mainContent.employee.dol!=undefined)
