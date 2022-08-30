@@ -230,7 +230,7 @@ function showMyProfile(mainContent)
     {
         form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.manager,id:"Manager",name:"manager_id",type:"text",innerText:"Manager",disabled:'true'}));
     }
-    if(mainContent.employeeStoreLocation.length!=0)
+    if(mainContent.employee.locations.length!=0)
     {
         var table = createHtmlElement({tag:"table",id:"EmployeeLocationTable",className:'table', style:'grid-column: 1/3', });
         var thead = createHtmlElement({tag:"thead"});
@@ -241,9 +241,9 @@ function showMyProfile(mainContent)
 
         var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
         for (const i in  mainContent.employee.locations) {
-            let employeeStoreLocation =  mainContent.employeeStoreLocation[i];
-            let selectLocation = createHtmlElement({tag:"input",value:employee.locations.name,disabled:'true'});
-            let selectLocationType = createHtmlElement({tag:"input",value:employee.locations.location_type,disabled:'true'});
+            let employeeStoreLocation =  mainContent.employee.locations[i];
+            let selectLocation = createHtmlElement({tag:"input",value:employeeStoreLocation.name,disabled:'true'});
+            let selectLocationType = createHtmlElement({tag:"input",value:employeeStoreLocation.location_type,disabled:'true'});
             let teamTabledata={};
             teamTabledata.location=selectLocation
             teamTabledata.Type=selectLocationType
