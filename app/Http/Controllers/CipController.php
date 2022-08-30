@@ -51,7 +51,7 @@ class CipController extends Controller
             }
             $responseArray["search"] = $request->search;
             $responseArray["csrf"] = csrf_token();
-//             dd($responseArray);
+            // dd($responseArray);
             return response()->json($responseArray, 200);
         }
         if (get_class($user) == User::class || $user->getAllCips()
@@ -114,7 +114,7 @@ class CipController extends Controller
         $values = $request->validate($rules);
 
         if (get_class($user) == Employee::class) {
-            $returnValue= $this->checkEmployeeLocation($values["location_id"], $user);
+            $returnValue = $this->checkEmployeeLocation($values["location_id"], $user);
             if (! is_array($returnValue)) {
                 return $returnValue;
             }
@@ -137,8 +137,12 @@ class CipController extends Controller
 
         $visitable->name = $values["name"];
         $visitable->phone = $values["phone"];
-        $visitable->dob = $values["dob"];
-        $visitable->anniversary = $values["anniversary"];
+        if (isset($values["dob"])) {
+            $visitable->dob = $values["dob"];
+        }
+        if (isset($values["anniversary"])) {
+            $visitable->anniversary = $values["anniversary"];
+        }
         $visitable->email = $values["email"];
         $visitable->save();
 
@@ -256,9 +260,9 @@ class CipController extends Controller
     {
         $count = 0;
         // dump($request->location_id);
-        if (!isset($request->location_id)) {
-            $count=1;
-        }else{
+        if (! isset($request->location_id)) {
+            $count = 1;
+        } else {
             foreach ($request->location_id as $location) {
                 if ($location != null) {
                     $count ++;
@@ -272,7 +276,7 @@ class CipController extends Controller
         }
         return [
             'category_id' => 'required|integer|exists:visitable_categories,id',
-            'location_id' => 'required|array|max:' . $count.'min:1',
+            'location_id' => 'required|array|max:' . $count . 'min:1',
             "location_id.*" => "nullable|integer|exists:locations,id|integer"
         ];
     }
@@ -341,6 +345,6 @@ class CipController extends Controller
         foreach ($locationIds as $id) {
             $visitable->location()->attach($id);
         }
-        //TODO Change code for employee visitable location change
+        // TODO Change code for employee visitable location change
     }
 }
