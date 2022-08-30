@@ -449,6 +449,7 @@ function displayMainSection(mainContent){
 
             selectSidebar(document.querySelector("#userSection"));
             break;
+
         case 'employeerole':
             showEmployeeroleFormData(mainContent);
             closePopUpForm();
