@@ -260,7 +260,7 @@ function showMyProfile(mainContent)
 
 
 
-    if(mainContent.type2==undefined){
+    if(mainContent.type=="myProfile"){
         var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:'Update'});
         input.dataset.url=mainContent.updateUrl;
         input.dataset.csrf = mainContent.csrf;
