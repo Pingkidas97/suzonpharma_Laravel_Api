@@ -484,7 +484,7 @@ class EmployeeApiController extends Controller
             "employeeHQ" => $employee->getHeadQuarter(),
             "employeeStoreLocation" => $employee->getLocationRequiredData(),
             "roles" => Employeerole::all(),
-            "type" => "team",
+            "type" => "teamMember",
             "updateUrl" => ''
             // route("employee.subordinate.store", Auth::user())
         ], 201);
