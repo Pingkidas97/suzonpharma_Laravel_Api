@@ -366,6 +366,8 @@ class Employee extends Model
         $emps->manager = $this->manager ? $this->manager->name : "";
         $emps->role = $this->role->name;
         $emps->designation = $this->designation->name;
+        $emps->headQuarter = $this->getHeadQuarter();
+        $emps->locations = $this->getLocationRequiredData()->toArray();
         return $emps;
     }
 
