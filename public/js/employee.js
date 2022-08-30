@@ -223,7 +223,7 @@ function showMyProfile(mainContent)
     {
         form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.dol,id:"Anniversary",name:"dol",type:"date",innerText:"Date Of Leave",disabled:"true"}));
     }
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.employeeHQ.name ,id:"Location",name:"location_id",type:"text",innerText:"HeadQueater",disabled:"true"}));
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.headQuarter.name ,id:"Location",name:"location_id",type:"text",innerText:"HeadQueater",disabled:"true"}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.designation,id:"Designation",name:"designation_id",type:"text",innerText:"Designation",disabled:'true'}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.role,id:"Employee Role",name:"role_id",type:"text",innerText:"Employee Role",disabled:'true'}));
     if(mainContent.employee.manager_id!=undefined)
@@ -240,10 +240,10 @@ function showMyProfile(mainContent)
         table.appendChild(thead);
 
         var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
-        for (const i in  mainContent.employeeStoreLocation) {
+        for (const i in  mainContent.employee.locations) {
             let employeeStoreLocation =  mainContent.employeeStoreLocation[i];
-            let selectLocation = createHtmlElement({tag:"input",value:employeeStoreLocation.name,disabled:'true'});
-            let selectLocationType = createHtmlElement({tag:"input",value:employeeStoreLocation.location_type,disabled:'true'});
+            let selectLocation = createHtmlElement({tag:"input",value:employee.locations.name,disabled:'true'});
+            let selectLocationType = createHtmlElement({tag:"input",value:employee.locations.location_type,disabled:'true'});
             let teamTabledata={};
             teamTabledata.location=selectLocation
             teamTabledata.Type=selectLocationType
