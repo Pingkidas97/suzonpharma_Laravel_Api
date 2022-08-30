@@ -448,7 +448,8 @@ function displayMainSection(mainContent){
         case "teamMember":
             showMyProfile(mainContent);
             closePopUpForm();
-            selectSidebar(document.querySelector("#userSection"));
+            selectSidebar(document.querySelector("#Team"));
+            break;
         case 'employeerole':
             showEmployeeroleFormData(mainContent);
             closePopUpForm();
