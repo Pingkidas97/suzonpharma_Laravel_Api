@@ -159,16 +159,8 @@ class PlanController extends Controller
 
 
         $month = Carbon::createFromFormat("M-Y", $selectedMonth);
-        $startDate = $month->clone()->firstOfMonth();
-        $endDate = $month->clone()->addMonth()->firstOfMonth();
-        // dd($month, $startDate, $endDate);
-
-
-
-
-
-
-
+        $startDate = $month->clone()->subMonth()->endOfMonth();
+        $endDate = $month->clone()->endOfMonth();
         if ($page == null)
             $page = 1;
         $count = 10;
