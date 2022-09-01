@@ -58,7 +58,7 @@ class AllowenceController extends Controller
                 "search"=>$request->search,"csrf"=>csrf_token()],201);
 
         }
-        return response()->json(['allowence'=>$allowence,"type"=>"allowence","dashboardUrl"=>route("admin.dashboard"),'Locatuiontype'=>Utility::getLocationTypeArray(),"url"=>route("admin.allowence.show"),"csrf"=>csrf_token()],201);
+        return response()->json(['allowence'=>$allowence,"type"=>"allowence","dashboardUrl"=>route("admin.dashboard"),'designations'=>Deesignation::all(),"url"=>route("admin.allowence.show"),"csrf"=>csrf_token()],201);
 
 
     }
