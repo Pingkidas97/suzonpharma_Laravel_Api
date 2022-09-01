@@ -442,12 +442,13 @@ function displayMainSection(mainContent){
         case 'myProfile':
             showMyProfile(mainContent);
             closePopUpForm();
-            if(mainContent.type2==undefined)
-            {
-                storePopUpForm();
-            }
-
+            storePopUpForm();
             selectSidebar(document.querySelector("#userSection"));
+            break;
+        case "teamMember":
+            showMyProfile(mainContent);
+            closePopUpForm();
+            selectSidebar(document.querySelector("#Team"));
             break;
         case 'employeerole':
             showEmployeeroleFormData(mainContent);

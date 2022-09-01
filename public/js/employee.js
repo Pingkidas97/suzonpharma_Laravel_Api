@@ -215,22 +215,22 @@ function showMyProfile(mainContent)
     var form = createHtmlElement({tag:"form",id:"employeeMyProfileForm",className:'grid formDiv'});
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.name,id:"Name",name:"name",type:"text",innerText:"Name",disabled:"true"}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.email,id:"Email",name:"email",type:"email",innerText:"Email Id",disabled:"true"}));
-    if(mainContent.type2=="team"){disabled='true';}
-    if(mainContent.type2==undefined){disabled='false';}
+    if(mainContent.type=="teamMember"){disabled='true';}
+    if(mainContent.type=="myProfile"){disabled='false';}
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.phone,id:"Phone",name:"phone",type:"tel",innerText:"Phone Number",disabled:disabled}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.doj,id:"Doj",name:"doj",type:"date",innerText:"Date Of Join",disabled:"true"}));
     if(mainContent.employee.dol!=undefined)
     {
         form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.dol,id:"Anniversary",name:"dol",type:"date",innerText:"Date Of Leave",disabled:"true"}));
     }
-    form.appendChild(createFieldSet({tag:"input",value:mainContent.employeeHQ.name ,id:"Location",name:"location_id",type:"text",innerText:"HeadQueater",disabled:"true"}));
+    form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.headQuarter.name ,id:"Location",name:"location_id",type:"text",innerText:"HeadQueater",disabled:"true"}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.designation,id:"Designation",name:"designation_id",type:"text",innerText:"Designation",disabled:'true'}));
     form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.role,id:"Employee Role",name:"role_id",type:"text",innerText:"Employee Role",disabled:'true'}));
     if(mainContent.employee.manager_id!=undefined)
     {
         form.appendChild(createFieldSet({tag:"input",value:mainContent.employee.manager,id:"Manager",name:"manager_id",type:"text",innerText:"Manager",disabled:'true'}));
     }
-    if(mainContent.employeeStoreLocation.length!=0)
+    if(mainContent.employee.locations.length!=0)
     {
         var table = createHtmlElement({tag:"table",id:"EmployeeLocationTable",className:'table', style:'grid-column: 1/3', });
         var thead = createHtmlElement({tag:"thead"});
@@ -240,8 +240,8 @@ function showMyProfile(mainContent)
         table.appendChild(thead);
 
         var tbody = createHtmlElement({tag:"tbody", id:"EmployeeLocationTableId"});
-        for (const i in  mainContent.employeeStoreLocation) {
-            let employeeStoreLocation =  mainContent.employeeStoreLocation[i];
+        for (const i in  mainContent.employee.locations) {
+            let employeeStoreLocation =  mainContent.employee.locations[i];
             let selectLocation = createHtmlElement({tag:"input",value:employeeStoreLocation.name,disabled:'true'});
             let selectLocationType = createHtmlElement({tag:"input",value:employeeStoreLocation.location_type,disabled:'true'});
             let teamTabledata={};
@@ -260,7 +260,7 @@ function showMyProfile(mainContent)
 
 
 
-    if(mainContent.type2==undefined){
+    if(mainContent.type=="myProfile"){
         var input =createHtmlElement({tag:"button",type:'button',className:'PopUpButton',innerText:'Update'});
         input.dataset.url=mainContent.updateUrl;
         input.dataset.csrf = mainContent.csrf;

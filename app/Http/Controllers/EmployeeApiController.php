@@ -148,10 +148,7 @@ class EmployeeApiController extends Controller
     {
         return response()->json([
             'employee' => $employee->getEmpDetails(),
-            "roles" => Employeerole::all(),
             "type" => "myProfile",
-            "employeeHQ" => $employee->getHeadQuarter(),
-            "employeeStoreLocation" => $employee->getLocationRequiredData(),
             "updateUrl" => route("employee.employee.store", Auth::user())
         ], 201);
     }
@@ -481,11 +478,7 @@ class EmployeeApiController extends Controller
 
         return response()->json([
             'employee' => $employee->getEmpDetails(),
-            "employeeHQ" => $employee->getHeadQuarter(),
-            "employeeStoreLocation" => $employee->getLocationRequiredData(),
-            "roles" => Employeerole::all(),
-            "type" => "myProfile",
-            "type2" => "team",
+            "type" => "teamMember",
             "updateUrl" => ''
             // route("employee.subordinate.store", Auth::user())
         ], 201);
