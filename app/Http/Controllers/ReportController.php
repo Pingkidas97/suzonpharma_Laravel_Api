@@ -190,7 +190,7 @@ class ReportController extends Controller
 
 
         $month = Carbon::createFromFormat("M-Y", $selectedMonth);
-        $startDate = $month->clone()->firstOfMonth();
+        $startDate = $month->clone()->subMonth()->endOfMonth();
         $endDate = $month->clone()->addMonth()->firstOfMonth();
         // dd($month, $startDate, $endDate);
 
