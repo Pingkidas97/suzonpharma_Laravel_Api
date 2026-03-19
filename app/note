@@ -1,0 +1,9 @@
+/// Create Project ////
+Composer create-project laravel/laravel:10.0^ test-app
+
+//create model view controller in one line
+php artisan make:model Todo -mcr
+
+
+//migrate table
+php artisan migrate
